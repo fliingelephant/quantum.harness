@@ -331,3 +331,6 @@
 2026-07-19T19:01:16.633002Z job=10006789 event=queue note=check=19 state=not-in-queue (completed or purged — use: classify <run> 10006789) reason=None category=None
 2026-07-19T19:01:17.786873Z job=10006789 event=tail-progress note=log created
 2026-07-19T19:01:17.787499Z job=10006789 event=left-queue note=check=19 scheduler entry left squeue
+2026-07-19T19:06:00Z event=fetch-audit job=10006789 note="redundant post-cleanup fetch returned rsync status 23; locally preserved manifest parsed successfully and matched sacct COMPLETED ExitCode=0:0"
+2026-07-19T19:06:20Z event=record-audit rule=R14 note="regenerated result.json with every recorded queue, transition, progress, pulse, stall, and exit event for all eight submissions"
+2026-07-19T19:06:51Z event=verification note="197 repository tests passed; result invariants, artifacts, syntax, oracle/manifest values, plot files, remote cleanup, and sacct accounting verified"
