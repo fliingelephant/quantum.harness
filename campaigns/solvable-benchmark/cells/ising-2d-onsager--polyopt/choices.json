@@ -1,0 +1,14 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "Classical square-lattice Ising model H({s}) = -J sum_<ij> s_i s_j with s_i = +/-1, J = 1, k_B = 1, periodic boundaries on an L x L torus, and a finite-temperature Boltzmann ensemble; target finite-torus log(Z) with free/internal energy as derived observables",
+    "why": "This is the oracle convention and headline finite-size quantity that the fixed PolyOpt assignment would have to reproduce.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7-14"
+  },
+  {
+    "decision": "Method applicability",
+    "choice": "UNSUITABLE; stop before algorithm or software selection and before any Slurm submission",
+    "why": "The method card explicitly places finite-temperature goals outside PolyOpt and requires recognizing such a goal before setup; its documented hierarchy certifies extremal operator values and cannot express this Boltzmann partition-function target without an off-card finite-temperature reformulation.",
+    "card_ref": "skills/method-polyopt/SKILL.md:71-73"
+  }
+]

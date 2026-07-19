@@ -1,0 +1,7 @@
+# ising-2d-onsager × polyopt worker report
+
+`status_runtime = UNSUITABLE`. The requested model is the classical square-lattice Ising Boltzmann ensemble on a periodic two-dimensional torus, with `J = 1`, `k_B = 1`, and finite-torus `log(Z)` as the exact finite-size comparison (`.knowledge/solvable/ising-2d-onsager/ORACLE.md:7-14,20,36,51`). The oracle explicitly distinguishes this ensemble from an operator spectrum.
+
+The PolyOpt card defines four formulations: an operator minimum, a Bell maximum, a state-polynomial objective, and a ground-state observable certificate (`skills/method-polyopt/SKILL.md:12-17,75-90`). It explicitly places finite temperature outside PolyOpt and requires recognizing an outside goal before setup (`skills/method-polyopt/SKILL.md:63-73`). Applying the documented operator hierarchy to the diagonal Ising Hamiltonian would minimize over configurations and certify the zero-temperature fully aligned energy, not the temperature-dependent partition function, free energy, or internal energy. A finite-temperature entropy/free-energy relaxation would therefore be an off-card algorithm and a forbidden reformulation under R4.
+
+The scope gate ended the cell before algorithm selection, software selection, environment creation, oracle execution, or Slurm submission. There were zero runs, zero requested or consumed core-hours, and no deviations. `ladder.png` records the empty ladder without fabricating numerical data.

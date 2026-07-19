@@ -1,0 +1,14 @@
+2026-07-20T07:15:13+08:00 cell=ising-2d-onsager--polyopt event=worker-start
+2026-07-20T07:15:13+08:00 setup="H({s})=-J sum_<ij> s_i s_j; s_i=+/-1; square lattice; LxL torus PBC; classical Boltzmann ensemble; J=1; k_B=1; target=finite-torus log(Z)"
+2026-07-20T07:15:13+08:00 model_scope_ref=.knowledge/solvable/ising-2d-onsager/ORACLE.md:7-14 model_scope="classical statistical model; Boltzmann ensemble, not an operator spectrum"
+2026-07-20T07:15:13+08:00 method_scope_ref=skills/method-polyopt/SKILL.md:12-17 method_scope="operator minimum, Bell maximum, state-polynomial optimization, or ground-state observable certification"
+2026-07-20T07:15:13+08:00 exclusion_ref=skills/method-polyopt/SKILL.md:71-73 exclusion="finite temperature is routed outside PolyOpt and outside goals are recognized before setup"
+2026-07-20T07:15:13+08:00 event=scope-gate status_runtime=UNSUITABLE reason="the documented extremal-operator hierarchy cannot express the oracle's finite-temperature Boltzmann partition function or derived thermal energy"
+2026-07-20T07:15:13+08:00 event=no-algorithm-selection method_route=none
+2026-07-20T07:15:13+08:00 event=no-software-selection software=none
+2026-07-20T07:15:13+08:00 event=no-environment-creation reason="procedure step 1 requires deliverables then stop after scope exclusion"
+2026-07-20T07:15:13+08:00 event=no-oracle-execution reason="procedure step 1 requires deliverables then stop after scope exclusion"
+2026-07-20T07:15:13+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
+2026-07-20T07:15:13+08:00 event=no-remote-state cleanup=not-applicable
+2026-07-20T07:16:40+08:00 event=artifact-rendered artifact=ladder.png data_points=0 renderer="ephemeral local uv environment with matplotlib"
+2026-07-20T07:16:40+08:00 event=worker-stop status_runtime=UNSUITABLE
