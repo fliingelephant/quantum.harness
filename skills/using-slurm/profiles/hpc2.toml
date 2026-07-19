@@ -120,9 +120,8 @@ quota = "billing thresholds, not hard limits: HDD 1TB free, SSD (~/jhspoolers ->
 
 [network]
 internet_from_login = true           # github + tuna verified live 2026-07-19
-internet_from_compute = false        # docs say platform-wide "Allow" for Phase I&II but never
-                                     # state compute-node egress explicitly; flip to true after
-                                     # a one-line `srun curl` test proves it
+internet_from_compute = true         # PROVEN 2026-07-19: campaign bootstrap job 10006123 on debug
+                                     # partition (node gpu3-9) reached pypi.tuna mirror (NET_YES)
 
 [region]
 region = "mainland_china"            # tuna/nexus mirrors preferred

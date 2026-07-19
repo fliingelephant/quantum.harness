@@ -2,10 +2,24 @@
   "campaign": "solvable-benchmark",
   "launched": "2026-07-19T20:15+08:00",
   "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "docs_commit": "47dd02d",
+  "briefs_commit": "89c6727",
   "worktree": "/Users/zhou/workflow/quantum.harness--solvable-campaign",
   "branch": "campaign/solvable-benchmark",
+  "remote_repo": "/hpc2hdd/home/hzhou361/quantum.harness",
+  "remote_runs_root": "/hpc2hdd/home/hzhou361/harness-runs",
   "checks": {
-    "B1": {"status": "pass", "evidence": "worktree created from origin/main; base pinned; main was ff-synced same day"},
-    "B2": {"status": "pass", "evidence": "make skills: 21 Ion symlinks resolve in worktree; sample SKILL.md readable (brainstorming, using-git-worktrees)"}
-  }
+    "B1": {"status": "pass", "evidence": "worktree created from origin/main; base pinned e9fea1c; main ff-synced same day"},
+    "B2": {"status": "pass", "evidence": "make skills: 21 Ion symlinks resolve in worktree; sample SKILL.md readable (brainstorming, using-git-worktrees)"},
+    "B3": {"status": "pass", "evidence": "commit 47dd02d: campaign.md, design doc, hpc2.toml, Ion.lock on branch"},
+    "B4": {"status": "pass", "evidence": "rsync worktree -> hpc2:/hpc2hdd/home/hzhou361/quantum.harness; PINNED_COMMIT=e9fea1c+47dd02d verified; harness-runs/ created"},
+    "B5": {"status": "pass", "evidence": "julia 1.11.6 (juliaup, user home) + modules julia/1.10.x; system python 3.8.10; uv 0.11.29 installed user-local 2026-07-19; per-cell envs delegated to tool cards"},
+    "B6": {"status": "pass", "evidence": "debug partition EXISTS (30:00 wall, 64c, idle nodes; A40 gpu3-* pool); compute-node internet PROVEN (job 10006123, node gpu3-9, NET_YES vs pypi.tuna); sacct round-trip OK (State/CPUTimeRAW retrievable; 0 for sub-second job as expected)"},
+    "B7": {"status": "pass", "evidence": "codex exec smoke: model gpt-5.6-sol effort=high (user ~/.codex/config.toml defaults), workspace-write sandbox with network_access=true, non-interactive; ssh hpc2 reached mgmt-3 from sandbox; 29k tokens. Wart: sandbox cannot update ~/.ssh/known_hosts (host key pre-accepted, harmless)."},
+    "B8": {"status": "pass", "evidence": "70 briefs written by make_briefs.py (rules+schemas+method card+oracle card embedded, ~420 lines each); MANIFEST.json; commit 89c6727"}
+  },
+  "worker_command_template": "cd <worktree> && codex exec -s workspace-write --skip-git-repo-check - < campaigns/solvable-benchmark/cells/<cell>/brief.md > campaigns/solvable-benchmark/cells/<cell>/worker-stdout.log 2>&1",
+  "worker_model": "gpt-5.6-sol",
+  "worker_effort": "high",
+  "in_flight_target": "3-5"
 }
