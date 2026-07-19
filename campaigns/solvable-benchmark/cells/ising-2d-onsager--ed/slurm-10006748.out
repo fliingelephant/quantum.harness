@@ -1,0 +1,78 @@
+Cell selector: 1
+Run spec:   results/ising-2d-onsager--ed-L2/run_spec.json
+Command:    scripts/ising-2d-onsager--ed_run.sh
+Started:  2026-07-19T15:38:32Z
+PROGRESS stage=env_start L=2 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/env
+  Installing known registries into `~/harness-runs/ising-2d-onsager--ed/depot`
+       Added `General` registry to ~/harness-runs/ising-2d-onsager--ed/depot/registries
+    Updating registry at `~/harness-runs/ising-2d-onsager--ed/depot/registries/General.toml`
+   Installed LLVMOpenMP_jll ─────── v22.1.7+0
+   Installed MacroTools ─────────── v0.5.16
+   Installed libcxxwrap_julia_jll ─ v0.14.10+1
+   Installed XDiag_jll ──────────── v0.5.0+0
+   Installed CxxWrap ────────────── v0.17.5
+   Installed JLLWrappers ────────── v1.8.0
+   Installed Preferences ────────── v1.5.2
+   Installed XDiag ──────────────── v0.5.0
+    Updating `~/harness-runs/ising-2d-onsager--ed/env/Project.toml`
+  [3edaab83] + XDiag v0.5.0
+    Updating `~/harness-runs/ising-2d-onsager--ed/env/Manifest.toml`
+  [1f15a43c] + CxxWrap v0.17.5
+  [692b3bcd] + JLLWrappers v1.8.0
+  [1914dd2f] + MacroTools v0.5.16
+  [21216c6a] + Preferences v1.5.2
+  [3edaab83] + XDiag v0.5.0
+  [1d63c593] + LLVMOpenMP_jll v22.1.7+0
+  [05e47fe5] + XDiag_jll v0.5.0+0
+  [3eaa8342] + libcxxwrap_julia_jll v0.14.10+1
+  [56f22d72] + Artifacts v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.11.0
+  [de0858da] + Printf v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.1.1+0
+  [4536629a] + OpenBLAS_jll v0.3.27+1
+  [8e850b90] + libblastrampoline_jll v5.11.0+0
+Precompiling project...
+    757.3 ms  ✓ Unicode
+    888.8 ms  ✓ CompilerSupportLibraries_jll
+    719.9 ms  ✓ Preferences
+   2416.1 ms  ✓ MacroTools
+   1018.3 ms  ✓ JLLWrappers
+    520.6 ms  ✓ LLVMOpenMP_jll
+    557.1 ms  ✓ libcxxwrap_julia_jll
+    627.6 ms  ✓ XDiag_jll
+  53229.9 ms  ✓ CxxWrap
+   8132.5 ms  ✓ XDiag
+  10 dependencies successfully precompiled in 64 seconds. 3 already precompiled.
+PROGRESS stage=env_ready julia=julia version 1.11.6 threads=2
+PROGRESS t=2026-07-19T15:41:23Z stage=setup L=2 N=4 J=1.0 T=2.0 boundary=PBC route=dense_full_ED sectors=all_nup
+PROGRESS t=2026-07-19T15:41:23Z stage=operator term_count=8 isreal=true spin_mapping=s_equals_2Sz
+┌ Warning: Assignment to `max_block_dim` in soft scope is ambiguous because a global variable by the same name exists: `max_block_dim` will be treated as a new local. Disambiguate by using `local max_block_dim` to suppress this warning or `global max_block_dim` to assign to the existing global variable.
+└ @ ~/quantum.harness/scripts/ising-2d-onsager--ed_ising_ed.jl:68
+┌ Warning: Assignment to `max_hermiticity_error` in soft scope is ambiguous because a global variable by the same name exists: `max_hermiticity_error` will be treated as a new local. Disambiguate by using `local max_hermiticity_error` to suppress this warning or `global max_hermiticity_error` to assign to the existing global variable.
+└ @ ~/quantum.harness/scripts/ising-2d-onsager--ed_ising_ed.jl:69
+┌ Warning: Assignment to `max_dense_memory_estimate_bytes` in soft scope is ambiguous because a global variable by the same name exists: `max_dense_memory_estimate_bytes` will be treated as a new local. Disambiguate by using `local max_dense_memory_estimate_bytes` to suppress this warning or `global max_dense_memory_estimate_bytes` to assign to the existing global variable.
+└ @ ~/quantum.harness/scripts/ising-2d-onsager--ed_ising_ed.jl:70
+┌ Warning: Assignment to `matrix_wall_s` in soft scope is ambiguous because a global variable by the same name exists: `matrix_wall_s` will be treated as a new local. Disambiguate by using `local matrix_wall_s` to suppress this warning or `global matrix_wall_s` to assign to the existing global variable.
+└ @ ~/quantum.harness/scripts/ising-2d-onsager--ed_ising_ed.jl:71
+┌ Warning: Assignment to `eigensolve_wall_s` in soft scope is ambiguous because a global variable by the same name exists: `eigensolve_wall_s` will be treated as a new local. Disambiguate by using `local eigensolve_wall_s` to suppress this warning or `global eigensolve_wall_s` to assign to the existing global variable.
+└ @ ~/quantum.harness/scripts/ising-2d-onsager--ed_ising_ed.jl:72
+ERROR: LoadError: MethodError: no method matching Spinhalf(::Int64, ::Int64, ::String)
+The type `Spinhalf` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Spinhalf(::Int64, ::Int64)
+   @ XDiag ~/harness-runs/ising-2d-onsager--ed/depot/packages/XDiag/E82Fw/src/blocks.jl:64
+  Spinhalf(::Int64, ::Int64, !Matched::Representation; backend)
+   @ XDiag ~/harness-runs/ising-2d-onsager--ed/depot/packages/XDiag/E82Fw/src/blocks.jl:67
+  Spinhalf(::Int64)
+   @ XDiag ~/harness-runs/ising-2d-onsager--ed/depot/packages/XDiag/E82Fw/src/blocks.jl:63
+  ...
+
+Stacktrace:
+ [1] top-level scope
+   @ ~/quantum.harness/scripts/ising-2d-onsager--ed_ising_ed.jl:47
+in expression starting at /hpc2hdd/home/hzhou361/quantum.harness/scripts/ising-2d-onsager--ed_ising_ed.jl:43

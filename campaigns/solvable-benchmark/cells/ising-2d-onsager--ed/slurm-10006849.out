@@ -1,0 +1,188 @@
+Cell selector: 1
+Run spec:   results/ising-2d-onsager--ed-tpq-L5/run_spec.json
+Command:    scripts/ising-2d-onsager--ed_ftlm_run.sh
+Started:  2026-07-19T16:23:07Z
+PROGRESS stage=env_start L=5 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv
+Resolved 23 packages in 3ms
+Checked 21 packages in 21ms
+Using Python 3.12.13 environment at: /hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv
+PROGRESS stage=env_ready python=Python 3.12.13 threads=4
+PROGRESS stage=dimension nup=0 actual=1 expected=1
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=0 error=0
+PROGRESS stage=memory nup=0 krylov_dim=1 krylov_basis_bytes=24
+PROGRESS stage=dimension nup=1 actual=25 expected=25
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=1 error=0
+PROGRESS stage=memory nup=1 krylov_dim=24 krylov_basis_bytes=600
+PROGRESS stage=dimension nup=2 actual=300 expected=300
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=2 error=0
+PROGRESS stage=memory nup=2 krylov_dim=50 krylov_basis_bytes=7200
+PROGRESS stage=dimension nup=3 actual=2300 expected=2300
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=3 error=0
+PROGRESS stage=memory nup=3 krylov_dim=50 krylov_basis_bytes=55200
+PROGRESS stage=dimension nup=4 actual=12650 expected=12650
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=4 error=0
+PROGRESS stage=memory nup=4 krylov_dim=50 krylov_basis_bytes=303600
+PROGRESS stage=dimension nup=5 actual=53130 expected=53130
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=5 error=0
+PROGRESS stage=memory nup=5 krylov_dim=50 krylov_basis_bytes=1275120
+PROGRESS stage=dimension nup=6 actual=177100 expected=177100
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=6 error=0
+PROGRESS stage=memory nup=6 krylov_dim=50 krylov_basis_bytes=4250400
+PROGRESS stage=dimension nup=7 actual=480700 expected=480700
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=7 error=0
+PROGRESS stage=memory nup=7 krylov_dim=50 krylov_basis_bytes=11536800
+PROGRESS stage=dimension nup=8 actual=1081575 expected=1081575
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=8 error=0
+PROGRESS stage=memory nup=8 krylov_dim=50 krylov_basis_bytes=25957800
+PROGRESS stage=dimension nup=9 actual=2042975 expected=2042975
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=9 error=0
+PROGRESS stage=memory nup=9 krylov_dim=50 krylov_basis_bytes=49031400
+PROGRESS stage=dimension nup=10 actual=3268760 expected=3268760
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=10 error=0
+PROGRESS stage=memory nup=10 krylov_dim=50 krylov_basis_bytes=78450240
+PROGRESS stage=dimension nup=11 actual=4457400 expected=4457400
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=11 error=0
+PROGRESS stage=memory nup=11 krylov_dim=50 krylov_basis_bytes=106977600
+PROGRESS stage=dimension nup=12 actual=5200300 expected=5200300
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=12 error=0
+PROGRESS stage=memory nup=12 krylov_dim=50 krylov_basis_bytes=124807200
+PROGRESS stage=dimension nup=13 actual=5200300 expected=5200300
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=13 error=0
+PROGRESS stage=memory nup=13 krylov_dim=50 krylov_basis_bytes=124807200
+PROGRESS stage=dimension nup=14 actual=4457400 expected=4457400
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=14 error=0
+PROGRESS stage=memory nup=14 krylov_dim=50 krylov_basis_bytes=106977600
+PROGRESS stage=dimension nup=15 actual=3268760 expected=3268760
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=15 error=0
+PROGRESS stage=memory nup=15 krylov_dim=50 krylov_basis_bytes=78450240
+PROGRESS stage=dimension nup=16 actual=2042975 expected=2042975
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=16 error=0
+PROGRESS stage=memory nup=16 krylov_dim=50 krylov_basis_bytes=49031400
+PROGRESS stage=dimension nup=17 actual=1081575 expected=1081575
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=17 error=0
+PROGRESS stage=memory nup=17 krylov_dim=50 krylov_basis_bytes=25957800
+PROGRESS stage=dimension nup=18 actual=480700 expected=480700
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=18 error=0
+PROGRESS stage=memory nup=18 krylov_dim=50 krylov_basis_bytes=11536800
+PROGRESS stage=dimension nup=19 actual=177100 expected=177100
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=19 error=0
+PROGRESS stage=memory nup=19 krylov_dim=50 krylov_basis_bytes=4250400
+PROGRESS stage=dimension nup=20 actual=53130 expected=53130
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=20 error=0
+PROGRESS stage=memory nup=20 krylov_dim=50 krylov_basis_bytes=1275120
+PROGRESS stage=dimension nup=21 actual=12650 expected=12650
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=21 error=0
+PROGRESS stage=memory nup=21 krylov_dim=50 krylov_basis_bytes=303600
+PROGRESS stage=dimension nup=22 actual=2300 expected=2300
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=22 error=0
+PROGRESS stage=memory nup=22 krylov_dim=50 krylov_basis_bytes=55200
+PROGRESS stage=dimension nup=23 actual=300 expected=300
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=23 error=0
+PROGRESS stage=memory nup=23 krylov_dim=50 krylov_basis_bytes=7200
+PROGRESS stage=dimension nup=24 actual=25 expected=25
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=24 error=0
+PROGRESS stage=memory nup=24 krylov_dim=24 krylov_basis_bytes=600
+PROGRESS stage=dimension nup=25 actual=1 expected=1
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=25 error=0
+PROGRESS stage=memory nup=25 krylov_dim=1 krylov_basis_bytes=24
+PROGRESS stage=sample sample=1/20 wall_s=4.886566 running_logZ=26.340425279304 running_internal_energy_per_site=-1.74976274927971
+PROGRESS stage=sample sample=2/20 wall_s=4.919364 running_logZ=26.3459187221914 running_internal_energy_per_site=-1.74839733892299
+PROGRESS stage=sample sample=3/20 wall_s=4.990890 running_logZ=26.3397842194305 running_internal_energy_per_site=-1.74969500291789
+PROGRESS stage=sample sample=4/20 wall_s=4.993000 running_logZ=26.3414705293808 running_internal_energy_per_site=-1.74923377093115
+PROGRESS stage=sample sample=5/20 wall_s=4.835115 running_logZ=26.3383013692455 running_internal_energy_per_site=-1.74993739727948
+PROGRESS stage=sample sample=6/20 wall_s=4.899813 running_logZ=26.3375092677643 running_internal_energy_per_site=-1.75006323568576
+PROGRESS stage=sample sample=7/20 wall_s=4.903787 running_logZ=26.3367543382058 running_internal_energy_per_site=-1.75018183913095
+PROGRESS stage=sample sample=8/20 wall_s=4.963960 running_logZ=26.3361499432016 running_internal_energy_per_site=-1.75031761424576
+PROGRESS stage=sample sample=9/20 wall_s=4.971254 running_logZ=26.3364583123273 running_internal_energy_per_site=-1.75030469046048
+PROGRESS stage=sample sample=10/20 wall_s=4.944408 running_logZ=26.3370790395114 running_internal_energy_per_site=-1.7501588344994
+PROGRESS stage=sample sample=11/20 wall_s=4.862166 running_logZ=26.3369506459702 running_internal_energy_per_site=-1.75014227574256
+PROGRESS stage=sample sample=12/20 wall_s=4.989277 running_logZ=26.3381706313815 running_internal_energy_per_site=-1.74984733672878
+PROGRESS stage=sample sample=13/20 wall_s=4.822134 running_logZ=26.3390590629418 running_internal_energy_per_site=-1.74966746196516
+PROGRESS stage=sample sample=14/20 wall_s=4.863165 running_logZ=26.3395190772332 running_internal_energy_per_site=-1.7495886751735
+PROGRESS stage=sample sample=15/20 wall_s=4.925713 running_logZ=26.3381158117837 running_internal_energy_per_site=-1.74991835769027
+PROGRESS stage=sample sample=16/20 wall_s=4.932470 running_logZ=26.3380908666384 running_internal_energy_per_site=-1.74992602661845
+PROGRESS stage=sample sample=17/20 wall_s=4.864875 running_logZ=26.3381772985546 running_internal_energy_per_site=-1.74992834665767
+PROGRESS stage=sample sample=18/20 wall_s=4.932382 running_logZ=26.3384393968089 running_internal_energy_per_site=-1.74985892451596
+PROGRESS stage=sample sample=19/20 wall_s=4.897225 running_logZ=26.3382157952259 running_internal_energy_per_site=-1.74990515488721
+PROGRESS stage=sample sample=20/20 wall_s=4.959591 running_logZ=26.3390018864079 running_internal_energy_per_site=-1.74969107074733
+PROGRESS stage=complete logZ=26.3390018864079 logZ_sigma=0.00200152 internal_energy_per_site=-1.74969107074733 internal_energy_sigma=0.000457627
+PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-tpq-L5/cells/tpq-L5/manifest.json
+Finished: 2026-07-19T16:25:32Z

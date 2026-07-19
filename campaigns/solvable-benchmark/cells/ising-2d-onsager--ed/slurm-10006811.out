@@ -1,0 +1,182 @@
+Cell selector: 1
+Run spec:   results/ising-2d-onsager--ed-ftlm-L4/run_spec.json
+Command:    scripts/ising-2d-onsager--ed_ftlm_run.sh
+Started:  2026-07-19T16:09:30Z
+PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv
+Using CPython 3.12.13
+Creating virtual environment at: /hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv
+Resolved 23 packages in 10.03s
+Downloading scipy (33.7MiB)
+Downloading matplotlib (9.6MiB)
+Downloading fonttools (4.8MiB)
+Downloading pillow (6.6MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading llvmlite (57.1MiB)
+Downloading numba (3.7MiB)
+Downloading numpy (15.9MiB)
+Downloading quspin-extensions (36.7MiB)
+Downloading parallel-sparse-tools (12.0MiB)
+Downloading gmpy2 (1.7MiB)
+ Downloaded kiwisolver
+ Downloaded gmpy2
+ Downloaded numba
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded matplotlib
+ Downloaded parallel-sparse-tools
+ Downloaded numpy
+ Downloaded scipy
+ Downloaded quspin-extensions
+ Downloaded llvmlite
+Prepared 21 packages in 36.01s
+Installed 21 packages in 989ms
+ + contourpy==1.3.3
+ + cycler==0.12.1
+ + dill==0.4.1
+ + fonttools==4.63.0
+ + gmpy2==2.3.1
+ + joblib==1.5.3
+ + kiwisolver==1.5.0
+ + llvmlite==0.48.0
+ + matplotlib==3.11.1
+ + numba==0.66.0
+ + numexpr==2.14.2
+ + numpy==2.4.6
+ + packaging==26.2
+ + parallel-sparse-tools==0.2.5
+ + pillow==12.3.0
+ + pyparsing==3.3.2
+ + python-dateutil==2.9.0.post0
+ + quspin==1.0.0
+ + quspin-extensions==0.1.8
+ + scipy==1.18.0
+ + six==1.17.0
+Using Python 3.12.13 environment at: /hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv
+PROGRESS stage=env_ready python=Python 3.12.13 threads=4
+/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv/lib/python3.12/site-packages/quspin/tools/misc.py:186: SyntaxWarning: invalid escape sequence '\m'
+  See mean level spacing, :math:`\\langle\\tilde r_\mathrm{W}\\rangle`, in
+/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv/lib/python3.12/site-packages/quspin/operators/hamiltonian_core.py:208: SyntaxWarning: invalid escape sequence '\c'
+  H(t) = \\sum_{j=0}^{L-1} \\left( JS^z_{j+1}S^z_j + hS^z_j + g\cos(\\Omega t)S^x_j \\right)
+PROGRESS stage=dimension nup=0 actual=1 expected=1
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=0 error=0
+PROGRESS stage=memory nup=0 krylov_dim=1 krylov_basis_bytes=8
+PROGRESS stage=dimension nup=1 actual=16 expected=16
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=1 error=0
+PROGRESS stage=memory nup=1 krylov_dim=15 krylov_basis_bytes=1920
+PROGRESS stage=dimension nup=2 actual=120 expected=120
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=2 error=0
+PROGRESS stage=memory nup=2 krylov_dim=50 krylov_basis_bytes=48000
+PROGRESS stage=dimension nup=3 actual=560 expected=560
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=3 error=0
+PROGRESS stage=memory nup=3 krylov_dim=50 krylov_basis_bytes=224000
+PROGRESS stage=dimension nup=4 actual=1820 expected=1820
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=4 error=0
+PROGRESS stage=memory nup=4 krylov_dim=50 krylov_basis_bytes=728000
+PROGRESS stage=dimension nup=5 actual=4368 expected=4368
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=5 error=0
+PROGRESS stage=memory nup=5 krylov_dim=50 krylov_basis_bytes=1747200
+PROGRESS stage=dimension nup=6 actual=8008 expected=8008
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=6 error=0
+PROGRESS stage=memory nup=6 krylov_dim=50 krylov_basis_bytes=3203200
+PROGRESS stage=dimension nup=7 actual=11440 expected=11440
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=7 error=0
+PROGRESS stage=memory nup=7 krylov_dim=50 krylov_basis_bytes=4576000
+PROGRESS stage=dimension nup=8 actual=12870 expected=12870
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=8 error=0
+PROGRESS stage=memory nup=8 krylov_dim=50 krylov_basis_bytes=5148000
+PROGRESS stage=dimension nup=9 actual=11440 expected=11440
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=9 error=0
+PROGRESS stage=memory nup=9 krylov_dim=50 krylov_basis_bytes=4576000
+PROGRESS stage=dimension nup=10 actual=8008 expected=8008
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=10 error=0
+PROGRESS stage=memory nup=10 krylov_dim=50 krylov_basis_bytes=3203200
+PROGRESS stage=dimension nup=11 actual=4368 expected=4368
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=11 error=0
+PROGRESS stage=memory nup=11 krylov_dim=50 krylov_basis_bytes=1747200
+PROGRESS stage=dimension nup=12 actual=1820 expected=1820
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=12 error=0
+PROGRESS stage=memory nup=12 krylov_dim=50 krylov_basis_bytes=728000
+PROGRESS stage=dimension nup=13 actual=560 expected=560
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=13 error=0
+PROGRESS stage=memory nup=13 krylov_dim=50 krylov_basis_bytes=224000
+PROGRESS stage=dimension nup=14 actual=120 expected=120
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=14 error=0
+PROGRESS stage=memory nup=14 krylov_dim=50 krylov_basis_bytes=48000
+PROGRESS stage=dimension nup=15 actual=16 expected=16
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=15 error=0
+PROGRESS stage=memory nup=15 krylov_dim=15 krylov_basis_bytes=1920
+PROGRESS stage=dimension nup=16 actual=1 expected=1
+Hermiticity check passed!
+Symmetry checks passed!
+Particle conservation check passed!
+PROGRESS stage=hermiticity nup=16 error=0
+PROGRESS stage=memory nup=16 krylov_dim=1 krylov_basis_bytes=8
+/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv/lib/python3.12/site-packages/quspin/tools/lanczos/_lanczos_utils.py:189: RuntimeWarning: invalid value encountered in divide
+  _np.divide(r, b[i - 1], out=Q[i, :])
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/quantum.harness/scripts/ising-2d-onsager--ed_ising_ftlm.py", line 122, in <module>
+    eigenvalues, eigenvectors, lanczos_vectors = lanczos_full(
+                                                 ^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv/lib/python3.12/site-packages/quspin/tools/lanczos/_lanczos_utils.py", line 225, in lanczos_full
+    E, V = eigh_tridiagonal(a[:m], b[: m - 1])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 1136, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv/lib/python3.12/site-packages/scipy/linalg/_decomp.py", line 1360, in eigh_tridiagonal
+    d = _asarray_validated(d, check_finite=check_finite)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 410, in _asarray_validated
+    a = toarray(a)
+        ^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 673, in asarray_chkfinite
+    raise ValueError(
+ValueError: array must not contain infs or NaNs

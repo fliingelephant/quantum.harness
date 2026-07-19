@@ -1,0 +1,53 @@
+Cell selector: 1
+Run spec:   results/ising-2d-onsager--ed-L3/run_spec.json
+Command:    scripts/ising-2d-onsager--ed_run.sh
+Started:  2026-07-19T15:44:11Z
+PROGRESS stage=env_start L=3 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/env
+PROGRESS stage=env_ready julia=julia version 1.11.6 threads=16
+PROGRESS t=2026-07-19T15:44:21Z stage=setup L=3 N=9 J=1.0 T=2.0 boundary=PBC route=dense_full_ED sectors=all_nup
+PROGRESS t=2026-07-19T15:44:21Z stage=operator term_count=18 isreal=true spin_mapping=s_equals_2Sz
+PROGRESS t=2026-07-19T15:44:21Z stage=sector_dimension nup=0 block_dim=1 expected_dim=1
+PROGRESS t=2026-07-19T15:44:21Z stage=hermiticity nup=0 error=0
+PROGRESS t=2026-07-19T15:44:21Z stage=memory nup=0 matrix_bytes=8 dense_memory_estimate_bytes=16
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_complete nup=0 build_wall_s=0.049323185999999998 eigensolve_wall_s=0.000115523 e_min=-18 e_max=-18
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_dimension nup=1 block_dim=9 expected_dim=9
+PROGRESS t=2026-07-19T15:44:22Z stage=hermiticity nup=1 error=0
+PROGRESS t=2026-07-19T15:44:22Z stage=memory nup=1 matrix_bytes=648 dense_memory_estimate_bytes=1296
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_complete nup=1 build_wall_s=0.025464490999999999 eigensolve_wall_s=0.000233083 e_min=-10 e_max=-10
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_dimension nup=2 block_dim=36 expected_dim=36
+PROGRESS t=2026-07-19T15:44:22Z stage=hermiticity nup=2 error=0
+PROGRESS t=2026-07-19T15:44:22Z stage=memory nup=2 matrix_bytes=10368 dense_memory_estimate_bytes=20736
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_complete nup=2 build_wall_s=0.00033719400000000002 eigensolve_wall_s=0.00017447299999999999 e_min=-6 e_max=-2
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_dimension nup=3 block_dim=84 expected_dim=84
+PROGRESS t=2026-07-19T15:44:22Z stage=hermiticity nup=3 error=0
+PROGRESS t=2026-07-19T15:44:22Z stage=memory nup=3 matrix_bytes=56448 dense_memory_estimate_bytes=112896
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_complete nup=3 build_wall_s=0.00031946399999999999 eigensolve_wall_s=0.00030959200000000003 e_min=-6 e_max=6
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_dimension nup=4 block_dim=126 expected_dim=126
+PROGRESS t=2026-07-19T15:44:22Z stage=hermiticity nup=4 error=0
+PROGRESS t=2026-07-19T15:44:22Z stage=memory nup=4 matrix_bytes=127008 dense_memory_estimate_bytes=254016
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_complete nup=4 build_wall_s=0.105348804 eigensolve_wall_s=0.0046075420000000001 e_min=-2 e_max=6
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_dimension nup=5 block_dim=126 expected_dim=126
+PROGRESS t=2026-07-19T15:44:22Z stage=hermiticity nup=5 error=0
+PROGRESS t=2026-07-19T15:44:22Z stage=memory nup=5 matrix_bytes=127008 dense_memory_estimate_bytes=254016
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_complete nup=5 build_wall_s=0.105875421 eigensolve_wall_s=0.0046517349999999997 e_min=-2 e_max=6
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_dimension nup=6 block_dim=84 expected_dim=84
+PROGRESS t=2026-07-19T15:44:22Z stage=hermiticity nup=6 error=0
+PROGRESS t=2026-07-19T15:44:22Z stage=memory nup=6 matrix_bytes=56448 dense_memory_estimate_bytes=112896
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_complete nup=6 build_wall_s=0.10322271199999999 eigensolve_wall_s=0.0044188409999999997 e_min=-6 e_max=6
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_dimension nup=7 block_dim=36 expected_dim=36
+PROGRESS t=2026-07-19T15:44:22Z stage=hermiticity nup=7 error=0
+PROGRESS t=2026-07-19T15:44:22Z stage=memory nup=7 matrix_bytes=10368 dense_memory_estimate_bytes=20736
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_complete nup=7 build_wall_s=0.053799093999999999 eigensolve_wall_s=8.5277000000000004e-05 e_min=-6 e_max=-2
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_dimension nup=8 block_dim=9 expected_dim=9
+PROGRESS t=2026-07-19T15:44:22Z stage=hermiticity nup=8 error=0
+PROGRESS t=2026-07-19T15:44:22Z stage=memory nup=8 matrix_bytes=648 dense_memory_estimate_bytes=1296
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_complete nup=8 build_wall_s=0.00066261300000000005 eigensolve_wall_s=7.4449999999999994e-05 e_min=-10 e_max=-10
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_dimension nup=9 block_dim=1 expected_dim=1
+PROGRESS t=2026-07-19T15:44:22Z stage=hermiticity nup=9 error=0
+PROGRESS t=2026-07-19T15:44:22Z stage=memory nup=9 matrix_bytes=8 dense_memory_estimate_bytes=16
+PROGRESS t=2026-07-19T15:44:22Z stage=sector_complete nup=9 build_wall_s=0.045670189999999999 eigensolve_wall_s=6.3319999999999997e-06 e_min=-18 e_max=-18
+PROGRESS t=2026-07-19T15:44:22Z stage=spectrum_complete states=512 expected_states=512
+PROGRESS t=2026-07-19T15:44:23Z stage=observable logZ=9.9251503708511031 oracle_logZ=9.9251503708511031 logZ_rel_err=0 internal_energy_per_site=-1.7676784658039684 oracle_internal_energy=-1.7455645753125533 internal_energy_rel_err=0.012668617823809515
+PROGRESS t=2026-07-19T15:44:23Z stage=complete output=results/ising-2d-onsager--ed-L3/cells/L3/observables.tsv
+PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-L3/cells/L3/manifest.json
+Finished: 2026-07-19T15:44:26Z

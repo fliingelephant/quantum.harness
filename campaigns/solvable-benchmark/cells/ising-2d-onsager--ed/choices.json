@@ -1,0 +1,158 @@
+[
+  {
+    "decision": "Hamiltonian and convention",
+    "choice": "H = -J sum_<ij> s_i s_j, s_i = +/-1, J=1, T=2, square PBC torus",
+    "why": "R8 auto-confirms the oracle-defined Boltzmann ensemble and normalization.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7"
+  },
+  {
+    "decision": "ED algorithm route",
+    "choice": "Dense full ED for exact finite-temperature traces",
+    "why": "The partition function needs the complete spectrum, which forces the dense full-ED branch while D permits.",
+    "card_ref": "skills/method-ed/SKILL.md:73"
+  },
+  {
+    "decision": "Software",
+    "choice": "XDiag.jl",
+    "why": "The unconstrained spin-half Hamiltonian is expressible in XDiag, so the method card's default research-grade ED stack applies.",
+    "card_ref": "skills/method-ed/SKILL.md:88"
+  },
+  {
+    "decision": "Sector inventory",
+    "choice": "Every fixed-nup sector from 0 through N, summed exactly; spatial symmetries deliberately unresolved",
+    "why": "Total Sz is conserved and therefore imposed, while thermodynamics requires every sector; spatial resolution is not required by the oracle observable.",
+    "card_ref": "skills/method-ed/SKILL.md:126"
+  },
+  {
+    "decision": "Classical-spin mapping",
+    "choice": "s_i = 2*S_i^z, hence each Ising bond is -4J*SzSz",
+    "why": "XDiag's Spinhalf local states carry S^z=+/-1/2, so the factor four reproduces the oracle's s_i=+/-1 convention.",
+    "card_ref": "skills/using-xdiag/references/xdiag-api.md:176"
+  },
+  {
+    "decision": "Dense solver call",
+    "choice": "matrix(ops, block) followed by LinearAlgebra.eigen! on Symmetric(H)",
+    "why": "This is XDiag's documented complete-spectrum code shape and retains all eigenpairs sector by sector.",
+    "card_ref": "skills/using-xdiag/SKILL.md:32"
+  },
+  {
+    "decision": "Basis backend",
+    "choice": "auto",
+    "why": "The package card delegates basis encoding to XDiag's automatic backend.",
+    "card_ref": "skills/using-xdiag/SKILL.md:47"
+  },
+  {
+    "decision": "Threading",
+    "choice": "2 threads for debug smoke; 16 threads for production",
+    "why": "The smoke minimizes free debug occupancy; production uses shared-memory dense LAPACK within one standard CPU node.",
+    "card_ref": "skills/using-xdiag/SKILL.md:48"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "L=2 smoke, then L=3 and L=4; evaluate L=5 from D-based dense memory and D^3 timing geometry",
+    "why": "Dense ED memory and wall time are governed by symmetry-block dimension D, so each next rung is admitted only after the prior measured rate and exact combinatorics are known.",
+    "card_ref": "skills/method-ed/SKILL.md:137"
+  },
+  {
+    "decision": "Smoke partition and walltime",
+    "choice": "debug, 2 CPUs, 00:20:00",
+    "why": "Bootstrap confirms the free debug partition exists and R2 directs the smallest smoke there; the 0.667 core-hour request covers first-time package instantiation.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/brief.md:57"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u",
+    "why": "The active profile identifies this as the largest low-price default CPU pool and the live probe showed idle nodes.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:30"
+  },
+  {
+    "decision": "Production walltime",
+    "choice": "16 CPUs with per-rung walltime derived from measured dense-eigensolve rate and always below 06:15:00",
+    "why": "A 16-core request reaches the binding 100 core-hour cap at 06:15:00; every submitted request must remain below that geometry.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/brief.md:57"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "Dedicated Project.toml, Manifest.toml, and Julia depot under harness-runs/ising-2d-onsager--ed",
+    "why": "The campaign requires one isolated environment per cell and permits a cell-owned depot.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/brief.md:134"
+  },
+  {
+    "decision": "Post-dense ED route",
+    "choice": "FTLM stochastic thermal trace for L=4 smoke and L=5 production",
+    "why": "The observable needs no eigenpairs and is at T>0 beyond full-spectrum sizes, which routes to FTLM/TPQ.",
+    "card_ref": "skills/method-ed/SKILL.md:77"
+  },
+  {
+    "decision": "FTLM software",
+    "choice": "QuSpin distribution 1.0.0 (module version 0.3.7)",
+    "why": "The ED card identifies QuSpin example 21 as its FTLM reference implementation.",
+    "card_ref": "skills/method-ed/SKILL.md:93"
+  },
+  {
+    "decision": "FTLM sector inventory",
+    "choice": "Every fixed-nup sector from 0 through N sampled separately and summed; spatial symmetries deliberately unresolved",
+    "why": "The Hamiltonian conserves total Sz and thermodynamics requires all sectors, while the target does not require spatially resolved observables.",
+    "card_ref": "skills/method-ed/SKILL.md:127"
+  },
+  {
+    "decision": "FTLM estimator knobs",
+    "choice": "R=20 independent Gaussian random vectors per sector and M_L=50 Lanczos steps, with bootstrap sigma",
+    "why": "Both values are within the card's declared FTLM ranges; the L=4 exact comparison measures adequacy before L=5 production.",
+    "card_ref": "skills/method-ed/SKILL.md:129"
+  },
+  {
+    "decision": "QuSpin basis and dtype",
+    "choice": "spin_basis_general with Nup per sector, pauli=false, float64, construction checks enabled",
+    "why": "A square lattice uses the general basis; textbook spin-half normalization requires pauli=false, and the real diagonal Hamiltonian uses float64 with checks kept on.",
+    "card_ref": "skills/using-quspin/SKILL.md:29"
+  },
+  {
+    "decision": "FTLM smoke resources",
+    "choice": "debug, 4 CPUs, 00:30:00",
+    "why": "Bootstrap confirms debug exists and R2 assigns smoke tests there; the request is 2 core-hours.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/brief.md:57"
+  },
+  {
+    "decision": "FTLM production partition",
+    "choice": "i64m512u",
+    "why": "The active cluster profile identifies it as the default 500 GB plain-u CPU pool, and the live probe found idle nodes.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:30"
+  },
+  {
+    "decision": "FTLM ladder termination geometry",
+    "choice": "Attempt L=5 after an L=4 rate probe; stop before L=6 if its minimum float64 Lanczos vector exceeds node memory",
+    "why": "Lanczos/FTLM memory is O(D), and the next-rung decision must use D and a measured rate before submission.",
+    "card_ref": "skills/method-ed/SKILL.md:141"
+  },
+  {
+    "decision": "Python environment isolation",
+    "choice": "Dedicated uv project and venv under harness-runs/ising-2d-onsager--ed, with uv.lock and package freeze fetched",
+    "why": "The campaign requires a cell-owned Python environment and fetched environment manifests.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/brief.md:134"
+  },
+  {
+    "decision": "Degeneracy remedy",
+    "choice": "Switch the thermal trace estimator from FTLM Ritz sums to TPQ Krylov exponential action, retaining R=20",
+    "why": "The exact L=4 Hamiltonian diagnostic passed, but M_L=50 and 100 FTLM results were identical and disagreed with dense ED because the classical Ising spectrum is massively degenerate; TPQ estimates the same trace without resolving degenerate Ritz eigenvalues.",
+    "card_ref": ".knowledge/methods/ftlm-tpq/METHOD.md:13"
+  },
+  {
+    "decision": "TPQ production resources",
+    "choice": "i64m512u, 4 CPUs, 06:00:00 for L=5",
+    "why": "The L=4 TPQ smoke took 11.7 seconds; multiplying by the exact 512-fold full-space ratio projects about 1.7 hours, while the 24 core-hour request leaves setup margin and remains below R2.",
+    "card_ref": "skills/using-quspin/SKILL.md:80"
+  },
+  {
+    "decision": "FTLM convergence check",
+    "choice": "Increase M_L from 50 to 100 at fixed R=20 on L=4",
+    "why": "The first completed FTLM estimate missed the dense reference outside its bootstrap budget, so the method card's own depth remedy was applied before changing estimator variants.",
+    "card_ref": "skills/method-ed/SKILL.md:129"
+  },
+  {
+    "decision": "Hamiltonian diagnostic",
+    "choice": "Exact QuSpin diagonal trace at L=4 only",
+    "why": "The tool card calls for a tiny dense brute-force comparison; this isolated the correct Hamiltonian from the degeneracy-sensitive FTLM estimator.",
+    "card_ref": "skills/using-quspin/SKILL.md:34"
+  }
+]

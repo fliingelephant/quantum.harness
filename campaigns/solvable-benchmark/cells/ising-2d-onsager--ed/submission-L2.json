@@ -1,0 +1,8 @@
+{
+  "size": 2,
+  "slurm_job": 10006748,
+  "partition": "debug",
+  "walltime_request": "00:20:00",
+  "cpus": 2,
+  "submitted": "2026-07-19T15:38:29Z"
+}

@@ -1,0 +1,10 @@
+{
+  "size": 4,
+  "slurm_job": 10006839,
+  "partition": "debug",
+  "walltime_request": "00:10:00",
+  "cpus": 4,
+  "submitted": "2026-07-19T16:18:25Z",
+  "random_vectors": 20,
+  "lanczos_depth": 50
+}

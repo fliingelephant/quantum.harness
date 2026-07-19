@@ -1,0 +1,32 @@
+{
+  "J": 1.0,
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "boundary": "square torus PBC",
+  "cell": "ising-2d-onsager--ed",
+  "hamiltonian": "-J sum_<ij> s_i s_j with s_i=2*S_i^z",
+  "observation": {
+    "L": 4,
+    "N": 16,
+    "T": 2.0,
+    "eigensolve_wall_s": 169.21400746,
+    "full_dim": 65536,
+    "hermiticity_error": 0.0,
+    "internal_energy_per_site": -1.7553802887774326,
+    "internal_energy_rel_err": 0.0056232313623354475,
+    "logZ": 17.105367118731582,
+    "logZ_rel_err": 0.0,
+    "matrix_wall_s": 5.767607536000001,
+    "max_block_dim": 12870,
+    "max_dense_memory_estimate_bytes": 2650190400,
+    "oracle_internal_energy": -1.7455645753125533,
+    "oracle_logZ": 17.105367118731582,
+    "threads": 16
+  },
+  "oracle_source": ".knowledge/solvable/ising-2d-onsager/oracle.py",
+  "route": "dense full ED in every fixed-nup sector",
+  "sectors": "all nup=0..N summed exactly; spatial symmetries deliberately unresolved",
+  "size": 4,
+  "software": "XDiag.jl 0.5.0",
+  "status": "ok",
+  "temperature": 2.0
+}

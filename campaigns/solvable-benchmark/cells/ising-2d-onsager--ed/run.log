@@ -1,0 +1,226 @@
+2026-07-19T15:37:15Z event=setup-confirmed note=H=-J_sum_nn_s_i_s_j;s=+/-1;J=1;T=2;square_PBC;all_nup_sectors;dense_full_ED
+2026-07-19T15:37:15Z event=oracle-local note=L2_logZ=4.797713747488151;L3_logZ=9.925150370851103;L4_logZ=17.105367118731582;u_infinite=-1.7455645753125533
+2026-07-19T15:37:15Z event=precheck note=ssh_ok=true;dirty_tree=preexisting_parallel_campaign_cells_preserved
+2026-07-19T15:37:15Z event=partition-probe note=debug_5_idle_1_mix;i64m512u_15_idle_50_mix;selected_debug_smoke_then_i64m512u
+2026-07-19T15:37:15Z event=local-smoke-compile note=julia-env_declares_XDiag_but_has_no_Manifest_or_installed_package;cluster_cell-local_instantiate_is_required_by_R15
+2026-07-19T15:37:15Z event=ship-method note=harness_slurm_has_no_general_ship_subcommand;cell-prefixed_scripts_and_run_spec_rsync_only
+2026-07-19T15:38:00Z event=local-oracle-env-failure note=prepare_run_invoked_uv_from_repo_root_and_saw_no_numpy;no_remote_write_or_submission_occurred
+2026-07-19T15:38:08Z event=local-oracle-env-recovered note=uv_project_explicitly_set_to_.knowledge/solvable;L2_run_spec_generated_from_oracle
+2026-07-19T15:41:27Z job=10006748 event=failed note=stage=block_constructor;XDiag_0.5.0_MethodError_Spinhalf_Int_Int_String;CPUTimeRaw=352;elapsed_s=176
+2026-07-19T15:42:00Z event=retry-remedy note=use_installed_XDiag_0.5.0_Spinhalf_N_nup_constructor_and_function_scope;physics_and_route_unchanged
+2026-07-19T15:43:32Z job=10006755 event=completed note=L2_logZ_rel_err=0;u_rel_err_vs_thermodynamic=0.03165783054880585;CPUTimeRaw=28;elapsed_s=14
+2026-07-19T15:44:26Z job=10006757 event=completed note=L3_logZ_rel_err=0;u_rel_err_vs_thermodynamic=0.012668617823809515;CPUTimeRaw=272;elapsed_s=17
+2026-07-19T15:45:00Z event=L4-projection note=D_ratio=102.14285714285714;build_s=5112.4917259596932;eigensolve_s=15640.722179131193;total_s=20753.213905090888;projected_core_h_16=92.236506244848385;request_core_h_16x6h10m=98.66666666666667
+2026-07-19T15:49:12Z job=10006761 event=completed note=L4_logZ_rel_err=0;u_rel_err_vs_thermodynamic=0.0056232313623354475;CPUTimeRaw=3088;elapsed_s=193
+2026-07-19T15:49:30Z event=ladder-hard-wall note=next_L=5;max_block_D=5200300;dense_matrix_plus_eigenvectors_bytes=432689921440000;i64m512u_memory_bytes=500000000000
+2026-07-19T15:51:00Z event=plot-env note=system_python_and_existing_project_env_lack_matplotlib;use_uv_transient_isolated_matplotlib_environment_for_required_ladder_plot
+2026-07-19T15:55:00Z event=remote-cleanup note=removed_and_verified_absent:/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed;removed_and_verified_absent:remote_repo/results/ising-2d-onsager--ed-L2,L3,L4
+2026-07-19T15:38:31.979294Z job=10006748 event=submitted note=submitted_at=2026-07-19T15:38:29Z
+2026-07-19T15:38:33.397463Z job=10006748 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:38:33.397916Z job=10006748 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:38:34.634992Z job=10006748 event=tail-progress note=PROGRESS stage=env_start L=2 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/env
+2026-07-19T15:38:37.980710Z job=10006748 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-19T15:38:40.632603Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:01|572668K
+2026-07-19T15:38:44.117522Z job=10006748 event=queue note=check=3 state=RUNNING reason=None category=queued
+2026-07-19T15:38:47.056985Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:01|595220K
+2026-07-19T15:38:50.482446Z job=10006748 event=queue note=check=4 state=RUNNING reason=None category=queued
+2026-07-19T15:38:53.155957Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:02|595220K
+2026-07-19T15:38:56.766764Z job=10006748 event=queue note=check=5 state=RUNNING reason=None category=queued
+2026-07-19T15:38:59.457595Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:05|595220K
+2026-07-19T15:39:02.946253Z job=10006748 event=queue note=check=6 state=RUNNING reason=None category=queued
+2026-07-19T15:39:05.562781Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:11|621228K
+2026-07-19T15:39:09.001148Z job=10006748 event=queue note=check=7 state=RUNNING reason=None category=queued
+2026-07-19T15:39:11.646570Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:17|730428K
+2026-07-19T15:39:15.049420Z job=10006748 event=queue note=check=8 state=RUNNING reason=None category=queued
+2026-07-19T15:39:17.870005Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:23|875884K
+2026-07-19T15:39:21.451673Z job=10006748 event=queue note=check=9 state=RUNNING reason=None category=queued
+2026-07-19T15:39:24.413418Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:29|882148K
+2026-07-19T15:39:27.883109Z job=10006748 event=queue note=check=10 state=RUNNING reason=None category=queued
+2026-07-19T15:39:30.774425Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:35|1394824K
+2026-07-19T15:39:34.187764Z job=10006748 event=queue note=check=11 state=RUNNING reason=None category=queued
+2026-07-19T15:39:36.769508Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:46|2189276K
+2026-07-19T15:39:40.315022Z job=10006748 event=queue note=check=12 state=RUNNING reason=None category=queued
+2026-07-19T15:39:43.317461Z job=10006748 event=cpu-pulse note=10006748.batch|00:00:59|2196284K
+2026-07-19T15:39:46.791461Z job=10006748 event=queue note=check=13 state=RUNNING reason=None category=queued
+2026-07-19T15:39:50.250246Z job=10006748 event=cpu-pulse note=10006748.batch|00:01:13|2222676K
+2026-07-19T15:39:53.624959Z job=10006748 event=queue note=check=14 state=RUNNING reason=None category=queued
+2026-07-19T15:39:56.223171Z job=10006748 event=cpu-pulse note=10006748.batch|00:01:25|2285700K
+2026-07-19T15:39:59.610781Z job=10006748 event=queue note=check=15 state=RUNNING reason=None category=queued
+2026-07-19T15:40:02.080677Z job=10006748 event=cpu-pulse note=10006748.batch|00:01:25|2285700K
+2026-07-19T15:40:05.535388Z job=10006748 event=queue note=check=16 state=RUNNING reason=None category=queued
+2026-07-19T15:40:08.453457Z job=10006748 event=cpu-pulse note=10006748.batch|00:01:29|2285700K
+2026-07-19T15:40:11.914426Z job=10006748 event=queue note=check=17 state=RUNNING reason=None category=queued
+2026-07-19T15:40:14.548558Z job=10006748 event=cpu-pulse note=10006748.batch|00:01:34|2285700K
+2026-07-19T15:40:17.918122Z job=10006748 event=queue note=check=18 state=RUNNING reason=None category=queued
+2026-07-19T15:40:21.073990Z job=10006748 event=cpu-pulse note=10006748.batch|00:01:36|2285700K
+2026-07-19T15:40:24.516771Z job=10006748 event=queue note=check=19 state=RUNNING reason=None category=queued
+2026-07-19T15:40:27.438315Z job=10006748 event=cpu-pulse note=10006748.batch|00:01:43|2285700K
+2026-07-19T15:40:30.912386Z job=10006748 event=queue note=check=20 state=RUNNING reason=None category=queued
+2026-07-19T15:40:33.726084Z job=10006748 event=cpu-pulse note=10006748.batch|00:01:49|2285700K
+2026-07-19T15:40:37.165948Z job=10006748 event=queue note=check=21 state=RUNNING reason=None category=queued
+2026-07-19T15:40:39.745030Z job=10006748 event=cpu-pulse note=10006748.batch|00:01:55|2285700K
+2026-07-19T15:40:43.282091Z job=10006748 event=queue note=check=22 state=RUNNING reason=None category=queued
+2026-07-19T15:40:45.854270Z job=10006748 event=cpu-pulse note=10006748.batch|00:02:02|2285700K
+2026-07-19T15:40:49.224288Z job=10006748 event=queue note=check=23 state=RUNNING reason=None category=queued
+2026-07-19T15:40:51.824615Z job=10006748 event=cpu-pulse note=10006748.batch|00:02:08|2285700K
+2026-07-19T15:40:55.289802Z job=10006748 event=queue note=check=24 state=RUNNING reason=None category=queued
+2026-07-19T15:40:58.044450Z job=10006748 event=cpu-pulse note=10006748.batch|00:02:14|2285700K
+2026-07-19T15:41:01.518306Z job=10006748 event=queue note=check=25 state=RUNNING reason=None category=queued
+2026-07-19T15:41:04.464085Z job=10006748 event=cpu-pulse note=10006748.batch|00:02:24|2285700K
+2026-07-19T15:41:07.829937Z job=10006748 event=queue note=check=26 state=RUNNING reason=None category=queued
+2026-07-19T15:41:10.404910Z job=10006748 event=cpu-pulse note=10006748.batch|00:02:24|2285700K
+2026-07-19T15:41:13.835097Z job=10006748 event=queue note=check=27 state=RUNNING reason=None category=queued
+2026-07-19T15:41:17.079936Z job=10006748 event=cpu-pulse note=10006748.batch|00:02:29|2285700K
+2026-07-19T15:41:20.531013Z job=10006748 event=queue note=check=28 state=RUNNING reason=None category=queued
+2026-07-19T15:41:21.889780Z job=10006748 event=tail-progress note=PROGRESS stage=env_ready julia=julia version 1.11.6 threads=2
+2026-07-19T15:41:25.246913Z job=10006748 event=queue note=check=29 state=RUNNING reason=None category=queued
+2026-07-19T15:41:26.879227Z job=10006748 event=tail-progress note=PROGRESS t=2026-07-19T15:41:23Z stage=operator term_count=8 isreal=true spin_mapping=s_equals_2Sz
+2026-07-19T15:41:30.248293Z job=10006748 event=queue note=check=30 state=not-in-queue (completed or purged — use: classify <run> 10006748) reason=None category=None
+2026-07-19T15:41:31.544887Z job=10006748 event=tail-progress note=PROGRESS t=2026-07-19T15:41:23Z stage=operator term_count=8 isreal=true spin_mapping=s_equals_2Sz
+2026-07-19T15:41:31.545226Z job=10006748 event=left-queue note=check=30 scheduler entry left squeue
+2026-07-19T15:43:19.063385Z job=10006755 event=submitted note=submitted_at=2026-07-19T15:43:16Z
+2026-07-19T15:43:20.502386Z job=10006755 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:43:20.503077Z job=10006755 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:43:21.867565Z job=10006755 event=tail-progress note=PROGRESS stage=env_start L=2 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/env
+2026-07-19T15:43:25.318829Z job=10006755 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-19T15:43:26.657481Z job=10006755 event=tail-progress note=PROGRESS stage=env_ready julia=julia version 1.11.6 threads=2
+2026-07-19T15:43:30.215180Z job=10006755 event=queue note=check=3 state=RUNNING reason=None category=queued
+2026-07-19T15:43:31.759858Z job=10006755 event=tail-progress note=PROGRESS t=2026-07-19T15:43:29Z stage=complete output=results/ising-2d-onsager--ed-L2/cells/L2/observables.tsv
+2026-07-19T15:43:35.146868Z job=10006755 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006755) reason=None category=None
+2026-07-19T15:43:36.702515Z job=10006755 event=tail-progress note=PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-L2/cells/L2/manifest.json
+2026-07-19T15:43:36.703467Z job=10006755 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T15:44:10.595022Z job=10006757 event=submitted note=submitted_at=2026-07-19T15:44:07Z
+2026-07-19T15:44:11.985454Z job=10006757 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:44:11.986011Z job=10006757 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:44:13.328752Z job=10006757 event=tail-progress note=PROGRESS stage=env_start L=3 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/env
+2026-07-19T15:44:16.914597Z job=10006757 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-19T15:44:18.257128Z job=10006757 event=tail-progress note=PROGRESS stage=env_ready julia=julia version 1.11.6 threads=16
+2026-07-19T15:44:21.703787Z job=10006757 event=queue note=check=3 state=RUNNING reason=None category=queued
+2026-07-19T15:44:23.124062Z job=10006757 event=tail-progress note=PROGRESS t=2026-07-19T15:44:23Z stage=observable logZ=9.9251503708511031 oracle_logZ=9.9251503708511031 logZ_rel_err=0 internal_energy_per_site=-1.7676784658039684 oracle_internal_energy=-1.7455645753125533 internal_energy_rel_err=0.012668617823809515
+2026-07-19T15:44:26.921389Z job=10006757 event=queue note=check=4 state=RUNNING reason=None category=queued
+2026-07-19T15:44:28.206223Z job=10006757 event=tail-progress note=PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-L3/cells/L3/manifest.json
+2026-07-19T15:44:31.799555Z job=10006757 event=queue note=check=5 state=not-in-queue (completed or purged — use: classify <run> 10006757) reason=None category=None
+2026-07-19T15:44:33.267182Z job=10006757 event=left-queue note=check=5 scheduler entry left squeue
+2026-07-19T15:46:00.610144Z job=10006761 event=submitted note=submitted_at=2026-07-19T15:45:57Z
+2026-07-19T15:46:01.907712Z job=10006761 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:46:01.908170Z job=10006761 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:46:03.128937Z job=10006761 event=tail-progress note=PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/env
+2026-07-19T15:46:34.506440Z job=10006761 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-19T15:46:35.775135Z job=10006761 event=tail-progress note=PROGRESS t=2026-07-19T15:46:29Z stage=memory nup=7 matrix_bytes=1046988800 dense_memory_estimate_bytes=2093977600
+2026-07-19T15:47:07.550042Z job=10006761 event=queue note=check=3 state=RUNNING reason=None category=queued
+2026-07-19T15:47:10.469113Z job=10006761 event=cpu-pulse note=10006761.batch|00:14:58|3155772K
+2026-07-19T15:47:41.981679Z job=10006761 event=queue note=check=4 state=RUNNING reason=None category=queued
+2026-07-19T15:47:43.339890Z job=10006761 event=tail-progress note=PROGRESS t=2026-07-19T15:47:12Z stage=memory nup=8 matrix_bytes=1325095200 dense_memory_estimate_bytes=2650190400
+2026-07-19T15:48:14.817249Z job=10006761 event=queue note=check=5 state=RUNNING reason=None category=queued
+2026-07-19T15:48:16.188039Z job=10006761 event=tail-progress note=PROGRESS t=2026-07-19T15:48:11Z stage=memory nup=9 matrix_bytes=1046988800 dense_memory_estimate_bytes=2093977600
+2026-07-19T15:48:47.589297Z job=10006761 event=queue note=check=6 state=RUNNING reason=None category=queued
+2026-07-19T15:48:50.309047Z job=10006761 event=cpu-pulse note=10006761.batch|00:39:46|3965924K
+2026-07-19T15:49:21.970155Z job=10006761 event=queue note=check=7 state=not-in-queue (completed or purged — use: classify <run> 10006761) reason=None category=None
+2026-07-19T15:49:23.490007Z job=10006761 event=tail-progress note=PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-L4/cells/L4/manifest.json
+2026-07-19T15:49:23.490505Z job=10006761 event=left-queue note=check=7 scheduler entry left squeue
+2026-07-19T16:09:29.901455Z job=10006811 event=submitted note=submitted_at=2026-07-19T16:09:26Z
+2026-07-19T16:09:31.263708Z job=10006811 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T16:09:31.264042Z job=10006811 event=PD->R note=check=1 first RUNNING state
+2026-07-19T16:09:32.574597Z job=10006811 event=tail-progress note=PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv
+2026-07-19T16:09:43.999061Z job=10006811 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-19T16:09:45.436683Z job=10006811 event=tail-progress note=PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv
+2026-07-19T16:09:56.800975Z job=10006811 event=queue note=check=3 state=RUNNING reason=None category=queued
+2026-07-19T16:09:58.182524Z job=10006811 event=tail-progress note=PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv
+2026-07-19T16:10:09.696858Z job=10006811 event=queue note=check=4 state=RUNNING reason=None category=queued
+2026-07-19T16:10:11.042257Z job=10006811 event=tail-progress note=PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv
+2026-07-19T16:10:22.707742Z job=10006811 event=queue note=check=5 state=RUNNING reason=None category=queued
+2026-07-19T16:10:24.044728Z job=10006811 event=tail-progress note=PROGRESS stage=memory nup=16 krylov_dim=1 krylov_basis_bytes=8
+2026-07-19T16:10:36.009654Z job=10006811 event=queue note=check=6 state=not-in-queue (completed or purged — use: classify <run> 10006811) reason=None category=None
+2026-07-19T16:10:37.490974Z job=10006811 event=tail-progress note=PROGRESS stage=memory nup=16 krylov_dim=1 krylov_basis_bytes=8
+2026-07-19T16:10:37.491543Z job=10006811 event=left-queue note=check=6 scheduler entry left squeue
+2026-07-19T16:11:33Z job=10006811 event=cancel-retry note=nonzero_exit_in_fully_degenerate_nup_sector;retry_once_with_exact_one_dimensional_Krylov_closure_detection
+2026-07-19T16:12:10.771341Z job=10006819 event=submitted note=submitted_at=2026-07-19T16:12:07Z
+2026-07-19T16:12:12.247241Z job=10006819 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T16:12:12.247710Z job=10006819 event=PD->R note=check=1 first RUNNING state
+2026-07-19T16:12:13.488435Z job=10006819 event=tail-progress note=PROGRESS stage=env_ready python=Python 3.12.13 threads=4
+2026-07-19T16:12:25.024095Z job=10006819 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-19T16:12:26.362505Z job=10006819 event=tail-progress note=PROGRESS stage=sample sample=3/20 wall_s=3.079015 running_logZ=17.0759017012833 running_internal_energy_per_site=-1.76705270600235
+2026-07-19T16:12:38.012171Z job=10006819 event=queue note=check=3 state=RUNNING reason=None category=queued
+2026-07-19T16:12:39.342638Z job=10006819 event=tail-progress note=PROGRESS stage=sample sample=5/20 wall_s=4.023499 running_logZ=17.0750910899351 running_internal_energy_per_site=-1.76745675821638
+2026-07-19T16:12:50.754037Z job=10006819 event=queue note=check=4 state=RUNNING reason=None category=queued
+2026-07-19T16:12:52.015714Z job=10006819 event=tail-progress note=PROGRESS stage=sample sample=10/20 wall_s=1.427146 running_logZ=17.0744698928861 running_internal_energy_per_site=-1.76790001394189
+2026-07-19T16:13:03.474214Z job=10006819 event=queue note=check=5 state=RUNNING reason=None category=queued
+2026-07-19T16:13:05.051612Z job=10006819 event=tail-progress note=PROGRESS stage=sample sample=12/20 wall_s=4.748111 running_logZ=17.0753295833211 running_internal_energy_per_site=-1.76735030979645
+2026-07-19T16:13:16.561752Z job=10006819 event=queue note=check=6 state=RUNNING reason=None category=queued
+2026-07-19T16:13:17.880588Z job=10006819 event=tail-progress note=PROGRESS stage=sample sample=15/20 wall_s=4.791465 running_logZ=17.0750472735111 running_internal_energy_per_site=-1.76745915729668
+2026-07-19T16:13:29.193684Z job=10006819 event=queue note=check=7 state=RUNNING reason=None category=queued
+2026-07-19T16:13:30.456779Z job=10006819 event=tail-progress note=PROGRESS stage=sample sample=18/20 wall_s=3.238737 running_logZ=17.0750748125108 running_internal_energy_per_site=-1.76742920227982
+2026-07-19T16:13:41.825167Z job=10006819 event=queue note=check=8 state=not-in-queue (completed or purged — use: classify <run> 10006819) reason=None category=None
+2026-07-19T16:13:43.377516Z job=10006819 event=tail-progress note=PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-ftlm-L4/cells/ftlm-L4/manifest.json
+2026-07-19T16:13:43.378153Z job=10006819 event=left-queue note=check=8 scheduler entry left squeue
+2026-07-19T16:14:58.862398Z job=10006825 event=submitted note=submitted_at=2026-07-19T16:14:55Z
+2026-07-19T16:15:00.325226Z job=10006825 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T16:15:00.325616Z job=10006825 event=PD->R note=check=1 first RUNNING state
+2026-07-19T16:15:01.836044Z job=10006825 event=tail-progress note=PROGRESS stage=env_ready python=Python 3.12.13 threads=4
+2026-07-19T16:15:13.289571Z job=10006825 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-19T16:15:15.105872Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=1/20 wall_s=5.173455 running_logZ=17.0726195222703 running_internal_energy_per_site=-1.76873876367246
+2026-07-19T16:15:26.664911Z job=10006825 event=queue note=check=3 state=RUNNING reason=None category=queued
+2026-07-19T16:15:28.094698Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=3/20 wall_s=6.675785 running_logZ=17.0759017012833 running_internal_energy_per_site=-1.76705270600235
+2026-07-19T16:15:39.461227Z job=10006825 event=queue note=check=4 state=RUNNING reason=None category=queued
+2026-07-19T16:15:40.863999Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=5/20 wall_s=5.241865 running_logZ=17.0750910899351 running_internal_energy_per_site=-1.76745675821638
+2026-07-19T16:15:52.199181Z job=10006825 event=queue note=check=5 state=RUNNING reason=None category=queued
+2026-07-19T16:15:53.447657Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=7/20 wall_s=6.754627 running_logZ=17.0732301430997 running_internal_energy_per_site=-1.76861104681148
+2026-07-19T16:16:04.824704Z job=10006825 event=queue note=check=6 state=RUNNING reason=None category=queued
+2026-07-19T16:16:06.084367Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=10/20 wall_s=1.470020 running_logZ=17.0744698928861 running_internal_energy_per_site=-1.76790001394189
+2026-07-19T16:16:17.424247Z job=10006825 event=queue note=check=7 state=RUNNING reason=None category=queued
+2026-07-19T16:16:18.759129Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=12/20 wall_s=9.965312 running_logZ=17.0753295833211 running_internal_energy_per_site=-1.76735030979645
+2026-07-19T16:16:30.067034Z job=10006825 event=queue note=check=8 state=RUNNING reason=None category=queued
+2026-07-19T16:16:31.268754Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=13/20 wall_s=14.886630 running_logZ=17.0756963077683 running_internal_energy_per_site=-1.76710292595069
+2026-07-19T16:16:42.801623Z job=10006825 event=queue note=check=9 state=RUNNING reason=None category=queued
+2026-07-19T16:16:44.398144Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=14/20 wall_s=5.144433 running_logZ=17.0755686961282 running_internal_energy_per_site=-1.76714701738855
+2026-07-19T16:16:55.818158Z job=10006825 event=queue note=check=10 state=RUNNING reason=None category=queued
+2026-07-19T16:16:57.163665Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=16/20 wall_s=5.161819 running_logZ=17.0751534384131 running_internal_energy_per_site=-1.76738963305189
+2026-07-19T16:17:08.545219Z job=10006825 event=queue note=check=11 state=RUNNING reason=None category=queued
+2026-07-19T16:17:10.027450Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=18/20 wall_s=6.672834 running_logZ=17.0750748125108 running_internal_energy_per_site=-1.76742920227982
+2026-07-19T16:17:21.454777Z job=10006825 event=queue note=check=12 state=RUNNING reason=None category=queued
+2026-07-19T16:17:22.778977Z job=10006825 event=tail-progress note=PROGRESS stage=sample sample=19/20 wall_s=6.679614 running_logZ=17.075310575512 running_internal_energy_per_site=-1.76728459991148
+2026-07-19T16:17:34.238664Z job=10006825 event=queue note=check=13 state=not-in-queue (completed or purged — use: classify <run> 10006825) reason=None category=None
+2026-07-19T16:17:35.535645Z job=10006825 event=tail-progress note=PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-ftlm-L4/cells/ftlm-L4/manifest.json
+2026-07-19T16:17:35.536200Z job=10006825 event=left-queue note=check=13 scheduler entry left squeue
+2026-07-19T16:18:28.782158Z job=10006839 event=submitted note=submitted_at=2026-07-19T16:18:25Z
+2026-07-19T16:18:30.251206Z job=10006839 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T16:18:30.251632Z job=10006839 event=PD->R note=check=1 first RUNNING state
+2026-07-19T16:18:31.828172Z job=10006839 event=tail-progress note=PROGRESS stage=env_ready python=Python 3.12.13 threads=4
+2026-07-19T16:18:43.172514Z job=10006839 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-19T16:18:44.228615Z job=10006839 event=tail-progress note=PROGRESS stage=sample sample=3/20 wall_s=3.106626 running_logZ=17.0759017012833 running_internal_energy_per_site=-1.76705270600235
+2026-07-19T16:18:55.608897Z job=10006839 event=queue note=check=3 state=RUNNING reason=None category=queued
+2026-07-19T16:18:56.811376Z job=10006839 event=tail-progress note=PROGRESS stage=sample sample=5/20 wall_s=3.207397 running_logZ=17.0750910899351 running_internal_energy_per_site=-1.76745675821638
+2026-07-19T16:19:08.228465Z job=10006839 event=queue note=check=4 state=RUNNING reason=None category=queued
+2026-07-19T16:19:09.513868Z job=10006839 event=tail-progress note=PROGRESS stage=sample sample=10/20 wall_s=1.449174 running_logZ=17.0744698928861 running_internal_energy_per_site=-1.76790001394189
+2026-07-19T16:19:20.960493Z job=10006839 event=queue note=check=5 state=RUNNING reason=None category=queued
+2026-07-19T16:19:22.476218Z job=10006839 event=tail-progress note=PROGRESS stage=sample sample=12/20 wall_s=6.287263 running_logZ=17.0753295833211 running_internal_energy_per_site=-1.76735030979645
+2026-07-19T16:19:33.826558Z job=10006839 event=queue note=check=6 state=RUNNING reason=None category=queued
+2026-07-19T16:19:35.364489Z job=10006839 event=tail-progress note=PROGRESS stage=sample sample=15/20 wall_s=5.364966 running_logZ=17.0750472735111 running_internal_energy_per_site=-1.76745915729668
+2026-07-19T16:19:46.713201Z job=10006839 event=queue note=check=7 state=RUNNING reason=None category=queued
+2026-07-19T16:19:48.289059Z job=10006839 event=tail-progress note=PROGRESS stage=sample sample=18/20 wall_s=4.017291 running_logZ=17.0750748125108 running_internal_energy_per_site=-1.76742920227982
+2026-07-19T16:19:59.899863Z job=10006839 event=queue note=check=8 state=not-in-queue (completed or purged — use: classify <run> 10006839) reason=None category=None
+2026-07-19T16:20:01.438193Z job=10006839 event=tail-progress note=PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-ftlm-L4/cells/ftlm-L4/manifest.json
+2026-07-19T16:20:01.438749Z job=10006839 event=left-queue note=check=8 scheduler entry left squeue
+2026-07-19T16:21:40.655407Z job=10006847 event=submitted note=submitted_at=2026-07-19T16:21:37Z
+2026-07-19T16:21:42.066891Z job=10006847 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T16:21:42.067247Z job=10006847 event=PD->R note=check=1 first RUNNING state
+2026-07-19T16:21:43.430835Z job=10006847 event=tail-progress note=PROGRESS stage=env_ready python=Python 3.12.13 threads=4
+2026-07-19T16:21:54.801176Z job=10006847 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-19T16:21:56.412034Z job=10006847 event=tail-progress note=PROGRESS stage=sample sample=18/20 wall_s=0.560637 running_logZ=17.1052132509321 running_internal_energy_per_site=-1.75568862417231
+2026-07-19T16:22:07.923806Z job=10006847 event=queue note=check=3 state=not-in-queue (completed or purged — use: classify <run> 10006847) reason=None category=None
+2026-07-19T16:22:09.161440Z job=10006847 event=tail-progress note=PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-tpq-L4/cells/ftlm-L4/manifest.json
+2026-07-19T16:22:09.162090Z job=10006847 event=left-queue note=check=3 scheduler entry left squeue
+2026-07-19T16:23:05.985949Z job=10006849 event=submitted note=submitted_at=2026-07-19T16:23:03Z
+2026-07-19T16:23:07.369631Z job=10006849 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T16:23:07.370061Z job=10006849 event=PD->R note=check=1 first RUNNING state
+2026-07-19T16:23:08.606350Z job=10006849 event=tail-progress note=PROGRESS stage=env_start L=5 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv
+2026-07-19T16:26:10.197737Z job=10006849 event=queue note=check=2 state=not-in-queue (completed or purged — use: classify <run> 10006849) reason=None category=None
+2026-07-19T16:26:11.683441Z job=10006849 event=tail-progress note=PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-tpq-L5/cells/tpq-L5/manifest.json
+2026-07-19T16:26:11.683895Z job=10006849 event=left-queue note=check=2 scheduler entry left squeue
+2026-07-19T16:13:43Z job=10006819 event=ftlm-smoke-complete note=L4_ML50_logZ_rel_err=0.0017776041789867845;logZ_sigma=0.001272241497191692;u_rel_err=0.006902538539957676;u_sigma=0.0007993225253914477
+2026-07-19T16:17:35Z job=10006825 event=ftlm-depth-check note=M_L=100_reproduced_M_L=50_observables_bit_for_bit;Krylov_depth_converged
+2026-07-19T16:20:01Z job=10006839 event=exact-diagonal-diagnostic note=QuSpin_logZ=17.1053671187316;dense_reference_logZ=17.105367118731582;QuSpin_u=-1.75538028877744;dense_reference_u=-1.7553802887774326;Hamiltonian_confirmed
+2026-07-19T16:22:09Z job=10006847 event=tpq-smoke-complete note=L4_logZ_rel_err=0.0000241570610118346;logZ_sigma=0.0019814608911339995;u_rel_err=0.00024448344683389;u_sigma=0.0010195254842963043
+2026-07-19T16:26:11Z job=10006849 event=tpq-production-complete note=L5_logZ=26.339001886407882;oracle_logZ=26.337980691369335;rel_err=0.00003877271574131883;sigma=0.0020015151834704126;CPUTimeRaw=588
+2026-07-19T16:26:20Z event=ladder-budget-wall note=next_L=6;work_ratio_ND=2949.12;measured_L5_sampling_wall_s=98.35715472558513;projected_L6_sampling_wall_s=290067.0521443176;projected_core_h_4cpu=322.2967246047973;cap_core_h=100
+2026-07-19T16:30:22Z event=remote-cleanup note=removed_and_verified_absent:/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed;removed_and_verified_absent:remote_repo/results/ising-2d-onsager--ed-ftlm-L4,ising-2d-onsager--ed-tpq-L4,ising-2d-onsager--ed-tpq-L5;removed_bytes_approx=1449132032

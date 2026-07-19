@@ -1,0 +1,11 @@
+{
+  "size": 5,
+  "slurm_job": 10006849,
+  "partition": "i64m512u",
+  "walltime_request": "06:00:00",
+  "cpus": 4,
+  "submitted": "2026-07-19T16:23:03Z",
+  "random_vectors": 20,
+  "lanczos_depth": 50,
+  "estimator": "tpq"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "cell": "ising-2d-onsager--ed",
+    "rule": "R7",
+    "what": "Retried the L=2 smoke once after the checked-in XDiag API reference's positional backend constructor failed against installed XDiag.jl 0.5.0 and Julia exposed top-level soft-scope assignments.",
+    "why": "The correction uses the installed package's default-auto Spinhalf(N,nup) constructor and function scope; the Hamiltonian, all-sector dense-ED route, numerical knobs, and observable are unchanged.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/slurm-10006748.out:63"
+  },
+  {
+    "cell": "ising-2d-onsager--ed",
+    "rule": "R9",
+    "what": "Shipped only cell-prefixed scripts and run specs with direct rsync into the pinned remote checkout's scripts/results contract.",
+    "why": "harness_slurm.sh supports submit, status, and fetch but has no general ship subcommand.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/run.log:6"
+  },
+  {
+    "cell": "ising-2d-onsager--ed",
+    "rule": "R14",
+    "what": "Used direct read-only SSH for sstat activity pulses and exact sacct CPUTimeRaw accounting while submission, queue-state checks, and fetching stayed routed through harness_slurm.sh.",
+    "why": "The harness wrapper exposes queue state but has no sstat or detailed CPUTimeRaw operation required by R2/R14.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/monitor_job.py:87"
+  },
+  {
+    "cell": "ising-2d-onsager--ed",
+    "rule": "R12",
+    "what": "Used direct SSH for exact-path deletion of the fetched remote cell environment and all three remote result directories.",
+    "why": "harness_slurm.sh has no cleanup operation; the targets were validated and limited to this cell's billed run and result directories.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/run.log:17"
+  },
+  {
+    "cell": "ising-2d-onsager--ed",
+    "rule": "R7",
+    "what": "Retried the L=4 FTLM smoke once after QuSpin's Lanczos routine divided by a zero first residual in a fully degenerate fixed-nup sector.",
+    "why": "The retry detects exact one-dimensional Krylov closure before calling lanczos_full; the Hamiltonian, sectors, FTLM estimator, R, M_L, and observable are unchanged.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/slurm-10006811.out:162"
+  },
+  {
+    "cell": "ising-2d-onsager--ed",
+    "rule": "R12",
+    "what": "Used direct SSH for exact-path deletion of the fetched redo environment and its FTLM/TPQ result directories.",
+    "why": "harness_slurm.sh has no cleanup operation; all four exact targets were verified before deletion and absent afterward.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/run.log:226"
+  }
+]

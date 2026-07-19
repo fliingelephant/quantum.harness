@@ -1,0 +1,1478 @@
+{
+  "cell": "ising-2d-onsager--ed",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "worker_model": "gpt-5.6-sol",
+  "method_route": "dense full ED through L=4; FTLM diagnosis; TPQ stochastic trace at L=5",
+  "software": "XDiag.jl 0.5.0; QuSpin 0.3.7 (distribution 1.0.0)",
+  "status_runtime": "COMPLETED",
+  "runs": [
+    {
+      "size": 2,
+      "slurm_job": 10006748,
+      "partition": "debug",
+      "state": "FAILED",
+      "role": "smoke-attempt",
+      "core_h_request": 0.6666666666666666,
+      "core_h_sacct": 0.09777777777777778,
+      "wall_s": 176,
+      "timeline": {
+        "submitted": "2026-07-19T15:38:29Z",
+        "started": "2026-07-19T15:38:31Z",
+        "ended": "2026-07-19T15:41:27Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T15:38:31.979294Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T15:38:29Z"
+        },
+        {
+          "t": "2026-07-19T15:38:33.397463Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:38:33.397916Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T15:38:34.634992Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start L=2 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/env"
+        },
+        {
+          "t": "2026-07-19T15:38:37.980710Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:38:40.632603Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:01|572668K"
+        },
+        {
+          "t": "2026-07-19T15:38:44.117522Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:38:47.056985Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:01|595220K"
+        },
+        {
+          "t": "2026-07-19T15:38:50.482446Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:38:53.155957Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:02|595220K"
+        },
+        {
+          "t": "2026-07-19T15:38:56.766764Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:38:59.457595Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:05|595220K"
+        },
+        {
+          "t": "2026-07-19T15:39:02.946253Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:39:05.562781Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:11|621228K"
+        },
+        {
+          "t": "2026-07-19T15:39:09.001148Z",
+          "event": "queue",
+          "note": "check=7 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:39:11.646570Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:17|730428K"
+        },
+        {
+          "t": "2026-07-19T15:39:15.049420Z",
+          "event": "queue",
+          "note": "check=8 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:39:17.870005Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:23|875884K"
+        },
+        {
+          "t": "2026-07-19T15:39:21.451673Z",
+          "event": "queue",
+          "note": "check=9 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:39:24.413418Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:29|882148K"
+        },
+        {
+          "t": "2026-07-19T15:39:27.883109Z",
+          "event": "queue",
+          "note": "check=10 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:39:30.774425Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:35|1394824K"
+        },
+        {
+          "t": "2026-07-19T15:39:34.187764Z",
+          "event": "queue",
+          "note": "check=11 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:39:36.769508Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:46|2189276K"
+        },
+        {
+          "t": "2026-07-19T15:39:40.315022Z",
+          "event": "queue",
+          "note": "check=12 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:39:43.317461Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:00:59|2196284K"
+        },
+        {
+          "t": "2026-07-19T15:39:46.791461Z",
+          "event": "queue",
+          "note": "check=13 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:39:50.250246Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:01:13|2222676K"
+        },
+        {
+          "t": "2026-07-19T15:39:53.624959Z",
+          "event": "queue",
+          "note": "check=14 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:39:56.223171Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:01:25|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:39:59.610781Z",
+          "event": "queue",
+          "note": "check=15 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:40:02.080677Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:01:25|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:40:05.535388Z",
+          "event": "queue",
+          "note": "check=16 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:40:08.453457Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:01:29|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:40:11.914426Z",
+          "event": "queue",
+          "note": "check=17 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:40:14.548558Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:01:34|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:40:17.918122Z",
+          "event": "queue",
+          "note": "check=18 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:40:21.073990Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:01:36|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:40:24.516771Z",
+          "event": "queue",
+          "note": "check=19 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:40:27.438315Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:01:43|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:40:30.912386Z",
+          "event": "queue",
+          "note": "check=20 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:40:33.726084Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:01:49|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:40:37.165948Z",
+          "event": "queue",
+          "note": "check=21 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:40:39.745030Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:01:55|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:40:43.282091Z",
+          "event": "queue",
+          "note": "check=22 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:40:45.854270Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:02:02|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:40:49.224288Z",
+          "event": "queue",
+          "note": "check=23 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:40:51.824615Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:02:08|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:40:55.289802Z",
+          "event": "queue",
+          "note": "check=24 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:40:58.044450Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:02:14|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:41:01.518306Z",
+          "event": "queue",
+          "note": "check=25 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:41:04.464085Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:02:24|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:41:07.829937Z",
+          "event": "queue",
+          "note": "check=26 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:41:10.404910Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:02:24|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:41:13.835097Z",
+          "event": "queue",
+          "note": "check=27 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:41:17.079936Z",
+          "event": "cpu-pulse",
+          "note": "10006748.batch|00:02:29|2285700K"
+        },
+        {
+          "t": "2026-07-19T15:41:20.531013Z",
+          "event": "queue",
+          "note": "check=28 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:41:21.889780Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=2"
+        },
+        {
+          "t": "2026-07-19T15:41:25.246913Z",
+          "event": "queue",
+          "note": "check=29 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:41:26.879227Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T15:41:23Z stage=operator term_count=8 isreal=true spin_mapping=s_equals_2Sz"
+        },
+        {
+          "t": "2026-07-19T15:41:30.248293Z",
+          "event": "queue",
+          "note": "check=30 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006748) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T15:41:31.544887Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T15:41:23Z stage=operator term_count=8 isreal=true spin_mapping=s_equals_2Sz"
+        },
+        {
+          "t": "2026-07-19T15:41:31.545226Z",
+          "event": "left-queue",
+          "note": "check=30 scheduler entry left squeue"
+        }
+      ],
+      "obs": [],
+      "failure": {
+        "stage": "block-constructor",
+        "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/slurm-10006748.out:38"
+      }
+    },
+    {
+      "size": 2,
+      "slurm_job": 10006755,
+      "partition": "debug",
+      "state": "COMPLETED",
+      "role": "smoke-retry",
+      "core_h_request": 0.3333333333333333,
+      "core_h_sacct": 0.0077777777777777776,
+      "wall_s": 14,
+      "timeline": {
+        "submitted": "2026-07-19T15:43:16Z",
+        "started": "2026-07-19T15:43:18Z",
+        "ended": "2026-07-19T15:43:32Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T15:43:19.063385Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T15:43:16Z"
+        },
+        {
+          "t": "2026-07-19T15:43:20.502386Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:43:20.503077Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T15:43:21.867565Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start L=2 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/env"
+        },
+        {
+          "t": "2026-07-19T15:43:25.318829Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:43:26.657481Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=2"
+        },
+        {
+          "t": "2026-07-19T15:43:30.215180Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:43:31.759858Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T15:43:29Z stage=complete output=results/ising-2d-onsager--ed-L2/cells/L2/observables.tsv"
+        },
+        {
+          "t": "2026-07-19T15:43:35.146868Z",
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006755) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T15:43:36.702515Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-L2/cells/L2/manifest.json"
+        },
+        {
+          "t": "2026-07-19T15:43:36.703467Z",
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.8008253628497963,
+          "oracle": -1.7455645753125533,
+          "rel_err": 0.03165783054880585,
+          "sigma": null
+        },
+        {
+          "name": "logZ_finite",
+          "value": 4.797713747488151,
+          "oracle": 4.797713747488151,
+          "rel_err": 0.0,
+          "sigma": null
+        }
+      ]
+    },
+    {
+      "size": 3,
+      "slurm_job": 10006757,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "role": "production",
+      "core_h_request": 2.6666666666666665,
+      "core_h_sacct": 0.07555555555555556,
+      "wall_s": 17,
+      "timeline": {
+        "submitted": "2026-07-19T15:44:07Z",
+        "started": "2026-07-19T15:44:09Z",
+        "ended": "2026-07-19T15:44:26Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T15:44:10.595022Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T15:44:07Z"
+        },
+        {
+          "t": "2026-07-19T15:44:11.985454Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:44:11.986011Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T15:44:13.328752Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start L=3 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/env"
+        },
+        {
+          "t": "2026-07-19T15:44:16.914597Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:44:18.257128Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=16"
+        },
+        {
+          "t": "2026-07-19T15:44:21.703787Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:44:23.124062Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T15:44:23Z stage=observable logZ=9.9251503708511031 oracle_logZ=9.9251503708511031 logZ_rel_err=0 internal_energy_per_site=-1.7676784658039684 oracle_internal_energy=-1.7455645753125533 internal_energy_rel_err=0.012668617823809515"
+        },
+        {
+          "t": "2026-07-19T15:44:26.921389Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:44:28.206223Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-L3/cells/L3/manifest.json"
+        },
+        {
+          "t": "2026-07-19T15:44:31.799555Z",
+          "event": "queue",
+          "note": "check=5 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006757) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T15:44:33.267182Z",
+          "event": "left-queue",
+          "note": "check=5 scheduler entry left squeue"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.7676784658039684,
+          "oracle": -1.7455645753125533,
+          "rel_err": 0.012668617823809515,
+          "sigma": null
+        },
+        {
+          "name": "logZ_finite",
+          "value": 9.925150370851103,
+          "oracle": 9.925150370851103,
+          "rel_err": 0.0,
+          "sigma": null
+        }
+      ]
+    },
+    {
+      "size": 4,
+      "slurm_job": 10006761,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "role": "production",
+      "core_h_request": 98.66666666666667,
+      "core_h_sacct": 0.8577777777777778,
+      "wall_s": 193,
+      "timeline": {
+        "submitted": "2026-07-19T15:45:57Z",
+        "started": "2026-07-19T15:45:59Z",
+        "ended": "2026-07-19T15:49:12Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T15:46:00.610144Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T15:45:57Z"
+        },
+        {
+          "t": "2026-07-19T15:46:01.907712Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:46:01.908170Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T15:46:03.128937Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/env"
+        },
+        {
+          "t": "2026-07-19T15:46:34.506440Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:46:35.775135Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T15:46:29Z stage=memory nup=7 matrix_bytes=1046988800 dense_memory_estimate_bytes=2093977600"
+        },
+        {
+          "t": "2026-07-19T15:47:07.550042Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:47:10.469113Z",
+          "event": "cpu-pulse",
+          "note": "10006761.batch|00:14:58|3155772K"
+        },
+        {
+          "t": "2026-07-19T15:47:41.981679Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:47:43.339890Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T15:47:12Z stage=memory nup=8 matrix_bytes=1325095200 dense_memory_estimate_bytes=2650190400"
+        },
+        {
+          "t": "2026-07-19T15:48:14.817249Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:48:16.188039Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T15:48:11Z stage=memory nup=9 matrix_bytes=1046988800 dense_memory_estimate_bytes=2093977600"
+        },
+        {
+          "t": "2026-07-19T15:48:47.589297Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:48:50.309047Z",
+          "event": "cpu-pulse",
+          "note": "10006761.batch|00:39:46|3965924K"
+        },
+        {
+          "t": "2026-07-19T15:49:21.970155Z",
+          "event": "queue",
+          "note": "check=7 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006761) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T15:49:23.490007Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-L4/cells/L4/manifest.json"
+        },
+        {
+          "t": "2026-07-19T15:49:23.490505Z",
+          "event": "left-queue",
+          "note": "check=7 scheduler entry left squeue"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.7553802887774326,
+          "oracle": -1.7455645753125533,
+          "rel_err": 0.0056232313623354475,
+          "sigma": null
+        },
+        {
+          "name": "logZ_finite",
+          "value": 17.105367118731582,
+          "oracle": 17.105367118731582,
+          "rel_err": 0.0,
+          "sigma": null
+        }
+      ]
+    },
+    {
+      "size": 4,
+      "slurm_job": 10006811,
+      "partition": "debug",
+      "state": "FAILED",
+      "role": "ftlm-smoke-attempt",
+      "core_h_request": 2.0,
+      "core_h_sacct": 0.06444444444444444,
+      "wall_s": 58,
+      "timeline": {
+        "submitted": "2026-07-19T16:09:26Z",
+        "started": "2026-07-19T16:09:29Z",
+        "ended": "2026-07-19T16:10:27Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:09:29.901455Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:09:26Z"
+        },
+        {
+          "t": "2026-07-19T16:09:31.263708Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:09:31.264042Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:09:32.574597Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv"
+        },
+        {
+          "t": "2026-07-19T16:09:43.999061Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:09:45.436683Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv"
+        },
+        {
+          "t": "2026-07-19T16:09:56.800975Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:09:58.182524Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv"
+        },
+        {
+          "t": "2026-07-19T16:10:09.696858Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:10:11.042257Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start L=4 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv"
+        },
+        {
+          "t": "2026-07-19T16:10:22.707742Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:10:24.044728Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=memory nup=16 krylov_dim=1 krylov_basis_bytes=8"
+        },
+        {
+          "t": "2026-07-19T16:10:36.009654Z",
+          "event": "queue",
+          "note": "check=6 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006811) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T16:10:37.490974Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=memory nup=16 krylov_dim=1 krylov_basis_bytes=8"
+        },
+        {
+          "t": "2026-07-19T16:10:37.491543Z",
+          "event": "left-queue",
+          "note": "check=6 scheduler entry left squeue"
+        },
+        {
+          "t": "2026-07-19T16:11:33Z",
+          "event": "cancel-retry",
+          "note": "nonzero exit in fully degenerate nup sector; retry once with exact one-dimensional Krylov-closure detection"
+        }
+      ],
+      "obs": [],
+      "failure": {
+        "stage": "lanczos-degeneracy",
+        "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/slurm-10006811.out:162"
+      }
+    },
+    {
+      "size": 4,
+      "slurm_job": 10006819,
+      "partition": "debug",
+      "state": "COMPLETED",
+      "role": "ftlm-smoke",
+      "core_h_request": 2.0,
+      "core_h_sacct": 0.09444444444444444,
+      "wall_s": 85,
+      "timeline": {
+        "submitted": "2026-07-19T16:12:07Z",
+        "started": "2026-07-19T16:12:09Z",
+        "ended": "2026-07-19T16:13:34Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:12:10.771341Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:12:07Z"
+        },
+        {
+          "t": "2026-07-19T16:12:12.247241Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:12.247710Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:12:13.488435Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready python=Python 3.12.13 threads=4"
+        },
+        {
+          "t": "2026-07-19T16:12:25.024095Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:26.362505Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=3/20 wall_s=3.079015 running_logZ=17.0759017012833 running_internal_energy_per_site=-1.76705270600235"
+        },
+        {
+          "t": "2026-07-19T16:12:38.012171Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:39.342638Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=5/20 wall_s=4.023499 running_logZ=17.0750910899351 running_internal_energy_per_site=-1.76745675821638"
+        },
+        {
+          "t": "2026-07-19T16:12:50.754037Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:52.015714Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=10/20 wall_s=1.427146 running_logZ=17.0744698928861 running_internal_energy_per_site=-1.76790001394189"
+        },
+        {
+          "t": "2026-07-19T16:13:03.474214Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:13:05.051612Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=12/20 wall_s=4.748111 running_logZ=17.0753295833211 running_internal_energy_per_site=-1.76735030979645"
+        },
+        {
+          "t": "2026-07-19T16:13:16.561752Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:13:17.880588Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=15/20 wall_s=4.791465 running_logZ=17.0750472735111 running_internal_energy_per_site=-1.76745915729668"
+        },
+        {
+          "t": "2026-07-19T16:13:29.193684Z",
+          "event": "queue",
+          "note": "check=7 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:13:30.456779Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=18/20 wall_s=3.238737 running_logZ=17.0750748125108 running_internal_energy_per_site=-1.76742920227982"
+        },
+        {
+          "t": "2026-07-19T16:13:41.825167Z",
+          "event": "queue",
+          "note": "check=8 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006819) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T16:13:43.377516Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-ftlm-L4/cells/ftlm-L4/manifest.json"
+        },
+        {
+          "t": "2026-07-19T16:13:43.378153Z",
+          "event": "left-queue",
+          "note": "check=8 scheduler entry left squeue"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.7674968688730008,
+          "oracle": -1.7553802887774326,
+          "rel_err": 0.006902538539957676,
+          "sigma": 0.0007993225253914477
+        },
+        {
+          "name": "logZ_finite",
+          "value": 17.07496054665822,
+          "oracle": 17.105367118731582,
+          "rel_err": 0.0017776041789867845,
+          "sigma": 0.001272241497191692
+        }
+      ]
+    },
+    {
+      "size": 4,
+      "slurm_job": 10006825,
+      "partition": "debug",
+      "state": "COMPLETED",
+      "role": "ftlm-depth-check",
+      "core_h_request": 2.0,
+      "core_h_sacct": 0.1622222222222222,
+      "wall_s": 146,
+      "timeline": {
+        "submitted": "2026-07-19T16:14:55Z",
+        "started": "2026-07-19T16:14:57Z",
+        "ended": "2026-07-19T16:17:23Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:14:58.862398Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:14:55Z"
+        },
+        {
+          "t": "2026-07-19T16:15:00.325226Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:15:00.325616Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:15:01.836044Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready python=Python 3.12.13 threads=4"
+        },
+        {
+          "t": "2026-07-19T16:15:13.289571Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:15:15.105872Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=1/20 wall_s=5.173455 running_logZ=17.0726195222703 running_internal_energy_per_site=-1.76873876367246"
+        },
+        {
+          "t": "2026-07-19T16:15:26.664911Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:15:28.094698Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=3/20 wall_s=6.675785 running_logZ=17.0759017012833 running_internal_energy_per_site=-1.76705270600235"
+        },
+        {
+          "t": "2026-07-19T16:15:39.461227Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:15:40.863999Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=5/20 wall_s=5.241865 running_logZ=17.0750910899351 running_internal_energy_per_site=-1.76745675821638"
+        },
+        {
+          "t": "2026-07-19T16:15:52.199181Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:15:53.447657Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=7/20 wall_s=6.754627 running_logZ=17.0732301430997 running_internal_energy_per_site=-1.76861104681148"
+        },
+        {
+          "t": "2026-07-19T16:16:04.824704Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:16:06.084367Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=10/20 wall_s=1.470020 running_logZ=17.0744698928861 running_internal_energy_per_site=-1.76790001394189"
+        },
+        {
+          "t": "2026-07-19T16:16:17.424247Z",
+          "event": "queue",
+          "note": "check=7 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:16:18.759129Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=12/20 wall_s=9.965312 running_logZ=17.0753295833211 running_internal_energy_per_site=-1.76735030979645"
+        },
+        {
+          "t": "2026-07-19T16:16:30.067034Z",
+          "event": "queue",
+          "note": "check=8 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:16:31.268754Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=13/20 wall_s=14.886630 running_logZ=17.0756963077683 running_internal_energy_per_site=-1.76710292595069"
+        },
+        {
+          "t": "2026-07-19T16:16:42.801623Z",
+          "event": "queue",
+          "note": "check=9 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:16:44.398144Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=14/20 wall_s=5.144433 running_logZ=17.0755686961282 running_internal_energy_per_site=-1.76714701738855"
+        },
+        {
+          "t": "2026-07-19T16:16:55.818158Z",
+          "event": "queue",
+          "note": "check=10 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:16:57.163665Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=16/20 wall_s=5.161819 running_logZ=17.0751534384131 running_internal_energy_per_site=-1.76738963305189"
+        },
+        {
+          "t": "2026-07-19T16:17:08.545219Z",
+          "event": "queue",
+          "note": "check=11 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:17:10.027450Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=18/20 wall_s=6.672834 running_logZ=17.0750748125108 running_internal_energy_per_site=-1.76742920227982"
+        },
+        {
+          "t": "2026-07-19T16:17:21.454777Z",
+          "event": "queue",
+          "note": "check=12 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:17:22.778977Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=19/20 wall_s=6.679614 running_logZ=17.075310575512 running_internal_energy_per_site=-1.76728459991148"
+        },
+        {
+          "t": "2026-07-19T16:17:34.238664Z",
+          "event": "queue",
+          "note": "check=13 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006825) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T16:17:35.535645Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-ftlm-L4/cells/ftlm-L4/manifest.json"
+        },
+        {
+          "t": "2026-07-19T16:17:35.536200Z",
+          "event": "left-queue",
+          "note": "check=13 scheduler entry left squeue"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.7674968688730008,
+          "oracle": -1.7553802887774326,
+          "rel_err": 0.006902538539957676,
+          "sigma": 0.0007993225253914477
+        },
+        {
+          "name": "logZ_finite",
+          "value": 17.07496054665822,
+          "oracle": 17.105367118731582,
+          "rel_err": 0.0017776041789867845,
+          "sigma": 0.001272241497191692
+        }
+      ]
+    },
+    {
+      "size": 4,
+      "slurm_job": 10006839,
+      "partition": "debug",
+      "state": "COMPLETED",
+      "role": "ftlm-exact-diagnostic",
+      "core_h_request": 0.6666666666666666,
+      "core_h_sacct": 0.09333333333333334,
+      "wall_s": 84,
+      "timeline": {
+        "submitted": "2026-07-19T16:18:25Z",
+        "started": "2026-07-19T16:18:28Z",
+        "ended": "2026-07-19T16:19:52Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:18:28.782158Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:18:25Z"
+        },
+        {
+          "t": "2026-07-19T16:18:30.251206Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:18:30.251632Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:18:31.828172Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready python=Python 3.12.13 threads=4"
+        },
+        {
+          "t": "2026-07-19T16:18:43.172514Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:18:44.228615Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=3/20 wall_s=3.106626 running_logZ=17.0759017012833 running_internal_energy_per_site=-1.76705270600235"
+        },
+        {
+          "t": "2026-07-19T16:18:55.608897Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:18:56.811376Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=5/20 wall_s=3.207397 running_logZ=17.0750910899351 running_internal_energy_per_site=-1.76745675821638"
+        },
+        {
+          "t": "2026-07-19T16:19:08.228465Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:19:09.513868Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=10/20 wall_s=1.449174 running_logZ=17.0744698928861 running_internal_energy_per_site=-1.76790001394189"
+        },
+        {
+          "t": "2026-07-19T16:19:20.960493Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:19:22.476218Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=12/20 wall_s=6.287263 running_logZ=17.0753295833211 running_internal_energy_per_site=-1.76735030979645"
+        },
+        {
+          "t": "2026-07-19T16:19:33.826558Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:19:35.364489Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=15/20 wall_s=5.364966 running_logZ=17.0750472735111 running_internal_energy_per_site=-1.76745915729668"
+        },
+        {
+          "t": "2026-07-19T16:19:46.713201Z",
+          "event": "queue",
+          "note": "check=7 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:19:48.289059Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=18/20 wall_s=4.017291 running_logZ=17.0750748125108 running_internal_energy_per_site=-1.76742920227982"
+        },
+        {
+          "t": "2026-07-19T16:19:59.899863Z",
+          "event": "queue",
+          "note": "check=8 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006839) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T16:20:01.438193Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-ftlm-L4/cells/ftlm-L4/manifest.json"
+        },
+        {
+          "t": "2026-07-19T16:20:01.438749Z",
+          "event": "left-queue",
+          "note": "check=8 scheduler entry left squeue"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.7674968688730008,
+          "oracle": -1.7553802887774326,
+          "rel_err": 0.006902538539957676,
+          "sigma": 0.0007993225253914477
+        },
+        {
+          "name": "logZ_finite",
+          "value": 17.07496054665822,
+          "oracle": 17.105367118731582,
+          "rel_err": 0.0017776041789867845,
+          "sigma": 0.001272241497191692
+        }
+      ]
+    },
+    {
+      "size": 4,
+      "slurm_job": 10006847,
+      "partition": "debug",
+      "state": "COMPLETED",
+      "role": "tpq-smoke",
+      "core_h_request": 0.6666666666666666,
+      "core_h_sacct": 0.02,
+      "wall_s": 18,
+      "timeline": {
+        "submitted": "2026-07-19T16:21:37Z",
+        "started": "2026-07-19T16:21:39Z",
+        "ended": "2026-07-19T16:21:57Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:21:40.655407Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:21:37Z"
+        },
+        {
+          "t": "2026-07-19T16:21:42.066891Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:21:42.067247Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:21:43.430835Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready python=Python 3.12.13 threads=4"
+        },
+        {
+          "t": "2026-07-19T16:21:54.801176Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:21:56.412034Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=sample sample=18/20 wall_s=0.560637 running_logZ=17.1052132509321 running_internal_energy_per_site=-1.75568862417231"
+        },
+        {
+          "t": "2026-07-19T16:22:07.923806Z",
+          "event": "queue",
+          "note": "check=3 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006847) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T16:22:09.161440Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-tpq-L4/cells/ftlm-L4/manifest.json"
+        },
+        {
+          "t": "2026-07-19T16:22:09.162090Z",
+          "event": "left-queue",
+          "note": "check=3 scheduler entry left squeue"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.7558094502009371,
+          "oracle": -1.7553802887774326,
+          "rel_err": 0.00024448344683389,
+          "sigma": 0.0010195254842963043
+        },
+        {
+          "name": "logZ_finite",
+          "value": 17.104953903334465,
+          "oracle": 17.105367118731582,
+          "rel_err": 2.41570610118346e-05,
+          "sigma": 0.0019814608911339995
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "slurm_job": 10006849,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "role": "tpq-production",
+      "core_h_request": 24.0,
+      "core_h_sacct": 0.16333333333333333,
+      "wall_s": 147,
+      "timeline": {
+        "submitted": "2026-07-19T16:23:03Z",
+        "started": "2026-07-19T16:23:05Z",
+        "ended": "2026-07-19T16:25:32Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:23:05.985949Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:23:03Z"
+        },
+        {
+          "t": "2026-07-19T16:23:07.369631Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:23:07.370061Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:23:08.606350Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start L=5 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--ed/.venv"
+        },
+        {
+          "t": "2026-07-19T16:26:10.197737Z",
+          "event": "queue",
+          "note": "check=2 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006849) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T16:26:11.683441Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/ising-2d-onsager--ed-tpq-L5/cells/tpq-L5/manifest.json"
+        },
+        {
+          "t": "2026-07-19T16:26:11.683895Z",
+          "event": "left-queue",
+          "note": "check=2 scheduler entry left squeue"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.749691070747332,
+          "oracle": -1.7455645753125533,
+          "rel_err": 0.002363988988513908,
+          "sigma": 0.00045762736153418855
+        },
+        {
+          "name": "logZ_finite",
+          "value": 26.339001886407882,
+          "oracle": 26.337980691369335,
+          "rel_err": 3.877271574131883e-05,
+          "sigma": 0.0020015151834704126
+        }
+      ]
+    }
+  ],
+  "core_hours_total": 1.6366666666666667,
+  "largest_single_run_core_h": 0.8577777777777778,
+  "fuse_tripped": false,
+  "ladder_termination": {
+    "last_size": 5,
+    "next_size": 6,
+    "reason": "projected-core-hour-cap",
+    "next_full_dim": 68719476736,
+    "next_full_vector_bytes": 549755813888,
+    "next_max_nup_block_dim": 9075135300,
+    "next_max_nup_vector_bytes": 72601082400,
+    "work_ratio_ND": 2949.12,
+    "measured_l5_sampling_wall_s": 98.35715472558513,
+    "projected_l6_sampling_wall_s": 290067.0521443176,
+    "projected_l6_core_h_at_4_cpus": 322.2967246047973,
+    "per_run_core_h_cap": 100.0,
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/run.log"
+  },
+  "deviations": [
+    {
+      "cell": "ising-2d-onsager--ed",
+      "rule": "R7",
+      "what": "Retried the L=2 smoke once after the checked-in XDiag API reference's positional backend constructor failed against installed XDiag.jl 0.5.0 and Julia exposed top-level soft-scope assignments.",
+      "why": "The correction uses the installed package's default-auto Spinhalf(N,nup) constructor and function scope; the Hamiltonian, all-sector dense-ED route, numerical knobs, and observable are unchanged.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/slurm-10006748.out:63"
+    },
+    {
+      "cell": "ising-2d-onsager--ed",
+      "rule": "R9",
+      "what": "Shipped only cell-prefixed scripts and run specs with direct rsync into the pinned remote checkout's scripts/results contract.",
+      "why": "harness_slurm.sh supports submit, status, and fetch but has no general ship subcommand.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/run.log:6"
+    },
+    {
+      "cell": "ising-2d-onsager--ed",
+      "rule": "R14",
+      "what": "Used direct read-only SSH for sstat activity pulses and exact sacct CPUTimeRaw accounting while submission, queue-state checks, and fetching stayed routed through harness_slurm.sh.",
+      "why": "The harness wrapper exposes queue state but has no sstat or detailed CPUTimeRaw operation required by R2/R14.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/monitor_job.py:87"
+    },
+    {
+      "cell": "ising-2d-onsager--ed",
+      "rule": "R12",
+      "what": "Used direct SSH for exact-path deletion of the fetched remote cell environment and all three remote result directories.",
+      "why": "harness_slurm.sh has no cleanup operation; the targets were validated and limited to this cell's billed run and result directories.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/run.log:17"
+    },
+    {
+      "cell": "ising-2d-onsager--ed",
+      "rule": "R7",
+      "what": "Retried the L=4 FTLM smoke once after QuSpin's Lanczos routine divided by a zero first residual in a fully degenerate fixed-nup sector.",
+      "why": "The retry detects exact one-dimensional Krylov closure before calling lanczos_full; the Hamiltonian, sectors, FTLM estimator, R, M_L, and observable are unchanged.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/slurm-10006811.out:162"
+    },
+    {
+      "cell": "ising-2d-onsager--ed",
+      "rule": "R12",
+      "what": "Used direct SSH for exact-path deletion of the fetched redo environment and its FTLM/TPQ result directories.",
+      "why": "harness_slurm.sh has no cleanup operation; all four exact targets were verified before deletion and absent afterward.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ed/run.log:226"
+    }
+  ],
+  "artifacts": [
+    "Project.toml",
+    "Manifest.toml",
+    "ising_ed.jl",
+    "ising-2d-onsager--ed_run.sh",
+    "prepare_run.py",
+    "submit_rung.sh",
+    "monitor_job.py",
+    "assemble_results.py",
+    "plot_ladder.py",
+    "choices.json",
+    "deviations-cell.json",
+    "monitor-events.jsonl",
+    "monitor-10006748.jsonl",
+    "monitor-10006755.jsonl",
+    "monitor-10006757.jsonl",
+    "monitor-10006761.jsonl",
+    "pending-10006748.txt",
+    "pending-10006755.txt",
+    "pending-10006757.txt",
+    "pending-10006761.txt",
+    "submission-L2.json",
+    "submission-10006755.json",
+    "submission-10006757.json",
+    "submission-10006761.json",
+    "run.log",
+    "sacct.txt",
+    "manifest-L2.json",
+    "manifest-L3.json",
+    "manifest-L4.json",
+    "observables-L2.tsv",
+    "observables-L3.tsv",
+    "observables-L4.tsv",
+    "slurm-10006748.out",
+    "slurm-10006755.out",
+    "slurm-10006757.out",
+    "slurm-10006761.out",
+    "ladder.png",
+    "ladder.pdf",
+    "worker-report.md",
+    "pyproject.toml",
+    "uv.lock",
+    "requirements-lock.txt",
+    "ising_ftlm.py",
+    "ising-2d-onsager--ed_ftlm_run.sh",
+    "prepare_ftlm.py",
+    "submit_ftlm.sh",
+    "sacct-redo.txt",
+    "manifest-ftlm-L4.json",
+    "manifest-tpq-L4.json",
+    "manifest-tpq-L5.json",
+    "observables-tpq-L5.tsv",
+    "submission-10006811.json",
+    "monitor-10006811.jsonl",
+    "pending-10006811.txt",
+    "slurm-10006811.out",
+    "submission-10006819.json",
+    "monitor-10006819.jsonl",
+    "pending-10006819.txt",
+    "slurm-10006819.out",
+    "submission-10006825.json",
+    "monitor-10006825.jsonl",
+    "pending-10006825.txt",
+    "slurm-10006825.out",
+    "submission-10006839.json",
+    "monitor-10006839.jsonl",
+    "pending-10006839.txt",
+    "slurm-10006839.out",
+    "submission-10006847.json",
+    "monitor-10006847.jsonl",
+    "pending-10006847.txt",
+    "slurm-10006847.out",
+    "submission-10006849.json",
+    "monitor-10006849.jsonl",
+    "pending-10006849.txt",
+    "slurm-10006849.out",
+    "audit-findings.md"
+  ]
+}

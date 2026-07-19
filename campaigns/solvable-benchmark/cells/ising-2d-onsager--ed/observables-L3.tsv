@@ -1,0 +1,2 @@
+L	N	T	full_dim	max_block_dim	logZ	oracle_logZ	logZ_rel_err	internal_energy_per_site	oracle_internal_energy	internal_energy_rel_err	hermiticity_error	max_dense_memory_estimate_bytes	matrix_wall_s	eigensolve_wall_s	threads
+3	9	2	512	126	9.9251503708511031	9.9251503708511031	0	-1.7676784658039684	-1.7455645753125533	0.012668617823809515	0	254016	0.49002316899999993	0.014676847999999999	16
