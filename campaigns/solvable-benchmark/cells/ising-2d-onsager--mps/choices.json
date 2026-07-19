@@ -1,0 +1,14 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "Classical square-lattice Ising model H({s}) = -J sum_<ij> s_i s_j with s_i = +/-1, J = 1, k_B = 1, and periodic boundaries on an L x L torus; target finite-torus log(Z)",
+    "why": "This is the oracle convention that the fixed MPS assignment would have to represent and compare.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7-14"
+  },
+  {
+    "decision": "Method applicability",
+    "choice": "UNSUITABLE; stop before algorithm or software selection and before any Slurm submission",
+    "why": "The method card places goals outside 1D and narrow quasi-1D outside its domain and requires recognizing that exclusion before setup; this target is a genuinely two-dimensional classical partition function.",
+    "card_ref": "skills/method-mps/SKILL.md:65-74"
+  }
+]

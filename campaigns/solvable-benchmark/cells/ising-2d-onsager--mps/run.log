@@ -1,0 +1,14 @@
+2026-07-19T23:53:07+08:00 cell=ising-2d-onsager--mps event=worker-start
+2026-07-19T23:53:07+08:00 setup="H({s})=-J sum_<ij> s_i s_j; s_i=+/-1; square lattice; LxL torus PBC; classical Boltzmann ensemble; J=1; k_B=1; target=finite-torus log(Z)"
+2026-07-19T23:53:07+08:00 model_scope_ref=.knowledge/solvable/ising-2d-onsager/ORACLE.md:7-14 model_scope="classical statistical model on a two-dimensional square-lattice torus"
+2026-07-19T23:53:07+08:00 method_scope_ref=skills/method-mps/SKILL.md:3 method_scope="ground states, order parameters, correlations, gaps, dynamics, or finite-T of 1D and quasi-1D (narrow-cylinder) Hamiltonians"
+2026-07-19T23:53:07+08:00 exclusion_ref=skills/method-mps/SKILL.md:65-74 exclusion="MPS fits 1D and narrow quasi-1D; genuinely 2D and classical stat-mech tensor-network goals route away; goals outside 1D/quasi-1D are recognized before setup"
+2026-07-19T23:53:07+08:00 event=scope-gate status_runtime=UNSUITABLE reason="genuinely two-dimensional classical partition-function target is outside the card's 1D/quasi-1D Hamiltonian-wavefunction domain"
+2026-07-19T23:53:07+08:00 event=no-algorithm-selection method_route=none
+2026-07-19T23:53:07+08:00 event=no-software-selection software=none
+2026-07-19T23:53:07+08:00 event=no-oracle-execution reason="procedure step 1 requires deliverables then stop after scope exclusion"
+2026-07-19T23:53:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
+2026-07-19T23:53:07+08:00 event=no-remote-state cleanup=not-applicable
+2026-07-19T23:54:17+08:00 event=artifact-render-retry note="system Python lacked matplotlib and default uv cache was sandbox-inaccessible; switched artifact-only uv cache to /private/tmp"
+2026-07-19T23:55:07+08:00 event=artifact-rendered artifact=ladder.png data_points=0 renderer="ephemeral local uv environment with matplotlib"
+2026-07-19T23:55:07+08:00 event=worker-stop status_runtime=UNSUITABLE
