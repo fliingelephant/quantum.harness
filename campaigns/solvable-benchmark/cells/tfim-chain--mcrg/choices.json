@@ -1,0 +1,134 @@
+[
+  {
+    "decision": "Hamiltonian and convention",
+    "choice": "H = -sum_i sigma_z[i] sigma_z[i+1] - sum_i sigma_x[i], J = h = 1, Pauli operators, periodic chain",
+    "why": "This is the oracle's exact finite-size convention, with no operator rescaling.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "Method applicability",
+    "choice": "Attempt MCRG through the quantum-to-classical mapping",
+    "why": "The card explicitly includes quantum models mapped to classical and gives a Trotter-mapped random TFIM chain as a worked example, so this is not a domain exclusion.",
+    "card_ref": "skills/method-mcrg/SKILL.md:62"
+  },
+  {
+    "decision": "Algorithm variant",
+    "choice": "Variational bias-potential MCRG",
+    "why": "The uniform-target variational route controls truncation and removes critical slowing down near the critical point.",
+    "card_ref": "skills/method-mcrg/SKILL.md:76"
+  },
+  {
+    "decision": "Software",
+    "choice": "From-scratch Python 3.12 + JAX implementation",
+    "why": "The card says no canonical package exists and requires JAX vmap over walkers plus jit around the sampling sweep.",
+    "card_ref": "skills/method-mcrg/SKILL.md:86"
+  },
+  {
+    "decision": "Quantum-to-classical representation",
+    "choice": "Suzuki-Trotter anisotropic 2D Ising lattice with beta = 4L, M = 12 beta, K_spatial = beta/M, K_temporal = 0.5 log(coth(beta/M))",
+    "why": "This keeps the original TFIM at h=J=1, projects toward its ground state, and realizes the card's Trotter-mapped TFIM route without changing the Hamiltonian.",
+    "card_ref": "skills/method-mcrg/SKILL.md:62"
+  },
+  {
+    "decision": "Block map",
+    "choice": "3x3 majority rule, b = 3",
+    "why": "It is the card default, preserves Ising spin-flip symmetry, and avoids tie-breaking.",
+    "card_ref": "skills/method-mcrg/SKILL.md:109"
+  },
+  {
+    "decision": "Operator basis",
+    "choice": "13 even and 5 odd short-range coarse-spin operators; reduced symmetry-preserving subset only for compile smoke",
+    "why": "The full basis is the card default and simultaneous even/odd Jacobian sectors are required for the thermal and magnetic checks.",
+    "card_ref": "skills/method-mcrg/SKILL.md:110"
+  },
+  {
+    "decision": "Target distribution",
+    "choice": "Uniform independent block spins",
+    "why": "Its analytic zero operator averages flatten the block distribution and remove critical slowing down.",
+    "card_ref": "skills/method-mcrg/SKILL.md:111"
+  },
+  {
+    "decision": "Coarsening depth",
+    "choice": "One b=3 coarsening step at the exactly known h=J critical point",
+    "why": "The card allows one Jacobian step when the critical point is known; extra steps compound truncation and finite-size error.",
+    "card_ref": "skills/method-mcrg/SKILL.md:112"
+  },
+  {
+    "decision": "Sampling budget",
+    "choice": "Production minimum 1240 optimizer steps, extend to 3000 until plateau; 20 sweeps per step and 16 walkers",
+    "why": "These are the card's trajectory range, sweep cadence, and walker count; extension is the prescribed remedy for an unflattened running mean.",
+    "card_ref": "skills/method-mcrg/SKILL.md:113"
+  },
+  {
+    "decision": "Optimizer",
+    "choice": "Bach-Moulines averaged SGD, bias built from Jbar, resets at 10% and 20%, mu decreasing from 5e-5 to 5e-6 with L",
+    "why": "This follows the card's optimizer and plateau convergence prescription.",
+    "card_ref": "skills/method-mcrg/SKILL.md:115"
+  },
+  {
+    "decision": "Spin update",
+    "choice": "Single-spin Metropolis on fine spins under exp[-(H+V)]",
+    "why": "The card requires local Metropolis and relies on the variational bias rather than cluster moves.",
+    "card_ref": "skills/method-mcrg/SKILL.md:116"
+  },
+  {
+    "decision": "JAX device",
+    "choice": "One A40 GPU, with CPU fallback forbidden after selecting the GPU route",
+    "why": "The JAX card assigns a single GPU to serious vectorized runs and requires the smoke test inside the target allocation.",
+    "card_ref": "skills/using-jax/SKILL.md:29"
+  },
+  {
+    "decision": "JIT boundary and numeric mode",
+    "choice": "JIT the complete single-spin sweep; float32 sampling with host float64 covariance/eigensolve",
+    "why": "A whole-workload JIT minimizes dispatch overhead, while the card defaults sampling to single precision for performance.",
+    "card_ref": "skills/using-jax/SKILL.md:40"
+  },
+  {
+    "decision": "Smoke rung",
+    "choice": "L = 9 on debug, 4 CPUs, one A40, 00:30:00 (2.0 requested core-h)",
+    "why": "Bootstrap confirms the free debug partition exists and the profile gives it a 30-minute A40 allocation for code debugging.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:69"
+  },
+  {
+    "decision": "Production ladder plan",
+    "choice": "After smoke, L = 18 then double L; project each next rung from warm flip throughput and stop only above 100 requested core-h or at a hard wall",
+    "why": "The method cost is exact flip count divided by one measured updater rate, with compute as the binding resource.",
+    "card_ref": "skills/method-mcrg/SKILL.md:127"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "One A40 on plain-u i64m1tga40u, 4 CPUs, rung-specific walltime capped at 25 hours",
+    "why": "The selected JAX route needs a GPU, and the active profile exposes the shared low-price A40 partition without exceeding 100 requested core-h.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:98"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "One uv Python 3.12 environment under harness-runs/tfim-chain--mcrg/env with fetched requirements.lock",
+    "why": "The JAX card requires recording the Python environment, device, and CUDA extra/module path for the selected backend.",
+    "card_ref": "skills/using-jax/SKILL.md:22"
+  },
+  {
+    "decision": "CUDA setup retry",
+    "choice": "After self-contained cuda12 installation timed out, load cuda/12.8 and use cuda12-local for the one retry",
+    "why": "The JAX card requires recording and validating the chosen CUDA extra/module path inside the compute allocation; the method and GPU route were unchanged.",
+    "card_ref": "skills/using-jax/SKILL.md:22"
+  },
+  {
+    "decision": "Audited JAX device reselection",
+    "choice": "Explicit CPU platform after the preserved in-allocation GPU smoke proved that this cluster allocation has no usable cuDNN/CUDA backend",
+    "why": "The JAX card explicitly permits CPU and says to default to it when no GPU is usable; recording the switch makes it non-silent.",
+    "card_ref": "skills/using-jax/SKILL.md:39"
+  },
+  {
+    "decision": "CPU smoke allocation",
+    "choice": "L = 9 on i64m512u, 64 CPUs, 00:30:00 (32 requested core-h)",
+    "why": "The audit requires the CPU route on i64m512u, whose profile defines one 64-core node; the short smoke measures compile and warm sweep rates before projecting production.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:29"
+  },
+  {
+    "decision": "CPU production budget ceiling",
+    "choice": "Project L = 18 from the measured warm CPU flip rate; submit only if the full 1240-to-3000-step workload fits below 100 core-hours",
+    "why": "The MCRG card defines wall time as exact flip count divided by one measured updater rate and directs a JIT timing probe before scale selection.",
+    "card_ref": "skills/method-mcrg/SKILL.md:127"
+  }
+]

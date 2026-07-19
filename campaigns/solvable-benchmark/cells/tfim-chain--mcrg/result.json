@@ -1,0 +1,220 @@
+{
+  "cell": "tfim-chain--mcrg",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "worker_model": "gpt-5.6-sol",
+  "method_route": "variational bias-potential MCRG on the Suzuki-Trotter anisotropic 2D classical Ising mapping",
+  "software": "Python 3.12 + JAX 0.11.0 (explicit CPU platform)",
+  "status_runtime": "COMPLETED",
+  "runs": [
+    {
+      "size": 9,
+      "slurm_job": 10006399,
+      "partition": "debug",
+      "state": "TIMEOUT",
+      "core_h_request": 2.0,
+      "core_h_sacct": 2.0244444444444443,
+      "wall_s": 1822,
+      "timeline": {
+        "submitted": "2026-07-19T14:20:16Z",
+        "started": "2026-07-19T14:20:17Z",
+        "ended": "2026-07-19T14:50:39Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T14:20:20Z",
+          "event": "PD->R",
+          "note": "First queue check was already RUNNING; no pending interval or reason was observed."
+        },
+        {
+          "t": "2026-07-19T14:20:25Z",
+          "event": "tail-progress",
+          "note": "First flushed line: environment-start on A40 node gpu3-9."
+        },
+        {
+          "t": "2026-07-19T14:34:14Z",
+          "event": "tail-progress",
+          "note": "Elapsed 13:59; package completions and CPUTime accumulation confirmed active self-contained CUDA download."
+        },
+        {
+          "t": "2026-07-19T14:50:39Z",
+          "event": "cancel-retry",
+          "note": "Slurm TIMEOUT during environment download; one retry selected cuda12-local with site CUDA 12.8, without changing MCRG or JAX/GPU route."
+        }
+      ],
+      "obs": []
+    },
+    {
+      "size": 9,
+      "slurm_job": 10006554,
+      "partition": "debug",
+      "state": "FAILED",
+      "core_h_request": 2.0,
+      "core_h_sacct": 0.9444444444444444,
+      "wall_s": 850,
+      "timeline": {
+        "submitted": "2026-07-19T14:51:02Z",
+        "started": "2026-07-19T14:51:03Z",
+        "ended": "2026-07-19T15:05:13Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T14:51:07Z",
+          "event": "PD->R",
+          "note": "First queue check was already RUNNING; no pending interval or reason was observed."
+        },
+        {
+          "t": "2026-07-19T14:51:10Z",
+          "event": "tail-progress",
+          "note": "First flushed line: environment-start on A40 node gpu3-9; cuda12-local resolved eight packages."
+        },
+        {
+          "t": "2026-07-19T15:01:33Z",
+          "event": "tail-progress",
+          "note": "jaxlib download completed; uv cache and CPU accounting continued to increase."
+        },
+        {
+          "t": "2026-07-19T15:05:13Z",
+          "event": "stall",
+          "note": "Target-allocation device smoke terminated: cuDNN absent and CUDA backend unavailable; retry allowance exhausted."
+        }
+      ],
+      "obs": []
+    },
+    {
+      "size": 9,
+      "slurm_job": 10006686,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "core_h_request": 32.0,
+      "core_h_sacct": 0.7288888888888889,
+      "wall_s": 41,
+      "timeline": {
+        "submitted": "2026-07-19T15:18:37Z",
+        "started": "2026-07-19T15:18:37Z",
+        "ended": "2026-07-19T15:19:18Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T15:18:40Z",
+          "event": "PD->R",
+          "note": "Immediate wrapper status check found RUNNING on cpu1-10; no pending interval or reason was observed."
+        },
+        {
+          "t": "2026-07-19T15:18:43Z",
+          "event": "tail-progress",
+          "note": "First flushed line reported environment-start; sstat showed AveCPU 1 s and MaxRSS 39348K while the isolated CPU environment installed."
+        },
+        {
+          "t": "2026-07-19T15:19:18Z",
+          "event": "tail-progress",
+          "note": "Final pulse found the job out of queue with the complete progress stream and manifest; sacct later confirmed COMPLETED, ExitCode 0:0, CPUTimeRaw 2624 s."
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0",
+          "value": -1.5610796213150024,
+          "oracle": -1.2797267740319187,
+          "rel_err": 0.21985384145449338,
+          "sigma": 0.04637715220451355
+        }
+      ],
+      "mcrg": {
+        "optimizer_converged": false,
+        "optimizer_steps": 12,
+        "gradient_per_site": 0.7334036827087402,
+        "plateau_drift": 0.02503182180225849,
+        "lambda_thermal": 3.4340076446533203,
+        "y_thermal": 1.1229876102462784,
+        "lambda_magnetic": 7.832089900970459,
+        "y_magnetic": 1.873481122563312,
+        "condition_even": 5.811404537109886e+34,
+        "condition_odd": 5.810337066650391
+      },
+      "throughput": {
+        "compile_s": 1.7561792749911547,
+        "warm_sweep_s": 0.17092605400830507,
+        "flips_per_s": 181973.42810294268
+      }
+    }
+  ],
+  "next_rung_projection": {
+    "size": 18,
+    "cpus": 64,
+    "walkers": 16,
+    "trotter_slices": 864,
+    "flips_per_sweep": 248832,
+    "minimum_optimizer_steps": 1240,
+    "minimum_total_sweeps": 26521,
+    "minimum_total_flips": 6599273472,
+    "measured_flips_per_s": 181973.42810294268,
+    "projected_wall_s": 36265.03902683407,
+    "projected_core_h": 644.7118049214946,
+    "single_run_cap_core_h": 100.0,
+    "maximum_optimizer_steps": 3000,
+    "maximum_total_sweeps": 61721,
+    "maximum_total_flips": 15358159872,
+    "maximum_projected_wall_s": 84397.81583557278,
+    "maximum_projected_core_h": 1500.4056148546272
+  },
+  "core_hours_total": 3.6977777777777776,
+  "largest_single_run_core_h": 2.0244444444444443,
+  "fuse_tripped": false,
+  "deviations": [
+    {
+      "cell": "tfim-chain--mcrg",
+      "rule": "R9",
+      "what": "Shipped only cell-prefixed scripts and the active environment file with direct rsync into the pinned remote checkout.",
+      "why": "harness_slurm.sh has submit/status/fetch but no plain-script ship subcommand; writes stayed inside the campaign ship contract.",
+      "evidence": "run.log:67"
+    },
+    {
+      "cell": "tfim-chain--mcrg",
+      "rule": "R14",
+      "what": "Used direct read-only SSH for log tails, sstat pulses, elapsed-time inspection, and exact sacct CPUTimeRaw accounting.",
+      "why": "The wrapper status command exposes queue state only and cannot provide the mandated first-progress, stall, or CPU-accumulation evidence.",
+      "evidence": "run.log:14"
+    },
+    {
+      "cell": "tfim-chain--mcrg",
+      "rule": "R14",
+      "what": "Retried the L=9 smoke once after the self-contained CUDA dependency download exhausted debug walltime, using site CUDA 12.8 plus JAX cuda12-local.",
+      "why": "This was an environment-only recovery that preserved the fixed variational MCRG algorithm and selected JAX/GPU backend.",
+      "evidence": "run.log:16"
+    },
+    {
+      "cell": "tfim-chain--mcrg",
+      "rule": "R12",
+      "what": "Used direct SSH for exact-path deletion of the fetched remote cell run directory.",
+      "why": "harness_slurm.sh has no cleanup command; the target was validated and restricted to this cell's billed run directory.",
+      "evidence": "run.log:66"
+    },
+    {
+      "cell": "tfim-chain--mcrg",
+      "rule": "R13",
+      "what": "Resumed the audited cell by preserving the two GPU-route failures and explicitly selecting the card-legal CPU platform for a new smoke and budget projection.",
+      "why": "The first verdict stopped after the GPU backend failure even though the JAX card explicitly permits CPU; the audit required the missing selection and attempt.",
+      "evidence": "audit-findings.md:3"
+    }
+  ],
+  "artifacts": [
+    "choices.json",
+    "result.json",
+    "worker-report.md",
+    "run.log",
+    "mcrg_tfim.py",
+    "tfim-chain--mcrg_run.sbatch",
+    "smoke.env",
+    "production_L18.env",
+    "requirements.lock",
+    "requirements-cpu.lock",
+    "manifest-10006686.json",
+    "slurm-10006686.out",
+    "plot_ladder.py",
+    "ladder.png",
+    "audit-findings.md"
+  ]
+}

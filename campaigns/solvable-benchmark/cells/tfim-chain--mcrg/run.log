@@ -1,0 +1,110 @@
+# tfim-chain--mcrg run log
+
+2026-07-19T14:19Z local checks
+- `python3 -m py_compile mcrg_tfim.py`: PASS
+- `bash -n tfim-chain--mcrg_run.sbatch`: PASS
+- JAX brute-force operator-delta test on a random 7x11 spin lattice: `delta_operator_max_abs_err 0.0`
+- Oracle values from `.knowledge/solvable/tfim-chain/oracle.py`: L=9 -1.2797267740319187; L=18 -1.2748570272966504; L=36 -1.2736436458918527; L=72 -1.2733405531942847; L=144 -1.273264795798263
+- Remote pin marker: `e9fea1c13a3ea1fc841b20691f5003fbecfec7ea+47dd02d`
+
+2026-07-19T14:20:17Z Slurm smoke 10006399 started
+- submit: `debug`, 4 CPUs, one A40 GPU, 00:30:00; requested 2.0 core-h
+- immediate status at 14:20:20Z: RUNNING, reason None; no pending interval
+- first tail: `PROGRESS environment-start job=10006399 L=9 node=gpu3-9`
+- repeated status/tail/sstat pulses showed RUNNING throughout; AveCPU rose 1 -> 41 s, MaxRSS 47980K, and package completion continued
+- 14:34:14Z pulse: elapsed 13:59, remaining 16:01, still downloading the self-contained `jax[cuda12]` runtime
+- 14:50:39Z: Slurm TIMEOUT during the one-time dependency download, before JAX import or physics
+- sacct: `10006399|TIMEOUT|0:0|00:30:22|2026-07-19T22:20:17|2026-07-19T22:50:39|4|7288|`
+- retry remedy: retain the same JAX/GPU route, load site `cuda/12.8`, and install the supported `jax[cuda12-local]` extra to avoid redundant CUDA runtime wheels
+
+2026-07-19T14:51:03Z Slurm smoke retry 10006554 started
+- submit: `debug`, 4 CPUs, one A40 GPU, 00:30:00; requested 2.0 core-h
+- immediate status at 14:51:07Z: RUNNING, reason None; no pending interval
+- first tail: `PROGRESS environment-start job=10006554 L=9 node=gpu3-9`
+- tail pulses confirmed `jaxlib` and `jax-cuda12-pjrt` downloads and installation; uv cache grew from 1.0G to 2.5G, AveCPU rose 1 -> 16 s
+- installed isolated environment: JAX 0.11.0, jaxlib 0.11.0, jax-cuda12-plugin 0.11.0, Python 3.12.13
+- 15:05:13Z: in-allocation JAX device smoke failed: `RuntimeError: Unable to load cuDNN. Is it installed?`
+- terminal evidence: `Backend 'cuda' is not in the list of known backends: ['cpu', 'tpu']`
+- sacct: `10006554|FAILED|1:0|00:14:10|2026-07-19T22:51:03|2026-07-19T23:05:13|4|3400|`
+- R14 retry allowance exhausted; no CPU fallback and no third submission were attempted
+
+Raw Slurm output: job 10006399
+--------------------------------
+PROGRESS environment-start job=10006399 L=9 node=gpu3-9
+Using CPython 3.12.13
+Creating virtual environment at: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--mcrg/env
+Resolved 21 packages in 1.38s
+Downloading numpy (15.9MiB)
+Downloading scipy (33.7MiB)
+Downloading jaxlib (83.2MiB)
+Downloading nvidia-cudnn-cu12 (762.1MiB)
+Downloaded jax
+Downloaded jax-cuda12-plugin
+Downloaded numpy
+Downloaded scipy
+slurmstepd: error: *** JOB 10006399 ON gpu3-9 CANCELLED AT 2026-07-19T22:50:39 DUE TO TIME LIMIT ***
+
+Raw Slurm output: job 10006554
+--------------------------------
+PROGRESS environment-start job=10006554 L=9 node=gpu3-9
+Using Python 3.12.13 environment at: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--mcrg/env
+Resolved 8 packages in 853ms
+Downloaded jaxlib
+Downloaded jax-cuda12-pjrt
+Prepared 2 packages in 13m 55s
+Installed 8 packages in 8.02s
+ + jax==0.11.0
+ + jax-cuda12-pjrt==0.11.0
+ + jax-cuda12-plugin==0.11.0
+ + jaxlib==0.11.0
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+RuntimeError: Unable to load cuDNN. Is it installed?
+RuntimeError: Unable to initialize backend 'cuda': Backend 'cuda' is not in the list of known backends: ['cpu', 'tpu'].
+
+2026-07-19T15:07Z fetch and cleanup
+- `scripts/harness_slurm.sh fetch tfim-chain--mcrg`: fetched both Slurm logs and `requirements.lock`
+- verified all three fetched files were non-empty, then removed exact remote run directory `/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--mcrg`; removal verified
+- cell-prefixed scripts and active environment file were shipped by direct rsync because `harness_slurm.sh` has no plain-script ship subcommand
+
+2026-07-19T15:12Z audit redo setup
+- Preserved GPU jobs 10006399 and 10006554, their `sacct` facts, monitor events, raw logs, and deviations.
+- Explicitly selected the CPU platform under `skills/using-jax/SKILL.md:39` after the target-allocation GPU smoke proved cuDNN/CUDA unavailable.
+- CPU wrapper: `JAX_PLATFORMS=cpu`, JAX whole-sweep `jit`, `vmap` over walkers, float32 sampling, host float64 covariance/eigensolve, `OMP_NUM_THREADS=64`.
+- Local syntax checks: `python3 -m py_compile mcrg_tfim.py`, `bash -n tfim-chain--mcrg_run.sbatch`, and `jq empty choices.json`: PASS.
+- Required oracle rerun: `uv run python tfim-chain/oracle.py --help`: PASS; L=9, J=h=1 oracle e0_per_site = -1.2797267740319187.
+- `scripts/harness_slurm.sh precheck`: ssh_ok true; pinned campaign worktree dirty as authorized by R9.
+- `scripts/harness_slurm.sh probe-partitions`: i64m512u had 11 idle, 53 mixed, and 40 allocated nodes; selected the required plain-u 64-core CPU partition.
+- Shipped only `tfim-chain--mcrg_{mcrg.py,run.sbatch,active.env}` with rsync under the existing R9 deviation because the wrapper has no ship subcommand.
+
+2026-07-19T15:18:37Z Slurm CPU smoke 10006686 started
+- submit via `scripts/harness_slurm.sh`: `i64m512u`, 64 CPUs, 00:30:00; requested 32.0 core-h.
+- immediate wrapper status: RUNNING, reason None; no pending interval.
+- first direct read-only tail: `PROGRESS environment-start job=10006686 L=9 node=cpu1-10`; `sstat` AveCPU 1 s, MaxRSS 39348K.
+- isolated environment installed JAX 0.11.0, jaxlib 0.11.0, Python 3.12.13; device smoke `[CpuDevice(id=0)]`.
+- measured whole-sweep JIT compile_s = 1.7561792749911547; warm_sweep_s = 0.17092605400830507; flips_per_s = 181973.42810294268.
+- 12-step compile smoke completed: optimizer_converged=false, plateau_drift=0.02503182180225849, gradient_per_site=0.7334036827087402.
+- smoke Jacobian facts: y_thermal=1.1229876102462784, y_magnetic=1.873481122563312, condition_even=5.811404537109886e+34, condition_odd=5.810337066650391.
+- smoke energy: e0=-1.5610796213150024, sigma=0.04637715220451355; oracle=-1.2797267740319187; rel_err=0.21985384145449338.
+- terminal `sacct`: `10006686|COMPLETED|0:0|41|2624|2026-07-19T23:18:37|2026-07-19T23:19:18|64|i64m512u|cpu1-10` (cluster timestamps UTC+8).
+- fetched via `scripts/harness_slurm.sh fetch tfim-chain--mcrg`; verified manifest, CPU lock, and Slurm output non-empty.
+
+2026-07-19T15:22Z L=18 production projection and legal ladder stop
+- Script-exact minimum work: one 20-sweep compile call + one warm sweep + 1240 optimizer steps x 20 sweeps + 200 biased Jacobian sweeps + 500 thermal sweeps + 1000 measurement sweeps = 26521 sweeps.
+- L=18, 16 walkers, 864 Trotter slices: 248832 flips/sweep; minimum total = 6599273472 flips.
+- At the measured 181973.42810294268 flips/s: projected wall = 36265.03902683407 s; 64-core request geometry = 644.7118049214946 core-h.
+- The 100 core-h single-run cap permits at most 5625 s on 64 cores. Even the minimum production workload exceeds it by 6.447118049214946x, before the card's allowed extension to 3000 steps.
+- No L=18 submission was made: R3 requires stopping when the next rung projection exceeds 100 core-h.
+- Actual cumulative `sacct` use, including preserved GPU attempts: 3.6977777777777776 core-h; fuse not tripped. Largest actual single run: 2.0244444444444443 core-h.
+- After fetch verification, direct exact-path cleanup removed `/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--mcrg`; absence verified. This uses the preserved R12 deviation because the wrapper has no cleanup command.
+
+Raw Slurm output: job 10006686
+--------------------------------
+PROGRESS environment-start job=10006686 L=9 node=cpu1-10
+Installed JAX 0.11.0 and jaxlib 0.11.0 in the isolated CPU environment.
+PROGRESS jax-smoke 0.11.0 [CpuDevice(id=0)] 3.12.13
+PROGRESS backend=cpu devices=[CpuDevice(id=0)] compile_s=1.756179 warm_sweep_s=0.170926 flips_per_s=181973
+PROGRESS opt step=12/12 grad_per_site=0.733404 plateau_drift=0.0250318 max_abs_Jbar=0.0530612
+PROGRESS optimization-complete steps=12 converged=false opt_s=2.260699
+PROGRESS jacobian y_t=1.1229876 y_h=1.8734811 basis_shift=0 cond_even=5.8114e+34 cond_odd=5.81034
+PROGRESS run-complete e0=-1.56107962132 sigma=0.0463772 spatial=0.47794497 temporal=0.83256167
+PROGRESS artifact=/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--mcrg/jobs/10006686/manifest.json

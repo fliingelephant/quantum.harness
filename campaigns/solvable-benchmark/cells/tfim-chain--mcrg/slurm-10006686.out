@@ -1,0 +1,63 @@
+PROGRESS environment-start job=10006686 L=9 node=cpu1-10
+Using CPython 3.12.13
+Creating virtual environment at: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--mcrg/env
+Activate with: source /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--mcrg/env/bin/activate
+Using Python 3.12.13 environment at: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--mcrg/env
+Resolved 6 packages in 2.67s
+Installed 6 packages in 11.69s
+ + jax==0.11.0
+ + jaxlib==0.11.0
+ + ml-dtypes==0.5.4
+ + numpy==2.5.1
+ + opt-einsum==3.4.0
+ + scipy==1.18.0
+Using Python 3.12.13 environment at: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--mcrg/env
+PROGRESS jax-smoke 0.11.0 [CpuDevice(id=0)] 3.12.13
+PROGRESS backend=cpu devices=[CpuDevice(id=0)] compile_s=1.756179 warm_sweep_s=0.170926 flips_per_s=181973
+PROGRESS opt step=1/12 grad_per_site=0.313574 plateau_drift=inf max_abs_Jbar=0.005925
+PROGRESS opt step=2/12 grad_per_site=0.314041 plateau_drift=inf max_abs_Jbar=0.012125
+PROGRESS opt step=4/12 grad_per_site=0.439694 plateau_drift=inf max_abs_Jbar=0.0194809
+PROGRESS opt step=6/12 grad_per_site=0.486494 plateau_drift=inf max_abs_Jbar=0.0274271
+PROGRESS opt step=8/12 grad_per_site=0.584844 plateau_drift=inf max_abs_Jbar=0.0359205
+PROGRESS opt step=10/12 grad_per_site=0.61226 plateau_drift=inf max_abs_Jbar=0.0445264
+PROGRESS opt step=12/12 grad_per_site=0.733404 plateau_drift=0.0250318 max_abs_Jbar=0.0530612
+PROGRESS optimization-complete steps=12 converged=false opt_s=2.260699
+PROGRESS jacobian y_t=1.1229876 y_h=1.8734811 basis_shift=0 cond_even=5.8114e+34 cond_odd=5.81034
+PROGRESS unbiased-thermal sweep=1/12
+PROGRESS unbiased-thermal sweep=2/12
+PROGRESS unbiased-thermal sweep=3/12
+PROGRESS unbiased-thermal sweep=4/12
+PROGRESS unbiased-thermal sweep=5/12
+PROGRESS unbiased-thermal sweep=6/12
+PROGRESS unbiased-thermal sweep=7/12
+PROGRESS unbiased-thermal sweep=8/12
+PROGRESS unbiased-thermal sweep=9/12
+PROGRESS unbiased-thermal sweep=10/12
+PROGRESS unbiased-thermal sweep=11/12
+PROGRESS unbiased-thermal sweep=12/12
+PROGRESS energy sweep=1/24 e0_partial=-2.061573505
+PROGRESS energy sweep=2/24 e0_partial=-2.009255886
+PROGRESS energy sweep=3/24 e0_partial=-1.96993959
+PROGRESS energy sweep=4/24 e0_partial=-1.93568778
+PROGRESS energy sweep=5/24 e0_partial=-1.906012177
+PROGRESS energy sweep=6/24 e0_partial=-1.875178933
+PROGRESS energy sweep=7/24 e0_partial=-1.8460356
+PROGRESS energy sweep=8/24 e0_partial=-1.817656279
+PROGRESS energy sweep=9/24 e0_partial=-1.790597677
+PROGRESS energy sweep=10/24 e0_partial=-1.764829636
+PROGRESS energy sweep=11/24 e0_partial=-1.741700768
+PROGRESS energy sweep=12/24 e0_partial=-1.720881462
+PROGRESS energy sweep=13/24 e0_partial=-1.701842666
+PROGRESS energy sweep=14/24 e0_partial=-1.685506582
+PROGRESS energy sweep=15/24 e0_partial=-1.669618249
+PROGRESS energy sweep=16/24 e0_partial=-1.654303789
+PROGRESS energy sweep=17/24 e0_partial=-1.639057994
+PROGRESS energy sweep=18/24 e0_partial=-1.625705719
+PROGRESS energy sweep=19/24 e0_partial=-1.613451004
+PROGRESS energy sweep=20/24 e0_partial=-1.602038026
+PROGRESS energy sweep=21/24 e0_partial=-1.592093468
+PROGRESS energy sweep=22/24 e0_partial=-1.581544876
+PROGRESS energy sweep=23/24 e0_partial=-1.570878625
+PROGRESS energy sweep=24/24 e0_partial=-1.561079621
+PROGRESS run-complete e0=-1.56107962132 sigma=0.0463772 spatial=0.47794497 temporal=0.83256167
+PROGRESS artifact=/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--mcrg/jobs/10006686/manifest.json
