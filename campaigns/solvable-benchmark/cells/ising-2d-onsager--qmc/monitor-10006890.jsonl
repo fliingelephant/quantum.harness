@@ -1,0 +1,4 @@
+{"t": "2026-07-19T16:55:37.254196Z", "event": "queue-check", "note": "state=PENDING reason=MaxJobsPerAccount"}
+{"t": "2026-07-19T16:58:54.974393Z", "event": "PD->R", "note": "running transition confirmed; prior reason=None"}
+{"t": "2026-07-19T16:58:56.298437Z", "event": "tail-progress", "note": "PROGRESS environment-start job=10006890 L=4 node=cpu1-75"}
+{"t": "2026-07-19T17:04:52.945299Z", "event": "terminal", "note": "left queue; fetched output for sacct classification"}

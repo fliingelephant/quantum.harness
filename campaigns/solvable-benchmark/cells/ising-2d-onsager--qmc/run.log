@@ -1,0 +1,22 @@
+2026-07-20T00:00:00+08:00 CELL ising-2d-onsager--qmc base_commit=e9fea1c13a3ea1fc841b20691f5003fbecfec7ea worker_model=gpt-5.6-sol
+2026-07-20T00:01:00+08:00 SETUP H=-sum_<ij>s_i*s_j J=1 k_B=1 square LxL PBC T=Tc=2.269185314213022 observable=internal_energy_per_site
+2026-07-20T00:02:00+08:00 ROUTE sign-free finite-temperature local-update QMC using the tool card's canonical Carlo.jl classical-Ising AbstractMC implementation
+2026-07-20T00:03:00+08:00 ORACLE local uv help checked; u(Tc)=-1.4142135623730951 and finite logZ checked at L=4,16
+2026-07-20T00:04:00+08:00 DOC Context7 library lookups for StochasticSeriesExpansion.jl and Carlo.jl returned no relevant library ID; selected tool card's pinned local API reference used
+2026-07-20T00:05:00+08:00 PRECHECK ssh_ok=true dirty_worktree=124 files; debug and i64m512u live-probed; campaign R8/R9 authorizes cell-prefixed rsync shipping
+2026-07-20T00:06:00+08:00 SHIP wrapper has no plain-script ship operation; rsync limited to scripts/ising-2d-onsager--qmc_* in pinned remote checkout
+2026-07-20T00:45:53+08:00 JOB 10006890 submitted debug cpus=2 request_core_h=1.0 pending_reason=MaxJobsPerAccount; PD->R at 00:58:53
+2026-07-20T01:04:50+08:00 JOB 10006890 FAILED exit=1:0 wall_s=357 CPUTimeRaw=714 before physics; MPI ranks lacked exported ISING_L (KeyError in slurm-10006890.out)
+2026-07-20T01:05:00+08:00 REMEDY export sourced rung variables across the MPI launch boundary; Hamiltonian, update, and statistics unchanged
+2026-07-20T01:06:11+08:00 JOB 10006924 COMPLETED L=4 wall_s=41 CPUTimeRaw=82 u=-1.5672959183673467 sigma=0.007630867872730935 sign=1 acceptance=0.14628826530612243
+2026-07-20T01:11:00+08:00 MONITOR wrapper status/fetch used for every job; direct sstat/process checks confirmed accumulating CPU/all ranks active when progress was silent; direct sacct supplied mandatory CPUTimeRaw
+2026-07-20T01:07:28+08:00 JOB 10006928 COMPLETED L=16 wall_s=37 CPUTimeRaw=592 u=-1.454931785300926 sigma=0.0021373392596693826 sign=1 tauE_bins=0
+2026-07-20T01:09:28+08:00 JOB 10006931 COMPLETED L=64 wall_s=47 CPUTimeRaw=752 u=-1.4234113995587385 sigma=0.002282892127174345 sign=1 tauE_bins=0.841602031712775
+2026-07-20T01:11:04+08:00 JOB 10006939 submitted L=256 i64m512u cpus=16 request_core_h=96.0 with L^2-scaled thermalization/sweeps/bins
+2026-07-20T02:08:09+08:00 JOB 10006939 progress through sweep=700000; all 16 ranks active, 8 independent chains, periodic 10-minute checkpoints successful
+2026-07-20T02:11:32+08:00 JOB 10006939 COMPLETED wall_s=3628 CPUTimeRaw=58048 u=-1.4164488614400228 sigma=0.0009512286091448773 sign=1 tauE_bins=2.7666136495467395; bins not decorrelated
+2026-07-20T02:12:00+08:00 REMEDY L=256 refinement raises binsize 6400->25600 and measurement sweeps 2560000->10240000, preserving saved-bin count; request remains 96 core_h
+2026-07-20T03:44:34+08:00 JOB 10007129 COMPLETED L=256 refinement wall_s=5448 CPUTimeRaw=87168 u=-1.4165226282150136 sigma=0.0003548000037931758 sign=1 tauE_bins=0.1764006985094695 chains=15
+2026-07-20T03:45:00+08:00 BUDGET final_L256_core_h=24.213333333333335 next_L=1024 projection_factor=256 projected_core_h=6198.613333333334 cap_core_h=100.0 stop_before_submission
+2026-07-20T03:45:10+08:00 ACCOUNTING CPUTimeRaw_total=147356 core_hours_total=40.93222222222222 largest_single_run_core_h=24.213333333333335 fuse_tripped=false
+2026-07-20T03:48:00+08:00 CLEANUP fetched artifacts verified; exact remote cell directory size=715M removed and absence confirmed

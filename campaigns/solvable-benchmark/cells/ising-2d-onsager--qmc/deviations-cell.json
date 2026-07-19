@@ -1,0 +1,37 @@
+[
+  {
+    "cell": "ising-2d-onsager--qmc",
+    "rule": "R4",
+    "what": "Used the selected tool card's canonical non-SSE Carlo.jl Metropolis implementation for the classical Ising Boltzmann ensemble.",
+    "why": "The method card assigns the QMC class but lists quantum SSE/fermion/DMC routes; the target oracle is explicitly classical, and the tool card supplies the exact periodic 2D Ising AbstractMC code shape without changing the model.",
+    "evidence": "skills/using-sse/references/sse-api.md:461"
+  },
+  {
+    "cell": "ising-2d-onsager--qmc",
+    "rule": "R7",
+    "what": "Context7 had no index entry for StochasticSeriesExpansion.jl or Carlo.jl; used the selected skill's pinned local API reference.",
+    "why": "Both mandated library resolutions returned unrelated packages, while the local reference includes the canonical Ising implementation and exact installed API shape.",
+    "evidence": "run.log:5"
+  },
+  {
+    "cell": "ising-2d-onsager--qmc",
+    "rule": "R9",
+    "what": "Shipped only cell-prefixed files with direct rsync into the pinned remote checkout's scripts directory.",
+    "why": "harness_slurm.sh has no plain-script ship operation; submission/status/fetch still used the required wrapper, and shared-checkout writes stayed within the R15 contract.",
+    "evidence": "run.log:7"
+  },
+  {
+    "cell": "ising-2d-onsager--qmc",
+    "rule": "R14",
+    "what": "Used direct read-only SSH for live MPI-process checks and exact sacct CPUTimeRaw accounting.",
+    "why": "The wrapper exposes queue state and fetch but not sstat, compute-node process rows, or CPUTimeRaw; those fields are mandatory for stall diagnosis and R2 accounting.",
+    "evidence": "run.log:12"
+  },
+  {
+    "cell": "ising-2d-onsager--qmc",
+    "rule": "R12",
+    "what": "Used direct SSH for exact-path deletion of the fetched remote cell run directory.",
+    "why": "harness_slurm.sh has no cleanup operation; the deletion target was validated and restricted to this cell's billed run directory.",
+    "evidence": "run.log:22"
+  }
+]

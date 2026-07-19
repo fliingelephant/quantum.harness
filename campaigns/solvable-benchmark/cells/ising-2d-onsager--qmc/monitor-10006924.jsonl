@@ -1,0 +1,6 @@
+{"t": "2026-07-19T17:05:41.451842Z", "event": "queue-check", "note": "state=RUNNING reason=None"}
+{"t": "2026-07-19T17:05:41.452231Z", "event": "PD->R", "note": "running transition confirmed; prior reason=None"}
+{"t": "2026-07-19T17:05:42.953354Z", "event": "tail-progress", "note": "PROGRESS environment-start job=10006924 L=4 node=gpu3-9"}
+{"t": "2026-07-19T17:05:55.705352Z", "event": "periodic-check", "note": "PROGRESS job-ready L=4 T=2.269185314213022 sweeps=10000 thermalization=2000 binsize=100PROGRESS job-ready L=4 T=2.269185314213022 sweeps=10000 thermalization=2000 binsize=100"}
+{"t": "2026-07-19T17:06:08.704817Z", "event": "periodic-check", "note": "PROGRESS sweep=12000 L=4 energy=-1.5 acceptance=0.0"}
+{"t": "2026-07-19T17:06:21.448859Z", "event": "terminal", "note": "left queue; fetched output for sacct classification"}

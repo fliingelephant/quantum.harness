@@ -1,0 +1,19 @@
+{"t": "2026-07-19T18:13:59.374802Z", "event": "queue-check", "note": "state=RUNNING reason=None"}
+{"t": "2026-07-19T18:13:59.375225Z", "event": "PD->R", "note": "running transition confirmed; prior reason=None"}
+{"t": "2026-07-19T18:14:00.747850Z", "event": "tail-progress", "note": "PROGRESS environment-start job=10007129 L=256 node=cpu1-62"}
+{"t": "2026-07-19T18:14:34.100354Z", "event": "periodic-check", "note": "PROGRESS job-ready L=256 T=2.269185314213022 sweeps=10240000 thermalization=320000 binsize=25600"}
+{"t": "2026-07-19T18:28:14.187968Z", "event": "periodic-check", "note": "PROGRESS sweep=200000 L=256 energy=-1.41705322265625 acceptance=0.19683837890625"}
+{"t": "2026-07-19T18:28:46.877145Z", "event": "periodic-check", "note": "PROGRESS sweep=200000 L=256 energy=-1.37921142578125 acceptance=0.210052490234375"}
+{"t": "2026-07-19T18:43:32.890571Z", "event": "periodic-check", "note": "PROGRESS sweep=400000 L=256 energy=-1.39666748046875 acceptance=0.207061767578125"}
+{"t": "2026-07-19T18:44:05.707223Z", "event": "periodic-check", "note": "PROGRESS sweep=400000 L=256 energy=-1.41632080078125 acceptance=0.201995849609375"}
+{"t": "2026-07-19T19:00:30.056372Z", "event": "periodic-check", "note": "PROGRESS sweep=600000 L=256 energy=-1.42047119140625 acceptance=0.200897216796875"}
+{"t": "2026-07-19T19:01:03.196264Z", "event": "periodic-check", "note": "PROGRESS sweep=600000 L=256 energy=-1.3992919921875 acceptance=0.20294189453125"}
+{"t": "2026-07-19T19:02:08.809071Z", "event": "periodic-check", "note": "PROGRESS sweep=600000 L=256 energy=-1.41619873046875 acceptance=0.1998443603515625"}
+{"t": "2026-07-19T19:17:28.127295Z", "event": "periodic-check", "note": "PROGRESS sweep=800000 L=256 energy=-1.4259033203125 acceptance=0.1979827880859375"}
+{"t": "2026-07-19T19:18:01.202322Z", "event": "periodic-check", "note": "PROGRESS sweep=800000 L=256 energy=-1.4222412109375 acceptance=0.194610595703125"}
+{"t": "2026-07-19T19:18:34.162043Z", "event": "periodic-check", "note": "PROGRESS sweep=800000 L=256 energy=-1.4251708984375 acceptance=0.19537353515625"}
+{"t": "2026-07-19T19:19:39.607336Z", "event": "periodic-check", "note": "PROGRESS sweep=800000 L=256 energy=-1.40740966796875 acceptance=0.2050018310546875"}
+{"t": "2026-07-19T19:34:57.956687Z", "event": "periodic-check", "note": "PROGRESS sweep=1000000 L=256 energy=-1.43658447265625 acceptance=0.1953887939453125"}
+{"t": "2026-07-19T19:36:03.866181Z", "event": "periodic-check", "note": "PROGRESS sweep=1000000 L=256 energy=-1.378662109375 acceptance=0.20928955078125"}
+{"t": "2026-07-19T19:37:09.256362Z", "event": "periodic-check", "note": "PROGRESS sweep=1000000 L=256 energy=-1.4208984375 acceptance=0.19708251953125"}
+{"t": "2026-07-19T19:44:48.164214Z", "event": "terminal", "note": "left queue; fetched output for sacct classification"}

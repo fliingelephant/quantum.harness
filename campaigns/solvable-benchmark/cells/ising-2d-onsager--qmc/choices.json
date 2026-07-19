@@ -1,0 +1,104 @@
+[
+  {
+    "decision": "L=256 decorrelation remedy",
+    "choice": "Refine with 10240000 aggregate measurement sweeps and binsize 25600, retaining 320000 thermalization sweeps per chain",
+    "why": "The first L=256 run measured tau_E = 2.766614 saved bins at binsize 6400; the card requires bins longer than the autocorrelation scale, so both bin length and measurement budget increase fourfold to retain the number of saved bins.",
+    "card_ref": "skills/using-sse/references/sse-api.md:623"
+  },
+  {
+    "decision": "Hamiltonian and convention",
+    "choice": "H = -sum_<ij> s_i s_j with s_i in {-1,+1}, J = k_B = 1, square L x L lattice, periodic boundaries, T = Tc = 2.269185314213022",
+    "why": "This is the exact Boltzmann-ensemble convention implemented by the oracle; the target observable is internal energy per site u(Tc).",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7"
+  },
+  {
+    "decision": "QMC algorithm route",
+    "choice": "Finite-temperature sign-free local-update QMC using single-spin Metropolis sweeps",
+    "why": "The target is a purely classical diagonal spin model; the selected software card's canonical AbstractMC Ising route implements its Boltzmann weights directly without a sign problem.",
+    "card_ref": "skills/using-sse/references/sse-api.md:463"
+  },
+  {
+    "decision": "Software",
+    "choice": "Carlo.jl 0.3.4 from the StochasticSeriesExpansion.jl/Carlo.jl stack",
+    "why": "The QMC method card selects StochasticSeriesExpansion.jl on Carlo.jl for sign-free finite-temperature spin sampling, and the tool card explicitly covers running Carlo.jl.",
+    "card_ref": "skills/method-qmc/SKILL.md:55"
+  },
+  {
+    "decision": "Monte Carlo update",
+    "choice": "One sweep is L^2 uniformly random single-spin Metropolis proposals",
+    "why": "This is the tool card's canonical periodic 2D classical Ising update shape.",
+    "card_ref": "skills/using-sse/references/sse-api.md:497"
+  },
+  {
+    "decision": "Energy estimator",
+    "choice": "Measure every sweep and count each right/up nearest-neighbor bond once for energy per site",
+    "why": "The tool card's canonical estimator matches the oracle's each-bond-once convention.",
+    "card_ref": "skills/using-sse/references/sse-api.md:524"
+  },
+  {
+    "decision": "Measurement sweeps",
+    "choice": "10000 aggregate sweeps for smoke, 160000 for initial production, and L^2 scaling from L=64 onward",
+    "why": "The tool card starts at 10000 sweeps for smoke and at least 80000 for tutorial-scale production; the larger budgets resolve critical slowing down.",
+    "card_ref": "skills/using-sse/SKILL.md:97"
+  },
+  {
+    "decision": "Thermalization",
+    "choice": "2000 sweeps per chain for smoke and 20000 per chain for initial production, increased near criticality",
+    "why": "The tool card prescribes 10%-20% of measurement sweeps and an increase near criticality.",
+    "card_ref": "skills/using-sse/SKILL.md:98"
+  },
+  {
+    "decision": "Saved-bin size",
+    "choice": "100 sweeps for smoke, 400 for initial production, then increase with the measured autocorrelation scale",
+    "why": "The tool card requires saved bins to remain larger than short autocorrelation scales.",
+    "card_ref": "skills/using-sse/SKILL.md:99"
+  },
+  {
+    "decision": "Independent chains",
+    "choice": "Carlo trivial MPI parallelism, producing 8 independent chains in the 160000/2560000-sweep rungs and 15 in the 10240000-sweep refinement",
+    "why": "The selected stack parallelizes throughput across independent Carlo chains; exact run counts are recovered from emitted runNNNN files and logs.",
+    "card_ref": "skills/using-sse/SKILL.md:27"
+  },
+  {
+    "decision": "Random-number policy",
+    "choice": "Xoshiro job RNG with all random draws taken from ctx.rng",
+    "why": "The custom-MC API requires ctx.rng for reproducibility and checkpoint correctness.",
+    "card_ref": "skills/using-sse/references/sse-api.md:163"
+  },
+  {
+    "decision": "Critical autocorrelation scaling",
+    "choice": "From L=64 onward, scale thermalization, measurement sweeps, and binsize proportional to L^2",
+    "why": "At L=64 Carlo measured an energy autocorrelation time of 0.841602 saved bins; scaling all three budgets with the local-update critical time scale keeps bins and effective samples comparable on the next rung.",
+    "card_ref": "skills/method-qmc/SKILL.md:112"
+  },
+  {
+    "decision": "Progress cadence",
+    "choice": "Print and flush current energy and acceptance every 500 sweeps in smoke and every 10000 sweeps in production",
+    "why": "This yields roughly 10-50 progress lines across the independent chains while exposing stabilization and acceptance during monitoring.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--qmc/brief.md:125"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "Start at L=4 smoke, then L=16 and multiply L by four; project the next rung with the measured core-hour scaling and stop only if the next projection exceeds 100 core-hours or a hard wall occurs",
+    "why": "At least three sizes are required for a scaling claim; a factor-four ladder makes the O(L^2) per-sweep cost visible quickly while preserving the campaign's budget geometry.",
+    "card_ref": "skills/using-sse/SKILL.md:101"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug, 2 CPUs, 00:30:00 (1.0 requested core-hour)",
+    "why": "Bootstrap confirms the free debug partition exists, and the active profile gives it a 30-minute limit for code debugging.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:68"
+  },
+  {
+    "decision": "Production partition and walltime",
+    "choice": "i64m512u, 16 CPUs, 06:00:00 (96.0 requested core-hours) per rung",
+    "why": "The queue probe showed 22 idle nodes in the plain-u default CPU pool; the request stays below the 100 core-hour cap and gives the projected large rung room to finish.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "Cell-private Julia Project.toml, Manifest.toml, writable depot, and run directories under /hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--qmc",
+    "why": "The selected stack is Julia-based; the private project pins Carlo and StochasticSeriesExpansion while allowing only read access to the shared Julia depot cache.",
+    "card_ref": "skills/using-sse/stack.toml:3"
+  }
+]

@@ -1,0 +1,5 @@
+{"t": "2026-07-19T17:07:02.557417Z", "event": "queue-check", "note": "state=RUNNING reason=None"}
+{"t": "2026-07-19T17:07:02.558579Z", "event": "PD->R", "note": "running transition confirmed; prior reason=None"}
+{"t": "2026-07-19T17:07:03.869943Z", "event": "tail-progress", "note": "PROGRESS environment-start job=10006928 L=16 node=cpu1-70"}
+{"t": "2026-07-19T17:07:21.564179Z", "event": "periodic-check", "note": "PROGRESS sweep=40000 L=16 energy=-1.765625 acceptance=0.09375"}
+{"t": "2026-07-19T17:07:37.744136Z", "event": "terminal", "note": "left queue; fetched output for sacct classification"}

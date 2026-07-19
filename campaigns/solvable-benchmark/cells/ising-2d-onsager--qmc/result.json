@@ -1,0 +1,616 @@
+{
+  "cell": "ising-2d-onsager--qmc",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "worker_model": "gpt-5.6-sol",
+  "method_route": "finite-temperature sign-free local-update QMC (single-spin Metropolis)",
+  "software": "Carlo.jl 0.3.4 from the StochasticSeriesExpansion.jl/Carlo.jl stack",
+  "status_runtime": "COMPLETED",
+  "runs": [
+    {
+      "size": 4,
+      "slurm_job": 10006890,
+      "partition": "debug",
+      "state": "FAILED",
+      "role": "environment-diagnostic",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.19833333333333333,
+      "wall_s": 357,
+      "timeline": {
+        "submitted": "2026-07-20T00:45:53+08:00",
+        "started": "2026-07-20T00:58:53+08:00",
+        "ended": "2026-07-20T01:04:50+08:00"
+      },
+      "pending_reason": "MaxJobsPerAccount",
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:55:37.254196Z",
+          "event": "queue-check",
+          "note": "state=PENDING reason=MaxJobsPerAccount"
+        },
+        {
+          "t": "2026-07-19T16:58:54.974393Z",
+          "event": "PD->R",
+          "note": "running transition confirmed; prior reason=None"
+        },
+        {
+          "t": "2026-07-19T16:58:56.298437Z",
+          "event": "tail-progress",
+          "note": "PROGRESS environment-start job=10006890 L=4 node=cpu1-75"
+        },
+        {
+          "t": "2026-07-19T17:04:52.945299Z",
+          "event": "terminal",
+          "note": "left queue; fetched output for sacct classification"
+        }
+      ],
+      "obs": [],
+      "failure": {
+        "stage": "MPI launch environment",
+        "evidence": "run.log:9"
+      }
+    },
+    {
+      "size": 4,
+      "slurm_job": 10006924,
+      "partition": "debug",
+      "state": "COMPLETED",
+      "role": "accepted-smoke",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.02277777777777778,
+      "wall_s": 41,
+      "timeline": {
+        "submitted": "2026-07-20T01:05:30+08:00",
+        "started": "2026-07-20T01:05:30+08:00",
+        "ended": "2026-07-20T01:06:11+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T17:05:41.451842Z",
+          "event": "queue-check",
+          "note": "state=RUNNING reason=None"
+        },
+        {
+          "t": "2026-07-19T17:05:41.452231Z",
+          "event": "PD->R",
+          "note": "running transition confirmed; prior reason=None"
+        },
+        {
+          "t": "2026-07-19T17:05:42.953354Z",
+          "event": "tail-progress",
+          "note": "PROGRESS environment-start job=10006924 L=4 node=gpu3-9"
+        },
+        {
+          "t": "2026-07-19T17:05:55.705352Z",
+          "event": "periodic-check",
+          "note": "PROGRESS job-ready L=4 T=2.269185314213022 sweeps=10000 thermalization=2000 binsize=100PROGRESS job-ready L=4 T=2.269185314213022 sweeps=10000 thermalization=2000 binsize=100"
+        },
+        {
+          "t": "2026-07-19T17:06:08.704817Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=12000 L=4 energy=-1.5 acceptance=0.0"
+        },
+        {
+          "t": "2026-07-19T17:06:21.448859Z",
+          "event": "terminal",
+          "note": "left queue; fetched output for sacct classification"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.5672959183673467,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.10824557200354841,
+          "sigma": 0.007630867872730935
+        },
+        {
+          "name": "average_sign",
+          "value": 1.0,
+          "oracle": 1.0,
+          "rel_err": 0.0,
+          "sigma": 0.0
+        }
+      ],
+      "diagnostics": {
+        "energy_autocorr_bins": 0.0,
+        "internal_bin_sweeps": 100,
+        "rebin_count": 14,
+        "rebin_len": 7,
+        "acceptance": 0.14628826530612243,
+        "abs_magnetization": 0.8462627551020409,
+        "mpi_ranks": 2,
+        "independent_chains": 1
+      }
+    },
+    {
+      "size": 16,
+      "slurm_job": 10006928,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "role": "accepted-rung",
+      "core_h_request": 96.0,
+      "core_h_sacct": 0.16444444444444445,
+      "wall_s": 37,
+      "timeline": {
+        "submitted": "2026-07-20T01:06:50+08:00",
+        "started": "2026-07-20T01:06:51+08:00",
+        "ended": "2026-07-20T01:07:28+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T17:07:02.557417Z",
+          "event": "queue-check",
+          "note": "state=RUNNING reason=None"
+        },
+        {
+          "t": "2026-07-19T17:07:02.558579Z",
+          "event": "PD->R",
+          "note": "running transition confirmed; prior reason=None"
+        },
+        {
+          "t": "2026-07-19T17:07:03.869943Z",
+          "event": "tail-progress",
+          "note": "PROGRESS environment-start job=10006928 L=16 node=cpu1-70"
+        },
+        {
+          "t": "2026-07-19T17:07:21.564179Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=40000 L=16 energy=-1.765625 acceptance=0.09375"
+        },
+        {
+          "t": "2026-07-19T17:07:37.744136Z",
+          "event": "terminal",
+          "note": "left queue; fetched output for sacct classification"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.454931785300926,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.02879213155013478,
+          "sigma": 0.0021373392596693826
+        },
+        {
+          "name": "average_sign",
+          "value": 1.0,
+          "oracle": 1.0,
+          "rel_err": 0.0,
+          "sigma": 0.0
+        }
+      ],
+      "diagnostics": {
+        "energy_autocorr_bins": 0.0,
+        "internal_bin_sweeps": 400,
+        "rebin_count": 18,
+        "rebin_len": 30,
+        "acceptance": 0.18478238932291666,
+        "abs_magnetization": 0.7152495659722222,
+        "mpi_ranks": 16,
+        "independent_chains": 8
+      }
+    },
+    {
+      "size": 64,
+      "slurm_job": 10006931,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "role": "accepted-rung",
+      "core_h_request": 96.0,
+      "core_h_sacct": 0.2088888888888889,
+      "wall_s": 47,
+      "timeline": {
+        "submitted": "2026-07-20T01:08:40+08:00",
+        "started": "2026-07-20T01:08:41+08:00",
+        "ended": "2026-07-20T01:09:28+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T17:08:49.235713Z",
+          "event": "queue-check",
+          "note": "state=RUNNING reason=None"
+        },
+        {
+          "t": "2026-07-19T17:08:49.236202Z",
+          "event": "PD->R",
+          "note": "running transition confirmed; prior reason=None"
+        },
+        {
+          "t": "2026-07-19T17:08:49.954830Z",
+          "event": "tail-progress",
+          "note": "PROGRESS environment-start job=10006931 L=64 node=cpu1-70"
+        },
+        {
+          "t": "2026-07-19T17:09:06.770020Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=30000 L=64 energy=-1.43359375 acceptance=0.189453125"
+        },
+        {
+          "t": "2026-07-19T17:09:23.245959Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=40000 L=64 energy=-1.337890625 acceptance=0.2177734375"
+        },
+        {
+          "t": "2026-07-19T17:09:39.630568Z",
+          "event": "terminal",
+          "note": "left queue; fetched output for sacct classification"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.4234113995587385,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.006503853046218221,
+          "sigma": 0.002282892127174345
+        },
+        {
+          "name": "average_sign",
+          "value": 1.0,
+          "oracle": 1.0,
+          "rel_err": 0.0,
+          "sigma": 0.0
+        }
+      ],
+      "diagnostics": {
+        "energy_autocorr_bins": 0.841602031712775,
+        "internal_bin_sweeps": 400,
+        "rebin_count": 18,
+        "rebin_len": 30,
+        "acceptance": 0.19616625072337962,
+        "abs_magnetization": 0.5964005194769966,
+        "mpi_ranks": 16,
+        "independent_chains": 8
+      }
+    },
+    {
+      "size": 256,
+      "slurm_job": 10006939,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "role": "accepted-rung",
+      "core_h_request": 96.0,
+      "core_h_sacct": 16.124444444444446,
+      "wall_s": 3628,
+      "timeline": {
+        "submitted": "2026-07-20T01:11:04+08:00",
+        "started": "2026-07-20T01:11:04+08:00",
+        "ended": "2026-07-20T02:11:32+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T17:11:16.201416Z",
+          "event": "queue-check",
+          "note": "state=RUNNING reason=None"
+        },
+        {
+          "t": "2026-07-19T17:11:16.201888Z",
+          "event": "PD->R",
+          "note": "running transition confirmed; prior reason=None"
+        },
+        {
+          "t": "2026-07-19T17:11:17.467230Z",
+          "event": "tail-progress",
+          "note": "PROGRESS environment-start job=10006939 L=256 node=cpu1-70"
+        },
+        {
+          "t": "2026-07-19T17:18:55.968037Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=100000 L=256 energy=-1.41729736328125 acceptance=0.1975250244140625"
+        },
+        {
+          "t": "2026-07-19T17:26:02.332269Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=200000 L=256 energy=-1.42919921875 acceptance=0.1980438232421875"
+        },
+        {
+          "t": "2026-07-19T17:33:08.909157Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=300000 L=256 energy=-1.3922119140625 acceptance=0.2039794921875"
+        },
+        {
+          "t": "2026-07-19T17:33:41.827175Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=300000 L=256 energy=-1.432861328125 acceptance=0.1955108642578125"
+        },
+        {
+          "t": "2026-07-19T17:41:20.747972Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=400000 L=256 energy=-1.43072509765625 acceptance=0.19287109375"
+        },
+        {
+          "t": "2026-07-19T17:42:26.715801Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=400000 L=256 energy=-1.39337158203125 acceptance=0.207244873046875"
+        },
+        {
+          "t": "2026-07-19T17:50:07.282467Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=500000 L=256 energy=-1.4462890625 acceptance=0.1914825439453125"
+        },
+        {
+          "t": "2026-07-19T17:50:40.049677Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=500000 L=256 energy=-1.40008544921875 acceptance=0.20440673828125"
+        },
+        {
+          "t": "2026-07-19T17:51:45.599171Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=500000 L=256 energy=-1.450439453125 acceptance=0.1860809326171875"
+        },
+        {
+          "t": "2026-07-19T17:58:52.834133Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=600000 L=256 energy=-1.42236328125 acceptance=0.1946868896484375"
+        },
+        {
+          "t": "2026-07-19T17:59:25.449743Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=600000 L=256 energy=-1.4168701171875 acceptance=0.19677734375"
+        },
+        {
+          "t": "2026-07-19T18:01:03.817754Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=600000 L=256 energy=-1.43682861328125 acceptance=0.1899566650390625"
+        },
+        {
+          "t": "2026-07-19T18:08:09.998088Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=700000 L=256 energy=-1.439453125 acceptance=0.1916351318359375"
+        },
+        {
+          "t": "2026-07-19T18:11:59.607459Z",
+          "event": "terminal",
+          "note": "left queue; fetched output for sacct classification"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.4164488614400228,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.0015805951282045064,
+          "sigma": 0.0009512286091448773
+        },
+        {
+          "name": "average_sign",
+          "value": 1.0,
+          "oracle": 1.0,
+          "rel_err": 0.0,
+          "sigma": 0.0
+        }
+      ],
+      "diagnostics": {
+        "energy_autocorr_bins": 2.7666136495467395,
+        "internal_bin_sweeps": 6400,
+        "rebin_count": 18,
+        "rebin_len": 25,
+        "acceptance": 0.19871160826683043,
+        "abs_magnetization": 0.5010196368323432,
+        "mpi_ranks": 16,
+        "independent_chains": 8
+      }
+    },
+    {
+      "size": 256,
+      "slurm_job": 10007129,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "role": "accepted-rung-refinement",
+      "core_h_request": 96.0,
+      "core_h_sacct": 24.213333333333335,
+      "wall_s": 5448,
+      "timeline": {
+        "submitted": "2026-07-20T02:13:46+08:00",
+        "started": "2026-07-20T02:13:46+08:00",
+        "ended": "2026-07-20T03:44:34+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T18:13:59.374802Z",
+          "event": "queue-check",
+          "note": "state=RUNNING reason=None"
+        },
+        {
+          "t": "2026-07-19T18:13:59.375225Z",
+          "event": "PD->R",
+          "note": "running transition confirmed; prior reason=None"
+        },
+        {
+          "t": "2026-07-19T18:14:00.747850Z",
+          "event": "tail-progress",
+          "note": "PROGRESS environment-start job=10007129 L=256 node=cpu1-62"
+        },
+        {
+          "t": "2026-07-19T18:14:34.100354Z",
+          "event": "periodic-check",
+          "note": "PROGRESS job-ready L=256 T=2.269185314213022 sweeps=10240000 thermalization=320000 binsize=25600"
+        },
+        {
+          "t": "2026-07-19T18:28:14.187968Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=200000 L=256 energy=-1.41705322265625 acceptance=0.19683837890625"
+        },
+        {
+          "t": "2026-07-19T18:28:46.877145Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=200000 L=256 energy=-1.37921142578125 acceptance=0.210052490234375"
+        },
+        {
+          "t": "2026-07-19T18:43:32.890571Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=400000 L=256 energy=-1.39666748046875 acceptance=0.207061767578125"
+        },
+        {
+          "t": "2026-07-19T18:44:05.707223Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=400000 L=256 energy=-1.41632080078125 acceptance=0.201995849609375"
+        },
+        {
+          "t": "2026-07-19T19:00:30.056372Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=600000 L=256 energy=-1.42047119140625 acceptance=0.200897216796875"
+        },
+        {
+          "t": "2026-07-19T19:01:03.196264Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=600000 L=256 energy=-1.3992919921875 acceptance=0.20294189453125"
+        },
+        {
+          "t": "2026-07-19T19:02:08.809071Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=600000 L=256 energy=-1.41619873046875 acceptance=0.1998443603515625"
+        },
+        {
+          "t": "2026-07-19T19:17:28.127295Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=800000 L=256 energy=-1.4259033203125 acceptance=0.1979827880859375"
+        },
+        {
+          "t": "2026-07-19T19:18:01.202322Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=800000 L=256 energy=-1.4222412109375 acceptance=0.194610595703125"
+        },
+        {
+          "t": "2026-07-19T19:18:34.162043Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=800000 L=256 energy=-1.4251708984375 acceptance=0.19537353515625"
+        },
+        {
+          "t": "2026-07-19T19:19:39.607336Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=800000 L=256 energy=-1.40740966796875 acceptance=0.2050018310546875"
+        },
+        {
+          "t": "2026-07-19T19:34:57.956687Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=1000000 L=256 energy=-1.43658447265625 acceptance=0.1953887939453125"
+        },
+        {
+          "t": "2026-07-19T19:36:03.866181Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=1000000 L=256 energy=-1.378662109375 acceptance=0.20928955078125"
+        },
+        {
+          "t": "2026-07-19T19:37:09.256362Z",
+          "event": "periodic-check",
+          "note": "PROGRESS sweep=1000000 L=256 energy=-1.4208984375 acceptance=0.19708251953125"
+        },
+        {
+          "t": "2026-07-19T19:44:48.164214Z",
+          "event": "terminal",
+          "note": "left queue; fetched output for sacct classification"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.4165226282150136,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.0016327561150267806,
+          "sigma": 0.0003548000037931758
+        },
+        {
+          "name": "average_sign",
+          "value": 1.0,
+          "oracle": 1.0,
+          "rel_err": 0.0,
+          "sigma": 0.0
+        }
+      ],
+      "diagnostics": {
+        "energy_autocorr_bins": 0.1764006985094695,
+        "internal_bin_sweeps": 25600,
+        "rebin_count": 17,
+        "rebin_len": 24,
+        "acceptance": 0.19868402566395557,
+        "abs_magnetization": 0.5065648380009568,
+        "mpi_ranks": 16,
+        "independent_chains": 15
+      }
+    }
+  ],
+  "core_hours_total": 40.93222222222222,
+  "largest_single_run_core_h": 24.213333333333335,
+  "fuse_tripped": false,
+  "ladder_termination": {
+    "last_size": 256,
+    "last_core_h_sacct": 24.213333333333335,
+    "next_size": 1024,
+    "projection_factor": 256.0,
+    "next_projected_core_h": 6198.613333333334,
+    "single_run_cap_core_h": 100.0,
+    "evidence": "run.log:20"
+  },
+  "deviations": [
+    {
+      "cell": "ising-2d-onsager--qmc",
+      "rule": "R4",
+      "what": "Used the selected tool card's canonical non-SSE Carlo.jl Metropolis implementation for the classical Ising Boltzmann ensemble.",
+      "why": "The method card assigns the QMC class but lists quantum SSE/fermion/DMC routes; the target oracle is explicitly classical, and the tool card supplies the exact periodic 2D Ising AbstractMC code shape without changing the model.",
+      "evidence": "skills/using-sse/references/sse-api.md:461"
+    },
+    {
+      "cell": "ising-2d-onsager--qmc",
+      "rule": "R7",
+      "what": "Context7 had no index entry for StochasticSeriesExpansion.jl or Carlo.jl; used the selected skill's pinned local API reference.",
+      "why": "Both mandated library resolutions returned unrelated packages, while the local reference includes the canonical Ising implementation and exact installed API shape.",
+      "evidence": "run.log:5"
+    },
+    {
+      "cell": "ising-2d-onsager--qmc",
+      "rule": "R9",
+      "what": "Shipped only cell-prefixed files with direct rsync into the pinned remote checkout's scripts directory.",
+      "why": "harness_slurm.sh has no plain-script ship operation; submission/status/fetch still used the required wrapper, and shared-checkout writes stayed within the R15 contract.",
+      "evidence": "run.log:7"
+    },
+    {
+      "cell": "ising-2d-onsager--qmc",
+      "rule": "R14",
+      "what": "Used direct read-only SSH for live MPI-process checks and exact sacct CPUTimeRaw accounting.",
+      "why": "The wrapper exposes queue state and fetch but not sstat, compute-node process rows, or CPUTimeRaw; those fields are mandatory for stall diagnosis and R2 accounting.",
+      "evidence": "run.log:12"
+    },
+    {
+      "cell": "ising-2d-onsager--qmc",
+      "rule": "R12",
+      "what": "Used direct SSH for exact-path deletion of the fetched remote cell run directory.",
+      "why": "harness_slurm.sh has no cleanup operation; the deletion target was validated and restricted to this cell's billed run directory.",
+      "evidence": "run.log:22"
+    }
+  ],
+  "artifacts": [
+    "Project.toml",
+    "Manifest.toml",
+    "ising_qmc.jl",
+    "extract_results.jl",
+    "ising-2d-onsager--qmc_run.sbatch",
+    "submit_rung.sh",
+    "monitor_job.py",
+    "collect_accounting.py",
+    "assemble_results.py",
+    "plot_ladder.py",
+    "smoke.env",
+    "production_L16.env",
+    "production_L64.env",
+    "production_L256.env",
+    "accounting.json",
+    "choices.json",
+    "run.log",
+    "production_L256_refine.env",
+    "monitor-10006890.jsonl",
+    "monitor-10006924.jsonl",
+    "monitor-10006928.jsonl",
+    "monitor-10006931.jsonl",
+    "monitor-10006939.jsonl",
+    "monitor-10007129.jsonl",
+    "deviations-cell.json",
+    "worker-report.md",
+    "ladder.png"
+  ]
+}
