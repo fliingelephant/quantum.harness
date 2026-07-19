@@ -1,0 +1,98 @@
+[
+  {
+    "decision": "Hamiltonian and convention",
+    "choice": "H = -J sum_i sigma_z(i) sigma_z(i+1) - h sum_i sigma_x(i), J=h=1, Pauli operators, PBC",
+    "why": "R8 auto-confirms the oracle's finite-size setup; using explicit Pauli matrices prevents spin-operator normalization drift.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "ED algorithm route",
+    "choice": "Matrix-free Lanczos for one ground-state eigenpair",
+    "why": "The headline observable needs only the lowest eigenpair, which forces the Lanczos/Krylov oracle route and avoids dense O(D^2) storage.",
+    "card_ref": "skills/method-ed/SKILL.md:74"
+  },
+  {
+    "decision": "Software",
+    "choice": "XDiag.jl",
+    "why": "The spin-half TFIM is unconstrained and needs research-grade symmetry-resolved Lanczos, so the method card's default applies.",
+    "card_ref": "skills/method-ed/SKILL.md:88"
+  },
+  {
+    "decision": "Symmetry block",
+    "choice": "Translation momentum k=0; no Sz sector; internal Z2 spin-flip deliberately unresolved",
+    "why": "The transverse field breaks Sz conservation, the finite-size ground state is translation invariant, and XDiag's Representation expresses spatial permutations rather than the internal spin flip.",
+    "card_ref": "skills/method-ed/SKILL.md:126"
+  },
+  {
+    "decision": "Operator representation",
+    "choice": "Explicit one- and two-site real Matrix operators for sigma_x and sigma_z tensor sigma_z",
+    "why": "This follows XDiag's generic Matrix API and encodes the oracle's Pauli normalization literally.",
+    "card_ref": "skills/using-xdiag/references/xdiag-api.md:130"
+  },
+  {
+    "decision": "Ground-state solver call",
+    "choice": "eig0 rather than eigval0",
+    "why": "The eigenvector permits a reported matrix-free residual in addition to the energy.",
+    "card_ref": "skills/using-xdiag/SKILL.md:32"
+  },
+  {
+    "decision": "Lanczos precision",
+    "choice": 1e-12,
+    "why": "The package starting point is tighter than the oracle comparison tolerance of 1e-8.",
+    "card_ref": "skills/using-xdiag/SKILL.md:42"
+  },
+  {
+    "decision": "Lanczos iteration cap",
+    "choice": 1000,
+    "why": "Use the package default cap; convergence and the final residual determine success.",
+    "card_ref": "skills/using-xdiag/SKILL.md:43"
+  },
+  {
+    "decision": "Lanczos random seed",
+    "choice": 42,
+    "why": "A fixed start vector makes every rung reproducible.",
+    "card_ref": "skills/using-xdiag/SKILL.md:46"
+  },
+  {
+    "decision": "Basis backend",
+    "choice": "auto",
+    "why": "The XDiag card delegates large-spin basis encoding to its automatic sublattice-coder selection.",
+    "card_ref": "skills/using-xdiag/SKILL.md:47"
+  },
+  {
+    "decision": "Threading",
+    "choice": "2 threads for debug smoke; 16 OpenMP and Julia threads for production rungs",
+    "why": "The smoke minimizes free-partition occupancy; production uses shared-memory XDiag while remaining below one node and exposes thread counts in every manifest.",
+    "card_ref": "skills/using-xdiag/SKILL.md:48"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "Dedicated Project.toml, Manifest.toml, and Julia depot under harness-runs/tfim-chain--ed",
+    "why": "The campaign requires a cell-owned Julia environment and forbids mutation or reuse of another cell's environment.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--ed/brief.md:120"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug",
+    "why": "Bootstrap B6 confirms debug exists and R2 directs smoke tests there.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--ed/brief.md:43"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u",
+    "why": "The active profile marks it as the largest low-price default CPU pool, with idle nodes at the pre-submit probe.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:30"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "L=8 smoke, then even-L rungs with coarse early jumps and +2 near the exponential wall; project the next rung from measured D, matvec, and solve rates",
+    "why": "ED cost is governed by the symmetry-reduced block dimension D and Lanczos work scales as iterations times matrix-vector cost.",
+    "card_ref": "skills/method-ed/SKILL.md:137"
+  },
+  {
+    "decision": "Per-run walltime",
+    "choice": "Choose each request from measured rung projections with cores times requested walltime never exceeding 100 core-hours",
+    "why": "This is the campaign's binding per-run budget geometry and legal ladder stop condition.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--ed/brief.md:43"
+  }
+]

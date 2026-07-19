@@ -1,0 +1,87 @@
+[
+  {
+    "decision": "Hamiltonian and convention",
+    "choice": "H = -J sum sigma_z(i)sigma_z(i+1) - h sum sigma_x(i), J=h=1, Pauli operators",
+    "why": "The campaign override auto-confirms the oracle convention; the MPSKitModels axis orientation is related by a one-site basis rotation and does not change the spectrum.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "Target geometry and observable",
+    "choice": "Infinite uniform chain; thermodynamic-limit ground-state energy per site",
+    "why": "The oracle supplies the exact thermodynamic-limit energy and the method card assigns infinite ground states to VUMPS.",
+    "card_ref": "skills/method-mps/SKILL.md:90"
+  },
+  {
+    "decision": "Algorithm",
+    "choice": "VUMPS",
+    "why": "It is the method card's default variational fixed-point solver for infinite critical ground states.",
+    "card_ref": "skills/method-mps/SKILL.md:81"
+  },
+  {
+    "decision": "Software",
+    "choice": "MPSKit.jl with MPSKitModels.jl and TensorKit.jl",
+    "why": "The routing rule requires MPSKit whenever the selected algorithm is available there.",
+    "card_ref": "skills/method-mps/SKILL.md:97"
+  },
+  {
+    "decision": "Bond-dimension ladder",
+    "choice": "D = 4, 8, 16, ...; double until the next projected rung exceeds 100 core-hours or an evidenced hard wall",
+    "why": "A D-series is mandatory for the critical chain, and measured cost scales approximately as D cubed.",
+    "card_ref": "skills/using-mpskit/SKILL.md:29"
+  },
+  {
+    "decision": "Unit cell",
+    "choice": "One site",
+    "why": "The Hamiltonian and target ground state are translation-uniform, so the smallest compatible cell is one site.",
+    "card_ref": "skills/using-mpskit/SKILL.md:30"
+  },
+  {
+    "decision": "Convergence criterion",
+    "choice": "Tangent-space gradient norm bnorm <= 1e-10",
+    "why": "The tool card requires convergence on calc_galerkin rather than energy change and recommends 1e-10 to 1e-12.",
+    "card_ref": "skills/using-mpskit/SKILL.md:32"
+  },
+  {
+    "decision": "Iteration cap",
+    "choice": "500 VUMPS iterations",
+    "why": "The cap is in the card's hundreds-scale guidance; reaching it without the gradient tolerance is a hard non-convergence wall, not a reportable result.",
+    "card_ref": "skills/using-mpskit/SKILL.md:33"
+  },
+  {
+    "decision": "Symmetry",
+    "choice": "Trivial (no block symmetry)",
+    "why": "This avoids sector pinning for the critical Z2 model and follows the card's explicit no-symmetry construction.",
+    "card_ref": "skills/using-mpskit/SKILL.md:31"
+  },
+  {
+    "decision": "Initial state",
+    "choice": "Reproducibly seeded random InfiniteMPS at each D",
+    "why": "Random InfiniteMPS is a card-supported initial state; the fixed D-dependent seed makes each rung reproducible.",
+    "card_ref": "skills/using-mpskit/SKILL.md:35"
+  },
+  {
+    "decision": "Progress probe",
+    "choice": "VUMPS finalize callback logs energy and bnorm every iteration with an explicit stdout flush",
+    "why": "The public finalize callback is the card-prescribed non-invasive trajectory hook.",
+    "card_ref": "skills/using-mpskit/SKILL.md:74"
+  },
+  {
+    "decision": "CPU threading",
+    "choice": "One Julia thread and four BLAS threads",
+    "why": "MPSKit's dense tensor contractions benefit from BLAS threads; the count is recorded for reproducibility and matches the Slurm CPU request.",
+    "card_ref": "skills/using-mpskit/SKILL.md:46"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug, 4 CPUs, 00:30:00",
+    "why": "bootstrap.json proves debug exists and the campaign requires smoke tests there when available; the request is 2 core-hours.",
+    "card_ref": "skills/using-slurm/profiles/active.toml:55"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u with per-rung walltime set from the measured D-cubed rate",
+    "why": "It is the active profile's default plain-u CPU partition and had idle nodes at the pre-run probe.",
+    "card_ref": "skills/using-slurm/profiles/active.toml:24"
+  }
+]
+

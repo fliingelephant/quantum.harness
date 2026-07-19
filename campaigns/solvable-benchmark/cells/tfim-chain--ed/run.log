@@ -1,0 +1,20 @@
+2026-07-19T13:29:54.466080Z job=10006168 event=submitted note=submitted_at=2026-07-19T13:29:36Z
+2026-07-19T13:29:55.291161Z job=10006168 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T13:29:55.291587Z job=10006168 event=PD->R note=check=1 first RUNNING state
+2026-07-19T13:29:56.162909Z job=10006168 event=tail-progress note=PROGRESS stage=env_start L=8 env=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ed/env
+2026-07-19T13:32:41.339469Z job=10006168 event=tail-progress note=PROGRESS stage=env_ready julia=julia version 1.11.6 threads=2
+2026-07-19T13:32:47.820156Z job=10006168 event=queue note=check=26 state=not-in-queue (completed or purged — use: classify <run> 10006168) reason=None category=None
+2026-07-19T13:32:49.504281Z job=10006168 event=tail-progress note=    println("PROGRESS t=$(Dates.format(now(UTC), dateformat\"yyyy-mm-ddTHH:MM:SSZ\")) $message")
+2026-07-19T13:32:49.504725Z job=10006168 event=left-queue note=check=26 scheduler entry left squeue
+2026-07-19T13:34:10.350800Z job=10006178 event=submitted note=submitted_at=2026-07-19T13:33:56Z
+2026-07-19T13:34:11.180076Z job=10006178 event=queue note=check=1 state=not-in-queue (completed or purged — use: classify <run> 10006178) reason=None category=None
+2026-07-19T13:34:12.120357Z job=10006178 event=tail-progress note=PROGRESS t=2026-07-19T13:34:06Z stage=setup L=8 J=1.0 h=1.0 boundary=PBC sector=k0
+2026-07-19T13:34:12.120883Z job=10006178 event=left-queue note=check=1 scheduler entry left squeue
+2026-07-19T13:35:01.074293Z job=10006180 event=submitted note=submitted_at=2026-07-19T13:34:48Z
+2026-07-19T13:35:01.947533Z job=10006180 event=queue note=check=1 state=not-in-queue (completed or purged — use: classify <run> 10006180) reason=None category=None
+2026-07-19T13:35:03.001136Z job=10006180 event=tail-progress note=PROGRESS t=2026-07-19T13:34:56Z stage=dimension block_dim=36 expected_dim=36
+2026-07-19T13:35:03.001773Z job=10006180 event=left-queue note=check=1 scheduler entry left squeue
+2026-07-19T13:35:49.284466Z job=10006182 event=submitted note=submitted_at=2026-07-19T13:35:36Z
+2026-07-19T13:35:50.019090Z job=10006182 event=queue note=check=1 state=not-in-queue (completed or purged — use: classify <run> 10006182) reason=None category=None
+2026-07-19T13:35:51.005118Z job=10006182 event=tail-progress note=PROGRESS t=2026-07-19T13:35:46Z stage=residual residual=1.2700381835006982e-06 e0_per_site=-1.281457723870731
+2026-07-19T13:35:51.005276Z job=10006182 event=left-queue note=check=1 scheduler entry left squeue

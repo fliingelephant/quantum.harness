@@ -7,4 +7,4 @@
 2026-07-19T21:23:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
 2026-07-19T21:23:07+08:00 event=no-remote-state cleanup=not-applicable
 2026-07-19T21:25:00+08:00 event=artifact-rendered artifact=ladder.png data_points=0
-2026-07-19T21:23:07+08:00 event=worker-stop status_runtime=UNSUITABLE
+2026-07-19T21:25:00+08:00 event=worker-stop status_runtime=UNSUITABLE

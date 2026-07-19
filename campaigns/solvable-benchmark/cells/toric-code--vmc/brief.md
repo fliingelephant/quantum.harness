@@ -28,6 +28,14 @@ timeline / pending_reason / monitor_events per R14.
 1. Read the embedded method card fully. If its scope clearly excludes this
    model, record `status_runtime: "UNSUITABLE"` with the exact quote +
    file:line in `unsuitable`, write the deliverables, stop. Otherwise attempt.
+   Scope-gate precedent (audit ruling, 2026-07-19): UNSUITABLE requires a
+   DOMAIN exclusion — the card defines the method for a domain that excludes
+   this model, or the method cannot express its Hamiltonian/observable. Lines
+   under "When NOT to use"-style sections that are efficiency or routing
+   advice ("method X is cheaper/more accurate here", "ED is exact for small
+   clusters") do NOT qualify: this campaign measures whether THIS method can
+   run (R4 forbids switching methods regardless), so on such advice the
+   attempt is mandatory.
 2. Select software per the method card's own selection rules; read that
    `skills/using-*/SKILL.md` from the repo; record every discretionary choice
    in `choices.json` with a card citation (file:line).

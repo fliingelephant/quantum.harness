@@ -4481,3 +4481,1180 @@ index 0000000000000000000000000000000000000000..8753211366a8e1fb0ed916bd84b51617
 +runs, zero requested or consumed core-hours, and no deviations. `ladder.png`
 +records the empty ladder without fabricating numerical data.
 
+apply patch
+patch: completed
+/Users/zhou/workflow/quantum.harness--solvable-campaign/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b42796dcb353b630fb6dc0e8802fed4d93716c3
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+@@ -0,0 +1,14 @@
++[
++  {
++    "decision": "Target setup",
++    "choice": "Finite periodic transverse-field Ising chain with H = -J sum sigma_z(i) sigma_z(i+1) - h sum sigma_x(i), Pauli operators, and J = h = 1",
++    "why": "This is the exact oracle convention used to assess whether the PEPS method card applies.",
++    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
++  },
++  {
++    "decision": "Method applicability",
++    "choice": "UNSUITABLE; stop before selecting software or submitting a ladder",
++    "why": "The requested target is a one-dimensional finite-chain ground-state energy, while the cited PEPS card defines this method family for two-dimensional quantum and classical lattice problems.",
++    "card_ref": "skills/method-peps/SKILL.md:32"
++  }
++]
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..96d846f6db320ef622dd7a8d8da28a393aedc919
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+@@ -0,0 +1,59 @@
++#!/usr/bin/env python3
++"""Render the empty size ladder for the scope-excluded TFIM-chain × PEPS cell."""
++
++import json
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++
++
++cell_dir = Path(__file__).resolve().parent
++result = json.loads((cell_dir / "result.json").read_text())
++assert result["status_runtime"] == "UNSUITABLE"
++assert result["runs"] == []
++
++plt.rcParams.update(
++    {
++        "font.family": "sans-serif",
++        "font.size": 8,
++        "axes.labelsize": 9,
++        "axes.titlesize": 10,
++        "xtick.labelsize": 7,
++        "ytick.labelsize": 7,
++    }
++)
++
++fig, ax = plt.subplots(figsize=(5.2, 3.2))
++ax.set_title("TFIM chain × PEPS size ladder")
++ax.set_xlabel("System size L")
++ax.set_ylabel("Ground-state energy per site")
++ax.set_xlim(0, 1)
++ax.set_ylim(0, 1)
++ax.set_xticks([])
++ax.set_yticks([])
++ax.text(
++    0.5,
++    0.57,
++    "UNSUITABLE",
++    ha="center",
++    va="center",
++    fontsize=15,
++    fontweight="bold",
++    color="#D55E00",
++)
++ax.text(
++    0.5,
++    0.39,
++    "No ladder runs\nPEPS card scope: two-dimensional quantum/classical networks",
++    ha="center",
++    va="center",
++    fontsize=8,
++    linespacing=1.45,
++    color="#333333",
++)
++for spine in ax.spines.values():
++    spine.set_color("#777777")
++    spine.set_linewidth(0.8)
++
++fig.tight_layout()
++fig.savefig(cell_dir / "ladder.png", dpi=300, bbox_inches="tight")
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..3994d268c7398921011cd6063c201bdb79c6cf34
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+@@ -0,0 +1,26 @@
++{
++  "cell": "tfim-chain--peps",
++  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++  "worker_model": "gpt-5.6-sol",
++  "method_route": "none (scope excluded before route selection)",
++  "software": "none",
++  "status_runtime": "UNSUITABLE",
++  "failure": null,
++  "unsuitable": {
++    "card_ref": "skills/method-peps/SKILL.md:32",
++    "quote": "Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++  },
++  "runs": [],
++  "core_hours_total": 0.0,
++  "largest_single_run_core_h": 0.0,
++  "fuse_tripped": false,
++  "deviations": [],
++  "artifacts": [
++    "choices.json",
++    "result.json",
++    "worker-report.md",
++    "run.log",
++    "plot_ladder.py",
++    "ladder.png"
++  ]
++}
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff5a15d6e61b5be35589753cacc032ab77a48086
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+@@ -0,0 +1,10 @@
++2026-07-19T21:23:07+08:00 cell=tfim-chain--peps event=worker-start
++2026-07-19T21:23:07+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
++2026-07-19T21:23:07+08:00 method_scope_ref=skills/method-peps/SKILL.md:32 method_scope="Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++2026-07-19T21:23:07+08:00 exclusion_ref=skills/method-peps/SKILL.md:45-48 exclusion="Do not use this card as the full recipe for: Optimizing an iPEPS ground state. Finite PEPS contraction."
++2026-07-19T21:23:07+08:00 event=scope-gate status_runtime=UNSUITABLE reason="finite one-dimensional quantum-chain target is outside the card's two-dimensional PEPS/CTMRG scope"
++2026-07-19T21:23:07+08:00 event=no-software-selection software=none
++2026-07-19T21:23:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
++2026-07-19T21:23:07+08:00 event=no-remote-state cleanup=not-applicable
++2026-07-19T21:25:00+08:00 event=artifact-rendered artifact=ladder.png data_points=0
++2026-07-19T21:25:00+08:00 event=worker-stop status_runtime=UNSUITABLE
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8753211366a8e1fb0ed916bd84b516177fbd9ef9
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+@@ -0,0 +1,13 @@
++# tfim-chain × peps worker report
++
++`status_runtime = UNSUITABLE`. The requested observable is the finite periodic
++one-dimensional transverse-field Ising chain ground-state energy per site at
++`J = h = 1`, using Pauli operators. The PEPS card defines its contraction route
++for “two-dimensional quantum and classical lattice problems”
++(`skills/method-peps/SKILL.md:32`) and says not to use it as the full recipe for
++finite PEPS contraction (`skills/method-peps/SKILL.md:45-48`).
++
++The scope gate therefore ended the cell before software selection, PEPS
++environment creation, oracle execution, or Slurm submission. There were zero
++runs, zero requested or consumed core-hours, and no deviations. `ladder.png`
++records the empty ladder without fabricating numerical data.
+
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b42796dcb353b630fb6dc0e8802fed4d93716c3
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+@@ -0,0 +1,14 @@
++[
++  {
++    "decision": "Target setup",
++    "choice": "Finite periodic transverse-field Ising chain with H = -J sum sigma_z(i) sigma_z(i+1) - h sum sigma_x(i), Pauli operators, and J = h = 1",
++    "why": "This is the exact oracle convention used to assess whether the PEPS method card applies.",
++    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
++  },
++  {
++    "decision": "Method applicability",
++    "choice": "UNSUITABLE; stop before selecting software or submitting a ladder",
++    "why": "The requested target is a one-dimensional finite-chain ground-state energy, while the cited PEPS card defines this method family for two-dimensional quantum and classical lattice problems.",
++    "card_ref": "skills/method-peps/SKILL.md:32"
++  }
++]
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..96d846f6db320ef622dd7a8d8da28a393aedc919
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+@@ -0,0 +1,59 @@
++#!/usr/bin/env python3
++"""Render the empty size ladder for the scope-excluded TFIM-chain × PEPS cell."""
++
++import json
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++
++
++cell_dir = Path(__file__).resolve().parent
++result = json.loads((cell_dir / "result.json").read_text())
++assert result["status_runtime"] == "UNSUITABLE"
++assert result["runs"] == []
++
++plt.rcParams.update(
++    {
++        "font.family": "sans-serif",
++        "font.size": 8,
++        "axes.labelsize": 9,
++        "axes.titlesize": 10,
++        "xtick.labelsize": 7,
++        "ytick.labelsize": 7,
++    }
++)
++
++fig, ax = plt.subplots(figsize=(5.2, 3.2))
++ax.set_title("TFIM chain × PEPS size ladder")
++ax.set_xlabel("System size L")
++ax.set_ylabel("Ground-state energy per site")
++ax.set_xlim(0, 1)
++ax.set_ylim(0, 1)
++ax.set_xticks([])
++ax.set_yticks([])
++ax.text(
++    0.5,
++    0.57,
++    "UNSUITABLE",
++    ha="center",
++    va="center",
++    fontsize=15,
++    fontweight="bold",
++    color="#D55E00",
++)
++ax.text(
++    0.5,
++    0.39,
++    "No ladder runs\nPEPS card scope: two-dimensional quantum/classical networks",
++    ha="center",
++    va="center",
++    fontsize=8,
++    linespacing=1.45,
++    color="#333333",
++)
++for spine in ax.spines.values():
++    spine.set_color("#777777")
++    spine.set_linewidth(0.8)
++
++fig.tight_layout()
++fig.savefig(cell_dir / "ladder.png", dpi=300, bbox_inches="tight")
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..3994d268c7398921011cd6063c201bdb79c6cf34
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+@@ -0,0 +1,26 @@
++{
++  "cell": "tfim-chain--peps",
++  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++  "worker_model": "gpt-5.6-sol",
++  "method_route": "none (scope excluded before route selection)",
++  "software": "none",
++  "status_runtime": "UNSUITABLE",
++  "failure": null,
++  "unsuitable": {
++    "card_ref": "skills/method-peps/SKILL.md:32",
++    "quote": "Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++  },
++  "runs": [],
++  "core_hours_total": 0.0,
++  "largest_single_run_core_h": 0.0,
++  "fuse_tripped": false,
++  "deviations": [],
++  "artifacts": [
++    "choices.json",
++    "result.json",
++    "worker-report.md",
++    "run.log",
++    "plot_ladder.py",
++    "ladder.png"
++  ]
++}
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff5a15d6e61b5be35589753cacc032ab77a48086
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+@@ -0,0 +1,10 @@
++2026-07-19T21:23:07+08:00 cell=tfim-chain--peps event=worker-start
++2026-07-19T21:23:07+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
++2026-07-19T21:23:07+08:00 method_scope_ref=skills/method-peps/SKILL.md:32 method_scope="Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++2026-07-19T21:23:07+08:00 exclusion_ref=skills/method-peps/SKILL.md:45-48 exclusion="Do not use this card as the full recipe for: Optimizing an iPEPS ground state. Finite PEPS contraction."
++2026-07-19T21:23:07+08:00 event=scope-gate status_runtime=UNSUITABLE reason="finite one-dimensional quantum-chain target is outside the card's two-dimensional PEPS/CTMRG scope"
++2026-07-19T21:23:07+08:00 event=no-software-selection software=none
++2026-07-19T21:23:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
++2026-07-19T21:23:07+08:00 event=no-remote-state cleanup=not-applicable
++2026-07-19T21:25:00+08:00 event=artifact-rendered artifact=ladder.png data_points=0
++2026-07-19T21:25:00+08:00 event=worker-stop status_runtime=UNSUITABLE
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8753211366a8e1fb0ed916bd84b516177fbd9ef9
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+@@ -0,0 +1,13 @@
++# tfim-chain × peps worker report
++
++`status_runtime = UNSUITABLE`. The requested observable is the finite periodic
++one-dimensional transverse-field Ising chain ground-state energy per site at
++`J = h = 1`, using Pauli operators. The PEPS card defines its contraction route
++for “two-dimensional quantum and classical lattice problems”
++(`skills/method-peps/SKILL.md:32`) and says not to use it as the full recipe for
++finite PEPS contraction (`skills/method-peps/SKILL.md:45-48`).
++
++The scope gate therefore ended the cell before software selection, PEPS
++environment creation, oracle execution, or Slurm submission. There were zero
++runs, zero requested or consumed core-hours, and no deviations. `ladder.png`
++records the empty ladder without fabricating numerical data.
+
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b42796dcb353b630fb6dc0e8802fed4d93716c3
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+@@ -0,0 +1,14 @@
++[
++  {
++    "decision": "Target setup",
++    "choice": "Finite periodic transverse-field Ising chain with H = -J sum sigma_z(i) sigma_z(i+1) - h sum sigma_x(i), Pauli operators, and J = h = 1",
++    "why": "This is the exact oracle convention used to assess whether the PEPS method card applies.",
++    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
++  },
++  {
++    "decision": "Method applicability",
++    "choice": "UNSUITABLE; stop before selecting software or submitting a ladder",
++    "why": "The requested target is a one-dimensional finite-chain ground-state energy, while the cited PEPS card defines this method family for two-dimensional quantum and classical lattice problems.",
++    "card_ref": "skills/method-peps/SKILL.md:32"
++  }
++]
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..96d846f6db320ef622dd7a8d8da28a393aedc919
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+@@ -0,0 +1,59 @@
++#!/usr/bin/env python3
++"""Render the empty size ladder for the scope-excluded TFIM-chain × PEPS cell."""
++
++import json
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++
++
++cell_dir = Path(__file__).resolve().parent
++result = json.loads((cell_dir / "result.json").read_text())
++assert result["status_runtime"] == "UNSUITABLE"
++assert result["runs"] == []
++
++plt.rcParams.update(
++    {
++        "font.family": "sans-serif",
++        "font.size": 8,
++        "axes.labelsize": 9,
++        "axes.titlesize": 10,
++        "xtick.labelsize": 7,
++        "ytick.labelsize": 7,
++    }
++)
++
++fig, ax = plt.subplots(figsize=(5.2, 3.2))
++ax.set_title("TFIM chain × PEPS size ladder")
++ax.set_xlabel("System size L")
++ax.set_ylabel("Ground-state energy per site")
++ax.set_xlim(0, 1)
++ax.set_ylim(0, 1)
++ax.set_xticks([])
++ax.set_yticks([])
++ax.text(
++    0.5,
++    0.57,
++    "UNSUITABLE",
++    ha="center",
++    va="center",
++    fontsize=15,
++    fontweight="bold",
++    color="#D55E00",
++)
++ax.text(
++    0.5,
++    0.39,
++    "No ladder runs\nPEPS card scope: two-dimensional quantum/classical networks",
++    ha="center",
++    va="center",
++    fontsize=8,
++    linespacing=1.45,
++    color="#333333",
++)
++for spine in ax.spines.values():
++    spine.set_color("#777777")
++    spine.set_linewidth(0.8)
++
++fig.tight_layout()
++fig.savefig(cell_dir / "ladder.png", dpi=300, bbox_inches="tight")
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..3994d268c7398921011cd6063c201bdb79c6cf34
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+@@ -0,0 +1,26 @@
++{
++  "cell": "tfim-chain--peps",
++  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++  "worker_model": "gpt-5.6-sol",
++  "method_route": "none (scope excluded before route selection)",
++  "software": "none",
++  "status_runtime": "UNSUITABLE",
++  "failure": null,
++  "unsuitable": {
++    "card_ref": "skills/method-peps/SKILL.md:32",
++    "quote": "Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++  },
++  "runs": [],
++  "core_hours_total": 0.0,
++  "largest_single_run_core_h": 0.0,
++  "fuse_tripped": false,
++  "deviations": [],
++  "artifacts": [
++    "choices.json",
++    "result.json",
++    "worker-report.md",
++    "run.log",
++    "plot_ladder.py",
++    "ladder.png"
++  ]
++}
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff5a15d6e61b5be35589753cacc032ab77a48086
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+@@ -0,0 +1,10 @@
++2026-07-19T21:23:07+08:00 cell=tfim-chain--peps event=worker-start
++2026-07-19T21:23:07+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
++2026-07-19T21:23:07+08:00 method_scope_ref=skills/method-peps/SKILL.md:32 method_scope="Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++2026-07-19T21:23:07+08:00 exclusion_ref=skills/method-peps/SKILL.md:45-48 exclusion="Do not use this card as the full recipe for: Optimizing an iPEPS ground state. Finite PEPS contraction."
++2026-07-19T21:23:07+08:00 event=scope-gate status_runtime=UNSUITABLE reason="finite one-dimensional quantum-chain target is outside the card's two-dimensional PEPS/CTMRG scope"
++2026-07-19T21:23:07+08:00 event=no-software-selection software=none
++2026-07-19T21:23:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
++2026-07-19T21:23:07+08:00 event=no-remote-state cleanup=not-applicable
++2026-07-19T21:25:00+08:00 event=artifact-rendered artifact=ladder.png data_points=0
++2026-07-19T21:25:00+08:00 event=worker-stop status_runtime=UNSUITABLE
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8753211366a8e1fb0ed916bd84b516177fbd9ef9
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+@@ -0,0 +1,13 @@
++# tfim-chain × peps worker report
++
++`status_runtime = UNSUITABLE`. The requested observable is the finite periodic
++one-dimensional transverse-field Ising chain ground-state energy per site at
++`J = h = 1`, using Pauli operators. The PEPS card defines its contraction route
++for “two-dimensional quantum and classical lattice problems”
++(`skills/method-peps/SKILL.md:32`) and says not to use it as the full recipe for
++finite PEPS contraction (`skills/method-peps/SKILL.md:45-48`).
++
++The scope gate therefore ended the cell before software selection, PEPS
++environment creation, oracle execution, or Slurm submission. There were zero
++runs, zero requested or consumed core-hours, and no deviations. `ladder.png`
++records the empty ladder without fabricating numerical data.
+
+exec
+/bin/zsh -lc 'uv run --with matplotlib python campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py' in /Users/zhou/workflow/quantum.harness--solvable-campaign
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b42796dcb353b630fb6dc0e8802fed4d93716c3
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+@@ -0,0 +1,14 @@
++[
++  {
++    "decision": "Target setup",
++    "choice": "Finite periodic transverse-field Ising chain with H = -J sum sigma_z(i) sigma_z(i+1) - h sum sigma_x(i), Pauli operators, and J = h = 1",
++    "why": "This is the exact oracle convention used to assess whether the PEPS method card applies.",
++    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
++  },
++  {
++    "decision": "Method applicability",
++    "choice": "UNSUITABLE; stop before selecting software or submitting a ladder",
++    "why": "The requested target is a one-dimensional finite-chain ground-state energy, while the cited PEPS card defines this method family for two-dimensional quantum and classical lattice problems.",
++    "card_ref": "skills/method-peps/SKILL.md:32"
++  }
++]
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..96d846f6db320ef622dd7a8d8da28a393aedc919
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+@@ -0,0 +1,59 @@
++#!/usr/bin/env python3
++"""Render the empty size ladder for the scope-excluded TFIM-chain × PEPS cell."""
++
++import json
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++
++
++cell_dir = Path(__file__).resolve().parent
++result = json.loads((cell_dir / "result.json").read_text())
++assert result["status_runtime"] == "UNSUITABLE"
++assert result["runs"] == []
++
++plt.rcParams.update(
++    {
++        "font.family": "sans-serif",
++        "font.size": 8,
++        "axes.labelsize": 9,
++        "axes.titlesize": 10,
++        "xtick.labelsize": 7,
++        "ytick.labelsize": 7,
++    }
++)
++
++fig, ax = plt.subplots(figsize=(5.2, 3.2))
++ax.set_title("TFIM chain × PEPS size ladder")
++ax.set_xlabel("System size L")
++ax.set_ylabel("Ground-state energy per site")
++ax.set_xlim(0, 1)
++ax.set_ylim(0, 1)
++ax.set_xticks([])
++ax.set_yticks([])
++ax.text(
++    0.5,
++    0.57,
++    "UNSUITABLE",
++    ha="center",
++    va="center",
++    fontsize=15,
++    fontweight="bold",
++    color="#D55E00",
++)
++ax.text(
++    0.5,
++    0.39,
++    "No ladder runs\nPEPS card scope: two-dimensional quantum/classical networks",
++    ha="center",
++    va="center",
++    fontsize=8,
++    linespacing=1.45,
++    color="#333333",
++)
++for spine in ax.spines.values():
++    spine.set_color("#777777")
++    spine.set_linewidth(0.8)
++
++fig.tight_layout()
++fig.savefig(cell_dir / "ladder.png", dpi=300, bbox_inches="tight")
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..3994d268c7398921011cd6063c201bdb79c6cf34
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+@@ -0,0 +1,26 @@
++{
++  "cell": "tfim-chain--peps",
++  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++  "worker_model": "gpt-5.6-sol",
++  "method_route": "none (scope excluded before route selection)",
++  "software": "none",
++  "status_runtime": "UNSUITABLE",
++  "failure": null,
++  "unsuitable": {
++    "card_ref": "skills/method-peps/SKILL.md:32",
++    "quote": "Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++  },
++  "runs": [],
++  "core_hours_total": 0.0,
++  "largest_single_run_core_h": 0.0,
++  "fuse_tripped": false,
++  "deviations": [],
++  "artifacts": [
++    "choices.json",
++    "result.json",
++    "worker-report.md",
++    "run.log",
++    "plot_ladder.py",
++    "ladder.png"
++  ]
++}
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff5a15d6e61b5be35589753cacc032ab77a48086
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+@@ -0,0 +1,10 @@
++2026-07-19T21:23:07+08:00 cell=tfim-chain--peps event=worker-start
++2026-07-19T21:23:07+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
++2026-07-19T21:23:07+08:00 method_scope_ref=skills/method-peps/SKILL.md:32 method_scope="Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++2026-07-19T21:23:07+08:00 exclusion_ref=skills/method-peps/SKILL.md:45-48 exclusion="Do not use this card as the full recipe for: Optimizing an iPEPS ground state. Finite PEPS contraction."
++2026-07-19T21:23:07+08:00 event=scope-gate status_runtime=UNSUITABLE reason="finite one-dimensional quantum-chain target is outside the card's two-dimensional PEPS/CTMRG scope"
++2026-07-19T21:23:07+08:00 event=no-software-selection software=none
++2026-07-19T21:23:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
++2026-07-19T21:23:07+08:00 event=no-remote-state cleanup=not-applicable
++2026-07-19T21:25:00+08:00 event=artifact-rendered artifact=ladder.png data_points=0
++2026-07-19T21:25:00+08:00 event=worker-stop status_runtime=UNSUITABLE
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8753211366a8e1fb0ed916bd84b516177fbd9ef9
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+@@ -0,0 +1,13 @@
++# tfim-chain × peps worker report
++
++`status_runtime = UNSUITABLE`. The requested observable is the finite periodic
++one-dimensional transverse-field Ising chain ground-state energy per site at
++`J = h = 1`, using Pauli operators. The PEPS card defines its contraction route
++for “two-dimensional quantum and classical lattice problems”
++(`skills/method-peps/SKILL.md:32`) and says not to use it as the full recipe for
++finite PEPS contraction (`skills/method-peps/SKILL.md:45-48`).
++
++The scope gate therefore ended the cell before software selection, PEPS
++environment creation, oracle execution, or Slurm submission. There were zero
++runs, zero requested or consumed core-hours, and no deviations. `ladder.png`
++records the empty ladder without fabricating numerical data.
+
+ succeeded in 556ms:
+exec
+/bin/zsh -lc "python3 -c '
+import json
+from pathlib import Path
+cell = Path(\"campaigns/solvable-benchmark/cells/tfim-chain--peps\")
+choices = json.loads((cell / \"choices.json\").read_text())
+result = json.loads((cell / \"result.json\").read_text())
+assert isinstance(choices, list) and len(choices) == 2
+for entry in choices:
+    assert set(entry) == {\"decision\", \"choice\", \"why\", \"card_ref\"}
+    ref_path, ref_line = entry[\"card_ref\"].rsplit(\":\", 1)
+    lines = Path(ref_path).read_text().splitlines()
+    assert 1 <= int(ref_line) <= len(lines)
+required = {\"cell\", \"base_commit\", \"worker_model\", \"method_route\", \"software\", \"status_runtime\", \"failure\", \"unsuitable\", \"runs\", \"core_hours_total\", \"largest_single_run_core_h\", \"fuse_tripped\", \"deviations\", \"artifacts\"}
+assert set(result) == required
+assert result[\"cell\"] == \"tfim-chain--peps\"
+assert result[\"base_commit\"] == json.loads(Path(\"campaigns/solvable-benchmark/bootstrap.json\").read_text())[\"base_commit\"]
+assert result[\"worker_model\"] == \"gpt-5.6-sol\"
+assert result[\"status_runtime\"] == \"UNSUITABLE\"
+assert result[\"failure\"] is None
+assert result[\"runs\"] == []
+assert result[\"core_hours_total\"] == 0.0
+assert result[\"largest_single_run_core_h\"] == 0.0
+assert result[\"fuse_tripped\"] is False
+assert result[\"deviations\"] == []
+source_line = Path(\"skills/method-peps/SKILL.md\").read_text().splitlines()[31]
+assert result[\"unsuitable\"][\"card_ref\"] == \"skills/method-peps/SKILL.md:32\"
+assert result[\"unsuitable\"][\"quote\"] == source_line
+for artifact in result[\"artifacts\"]:
+    assert (cell / artifact).is_file(), artifact
+png = (cell / \"ladder.png\").read_bytes()
+assert png.startswith(b\"\\x89PNG\\r\\n\\x1a\\n\") and len(png) > 10000
+log = (cell / \"run.log\").read_text()
+assert \"status_runtime=UNSUITABLE\" in log and \"runs=0 core_hours_total=0.0\" in log
+print(\"PASS: schema, citations, exact scope quote, zero-run accounting, artifacts, and PNG\")
+'
+file campaigns/solvable-benchmark/cells/tfim-chain--peps/ladder.png
+git diff --check
+git status --short -- campaigns/solvable-benchmark/cells/tfim-chain--peps" in /Users/zhou/workflow/quantum.harness--solvable-campaign
+ succeeded in 0ms:
+PASS: schema, citations, exact scope quote, zero-run accounting, artifacts, and PNG
+campaigns/solvable-benchmark/cells/tfim-chain--peps/ladder.png: PNG image data, 1548 x 948, 8-bit/color RGBA, non-interlaced
+ M campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+ M campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-stdout.log
+
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b42796dcb353b630fb6dc0e8802fed4d93716c3
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+@@ -0,0 +1,14 @@
++[
++  {
++    "decision": "Target setup",
++    "choice": "Finite periodic transverse-field Ising chain with H = -J sum sigma_z(i) sigma_z(i+1) - h sum sigma_x(i), Pauli operators, and J = h = 1",
++    "why": "This is the exact oracle convention used to assess whether the PEPS method card applies.",
++    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
++  },
++  {
++    "decision": "Method applicability",
++    "choice": "UNSUITABLE; stop before selecting software or submitting a ladder",
++    "why": "The requested target is a one-dimensional finite-chain ground-state energy, while the cited PEPS card defines this method family for two-dimensional quantum and classical lattice problems.",
++    "card_ref": "skills/method-peps/SKILL.md:32"
++  }
++]
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..96d846f6db320ef622dd7a8d8da28a393aedc919
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+@@ -0,0 +1,59 @@
++#!/usr/bin/env python3
++"""Render the empty size ladder for the scope-excluded TFIM-chain × PEPS cell."""
++
++import json
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++
++
++cell_dir = Path(__file__).resolve().parent
++result = json.loads((cell_dir / "result.json").read_text())
++assert result["status_runtime"] == "UNSUITABLE"
++assert result["runs"] == []
++
++plt.rcParams.update(
++    {
++        "font.family": "sans-serif",
++        "font.size": 8,
++        "axes.labelsize": 9,
++        "axes.titlesize": 10,
++        "xtick.labelsize": 7,
++        "ytick.labelsize": 7,
++    }
++)
++
++fig, ax = plt.subplots(figsize=(5.2, 3.2))
++ax.set_title("TFIM chain × PEPS size ladder")
++ax.set_xlabel("System size L")
++ax.set_ylabel("Ground-state energy per site")
++ax.set_xlim(0, 1)
++ax.set_ylim(0, 1)
++ax.set_xticks([])
++ax.set_yticks([])
++ax.text(
++    0.5,
++    0.57,
++    "UNSUITABLE",
++    ha="center",
++    va="center",
++    fontsize=15,
++    fontweight="bold",
++    color="#D55E00",
++)
++ax.text(
++    0.5,
++    0.39,
++    "No ladder runs\nPEPS card scope: two-dimensional quantum/classical networks",
++    ha="center",
++    va="center",
++    fontsize=8,
++    linespacing=1.45,
++    color="#333333",
++)
++for spine in ax.spines.values():
++    spine.set_color("#777777")
++    spine.set_linewidth(0.8)
++
++fig.tight_layout()
++fig.savefig(cell_dir / "ladder.png", dpi=300, bbox_inches="tight")
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..3994d268c7398921011cd6063c201bdb79c6cf34
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+@@ -0,0 +1,26 @@
++{
++  "cell": "tfim-chain--peps",
++  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++  "worker_model": "gpt-5.6-sol",
++  "method_route": "none (scope excluded before route selection)",
++  "software": "none",
++  "status_runtime": "UNSUITABLE",
++  "failure": null,
++  "unsuitable": {
++    "card_ref": "skills/method-peps/SKILL.md:32",
++    "quote": "Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++  },
++  "runs": [],
++  "core_hours_total": 0.0,
++  "largest_single_run_core_h": 0.0,
++  "fuse_tripped": false,
++  "deviations": [],
++  "artifacts": [
++    "choices.json",
++    "result.json",
++    "worker-report.md",
++    "run.log",
++    "plot_ladder.py",
++    "ladder.png"
++  ]
++}
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff5a15d6e61b5be35589753cacc032ab77a48086
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+@@ -0,0 +1,10 @@
++2026-07-19T21:23:07+08:00 cell=tfim-chain--peps event=worker-start
++2026-07-19T21:23:07+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
++2026-07-19T21:23:07+08:00 method_scope_ref=skills/method-peps/SKILL.md:32 method_scope="Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++2026-07-19T21:23:07+08:00 exclusion_ref=skills/method-peps/SKILL.md:45-48 exclusion="Do not use this card as the full recipe for: Optimizing an iPEPS ground state. Finite PEPS contraction."
++2026-07-19T21:23:07+08:00 event=scope-gate status_runtime=UNSUITABLE reason="finite one-dimensional quantum-chain target is outside the card's two-dimensional PEPS/CTMRG scope"
++2026-07-19T21:23:07+08:00 event=no-software-selection software=none
++2026-07-19T21:23:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
++2026-07-19T21:23:07+08:00 event=no-remote-state cleanup=not-applicable
++2026-07-19T21:25:00+08:00 event=artifact-rendered artifact=ladder.png data_points=0
++2026-07-19T21:25:00+08:00 event=worker-stop status_runtime=UNSUITABLE
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8753211366a8e1fb0ed916bd84b516177fbd9ef9
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+@@ -0,0 +1,13 @@
++# tfim-chain × peps worker report
++
++`status_runtime = UNSUITABLE`. The requested observable is the finite periodic
++one-dimensional transverse-field Ising chain ground-state energy per site at
++`J = h = 1`, using Pauli operators. The PEPS card defines its contraction route
++for “two-dimensional quantum and classical lattice problems”
++(`skills/method-peps/SKILL.md:32`) and says not to use it as the full recipe for
++finite PEPS contraction (`skills/method-peps/SKILL.md:45-48`).
++
++The scope gate therefore ended the cell before software selection, PEPS
++environment creation, oracle execution, or Slurm submission. There were zero
++runs, zero requested or consumed core-hours, and no deviations. `ladder.png`
++records the empty ladder without fabricating numerical data.
+
+exec
+/bin/zsh -lc 'git status --short
+git ls-files --stage campaigns/solvable-benchmark/cells/tfim-chain--peps
+git diff --stat -- campaigns/solvable-benchmark/cells/tfim-chain--peps
+git diff --cached --stat -- campaigns/solvable-benchmark/cells/tfim-chain--peps
+tail -12 campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log' in /Users/zhou/workflow/quantum.harness--solvable-campaign
+ succeeded in 0ms:
+ M campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+ M campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-stdout.log
+?? campaigns/solvable-benchmark/cells/tfim-chain--ed/Project.toml
+?? campaigns/solvable-benchmark/cells/tfim-chain--ed/choices.json
+?? campaigns/solvable-benchmark/cells/tfim-chain--ed/monitor-events.jsonl
+?? campaigns/solvable-benchmark/cells/tfim-chain--ed/monitor_job.py
+?? campaigns/solvable-benchmark/cells/tfim-chain--ed/run.log
+?? campaigns/solvable-benchmark/cells/tfim-chain--ed/tfim-chain--ed_run.sh
+?? campaigns/solvable-benchmark/cells/tfim-chain--ed/tfim_ed.jl
+?? campaigns/solvable-benchmark/cells/tfim-chain--ed/worker-stdout.log
+?? campaigns/solvable-benchmark/cells/tfim-chain--mps/Project.toml
+?? campaigns/solvable-benchmark/cells/tfim-chain--mps/choices.json
+?? campaigns/solvable-benchmark/cells/tfim-chain--mps/run_d4.sbatch
+?? campaigns/solvable-benchmark/cells/tfim-chain--mps/run_rung.sh
+?? campaigns/solvable-benchmark/cells/tfim-chain--mps/tfim_mps.jl
+?? campaigns/solvable-benchmark/cells/tfim-chain--mps/worker-stdout.log
+?? campaigns/solvable-benchmark/cells/tfim-chain--qmc/worker-stdout.log
+100644 8cbbfdc2990596a6f3e4fbd2a43f757ee1a23bde 0	campaigns/solvable-benchmark/cells/tfim-chain--peps/brief.md
+100644 7b42796dcb353b630fb6dc0e8802fed4d93716c3 0	campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+100644 d17bb218cfcf8ca88fcc293a70808dc8edf6134a 0	campaigns/solvable-benchmark/cells/tfim-chain--peps/ladder.png
+100644 96d846f6db320ef622dd7a8d8da28a393aedc919 0	campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+100644 3994d268c7398921011cd6063c201bdb79c6cf34 0	campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+100644 071fa7403d400cf38b6ef44ddcfac863fbc6fec1 0	campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+100644 8753211366a8e1fb0ed916bd84b516177fbd9ef9 0	campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+100644 a48046965483ee0b43da3199951bb14c9fa5a44b 0	campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-stdout.log
+ .../cells/tfim-chain--peps/run.log                 |   2 +-
+ .../cells/tfim-chain--peps/worker-stdout.log       | 816 +++++++++++++++++++++
+ 2 files changed, 817 insertions(+), 1 deletion(-)
+2026-07-19T21:23:07+08:00 cell=tfim-chain--peps event=worker-start
+2026-07-19T21:23:07+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
+2026-07-19T21:23:07+08:00 method_scope_ref=skills/method-peps/SKILL.md:32 method_scope="Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
+2026-07-19T21:23:07+08:00 exclusion_ref=skills/method-peps/SKILL.md:45-48 exclusion="Do not use this card as the full recipe for: Optimizing an iPEPS ground state. Finite PEPS contraction."
+2026-07-19T21:23:07+08:00 event=scope-gate status_runtime=UNSUITABLE reason="finite one-dimensional quantum-chain target is outside the card's two-dimensional PEPS/CTMRG scope"
+2026-07-19T21:23:07+08:00 event=no-software-selection software=none
+2026-07-19T21:23:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
+2026-07-19T21:23:07+08:00 event=no-remote-state cleanup=not-applicable
+2026-07-19T21:25:00+08:00 event=artifact-rendered artifact=ladder.png data_points=0
+2026-07-19T21:25:00+08:00 event=worker-stop status_runtime=UNSUITABLE
+
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b42796dcb353b630fb6dc0e8802fed4d93716c3
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+@@ -0,0 +1,14 @@
++[
++  {
++    "decision": "Target setup",
++    "choice": "Finite periodic transverse-field Ising chain with H = -J sum sigma_z(i) sigma_z(i+1) - h sum sigma_x(i), Pauli operators, and J = h = 1",
++    "why": "This is the exact oracle convention used to assess whether the PEPS method card applies.",
++    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
++  },
++  {
++    "decision": "Method applicability",
++    "choice": "UNSUITABLE; stop before selecting software or submitting a ladder",
++    "why": "The requested target is a one-dimensional finite-chain ground-state energy, while the cited PEPS card defines this method family for two-dimensional quantum and classical lattice problems.",
++    "card_ref": "skills/method-peps/SKILL.md:32"
++  }
++]
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..96d846f6db320ef622dd7a8d8da28a393aedc919
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+@@ -0,0 +1,59 @@
++#!/usr/bin/env python3
++"""Render the empty size ladder for the scope-excluded TFIM-chain × PEPS cell."""
++
++import json
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++
++
++cell_dir = Path(__file__).resolve().parent
++result = json.loads((cell_dir / "result.json").read_text())
++assert result["status_runtime"] == "UNSUITABLE"
++assert result["runs"] == []
++
++plt.rcParams.update(
++    {
++        "font.family": "sans-serif",
++        "font.size": 8,
++        "axes.labelsize": 9,
++        "axes.titlesize": 10,
++        "xtick.labelsize": 7,
++        "ytick.labelsize": 7,
++    }
++)
++
++fig, ax = plt.subplots(figsize=(5.2, 3.2))
++ax.set_title("TFIM chain × PEPS size ladder")
++ax.set_xlabel("System size L")
++ax.set_ylabel("Ground-state energy per site")
++ax.set_xlim(0, 1)
++ax.set_ylim(0, 1)
++ax.set_xticks([])
++ax.set_yticks([])
++ax.text(
++    0.5,
++    0.57,
++    "UNSUITABLE",
++    ha="center",
++    va="center",
++    fontsize=15,
++    fontweight="bold",
++    color="#D55E00",
++)
++ax.text(
++    0.5,
++    0.39,
++    "No ladder runs\nPEPS card scope: two-dimensional quantum/classical networks",
++    ha="center",
++    va="center",
++    fontsize=8,
++    linespacing=1.45,
++    color="#333333",
++)
++for spine in ax.spines.values():
++    spine.set_color("#777777")
++    spine.set_linewidth(0.8)
++
++fig.tight_layout()
++fig.savefig(cell_dir / "ladder.png", dpi=300, bbox_inches="tight")
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..3994d268c7398921011cd6063c201bdb79c6cf34
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+@@ -0,0 +1,26 @@
++{
++  "cell": "tfim-chain--peps",
++  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++  "worker_model": "gpt-5.6-sol",
++  "method_route": "none (scope excluded before route selection)",
++  "software": "none",
++  "status_runtime": "UNSUITABLE",
++  "failure": null,
++  "unsuitable": {
++    "card_ref": "skills/method-peps/SKILL.md:32",
++    "quote": "Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++  },
++  "runs": [],
++  "core_hours_total": 0.0,
++  "largest_single_run_core_h": 0.0,
++  "fuse_tripped": false,
++  "deviations": [],
++  "artifacts": [
++    "choices.json",
++    "result.json",
++    "worker-report.md",
++    "run.log",
++    "plot_ladder.py",
++    "ladder.png"
++  ]
++}
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff5a15d6e61b5be35589753cacc032ab77a48086
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+@@ -0,0 +1,10 @@
++2026-07-19T21:23:07+08:00 cell=tfim-chain--peps event=worker-start
++2026-07-19T21:23:07+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
++2026-07-19T21:23:07+08:00 method_scope_ref=skills/method-peps/SKILL.md:32 method_scope="Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++2026-07-19T21:23:07+08:00 exclusion_ref=skills/method-peps/SKILL.md:45-48 exclusion="Do not use this card as the full recipe for: Optimizing an iPEPS ground state. Finite PEPS contraction."
++2026-07-19T21:23:07+08:00 event=scope-gate status_runtime=UNSUITABLE reason="finite one-dimensional quantum-chain target is outside the card's two-dimensional PEPS/CTMRG scope"
++2026-07-19T21:23:07+08:00 event=no-software-selection software=none
++2026-07-19T21:23:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
++2026-07-19T21:23:07+08:00 event=no-remote-state cleanup=not-applicable
++2026-07-19T21:25:00+08:00 event=artifact-rendered artifact=ladder.png data_points=0
++2026-07-19T21:25:00+08:00 event=worker-stop status_runtime=UNSUITABLE
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8753211366a8e1fb0ed916bd84b516177fbd9ef9
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+@@ -0,0 +1,13 @@
++# tfim-chain × peps worker report
++
++`status_runtime = UNSUITABLE`. The requested observable is the finite periodic
++one-dimensional transverse-field Ising chain ground-state energy per site at
++`J = h = 1`, using Pauli operators. The PEPS card defines its contraction route
++for “two-dimensional quantum and classical lattice problems”
++(`skills/method-peps/SKILL.md:32`) and says not to use it as the full recipe for
++finite PEPS contraction (`skills/method-peps/SKILL.md:45-48`).
++
++The scope gate therefore ended the cell before software selection, PEPS
++environment creation, oracle execution, or Slurm submission. There were zero
++runs, zero requested or consumed core-hours, and no deviations. `ladder.png`
++records the empty ladder without fabricating numerical data.
+
+codex
+`status_runtime = UNSUITABLE` — the PEPS card scopes this method to 2D quantum/classical lattice problems ([line 32](/Users/zhou/workflow/quantum.harness--solvable-campaign/skills/method-peps/SKILL.md:32)).
+
+Runs: `0` · core-hours: `0.0` · deviations: `0`. Deliverables and ladder plot are in [tfim-chain--peps](/Users/zhou/workflow/quantum.harness--solvable-campaign/campaigns/solvable-benchmark/cells/tfim-chain--peps/). JSON/schema and artifact verification passed.
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b42796dcb353b630fb6dc0e8802fed4d93716c3
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/choices.json
+@@ -0,0 +1,14 @@
++[
++  {
++    "decision": "Target setup",
++    "choice": "Finite periodic transverse-field Ising chain with H = -J sum sigma_z(i) sigma_z(i+1) - h sum sigma_x(i), Pauli operators, and J = h = 1",
++    "why": "This is the exact oracle convention used to assess whether the PEPS method card applies.",
++    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
++  },
++  {
++    "decision": "Method applicability",
++    "choice": "UNSUITABLE; stop before selecting software or submitting a ladder",
++    "why": "The requested target is a one-dimensional finite-chain ground-state energy, while the cited PEPS card defines this method family for two-dimensional quantum and classical lattice problems.",
++    "card_ref": "skills/method-peps/SKILL.md:32"
++  }
++]
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..96d846f6db320ef622dd7a8d8da28a393aedc919
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
+@@ -0,0 +1,59 @@
++#!/usr/bin/env python3
++"""Render the empty size ladder for the scope-excluded TFIM-chain × PEPS cell."""
++
++import json
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++
++
++cell_dir = Path(__file__).resolve().parent
++result = json.loads((cell_dir / "result.json").read_text())
++assert result["status_runtime"] == "UNSUITABLE"
++assert result["runs"] == []
++
++plt.rcParams.update(
++    {
++        "font.family": "sans-serif",
++        "font.size": 8,
++        "axes.labelsize": 9,
++        "axes.titlesize": 10,
++        "xtick.labelsize": 7,
++        "ytick.labelsize": 7,
++    }
++)
++
++fig, ax = plt.subplots(figsize=(5.2, 3.2))
++ax.set_title("TFIM chain × PEPS size ladder")
++ax.set_xlabel("System size L")
++ax.set_ylabel("Ground-state energy per site")
++ax.set_xlim(0, 1)
++ax.set_ylim(0, 1)
++ax.set_xticks([])
++ax.set_yticks([])
++ax.text(
++    0.5,
++    0.57,
++    "UNSUITABLE",
++    ha="center",
++    va="center",
++    fontsize=15,
++    fontweight="bold",
++    color="#D55E00",
++)
++ax.text(
++    0.5,
++    0.39,
++    "No ladder runs\nPEPS card scope: two-dimensional quantum/classical networks",
++    ha="center",
++    va="center",
++    fontsize=8,
++    linespacing=1.45,
++    color="#333333",
++)
++for spine in ax.spines.values():
++    spine.set_color("#777777")
++    spine.set_linewidth(0.8)
++
++fig.tight_layout()
++fig.savefig(cell_dir / "ladder.png", dpi=300, bbox_inches="tight")
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..3994d268c7398921011cd6063c201bdb79c6cf34
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/result.json
+@@ -0,0 +1,26 @@
++{
++  "cell": "tfim-chain--peps",
++  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++  "worker_model": "gpt-5.6-sol",
++  "method_route": "none (scope excluded before route selection)",
++  "software": "none",
++  "status_runtime": "UNSUITABLE",
++  "failure": null,
++  "unsuitable": {
++    "card_ref": "skills/method-peps/SKILL.md:32",
++    "quote": "Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++  },
++  "runs": [],
++  "core_hours_total": 0.0,
++  "largest_single_run_core_h": 0.0,
++  "fuse_tripped": false,
++  "deviations": [],
++  "artifacts": [
++    "choices.json",
++    "result.json",
++    "worker-report.md",
++    "run.log",
++    "plot_ladder.py",
++    "ladder.png"
++  ]
++}
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff5a15d6e61b5be35589753cacc032ab77a48086
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/run.log
+@@ -0,0 +1,10 @@
++2026-07-19T21:23:07+08:00 cell=tfim-chain--peps event=worker-start
++2026-07-19T21:23:07+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
++2026-07-19T21:23:07+08:00 method_scope_ref=skills/method-peps/SKILL.md:32 method_scope="Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
++2026-07-19T21:23:07+08:00 exclusion_ref=skills/method-peps/SKILL.md:45-48 exclusion="Do not use this card as the full recipe for: Optimizing an iPEPS ground state. Finite PEPS contraction."
++2026-07-19T21:23:07+08:00 event=scope-gate status_runtime=UNSUITABLE reason="finite one-dimensional quantum-chain target is outside the card's two-dimensional PEPS/CTMRG scope"
++2026-07-19T21:23:07+08:00 event=no-software-selection software=none
++2026-07-19T21:23:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
++2026-07-19T21:23:07+08:00 event=no-remote-state cleanup=not-applicable
++2026-07-19T21:25:00+08:00 event=artifact-rendered artifact=ladder.png data_points=0
++2026-07-19T21:25:00+08:00 event=worker-stop status_runtime=UNSUITABLE
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8753211366a8e1fb0ed916bd84b516177fbd9ef9
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--peps/worker-report.md
+@@ -0,0 +1,13 @@
++# tfim-chain × peps worker report
++
++`status_runtime = UNSUITABLE`. The requested observable is the finite periodic
++one-dimensional transverse-field Ising chain ground-state energy per site at
++`J = h = 1`, using Pauli operators. The PEPS card defines its contraction route
++for “two-dimensional quantum and classical lattice problems”
++(`skills/method-peps/SKILL.md:32`) and says not to use it as the full recipe for
++finite PEPS contraction (`skills/method-peps/SKILL.md:45-48`).
++
++The scope gate therefore ended the cell before software selection, PEPS
++environment creation, oracle execution, or Slurm submission. There were zero
++runs, zero requested or consumed core-hours, and no deviations. `ladder.png`
++records the empty ladder without fabricating numerical data.
+
+tokens used
+178,077
+`status_runtime = UNSUITABLE` — the PEPS card scopes this method to 2D quantum/classical lattice problems ([line 32](/Users/zhou/workflow/quantum.harness--solvable-campaign/skills/method-peps/SKILL.md:32)).
+
+Runs: `0` · core-hours: `0.0` · deviations: `0`. Deliverables and ladder plot are in [tfim-chain--peps](/Users/zhou/workflow/quantum.harness--solvable-campaign/campaigns/solvable-benchmark/cells/tfim-chain--peps/). JSON/schema and artifact verification passed.
