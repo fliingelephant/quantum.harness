@@ -1,0 +1,116 @@
+{
+  "status": "success",
+  "cell_id": "cell-0001",
+  "params": {
+    "size": 8
+  },
+  "settings": {
+    "J": 1.0,
+    "h": 1.0,
+    "alpha": 2,
+    "n_chains": 16,
+    "n_samples": 1024,
+    "final_samples": 4096,
+    "n_iter": 500,
+    "learning_rate": 0.01,
+    "diag_shift": 0.01,
+    "n_discard_per_chain": 16,
+    "progress_every": 25,
+    "seeds": [
+      1234,
+      2345,
+      3456
+    ]
+  },
+  "provenance": {
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+    "method_card": "skills/method-vmc/SKILL.md",
+    "software_card": "skills/using-netket/SKILL.md",
+    "oracle_card": ".knowledge/solvable/tfim-chain/ORACLE.md",
+    "hamiltonian": "H = -J sum_i sigma_z(i) sigma_z(i+1) - h sum_i sigma_x(i)",
+    "boundary": "PBC",
+    "operator_convention": "Pauli"
+  },
+  "backend": {
+    "python": "3.12.13",
+    "netket": "3.22.3",
+    "jax": "0.11.0",
+    "x64": true,
+    "devices": [
+      "cpu:0"
+    ]
+  },
+  "seed_results": [
+    {
+      "seed": 1234,
+      "energy": -10.25156313757848,
+      "energy_per_site": -1.28144539219731,
+      "sigma": 0.000910533299757486,
+      "sigma_per_site": 0.00011381666246968575,
+      "variance": 0.003337493091352439,
+      "variance_per_site": 0.0004171866364190549,
+      "r_hat": 1.0027085406363339,
+      "tau_corr": 0.008746276375029671,
+      "acceptance": 0.2871668198529412,
+      "parameter_count": 152,
+      "wall_s": 57.71227240562439,
+      "initial_energy_per_site": -1.008168545641118,
+      "initial_variance_per_site": 1.0216280752263562,
+      "last_training_energy_per_site": -1.2818925442990725,
+      "tail_drift_per_site": 0.0006930052351590277
+    },
+    {
+      "seed": 2345,
+      "energy": -10.251664114496698,
+      "energy_per_site": -1.2814580143120873,
+      "sigma": 0.0008430456369302962,
+      "sigma_per_site": 0.00010538070461628703,
+      "variance": 0.0030089980851231053,
+      "variance_per_site": 0.00037612476064038817,
+      "r_hat": 1.001082053580991,
+      "tau_corr": 0.0,
+      "acceptance": 0.2940889246323529,
+      "parameter_count": 152,
+      "wall_s": 50.50178813934326,
+      "initial_energy_per_site": -1.0111380512684294,
+      "initial_variance_per_site": 1.0116214102813768,
+      "last_training_energy_per_site": -1.281222322253333,
+      "tail_drift_per_site": 0.00032334906189013246
+    },
+    {
+      "seed": 3456,
+      "energy": -10.251615560422653,
+      "energy_per_site": -1.2814519450528317,
+      "sigma": 0.0008743695989703079,
+      "sigma_per_site": 0.00010929619987128848,
+      "variance": 0.003215575118226208,
+      "variance_per_site": 0.000401946889778276,
+      "r_hat": 1.0016645735667988,
+      "tau_corr": 0.0,
+      "acceptance": 0.2963292738970588,
+      "parameter_count": 152,
+      "wall_s": 49.567965507507324,
+      "initial_energy_per_site": -0.9811171662184603,
+      "initial_variance_per_site": 0.9481085388178527,
+      "last_training_energy_per_site": -1.2812416430472369,
+      "tail_drift_per_site": 0.0002789020357218952
+    }
+  ],
+  "aggregate": {
+    "energy_per_site": -1.2814517838540762,
+    "sigma_per_site": 6.335484868745703e-05,
+    "seed_sem_per_site": 3.6445820127206274e-06,
+    "seed_spread_per_site": 1.2622114777371962e-05,
+    "variance_per_site": 0.0003984194289459063,
+    "max_tail_drift_per_site": 0.0006930052351590277,
+    "max_r_hat": 1.0027085406363339
+  },
+  "convergence": {
+    "variance_decreased_all_seeds": true,
+    "seed_spread_below_0p01": true,
+    "tail_drift_below_0p005": true,
+    "r_hat_below_1p1": true,
+    "passed": true
+  },
+  "wall_s": 158.35193753242493
+}

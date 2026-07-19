@@ -31,3 +31,303 @@
 2026-07-19T14:00:26.728382Z job=10006282 event=tail-progress note= Downloaded tensorstore
 2026-07-19T14:01:35.438953Z job=10006282 event=pulse note=no new output for 6 intervals; utilization=10006282.batch|00:00:14|38360K
 2026-07-19T14:02:44.410263Z job=10006282 event=pulse note=no new output for 6 intervals; utilization=10006282.batch|00:00:15|38600K
+2026-07-19T14:03:52.965541Z job=10006282 event=stall note=no new output for 6 intervals; utilization=10006282.batch|00:00:15|38600K
+2026-07-19T14:04:15.756998Z job=10006282 event=tail-progress note= Downloaded scipy
+2026-07-19T14:05:24.194818Z job=10006282 event=pulse note=no new output for 6 intervals; utilization=10006282.batch|00:00:16|38600K
+2026-07-19T14:06:33.172990Z job=10006282 event=pulse note=no new output for 6 intervals; utilization=10006282.batch|00:00:17|38600K
+2026-07-19T14:07:41.954781Z job=10006282 event=pulse note=no new output for 6 intervals; utilization=10006282.batch|00:00:18|38600K
+2026-07-19T14:08:39.280506Z job=10006282 event=tail-progress note= Downloaded llvmlite
+2026-07-19T14:09:48.321428Z job=10006282 event=pulse note=no new output for 6 intervals; utilization=10006282.batch|00:00:19|38600K
+2026-07-19T14:10:56.557894Z job=10006282 event=pulse note=no new output for 6 intervals; utilization=10006282.batch|00:00:20|38600K
+2026-07-19T14:11:08.070288Z job=10006282 event=tail-progress note=Prepared 53 packages in 22m 39s
+2026-07-19T14:11:19.459909Z job=10006282 event=tail-progress note=An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+2026-07-19T14:11:30.990279Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=1234 phase=compile seed_index=1/3
+2026-07-19T14:11:42.559515Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=1234 iter=76/500 e0_per_site=-1.27985403952 sigma_per_site=0.000656121 variance_per_site=0.00291054
+2026-07-19T14:11:54.234889Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=1234 iter=201/500 e0_per_site=-1.28094199135 sigma_per_site=0.000293445 variance_per_site=0.000646303
+2026-07-19T14:12:05.506570Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=1234 iter=326/500 e0_per_site=-1.28136475338 sigma_per_site=0.000261696 variance_per_site=0.000553481
+2026-07-19T14:12:16.955194Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=1234 iter=426/500 e0_per_site=-1.28163493369 sigma_per_site=0.00025868 variance_per_site=0.000531622
+2026-07-19T14:12:28.300145Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=2345 iter=26/500 e0_per_site=-1.25494118882 sigma_per_site=0.00272956 variance_per_site=0.0448691
+2026-07-19T14:12:39.610926Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=2345 iter=151/500 e0_per_site=-1.28094117476 sigma_per_site=0.000369825 variance_per_site=0.00116219
+2026-07-19T14:12:51.423660Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=2345 iter=251/500 e0_per_site=-1.28142653252 sigma_per_site=0.000325 variance_per_site=0.000807798
+2026-07-19T14:13:02.802509Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=2345 iter=376/500 e0_per_site=-1.28162225553 sigma_per_site=0.000256851 variance_per_site=0.000593628
+2026-07-19T14:13:14.449585Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=2345 iter=476/500 e0_per_site=-1.28154567132 sigma_per_site=0.000214424 variance_per_site=0.000386066
+2026-07-19T14:13:25.717447Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=3456 iter=101/500 e0_per_site=-1.28185031668 sigma_per_site=0.000414388 variance_per_site=0.00124643
+2026-07-19T14:13:37.034262Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=3456 iter=226/500 e0_per_site=-1.28124924303 sigma_per_site=0.000278583 variance_per_site=0.000602899
+2026-07-19T14:13:48.353291Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=3456 iter=326/500 e0_per_site=-1.28098836038 sigma_per_site=0.000267536 variance_per_site=0.000554765
+2026-07-19T14:13:59.803913Z job=10006282 event=tail-progress note=PROGRESS size=8 seed=3456 iter=451/500 e0_per_site=-1.28114258749 sigma_per_site=0.000241973 variance_per_site=0.00046515
+2026-07-19T14:14:10.593788Z job=10006282 event=queue note=check=76 state=not-in-queue (completed or purged — use: classify <run> 10006282) reason=None category=None
+2026-07-19T14:14:11.254939Z job=10006282 event=tail-progress note=2653, "energy_per_site": -1.2814519450528317, "initial_energy_per_site": -0.9811171662184603, "initial_variance_per_site": 0.9481085388178527, "last_training_energy_per_site": -1.2812416430472369, "parameter_count": 152, "r_hat": 1.0016645735667988, "seed": 3456, "sigma": 0.0008743695989703079, "sigma_per_site": 0.00010929619987128848, "tail_drift_per_site": 0.0002789020357218952, "tau_corr": 0.0, "variance": 0.003215575118226208, "variance_per_site": 0.000401946889778276, "wall_s": 49.567965507507324}], "settings": {"J": 1.0, "alpha": 2, "diag_shift": 0.01, "final_samples": 4096, "h": 1.0, "learning_rate": 0.01, "n_chains": 16, "n_discard_per_chain": 16, "n_iter": 500, "n_samples": 1024, "progress_every": 25, "seeds": [1234, 2345, 3456]}, "status": "success", "wall_s": 158.35193753242493}
+2026-07-19T14:14:11.255992Z job=10006282 event=left-queue note=check=76 scheduler entry left squeue
+2026-07-19T14:15:33.371111Z job=10006382 event=submitted note=submitted_at=2026-07-19T14:15:00Z
+2026-07-19T14:15:34.305917Z job=10006382 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:15:34.306264Z job=10006382 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:15:34.808319Z job=10006382 event=tail-progress note=PROGRESS phase=env_sync project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--vmc
+2026-07-19T14:15:57.725120Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 phase=compile seed_index=1/3
+2026-07-19T14:16:09.373874Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=26/500 e0_per_site=-1.25313313781 sigma_per_site=0.00165695 variance_per_site=0.0375262
+2026-07-19T14:16:20.623128Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=76/500 e0_per_site=-1.27085333975 sigma_per_site=0.00066233 variance_per_site=0.00562754
+2026-07-19T14:16:31.925515Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=101/500 e0_per_site=-1.2717408876 sigma_per_site=0.000553845 variance_per_site=0.0039747
+2026-07-19T14:16:43.572482Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=151/500 e0_per_site=-1.27471884837 sigma_per_site=0.000400723 variance_per_site=0.0023546
+2026-07-19T14:16:55.081958Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=176/500 e0_per_site=-1.27519628908 sigma_per_site=0.000333587 variance_per_site=0.00182083
+2026-07-19T14:17:06.704392Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=226/500 e0_per_site=-1.27499909245 sigma_per_site=0.000288001 variance_per_site=0.00136752
+2026-07-19T14:17:18.028514Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=251/500 e0_per_site=-1.2750995274 sigma_per_site=0.000265096 variance_per_site=0.00124753
+2026-07-19T14:17:29.399822Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=301/500 e0_per_site=-1.27496166981 sigma_per_site=0.00031983 variance_per_site=0.0016032
+2026-07-19T14:17:41.085691Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=326/500 e0_per_site=-1.27528803667 sigma_per_site=0.000291558 variance_per_site=0.00127693
+2026-07-19T14:17:52.658429Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=376/500 e0_per_site=-1.27506221199 sigma_per_site=0.000257885 variance_per_site=0.00118673
+2026-07-19T14:18:03.948164Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=401/500 e0_per_site=-1.27440532004 sigma_per_site=0.000264447 variance_per_site=0.00120954
+2026-07-19T14:18:14.760589Z job=10006382 event=queue note=check=15 state=not-in-queue (completed or purged — use: classify <run> 10006382) reason=None category=None
+2026-07-19T14:18:15.426984Z job=10006382 event=tail-progress note=PROGRESS size=16 seed=1234 iter=426/500 e0_per_site=-1.27549322797 sigma_per_site=0.000294676 variance_per_site=0.0013376
+2026-07-19T14:18:15.427401Z job=10006382 event=left-queue note=check=15 scheduler entry left squeue
+2026-07-19T14:18:43.581060Z job=10006381 event=submitted note=submitted_at=2026-07-19T14:15:22Z
+2026-07-19T14:18:44.435829Z job=10006381 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:18:44.436070Z job=10006381 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:18:45.180604Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=26/500 e0_per_site=-1.25287676252 sigma_per_site=0.00179585 variance_per_site=0.0410982
+2026-07-19T14:18:56.653067Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=76/500 e0_per_site=-1.27155956705 sigma_per_site=0.000656081 variance_per_site=0.00552748
+2026-07-19T14:19:08.249042Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=101/500 e0_per_site=-1.27350202309 sigma_per_site=0.000538758 variance_per_site=0.00392779
+2026-07-19T14:19:19.611264Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=151/500 e0_per_site=-1.27453567838 sigma_per_site=0.000378804 variance_per_site=0.00212317
+2026-07-19T14:19:30.960339Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=176/500 e0_per_site=-1.27485943315 sigma_per_site=0.000349871 variance_per_site=0.00186192
+2026-07-19T14:19:42.144118Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=226/500 e0_per_site=-1.27504247932 sigma_per_site=0.000307122 variance_per_site=0.00140052
+2026-07-19T14:19:53.495898Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=251/500 e0_per_site=-1.27534935216 sigma_per_site=0.00027659 variance_per_site=0.00116838
+2026-07-19T14:20:04.760120Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=301/500 e0_per_site=-1.2750200384 sigma_per_site=0.000259863 variance_per_site=0.00120585
+2026-07-19T14:20:16.337645Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=326/500 e0_per_site=-1.27496570226 sigma_per_site=0.000267597 variance_per_site=0.00111292
+2026-07-19T14:20:27.683208Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=376/500 e0_per_site=-1.27525816633 sigma_per_site=0.000235263 variance_per_site=0.000951322
+2026-07-19T14:20:38.927809Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=401/500 e0_per_site=-1.27534340429 sigma_per_site=0.000259682 variance_per_site=0.00109374
+2026-07-19T14:20:50.174790Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=451/500 e0_per_site=-1.27537254731 sigma_per_site=0.000244742 variance_per_site=0.000995454
+2026-07-19T14:21:01.454626Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=2345 iter=476/500 e0_per_site=-1.27524680869 sigma_per_site=0.000241395 variance_per_site=0.00092166
+2026-07-19T14:21:13.299765Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=26/500 e0_per_site=-1.24948605987 sigma_per_site=0.00172285 variance_per_site=0.0369443
+2026-07-19T14:21:24.745670Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=51/500 e0_per_site=-1.26490833759 sigma_per_site=0.000852046 variance_per_site=0.00914662
+2026-07-19T14:21:35.885532Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=101/500 e0_per_site=-1.27297041415 sigma_per_site=0.000544027 variance_per_site=0.00374736
+2026-07-19T14:21:47.307205Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=126/500 e0_per_site=-1.27471184131 sigma_per_site=0.000444066 variance_per_site=0.0027346
+2026-07-19T14:21:58.618186Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=176/500 e0_per_site=-1.27482956019 sigma_per_site=0.000373267 variance_per_site=0.00199659
+2026-07-19T14:22:09.760924Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=201/500 e0_per_site=-1.27471267997 sigma_per_site=0.00033931 variance_per_site=0.00179581
+2026-07-19T14:22:21.055572Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=251/500 e0_per_site=-1.27513888209 sigma_per_site=0.000273975 variance_per_site=0.00122858
+2026-07-19T14:22:32.519469Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=276/500 e0_per_site=-1.27537944389 sigma_per_site=0.000257321 variance_per_site=0.00107103
+2026-07-19T14:22:43.617681Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=326/500 e0_per_site=-1.27511403247 sigma_per_site=0.000260204 variance_per_site=0.00110218
+2026-07-19T14:22:54.963243Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=351/500 e0_per_site=-1.27528852317 sigma_per_site=0.000284487 variance_per_site=0.00132122
+2026-07-19T14:23:06.125232Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=401/500 e0_per_site=-1.27490715159 sigma_per_site=0.000263625 variance_per_site=0.00113412
+2026-07-19T14:23:17.305531Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=426/500 e0_per_site=-1.27491949382 sigma_per_site=0.000278602 variance_per_site=0.00118167
+2026-07-19T14:23:29.201634Z job=10006381 event=tail-progress note=PROGRESS size=16 seed=3456 iter=476/500 e0_per_site=-1.27547407592 sigma_per_site=0.000250859 variance_per_site=0.00104316
+2026-07-19T14:23:39.956784Z job=10006381 event=queue note=check=27 state=not-in-queue (completed or purged — use: classify <run> 10006381) reason=None category=None
+2026-07-19T14:23:40.818293Z job=10006381 event=tail-progress note=rgy_per_site": -1.275073017637983, "initial_energy_per_site": -1.0001064424611843, "initial_variance_per_site": 0.9731261575254118, "last_training_energy_per_site": -1.2749548761876, "parameter_count": 560, "r_hat": 1.0021143724249482, "seed": 3456, "sigma": 0.002008086381437721, "sigma_per_site": 0.00012550539883985756, "tail_drift_per_site": 0.0005191997305085128, "tau_corr": 0.03526387331178016, "variance": 0.01542861001148885, "variance_per_site": 0.0009642881257180531, "wall_s": 151.4919400215149}], "settings": {"J": 1.0, "alpha": 2, "diag_shift": 0.01, "final_samples": 4096, "h": 1.0, "learning_rate": 0.01, "n_chains": 16, "n_discard_per_chain": 16, "n_iter": 500, "n_samples": 1024, "progress_every": 25, "seeds": [1234, 2345, 3456]}, "status": "success", "wall_s": 464.58544182777405}
+2026-07-19T14:23:40.818857Z job=10006381 event=left-queue note=check=27 scheduler entry left squeue
+2026-07-19T14:25:13.486163Z job=10006415 event=submitted note=submitted_at=2026-07-19T14:24:47Z
+2026-07-19T14:25:14.860520Z job=10006415 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:25:14.860849Z job=10006415 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:25:15.974247Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 phase=compile seed_index=1/3
+2026-07-19T14:25:33.575199Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=1/500 e0_per_site=-0.997457459273 sigma_per_site=0.00582687 variance_per_site=1.05941
+2026-07-19T14:25:51.158203Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=51/500 e0_per_site=-1.26409903869 sigma_per_site=0.000700359 variance_per_site=0.012784
+2026-07-19T14:26:26.477876Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=101/500 e0_per_site=-1.2696568962 sigma_per_site=0.000501982 variance_per_site=0.00706959
+2026-07-19T14:26:44.179701Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=126/500 e0_per_site=-1.27176753665 sigma_per_site=0.000458668 variance_per_site=0.00599218
+2026-07-19T14:27:01.728272Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=151/500 e0_per_site=-1.27179382457 sigma_per_site=0.000427061 variance_per_site=0.00533532
+2026-07-19T14:27:19.266241Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=176/500 e0_per_site=-1.27166022687 sigma_per_site=0.000402144 variance_per_site=0.0049944
+2026-07-19T14:27:36.868697Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=201/500 e0_per_site=-1.27263833369 sigma_per_site=0.000334034 variance_per_site=0.00358809
+2026-07-19T14:27:54.718766Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=226/500 e0_per_site=-1.27273058376 sigma_per_site=0.000344994 variance_per_site=0.00352477
+2026-07-19T14:28:12.265942Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=251/500 e0_per_site=-1.27323971004 sigma_per_site=0.000315114 variance_per_site=0.0029031
+2026-07-19T14:28:29.890436Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=276/500 e0_per_site=-1.2733709609 sigma_per_site=0.000318004 variance_per_site=0.00314338
+2026-07-19T14:28:47.558264Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=301/500 e0_per_site=-1.27302872768 sigma_per_site=0.000302157 variance_per_site=0.00265804
+2026-07-19T14:29:05.314525Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=326/500 e0_per_site=-1.27349147753 sigma_per_site=0.000267863 variance_per_site=0.0023614
+2026-07-19T14:29:40.428954Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=351/500 e0_per_site=-1.2735049714 sigma_per_site=0.000274861 variance_per_site=0.00235925
+2026-07-19T14:29:58.231519Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=376/500 e0_per_site=-1.27343629832 sigma_per_site=0.000242992 variance_per_site=0.00185086
+2026-07-19T14:30:15.893111Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=401/500 e0_per_site=-1.27313469445 sigma_per_site=0.00024785 variance_per_site=0.00209903
+2026-07-19T14:30:33.446878Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=426/500 e0_per_site=-1.27341146628 sigma_per_site=0.000266787 variance_per_site=0.00213016
+2026-07-19T14:30:51.112354Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=451/500 e0_per_site=-1.27344099288 sigma_per_site=0.000252203 variance_per_site=0.00191712
+2026-07-19T14:31:08.630237Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=1234 iter=476/500 e0_per_site=-1.27306205449 sigma_per_site=0.000260329 variance_per_site=0.0019699
+2026-07-19T14:31:26.252515Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=26/500 e0_per_site=-1.25018765573 sigma_per_site=0.00123485 variance_per_site=0.0387662
+2026-07-19T14:31:44.030645Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=51/500 e0_per_site=-1.26500448436 sigma_per_site=0.000701057 variance_per_site=0.0127577
+2026-07-19T14:32:01.588976Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=76/500 e0_per_site=-1.26954497592 sigma_per_site=0.00054656 variance_per_site=0.00886027
+2026-07-19T14:32:19.084375Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=101/500 e0_per_site=-1.27048281686 sigma_per_site=0.000523629 variance_per_site=0.00806615
+2026-07-19T14:32:36.724070Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=126/500 e0_per_site=-1.27121742919 sigma_per_site=0.000475362 variance_per_site=0.00656284
+2026-07-19T14:32:54.364276Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=151/500 e0_per_site=-1.27286139657 sigma_per_site=0.000454788 variance_per_site=0.00576598
+2026-07-19T14:33:11.888228Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=176/500 e0_per_site=-1.27283646201 sigma_per_site=0.000368544 variance_per_site=0.00436782
+2026-07-19T14:33:29.503747Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=201/500 e0_per_site=-1.27257645402 sigma_per_site=0.000339061 variance_per_site=0.00355995
+2026-07-19T14:33:47.175663Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=226/500 e0_per_site=-1.27307512682 sigma_per_site=0.000327713 variance_per_site=0.00327766
+2026-07-19T14:34:04.883357Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=251/500 e0_per_site=-1.27314067975 sigma_per_site=0.000315311 variance_per_site=0.00308338
+2026-07-19T14:34:22.549494Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=276/500 e0_per_site=-1.27307458061 sigma_per_site=0.000293174 variance_per_site=0.00278712
+2026-07-19T14:34:40.226471Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=301/500 e0_per_site=-1.27316678297 sigma_per_site=0.000271648 variance_per_site=0.00239084
+2026-07-19T14:34:58.093892Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=326/500 e0_per_site=-1.27295661013 sigma_per_site=0.000274799 variance_per_site=0.00228564
+2026-07-19T14:35:15.746359Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=351/500 e0_per_site=-1.273006498 sigma_per_site=0.000253555 variance_per_site=0.00206906
+2026-07-19T14:35:33.417619Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=376/500 e0_per_site=-1.27289372495 sigma_per_site=0.000249118 variance_per_site=0.00192784
+2026-07-19T14:35:51.485029Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=401/500 e0_per_site=-1.27329719628 sigma_per_site=0.000249692 variance_per_site=0.00195994
+2026-07-19T14:36:09.646050Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=426/500 e0_per_site=-1.27342597187 sigma_per_site=0.000229861 variance_per_site=0.0016963
+2026-07-19T14:36:27.522216Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=451/500 e0_per_site=-1.27338122036 sigma_per_site=0.000256723 variance_per_site=0.00198788
+2026-07-19T14:36:45.241576Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=2345 iter=476/500 e0_per_site=-1.27340317151 sigma_per_site=0.000205116 variance_per_site=0.00142555
+2026-07-19T14:37:02.910220Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=1/500 e0_per_site=-0.996386874751 sigma_per_site=0.00571493 variance_per_site=1.01109
+2026-07-19T14:37:20.533076Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=26/500 e0_per_site=-1.25271632569 sigma_per_site=0.00126632 variance_per_site=0.0410724
+2026-07-19T14:37:38.017568Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=51/500 e0_per_site=-1.2664437744 sigma_per_site=0.000662118 variance_per_site=0.0115286
+2026-07-19T14:37:55.554110Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=76/500 e0_per_site=-1.26955388468 sigma_per_site=0.000545282 variance_per_site=0.00830546
+2026-07-19T14:38:13.374567Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=101/500 e0_per_site=-1.26960915956 sigma_per_site=0.000510478 variance_per_site=0.00715583
+2026-07-19T14:38:31.007242Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=126/500 e0_per_site=-1.27149478374 sigma_per_site=0.000462698 variance_per_site=0.0058516
+2026-07-19T14:38:48.682337Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=151/500 e0_per_site=-1.27214760297 sigma_per_site=0.00037536 variance_per_site=0.00426599
+2026-07-19T14:39:06.402772Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=176/500 e0_per_site=-1.27256369318 sigma_per_site=0.000352236 variance_per_site=0.00381558
+2026-07-19T14:39:24.089973Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=201/500 e0_per_site=-1.27348801503 sigma_per_site=0.000341076 variance_per_site=0.00349366
+2026-07-19T14:39:41.671850Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=226/500 e0_per_site=-1.27307197637 sigma_per_site=0.000312175 variance_per_site=0.00286769
+2026-07-19T14:39:59.175173Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=251/500 e0_per_site=-1.27281066705 sigma_per_site=0.000307877 variance_per_site=0.00289706
+2026-07-19T14:40:16.658699Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=276/500 e0_per_site=-1.27325285144 sigma_per_site=0.000298079 variance_per_site=0.00258904
+2026-07-19T14:40:34.404956Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=301/500 e0_per_site=-1.27324077524 sigma_per_site=0.000267714 variance_per_site=0.00221703
+2026-07-19T14:40:52.115522Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=326/500 e0_per_site=-1.27334177046 sigma_per_site=0.000252227 variance_per_site=0.00204212
+2026-07-19T14:41:09.818813Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=351/500 e0_per_site=-1.27334701135 sigma_per_site=0.000262683 variance_per_site=0.00211188
+2026-07-19T14:41:27.426710Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=376/500 e0_per_site=-1.27343220111 sigma_per_site=0.000260445 variance_per_site=0.00209682
+2026-07-19T14:41:45.076161Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=401/500 e0_per_site=-1.27375827506 sigma_per_site=0.000260105 variance_per_site=0.00213742
+2026-07-19T14:42:02.919186Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=426/500 e0_per_site=-1.27299420179 sigma_per_site=0.000245772 variance_per_site=0.00183047
+2026-07-19T14:42:20.922690Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=451/500 e0_per_site=-1.27379428743 sigma_per_site=0.000223955 variance_per_site=0.00154007
+2026-07-19T14:42:38.471113Z job=10006415 event=tail-progress note=PROGRESS size=32 seed=3456 iter=476/500 e0_per_site=-1.27333871332 sigma_per_site=0.000227781 variance_per_site=0.00154961
+2026-07-19T14:42:54.875457Z job=10006415 event=queue note=check=61 state=not-in-queue (completed or purged — use: classify <run> 10006415) reason=None category=None
+2026-07-19T14:42:56.014082Z job=10006415 event=tail-progress note=er_site": -1.2735555658441706, "initial_energy_per_site": -0.9963868747514725, "initial_variance_per_site": 1.0110901601883118, "last_training_energy_per_site": -1.2734835787797583, "parameter_count": 2144, "r_hat": 1.0040069880824325, "seed": 3456, "sigma": 0.003891622500419069, "sigma_per_site": 0.0001216132031380959, "tail_drift_per_site": 0.00014486546183967164, "tau_corr": 0.054139405656003614, "variance": 0.05597219379793942, "variance_per_site": 0.0017491310561856069, "wall_s": 350.6626627445221}], "settings": {"J": 1.0, "alpha": 2, "diag_shift": 0.01, "final_samples": 4096, "h": 1.0, "learning_rate": 0.01, "n_chains": 16, "n_discard_per_chain": 16, "n_iter": 500, "n_samples": 1024, "progress_every": 25, "seeds": [1234, 2345, 3456]}, "status": "success", "wall_s": 1059.039912223816}
+2026-07-19T14:42:56.015075Z job=10006415 event=left-queue note=check=61 scheduler entry left squeue
+2026-07-19T14:44:57.364605Z job=10006496 event=submitted note=submitted_at=2026-07-19T14:46:14Z
+2026-07-19T14:44:59.098915Z job=10006496 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:44:59.099488Z job=10006496 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:45:00.298893Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=1/500 e0_per_site=-0.997742706852 sigma_per_site=0.004051 variance_per_site=1.03444
+2026-07-19T14:46:03.328432Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=26/500 e0_per_site=-1.22370021055 sigma_per_site=0.00150514 variance_per_site=0.132686
+2026-07-19T14:48:08.548965Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=51/500 e0_per_site=-1.25996930295 sigma_per_site=0.000676766 variance_per_site=0.0265293
+2026-07-19T14:49:11.029427Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=76/500 e0_per_site=-1.26804713741 sigma_per_site=0.000550009 variance_per_site=0.0174477
+2026-07-19T14:50:13.582351Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=101/500 e0_per_site=-1.26931134281 sigma_per_site=0.000501685 variance_per_site=0.0147343
+2026-07-19T14:51:16.174250Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=126/500 e0_per_site=-1.26979979781 sigma_per_site=0.000476959 variance_per_site=0.0142345
+2026-07-19T14:52:19.122408Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=151/500 e0_per_site=-1.26974276758 sigma_per_site=0.000502338 variance_per_site=0.0143806
+2026-07-19T14:54:24.290508Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=176/500 e0_per_site=-1.27077693823 sigma_per_site=0.000483993 variance_per_site=0.0134247
+2026-07-19T14:55:26.839289Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=201/500 e0_per_site=-1.27080592663 sigma_per_site=0.000503868 variance_per_site=0.0141482
+2026-07-19T14:56:29.492852Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=226/500 e0_per_site=-1.27108522151 sigma_per_site=0.000460206 variance_per_site=0.0134524
+2026-07-19T14:58:34.492234Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=251/500 e0_per_site=-1.2708325842 sigma_per_site=0.000450122 variance_per_site=0.012455
+2026-07-19T14:59:36.980883Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=276/500 e0_per_site=-1.2709329095 sigma_per_site=0.000455964 variance_per_site=0.0129121
+2026-07-19T15:00:39.856774Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=301/500 e0_per_site=-1.27090125878 sigma_per_site=0.000437333 variance_per_site=0.0118682
+2026-07-19T15:02:45.338873Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=326/500 e0_per_site=-1.27113507934 sigma_per_site=0.000431295 variance_per_site=0.0114208
+2026-07-19T15:03:47.976362Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=351/500 e0_per_site=-1.27148886375 sigma_per_site=0.000437001 variance_per_site=0.0113454
+2026-07-19T15:04:50.611870Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=376/500 e0_per_site=-1.27065661381 sigma_per_site=0.000435681 variance_per_site=0.0106943
+2026-07-19T15:06:56.109122Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=401/500 e0_per_site=-1.27119127986 sigma_per_site=0.00042988 variance_per_site=0.0114035
+2026-07-19T15:07:58.689067Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=426/500 e0_per_site=-1.2708849563 sigma_per_site=0.000384455 variance_per_site=0.00921541
+2026-07-19T15:10:03.915709Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=451/500 e0_per_site=-1.27119952009 sigma_per_site=0.000418609 variance_per_site=0.0107964
+2026-07-19T15:11:06.550667Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=1234 iter=476/500 e0_per_site=-1.27204678773 sigma_per_site=0.000400082 variance_per_site=0.00920118
+2026-07-19T15:12:09.264792Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=2345 iter=1/500 e0_per_site=-0.995951036737 sigma_per_site=0.0039947 variance_per_site=0.976582
+2026-07-19T15:13:12.238011Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=2345 iter=26/500 e0_per_site=-1.22159576102 sigma_per_site=0.0015378 variance_per_site=0.139476
+2026-07-19T15:14:14.855073Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=2345 iter=51/500 e0_per_site=-1.2605914165 sigma_per_site=0.000700997 variance_per_site=0.0290885
+2026-07-19T15:16:19.985481Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=2345 iter=76/500 e0_per_site=-1.26687734255 sigma_per_site=0.000540352 variance_per_site=0.0169388
+2026-07-19T15:17:22.943618Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=2345 iter=101/500 e0_per_site=-1.26842632459 sigma_per_site=0.000513479 variance_per_site=0.0147198
+2026-07-19T15:18:25.477125Z job=10006496 event=tail-progress note=PROGRESS size=64 seed=2345 iter=126/500 e0_per_site=-1.27011284637 sigma_per_site=0.00049105 variance_per_site=0.0146476
+2026-07-19T15:19:26.922794Z job=10006496 event=queue note=check=34 state=not-in-queue (completed or purged — use: classify <run> 10006496) reason=None category=None
+2026-07-19T15:19:28.116020Z job=10006496 event=left-queue note=check=34 scheduler entry left squeue
+2026-07-19T15:20:15.529727Z job=10006492 event=monitor-resume note=resumed after correcting remote log-path detection
+2026-07-19T15:20:16.961291Z job=10006492 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:20:16.961656Z job=10006492 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:20:18.166531Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=226/500 e0_per_site=-1.2700640824 sigma_per_site=0.000481854 variance_per_site=0.014094
+2026-07-19T15:21:13.764926Z job=10006492 event=monitor-resume note=resumed after correcting remote log-path detection
+2026-07-19T15:21:15.099030Z job=10006492 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:21:15.100056Z job=10006492 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:21:16.291773Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=251/500 e0_per_site=-1.27106959824 sigma_per_site=0.000466195 variance_per_site=0.0127689
+2026-07-19T15:22:18.736712Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=276/500 e0_per_site=-1.27032798969 sigma_per_site=0.000447841 variance_per_site=0.0121699
+2026-07-19T15:23:20.764488Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=301/500 e0_per_site=-1.2715046762 sigma_per_site=0.000444845 variance_per_site=0.0116619
+2026-07-19T15:23:21.336192Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=301/500 e0_per_site=-1.2715046762 sigma_per_site=0.000444845 variance_per_site=0.0116619
+2026-07-19T15:25:26.696820Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=326/500 e0_per_site=-1.27109275662 sigma_per_site=0.000453315 variance_per_site=0.0121986
+2026-07-19T15:26:23.147069Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=351/500 e0_per_site=-1.27140436444 sigma_per_site=0.000436642 variance_per_site=0.011272
+2026-07-19T15:26:29.621290Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=351/500 e0_per_site=-1.27140436444 sigma_per_site=0.000436642 variance_per_site=0.011272
+2026-07-19T15:27:32.186568Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=376/500 e0_per_site=-1.27188315654 sigma_per_site=0.00042169 variance_per_site=0.0107355
+2026-07-19T15:28:34.772662Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=401/500 e0_per_site=-1.27092198136 sigma_per_site=0.000415489 variance_per_site=0.0101786
+2026-07-19T15:29:25.714611Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=401/500 e0_per_site=-1.27092198136 sigma_per_site=0.000415489 variance_per_site=0.0101786
+2026-07-19T15:30:39.650374Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=426/500 e0_per_site=-1.27117492084 sigma_per_site=0.000390023 variance_per_site=0.00945822
+2026-07-19T15:31:42.345208Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=451/500 e0_per_site=-1.27135825007 sigma_per_site=0.000395825 variance_per_site=0.00941101
+2026-07-19T15:32:28.175327Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=476/500 e0_per_site=-1.27181635553 sigma_per_site=0.00036357 variance_per_site=0.00793551
+2026-07-19T15:32:44.865618Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=2345 iter=476/500 e0_per_site=-1.27181635553 sigma_per_site=0.00036357 variance_per_site=0.00793551
+2026-07-19T15:33:47.437311Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=1/500 e0_per_site=-0.994329581533 sigma_per_site=0.00386165 variance_per_site=0.997157
+2026-07-19T15:34:50.048936Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=26/500 e0_per_site=-1.22592705226 sigma_per_site=0.00153164 variance_per_site=0.139777
+2026-07-19T15:35:31.001712Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=26/500 e0_per_site=-1.22592705226 sigma_per_site=0.00153164 variance_per_site=0.139777
+2026-07-19T15:35:52.736446Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=51/500 e0_per_site=-1.26182915287 sigma_per_site=0.000709819 variance_per_site=0.02777
+2026-07-19T15:36:55.397021Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=76/500 e0_per_site=-1.26779282088 sigma_per_site=0.000527647 variance_per_site=0.0162788
+2026-07-19T15:38:33.882675Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=101/500 e0_per_site=-1.26851337029 sigma_per_site=0.00050521 variance_per_site=0.0151423
+2026-07-19T15:39:00.455065Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=101/500 e0_per_site=-1.26851337029 sigma_per_site=0.00050521 variance_per_site=0.0151423
+2026-07-19T15:40:03.152907Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=126/500 e0_per_site=-1.26991536374 sigma_per_site=0.00049138 variance_per_site=0.0149019
+2026-07-19T15:41:05.629278Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=151/500 e0_per_site=-1.27074418936 sigma_per_site=0.000495342 variance_per_site=0.0149271
+2026-07-19T15:41:36.400331Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=151/500 e0_per_site=-1.27074418936 sigma_per_site=0.000495342 variance_per_site=0.0149271
+2026-07-19T15:42:08.211733Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=176/500 e0_per_site=-1.26982963358 sigma_per_site=0.000468163 variance_per_site=0.0135961
+2026-07-19T15:43:10.843055Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=201/500 e0_per_site=-1.26955932898 sigma_per_site=0.000445452 variance_per_site=0.0127848
+2026-07-19T15:44:39.128869Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=226/500 e0_per_site=-1.27083031944 sigma_per_site=0.00044894 variance_per_site=0.0124651
+2026-07-19T15:45:15.962095Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=226/500 e0_per_site=-1.27083031944 sigma_per_site=0.00044894 variance_per_site=0.0124651
+2026-07-19T15:46:18.548165Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=251/500 e0_per_site=-1.27074323026 sigma_per_site=0.00044794 variance_per_site=0.0127469
+2026-07-19T15:47:21.144462Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=276/500 e0_per_site=-1.27122202204 sigma_per_site=0.000453617 variance_per_site=0.0121938
+2026-07-19T15:47:42.136894Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=276/500 e0_per_site=-1.27122202204 sigma_per_site=0.000453617 variance_per_site=0.0121938
+2026-07-19T15:48:23.803937Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=301/500 e0_per_site=-1.27066160497 sigma_per_site=0.000436278 variance_per_site=0.0115704
+2026-07-19T15:49:26.372915Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=326/500 e0_per_site=-1.27062126501 sigma_per_site=0.000414816 variance_per_site=0.0108507
+2026-07-19T15:50:44.629578Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=351/500 e0_per_site=-1.27168386537 sigma_per_site=0.000441335 variance_per_site=0.0120247
+2026-07-19T15:51:31.411135Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=351/500 e0_per_site=-1.27168386537 sigma_per_site=0.000441335 variance_per_site=0.0120247
+2026-07-19T15:52:34.566636Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=376/500 e0_per_site=-1.27163752256 sigma_per_site=0.000420653 variance_per_site=0.0107109
+2026-07-19T15:53:37.173399Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=401/500 e0_per_site=-1.27077720199 sigma_per_site=0.000404534 variance_per_site=0.0103131
+2026-07-19T15:53:47.229414Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=401/500 e0_per_site=-1.27077720199 sigma_per_site=0.000404534 variance_per_site=0.0103131
+2026-07-19T15:54:39.988595Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=426/500 e0_per_site=-1.27175639528 sigma_per_site=0.000390729 variance_per_site=0.009355
+2026-07-19T15:56:45.433106Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=451/500 e0_per_site=-1.2711685519 sigma_per_site=0.000401164 variance_per_site=0.00943302
+2026-07-19T15:56:49.889991Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=451/500 e0_per_site=-1.2711685519 sigma_per_site=0.000401164 variance_per_site=0.00943302
+2026-07-19T15:57:48.343556Z job=10006492 event=tail-progress note=PROGRESS size=64 seed=3456 iter=476/500 e0_per_site=-1.27191715058 sigma_per_site=0.000393263 variance_per_site=0.00924788
+2026-07-19T15:58:49.693114Z job=10006492 event=queue note=check=37 state=not-in-queue (completed or purged — use: classify <run> 10006492) reason=None category=None
+2026-07-19T15:58:50.913074Z job=10006492 event=tail-progress note=gy_per_site": -1.2717377404955645, "initial_energy_per_site": -0.9943295815329585, "initial_variance_per_site": 0.9971571786135959, "last_training_energy_per_site": -1.2725886079093964, "parameter_count": 8384, "r_hat": 1.0044994029222762, "seed": 3456, "sigma": 0.013165683274562945, "sigma_per_site": 0.000205713801165046, "tail_drift_per_site": 0.0006714573309078986, "tau_corr": 0.11133685838572327, "variance": 0.5806790768050902, "variance_per_site": 0.009073110575079535, "wall_s": 1483.5725882053375}], "settings": {"J": 1.0, "alpha": 2, "diag_shift": 0.01, "final_samples": 4096, "h": 1.0, "learning_rate": 0.01, "n_chains": 16, "n_discard_per_chain": 16, "n_iter": 500, "n_samples": 1024, "progress_every": 25, "seeds": [1234, 2345, 3456]}, "status": "success", "wall_s": 4452.695351362228}
+2026-07-19T15:58:50.913505Z job=10006492 event=left-queue note=check=37 scheduler entry left squeue
+2026-07-19T15:59:51.357100Z job=10006492 event=queue note=check=14 state=not-in-queue (completed or purged — use: classify <run> 10006492) reason=None category=None
+2026-07-19T15:59:52.491779Z job=10006492 event=tail-progress note=gy_per_site": -1.2717377404955645, "initial_energy_per_site": -0.9943295815329585, "initial_variance_per_site": 0.9971571786135959, "last_training_energy_per_site": -1.2725886079093964, "parameter_count": 8384, "r_hat": 1.0044994029222762, "seed": 3456, "sigma": 0.013165683274562945, "sigma_per_site": 0.000205713801165046, "tail_drift_per_site": 0.0006714573309078986, "tau_corr": 0.11133685838572327, "variance": 0.5806790768050902, "variance_per_site": 0.009073110575079535, "wall_s": 1483.5725882053375}], "settings": {"J": 1.0, "alpha": 2, "diag_shift": 0.01, "final_samples": 4096, "h": 1.0, "learning_rate": 0.01, "n_chains": 16, "n_discard_per_chain": 16, "n_iter": 500, "n_samples": 1024, "progress_every": 25, "seeds": [1234, 2345, 3456]}, "status": "success", "wall_s": 4452.695351362228}
+2026-07-19T15:59:52.492333Z job=10006492 event=left-queue note=check=14 scheduler entry left squeue
+2026-07-19T16:00:03.350592Z job=10006789 event=submitted note=submitted_at=2026-07-19T15:59:42Z
+2026-07-19T16:00:04.778089Z job=10006789 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T16:00:04.778363Z job=10006789 event=PD->R note=check=1 first RUNNING state
+2026-07-19T16:00:06.063535Z job=10006789 event=tail-progress note=PROGRESS phase=env_sync project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--vmc
+2026-07-19T16:00:27.710377Z job=10006789 event=submitted note=submitted_at=2026-07-19T15:59:42Z
+2026-07-19T16:00:29.170162Z job=10006789 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T16:00:29.170550Z job=10006789 event=PD->R note=check=1 first RUNNING state
+2026-07-19T16:00:30.461639Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=1/500 e0_per_site=-0.997546393791 sigma_per_site=0.00281845 variance_per_site=0.983948
+2026-07-19T16:02:00Z event=deviation-audit job=10006300 rule=R14 note="duplicate L8 submission cancelled after environment-lock investigation; sacct CPUTimeRaw=1280"
+2026-07-19T16:02:00Z event=deviation-audit job=10006382 rule=R14 note="duplicate L16 submission failed from concurrent manifest write; sacct CPUTimeRaw=652"
+2026-07-19T16:02:00Z event=deviation-audit job=10006496 rule=R14 note="duplicate L64 submission cancelled after cross-check found two live jobs; sacct CPUTimeRaw=16456"
+2026-07-19T16:05:08.645442Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=26/500 e0_per_site=-1.09430813175 sigma_per_site=0.00240297 variance_per_site=0.660252
+2026-07-19T16:10:11.404338Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=76/500 e0_per_site=-1.21059081703 sigma_per_site=0.00136211 variance_per_site=0.217962
+2026-07-19T16:10:32.996658Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=76/500 e0_per_site=-1.21059081703 sigma_per_site=0.00136211 variance_per_site=0.217962
+2026-07-19T16:15:14.079705Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=126/500 e0_per_site=-1.25289142974 sigma_per_site=0.00081577 variance_per_site=0.0813912
+2026-07-19T16:20:16.859626Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=176/500 e0_per_site=-1.26207347689 sigma_per_site=0.000640414 variance_per_site=0.0477229
+2026-07-19T16:20:35.707195Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=176/500 e0_per_site=-1.26207347689 sigma_per_site=0.000640414 variance_per_site=0.0477229
+2026-07-19T16:25:19.380268Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=201/500 e0_per_site=-1.26394177988 sigma_per_site=0.0005314 variance_per_site=0.0357811
+2026-07-19T16:30:21.897923Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=251/500 e0_per_site=-1.26716057262 sigma_per_site=0.000448331 variance_per_site=0.0249925
+2026-07-19T16:30:38.104783Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=251/500 e0_per_site=-1.26716057262 sigma_per_site=0.000448331 variance_per_site=0.0249925
+2026-07-19T16:35:24.485947Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=276/500 e0_per_site=-1.2673971339 sigma_per_site=0.000453859 variance_per_site=0.0244106
+2026-07-19T16:40:27.132747Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=326/500 e0_per_site=-1.26817883061 sigma_per_site=0.00038568 variance_per_site=0.0181315
+2026-07-19T16:40:40.567372Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=326/500 e0_per_site=-1.26817883061 sigma_per_site=0.00038568 variance_per_site=0.0181315
+2026-07-19T16:45:29.698479Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=376/500 e0_per_site=-1.26860847366 sigma_per_site=0.000367859 variance_per_site=0.0163008
+2026-07-19T16:50:32.206281Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=401/500 e0_per_site=-1.26856694613 sigma_per_site=0.000366846 variance_per_site=0.0160856
+2026-07-19T16:50:43.005672Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=401/500 e0_per_site=-1.26856694613 sigma_per_site=0.000366846 variance_per_site=0.0160856
+2026-07-19T16:55:34.911617Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=1234 iter=451/500 e0_per_site=-1.26938362058 sigma_per_site=0.000343739 variance_per_site=0.0142895
+2026-07-19T17:00:37.377594Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=1/500 e0_per_site=-0.996522393248 sigma_per_site=0.00275217 variance_per_site=1.02602
+2026-07-19T17:00:45.439860Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=1/500 e0_per_site=-0.996522393248 sigma_per_site=0.00275217 variance_per_site=1.02602
+2026-07-19T17:05:39.932971Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=51/500 e0_per_site=-1.17046513206 sigma_per_site=0.00180751 variance_per_site=0.375463
+2026-07-19T17:10:42.533220Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=101/500 e0_per_site=-1.24042746312 sigma_per_site=0.00106837 variance_per_site=0.130492
+2026-07-19T17:10:48.098097Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=101/500 e0_per_site=-1.24042746312 sigma_per_site=0.00106837 variance_per_site=0.130492
+2026-07-19T17:15:45.116401Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=126/500 e0_per_site=-1.2522877412 sigma_per_site=0.000784182 variance_per_site=0.0794401
+2026-07-19T17:20:47.845195Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=176/500 e0_per_site=-1.26147215856 sigma_per_site=0.000636064 variance_per_site=0.0470638
+2026-07-19T17:20:50.625368Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=176/500 e0_per_site=-1.26147215856 sigma_per_site=0.000636064 variance_per_site=0.0470638
+2026-07-19T17:25:50.440372Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=226/500 e0_per_site=-1.26448045786 sigma_per_site=0.000574182 variance_per_site=0.0370491
+2026-07-19T17:30:53.097622Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=251/500 e0_per_site=-1.26585542324 sigma_per_site=0.000538013 variance_per_site=0.0324752
+2026-07-19T17:30:53.773964Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=251/500 e0_per_site=-1.26585542324 sigma_per_site=0.000538013 variance_per_site=0.0324752
+2026-07-19T17:35:56.306470Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=301/500 e0_per_site=-1.26667594243 sigma_per_site=0.000466236 variance_per_site=0.025824
+2026-07-19T17:40:56.322345Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=351/500 e0_per_site=-1.26821838874 sigma_per_site=0.000444786 variance_per_site=0.022332
+2026-07-19T17:41:00.082879Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=351/500 e0_per_site=-1.26821838874 sigma_per_site=0.000444786 variance_per_site=0.022332
+2026-07-19T17:46:02.631922Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=376/500 e0_per_site=-1.26791561405 sigma_per_site=0.00042237 variance_per_site=0.0216735
+2026-07-19T17:50:59.132465Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=426/500 e0_per_site=-1.26790839316 sigma_per_site=0.000401507 variance_per_site=0.0201067
+2026-07-19T17:51:05.496320Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=426/500 e0_per_site=-1.26790839316 sigma_per_site=0.000401507 variance_per_site=0.0201067
+2026-07-19T17:56:08.037569Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=2345 iter=476/500 e0_per_site=-1.26907112134 sigma_per_site=0.000389796 variance_per_site=0.0180854
+2026-07-19T18:01:01.614111Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=1/500 e0_per_site=-0.997646239185 sigma_per_site=0.00268529 variance_per_site=0.936634
+2026-07-19T18:01:10.578218Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=1/500 e0_per_site=-0.997646239185 sigma_per_site=0.00268529 variance_per_site=0.936634
+2026-07-19T18:06:13.415671Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=51/500 e0_per_site=-1.17039678663 sigma_per_site=0.00170387 variance_per_site=0.366413
+2026-07-19T18:11:04.349028Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=101/500 e0_per_site=-1.23613638299 sigma_per_site=0.0010232 variance_per_site=0.128514
+2026-07-19T18:11:15.995730Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=101/500 e0_per_site=-1.23613638299 sigma_per_site=0.0010232 variance_per_site=0.128514
+2026-07-19T18:16:18.538290Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=151/500 e0_per_site=-1.25484411857 sigma_per_site=0.000802375 variance_per_site=0.0702037
+2026-07-19T18:21:06.999858Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=201/500 e0_per_site=-1.26173134404 sigma_per_site=0.000656887 variance_per_site=0.049305
+2026-07-19T18:21:21.145106Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=201/500 e0_per_site=-1.26173134404 sigma_per_site=0.000656887 variance_per_site=0.049305
+2026-07-19T18:26:23.977708Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=251/500 e0_per_site=-1.26449346229 sigma_per_site=0.000567154 variance_per_site=0.0380643
+2026-07-19T18:31:09.808196Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=276/500 e0_per_site=-1.26655639749 sigma_per_site=0.0005619 variance_per_site=0.0357638
+2026-07-19T18:31:26.522108Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=276/500 e0_per_site=-1.26655639749 sigma_per_site=0.0005619 variance_per_site=0.0357638
+2026-07-19T18:36:29.141263Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=326/500 e0_per_site=-1.26821767627 sigma_per_site=0.000485395 variance_per_site=0.0276483
+2026-07-19T18:41:12.500932Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=376/500 e0_per_site=-1.26782730248 sigma_per_site=0.000481005 variance_per_site=0.027497
+2026-07-19T18:41:31.741559Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=376/500 e0_per_site=-1.26782730248 sigma_per_site=0.000481005 variance_per_site=0.027497
+2026-07-19T18:46:34.556661Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=426/500 e0_per_site=-1.26925272122 sigma_per_site=0.000428107 variance_per_site=0.0230461
+2026-07-19T18:51:15.191652Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=451/500 e0_per_site=-1.2685956637 sigma_per_site=0.000438272 variance_per_site=0.0228229
+2026-07-19T18:51:37.080055Z job=10006789 event=tail-progress note=PROGRESS size=128 seed=3456 iter=451/500 e0_per_site=-1.2685956637 sigma_per_site=0.000438272 variance_per_site=0.0228229
+2026-07-19T18:56:38.426333Z job=10006789 event=queue note=check=36 state=not-in-queue (completed or purged — use: classify <run> 10006789) reason=None category=None
+2026-07-19T18:56:39.588401Z job=10006789 event=tail-progress note=ergy_per_site": -1.2691340795529182, "initial_energy_per_site": -0.997646239184725, "initial_variance_per_site": 0.9366339338160287, "last_training_energy_per_site": -1.2693248613763488, "parameter_count": 33152, "r_hat": 1.003898251392015, "seed": 3456, "sigma": 0.02843925053305741, "sigma_per_site": 0.00022218164478951102, "tail_drift_per_site": 0.00048604234981319827, "tau_corr": 0.12091065729093375, "variance": 2.6677008824318253, "variance_per_site": 0.020841413143998636, "wall_s": 3392.234156847}], "settings": {"J": 1.0, "alpha": 2, "diag_shift": 0.01, "final_samples": 4096, "h": 1.0, "learning_rate": 0.01, "n_chains": 16, "n_discard_per_chain": 16, "n_iter": 500, "n_samples": 1024, "progress_every": 25, "seeds": [1234, 2345, 3456]}, "status": "success", "wall_s": 10499.602767944336}
+2026-07-19T18:56:39.590183Z job=10006789 event=left-queue note=check=36 scheduler entry left squeue
+2026-07-19T18:57:00Z job=10006789 event=sacct note="COMPLETED ExitCode=0:0 CPUTimeRaw=168432 Elapsed=02:55:27 AllocCPUS=16"
+2026-07-19T18:57:00Z event=ladder-stop rule=R3 note="L256 parameter_ratio=3.976833976833977 projected_core_h=186.0628056628057 exceeds 100"
+2026-07-19T18:57:00Z event=cell-accounting note="core_hours_total=76.44 largest_single_run_core_h=46.78666666666667 fuse_tripped=false"
+2026-07-19T19:00:00Z event=remote-cleanup rule=R12 note="deleted and verified absent cell env plus L8,L16,L32,L64,L128 remote result dirs; reclaimed approximately 1.63G"
+2026-07-19T19:01:16.633002Z job=10006789 event=queue note=check=19 state=not-in-queue (completed or purged — use: classify <run> 10006789) reason=None category=None
+2026-07-19T19:01:17.786873Z job=10006789 event=tail-progress note=log created
+2026-07-19T19:01:17.787499Z job=10006789 event=left-queue note=check=19 scheduler entry left squeue

@@ -15,7 +15,7 @@
     "decision": "Software",
     "choice": "NetKet with JAX",
     "why": "The VMC method route explicitly hands model, sampler, optimizer, training, and timing to NetKet.",
-    "card_ref": "skills/method-vmc/SKILL.md:18"
+    "card_ref": "skills/method-vmc/SKILL.md:13"
   },
   {
     "decision": "Hamiltonian implementation",
@@ -37,33 +37,63 @@
   },
   {
     "decision": "Optimizer",
-    "choice": "SGD learning_rate=0.01 with stochastic reconfiguration diag_shift=0.01",
-    "why": "These are the card's stated starting values and match its VMC code shape.",
+    "choice": "SGD with learning_rate=0.01",
+    "why": "This is the card's stated SGD starting value and matches its VMC code shape.",
     "card_ref": "skills/using-netket/SKILL.md:45"
   },
   {
-    "decision": "Sampling and training",
-    "choice": "1024 samples per iteration, 500 iterations, 4096 final measurement samples, progress every 25 iterations",
-    "why": "The training values are the low-cost edge of the card's 1024-4096 sample and 500-2000 iteration ranges; final resampling improves the reported error bar and 25-step progress yields 20 updates per seed.",
+    "decision": "Stochastic reconfiguration",
+    "choice": "SR preconditioner with diag_shift=0.01",
+    "why": "This is the card's stated stochastic-reconfiguration regularization starting value.",
+    "card_ref": "skills/using-netket/SKILL.md:46"
+  },
+  {
+    "decision": "Sampling",
+    "choice": "1024 samples per iteration and 4096 final measurement samples",
+    "why": "Both sample counts lie in the card's 1024-4096 starting range; the larger final sample measures the reported error bar.",
     "card_ref": "skills/using-netket/SKILL.md:44"
   },
   {
-    "decision": "Seed policy and convergence",
-    "choice": "Seeds 1234, 2345, and 3456; require decreasing variance, seed spread <0.01 per site, tail drift <0.005 per site, and max R_hat <1.1",
-    "why": "The method requires multiple independent optimizations, decreasing variance, and similar converged energies; numeric thresholds operationalize those qualitative checks for the ladder gate.",
-    "card_ref": "skills/method-vmc/SKILL.md:59"
+    "decision": "Training and progress",
+    "choice": "500 iterations with progress every 25 iterations",
+    "why": "Five hundred iterations are the card's entry point; 25-step reporting yields 20 flushed checkpoints per seed.",
+    "card_ref": "skills/using-netket/SKILL.md:47"
   },
   {
-    "decision": "JAX backend",
-    "choice": "CPU with JAX 64-bit mode and whole-driver JIT compilation",
-    "why": "CPU is the NetKet stack default for this campaign; double precision is selected because energy accuracy is the benchmark, and NetKet owns the driver-level JIT boundary.",
+    "decision": "Seed policy",
+    "choice": "Independent seeds 1234, 2345, and 3456",
+    "why": "Three independent optimizations satisfy the method card's required 3-5 seed comparison.",
+    "card_ref": "skills/method-vmc/SKILL.md:62"
+  },
+  {
+    "decision": "Convergence gates",
+    "choice": "Require decreasing variance, seed spread <0.01 per site, tail drift <0.005 per site, and max R_hat <1.1",
+    "why": "These numeric gates operationalize the card's required variance, independent-seed, error-bar, and stability validation.",
+    "card_ref": "skills/using-netket/SKILL.md:35"
+  },
+  {
+    "decision": "JAX device",
+    "choice": "CPU backend",
+    "why": "CPU is the card's debug and small-run platform and matches the campaign's plain-u CPU allocation.",
     "card_ref": "skills/using-jax/SKILL.md:29"
+  },
+  {
+    "decision": "JAX precision",
+    "choice": "Enable 64-bit mode",
+    "why": "Double precision is selected because finite-size ground-state energy is an accuracy-sensitive observable.",
+    "card_ref": "skills/using-jax/SKILL.md:31"
+  },
+  {
+    "decision": "JAX compilation boundary",
+    "choice": "Use NetKet's whole-driver JIT boundary",
+    "why": "The card recommends one compute-heavy JIT boundary for fastest steady-state execution.",
+    "card_ref": "skills/using-jax/SKILL.md:40"
   },
   {
     "decision": "Environment isolation",
     "choice": "Dedicated uv project, lockfile, and .venv under /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--vmc",
     "why": "The campaign requires a cell-owned Python environment and fetched manifests, while allowing a shared uv download cache.",
-    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--vmc/brief.md:139"
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--vmc/brief.md:130"
   },
   {
     "decision": "Size ladder",
@@ -82,5 +112,35 @@
     "choice": "i64m512u with rung-specific walltime and CPUs times walltime below 100 core-hours",
     "why": "The live probe found idle nodes and the active profile identifies this plain-u partition as the low-price default CPU pool.",
     "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  },
+  {
+    "decision": "L=16 resources",
+    "choice": "i64m512u, 4 CPUs, 00:30:00 (2.0 requested core-hours)",
+    "why": "The isolated environment was already installed by the smoke rung, so this request retained the smallest production allocation while leaving compilation margin.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:30"
+  },
+  {
+    "decision": "L=32 resources",
+    "choice": "i64m512u, 8 CPUs, 01:00:00 (8.0 requested core-hours)",
+    "why": "Doubling CPUs and walltime preserved ladder headroom after the measured L=16 rung while remaining far below the single-run fuse.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:30"
+  },
+  {
+    "decision": "L=64 resources",
+    "choice": "i64m512u, 16 CPUs, 02:00:00 (32.0 requested core-hours)",
+    "why": "The measured L=32 rung and fourfold RBM parameter growth justified doubling both CPUs and walltime; the resulting request remains below 100 core-hours.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:30"
+  },
+  {
+    "decision": "L=128 resources",
+    "choice": "i64m512u, 16 CPUs, 06:00:00 (96.0 requested core-hours)",
+    "why": "L=64 consumed 19.8222 core-hours and the RBM parameter ratio is 3.9542, projecting 78.3810 core-hours for L=128; the 96-core-hour request covers that projection without crossing R2.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--vmc/brief.md:51"
+  },
+  {
+    "decision": "Ladder termination",
+    "choice": "Stop after completed L=128; do not submit L=256",
+    "why": "L=128 consumed 46.7867 core-hours and the RBM parameter ratio to L=256 is 3.97683, projecting 186.0628 core-hours for the next rung, above R2's 100-core-hour limit.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--vmc/brief.md:56"
   }
 ]
