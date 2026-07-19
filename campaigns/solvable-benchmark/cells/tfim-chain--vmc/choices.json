@@ -1,0 +1,86 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "Periodic transverse-field Ising chain with H = -J sum sigma_z(i) sigma_z(i+1) - h sum sigma_x(i), Pauli operators, and J = h = 1",
+    "why": "This is the exact finite-size oracle convention and the required energy-per-site benchmark.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "Method applicability after audit",
+    "choice": "Attempt VMC; the method can express this 1D Hamiltonian despite the card's efficiency advice favoring DMRG",
+    "why": "The binding R13 redo precedent distinguishes routing advice from a domain exclusion and requires this method to be attempted.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--vmc/brief.md:31"
+  },
+  {
+    "decision": "Software",
+    "choice": "NetKet with JAX",
+    "why": "The VMC method route explicitly hands model, sampler, optimizer, training, and timing to NetKet.",
+    "card_ref": "skills/method-vmc/SKILL.md:18"
+  },
+  {
+    "decision": "Hamiltonian implementation",
+    "choice": "Build the Pauli Hamiltonian term-by-term instead of using nk.operator.Ising",
+    "why": "NetKet's predefined Ising operator uses +J on sigma_z sigma_z, while the oracle requires the ferromagnetic -J sign; the custom-operator path preserves the exact convention.",
+    "card_ref": "skills/using-netket/references/netket-api.md:140"
+  },
+  {
+    "decision": "Ansatz",
+    "choice": "Complex-parameter RBM with alpha=2",
+    "why": "RBM is the card's entry architecture and alpha=2 is within its 2-4 starting range while controlling SR cost along the size ladder.",
+    "card_ref": "skills/using-netket/SKILL.md:43"
+  },
+  {
+    "decision": "Sampler",
+    "choice": "MetropolisLocal with 16 chains, sweep_size=L, and 16 discarded samples per chain",
+    "why": "There is no fixed-magnetization constraint, local spin flips match the transverse field, and a full-lattice sweep plus burn-in addresses autocorrelation.",
+    "card_ref": "skills/using-netket/SKILL.md:32"
+  },
+  {
+    "decision": "Optimizer",
+    "choice": "SGD learning_rate=0.01 with stochastic reconfiguration diag_shift=0.01",
+    "why": "These are the card's stated starting values and match its VMC code shape.",
+    "card_ref": "skills/using-netket/SKILL.md:45"
+  },
+  {
+    "decision": "Sampling and training",
+    "choice": "1024 samples per iteration, 500 iterations, 4096 final measurement samples, progress every 25 iterations",
+    "why": "The training values are the low-cost edge of the card's 1024-4096 sample and 500-2000 iteration ranges; final resampling improves the reported error bar and 25-step progress yields 20 updates per seed.",
+    "card_ref": "skills/using-netket/SKILL.md:44"
+  },
+  {
+    "decision": "Seed policy and convergence",
+    "choice": "Seeds 1234, 2345, and 3456; require decreasing variance, seed spread <0.01 per site, tail drift <0.005 per site, and max R_hat <1.1",
+    "why": "The method requires multiple independent optimizations, decreasing variance, and similar converged energies; numeric thresholds operationalize those qualitative checks for the ladder gate.",
+    "card_ref": "skills/method-vmc/SKILL.md:59"
+  },
+  {
+    "decision": "JAX backend",
+    "choice": "CPU with JAX 64-bit mode and whole-driver JIT compilation",
+    "why": "CPU is the NetKet stack default for this campaign; double precision is selected because energy accuracy is the benchmark, and NetKet owns the driver-level JIT boundary.",
+    "card_ref": "skills/using-jax/SKILL.md:29"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "Dedicated uv project, lockfile, and .venv under /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--vmc",
+    "why": "The campaign requires a cell-owned Python environment and fetched manifests, while allowing a shared uv download cache.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--vmc/brief.md:139"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "Start at L=8, then double L; project each next rung from measured core-hours and continue until its request would exceed 100 core-hours or a hard wall occurs",
+    "why": "A geometric finite-size ladder exposes VMC/SR scaling while obeying the campaign's mandatory budget stop geometry.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--vmc/brief.md:56"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug, 4 CPUs, 00:30:00 (2.0 requested core-hours)",
+    "why": "Bootstrap confirms the free debug partition exists, and the live probe found five idle nodes.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:68"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u with rung-specific walltime and CPUs times walltime below 100 core-hours",
+    "why": "The live probe found idle nodes and the active profile identifies this plain-u partition as the low-price default CPU pool.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  }
+]

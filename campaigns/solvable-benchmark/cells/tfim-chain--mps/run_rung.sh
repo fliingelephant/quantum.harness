@@ -34,11 +34,9 @@ JULIA_STATUS="$?"
 set -e
 
 ENDED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-REMOTE_HEAD="$(git -C "${REMOTE_REPO}" rev-parse HEAD)"
 cp "${ENV_DIR}/Project.toml" "${REMOTE_REPO}/results/${SLUG}/Project.toml"
 cp "${ENV_DIR}/Manifest.toml" "${REMOTE_REPO}/results/${SLUG}/Manifest.toml"
-printf '{\n  "D": %s,\n  "slurm_job": "%s",\n  "started": "%s",\n  "ended": "%s",\n  "exit_code": %s,\n  "remote_head": "%s"\n}\n' \
-  "${D}" "${SLURM_JOB_ID:-unknown}" "${STARTED}" "${ENDED}" "${JULIA_STATUS}" "${REMOTE_HEAD}" > "${OUT_DIR}/job_meta.json"
+printf '{\n  "D": %s,\n  "slurm_job": "%s",\n  "started": "%s",\n  "ended": "%s",\n  "exit_code": %s\n}\n' \
+  "${D}" "${SLURM_JOB_ID:-unknown}" "${STARTED}" "${ENDED}" "${JULIA_STATUS}" > "${OUT_DIR}/job_meta.json"
 printf 'PROGRESS stage=finished D=%s ended=%s exit_code=%s\n' "${D}" "${ENDED}" "${JULIA_STATUS}"
 exit "${JULIA_STATUS}"
-

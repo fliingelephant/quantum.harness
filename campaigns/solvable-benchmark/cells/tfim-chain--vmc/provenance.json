@@ -1,0 +1,9 @@
+{
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "method_card": "skills/method-vmc/SKILL.md",
+  "software_card": "skills/using-netket/SKILL.md",
+  "oracle_card": ".knowledge/solvable/tfim-chain/ORACLE.md",
+  "hamiltonian": "H = -J sum_i sigma_z(i) sigma_z(i+1) - h sum_i sigma_x(i)",
+  "boundary": "PBC",
+  "operator_convention": "Pauli"
+}

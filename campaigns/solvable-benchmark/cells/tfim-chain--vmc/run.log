@@ -1,0 +1,33 @@
+2026-07-19T21:33:28+08:00 cell=tfim-chain--vmc event=worker-start
+2026-07-19T21:33:28+08:00 event=scope-gate initial_status=UNSUITABLE card_ref=skills/method-vmc/SKILL.md:45
+2026-07-19T21:36:34+08:00 event=audit-redo ruling="When NOT to use efficiency advice is not a domain exclusion; VMC attempt mandatory" evidence=campaigns/solvable-benchmark/cells/tfim-chain--vmc/audit-findings.md:3
+2026-07-19T21:41:00+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
+2026-07-19T21:41:00+08:00 event=software-selection software="NetKet+JAX CPU" ansatz="RBM alpha=2" sampler="MetropolisLocal" optimizer="SGD+SR"
+2026-07-19T21:41:00+08:00 event=precheck cluster=hpc2 ssh_ok=true dirty_files=17 ship_scope="cell scripts and rung run-specs only"
+2026-07-19T21:41:00+08:00 event=partition-probe smoke="debug:5 idle" production="i64m512u:3 idle"
+2026-07-19T13:51:21.004777Z job=10006300 event=submitted note=submitted_at=2026-07-19T13:50:42Z
+2026-07-19T13:51:22.192444Z job=10006300 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T13:51:22.192690Z job=10006300 event=PD->R note=check=1 first RUNNING state
+2026-07-19T13:52:18.586884Z job=10006300 event=stall note=no new output for 6 intervals; utilization=10006300.batch|00:00:00|16588K
+2026-07-19T13:53:40.499145Z job=10006300 event=monitor-resume note=resumed after correcting remote log-path detection
+2026-07-19T13:53:41.078192Z job=10006300 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T13:53:41.078589Z job=10006300 event=PD->R note=check=1 first RUNNING state
+2026-07-19T13:53:41.428618Z job=10006300 event=tail-progress note=PROGRESS phase=env_sync project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--vmc
+2026-07-19T13:54:48.405033Z job=10006300 event=stall note=no new output for 6 intervals; utilization=10006300.batch|00:00:00|16588K
+2026-07-19T13:55:56.836145Z job=10006300 event=stall note=no new output for 6 intervals; utilization=10006300.batch|00:00:00|16588K
+2026-07-19T13:56:19.756494Z job=10006300 event=tail-progress note=PROGRESS phase=env_sync project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--vmc
+2026-07-19T13:56:42.039781Z job=10006300 event=queue note=check=17 state=not-in-queue (completed or purged — use: classify <run> 10006300) reason=None category=None
+2026-07-19T13:56:42.577384Z job=10006300 event=left-queue note=check=17 scheduler entry left squeue
+2026-07-19T13:57:14.615638Z job=10006282 event=submitted note=submitted_at=2026-07-19T13:47:38Z
+2026-07-19T13:57:15.423391Z job=10006282 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T13:57:15.423845Z job=10006282 event=PD->R note=check=1 first RUNNING state
+2026-07-19T13:57:16.137371Z job=10006282 event=tail-progress note= Downloaded matplotlib
+2026-07-19T13:58:25.358031Z job=10006282 event=stall note=no new output for 6 intervals; utilization=10006282.batch|00:00:12|38148K
+2026-07-19T13:59:11.229650Z job=10006282 event=tail-progress note= Downloaded numpy
+2026-07-19T13:59:50.313842Z job=10006282 event=monitor-resume note=resumed after correcting remote log-path detection
+2026-07-19T13:59:51.103407Z job=10006282 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T13:59:51.103658Z job=10006282 event=PD->R note=check=1 first RUNNING state
+2026-07-19T13:59:51.846531Z job=10006282 event=tail-progress note= Downloaded numpy
+2026-07-19T14:00:26.728382Z job=10006282 event=tail-progress note= Downloaded tensorstore
+2026-07-19T14:01:35.438953Z job=10006282 event=pulse note=no new output for 6 intervals; utilization=10006282.batch|00:00:14|38360K
+2026-07-19T14:02:44.410263Z job=10006282 event=pulse note=no new output for 6 intervals; utilization=10006282.batch|00:00:15|38600K

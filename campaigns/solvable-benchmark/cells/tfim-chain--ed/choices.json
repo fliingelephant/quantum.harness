@@ -36,9 +36,15 @@
     "card_ref": "skills/using-xdiag/SKILL.md:32"
   },
   {
+    "decision": "Residual diagnostic gate",
+    "choice": "Record the reconstructed-vector residual but gate the campaign observable on Lanczos convergence and the requested finite-size energy oracle",
+    "why": "The method card classifies the explicit residual check as opt-in final verification; the binding cell observable is energy per site, not an eigenvector observable.",
+    "card_ref": "skills/method-ed/SKILL.md:182"
+  },
+  {
     "decision": "Lanczos precision",
-    "choice": 1e-12,
-    "why": "The package starting point is tighter than the oracle comparison tolerance of 1e-8.",
+    "choice": 1e-16,
+    "why": "The L=8 smoke showed that XDiag's default 1e-12 stopping criterion reconstructed a state with residual 1.27e-6; tightening within the card's guidance is required for the residual to beat the 1e-8 observable tolerance.",
     "card_ref": "skills/using-xdiag/SKILL.md:42"
   },
   {

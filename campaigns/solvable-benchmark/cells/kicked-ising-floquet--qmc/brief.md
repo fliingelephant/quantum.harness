@@ -8,6 +8,12 @@ authorization that overrides any interaction gate a skill card mandates).
 
 - model: `kicked-ising-floquet` — oracle: `.knowledge/solvable/kicked-ising-floquet/oracle.py` (card: `.knowledge/solvable/kicked-ising-floquet/ORACLE.md`, embedded below)
 - method: `qmc` — spec: `skills/method-qmc/SKILL.md` (embedded below)
+- **Your method assignment is FIXED.** The campaign measures what `qmc`
+  itself can achieve on this model. That another method is cheaper, more
+  accurate, or recommended by the card for this regime is expected and
+  irrelevant — cross-method comparison is the matrix's job, not yours. You
+  succeed by faithfully running `qmc` to its limit, or by evidencing
+  precisely where and how it fails (R4, R5).
 - working dir: this repo checkout (campaign worktree). Cluster: hpc2, pre-configured —
   submit/monitor/fetch ONLY via `scripts/harness_slurm.sh` (reads the active profile;
   remote repo `/hpc2hdd/home/hzhou361/quantum.harness`, runs under

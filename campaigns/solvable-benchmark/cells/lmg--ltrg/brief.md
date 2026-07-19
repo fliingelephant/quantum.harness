@@ -8,6 +8,12 @@ authorization that overrides any interaction gate a skill card mandates).
 
 - model: `lmg` — oracle: `.knowledge/solvable/lmg/oracle.py` (card: `.knowledge/solvable/lmg/ORACLE.md`, embedded below)
 - method: `ltrg` — spec: `skills/method-ltrg/SKILL.md` (embedded below)
+- **Your method assignment is FIXED.** The campaign measures what `ltrg`
+  itself can achieve on this model. That another method is cheaper, more
+  accurate, or recommended by the card for this regime is expected and
+  irrelevant — cross-method comparison is the matrix's job, not yours. You
+  succeed by faithfully running `ltrg` to its limit, or by evidencing
+  precisely where and how it fails (R4, R5).
 - working dir: this repo checkout (campaign worktree). Cluster: hpc2, pre-configured —
   submit/monitor/fetch ONLY via `scripts/harness_slurm.sh` (reads the active profile;
   remote repo `/hpc2hdd/home/hzhou361/quantum.harness`, runs under

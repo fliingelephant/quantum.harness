@@ -18,3 +18,56 @@
 2026-07-19T13:35:50.019090Z job=10006182 event=queue note=check=1 state=not-in-queue (completed or purged — use: classify <run> 10006182) reason=None category=None
 2026-07-19T13:35:51.005118Z job=10006182 event=tail-progress note=PROGRESS t=2026-07-19T13:35:46Z stage=residual residual=1.2700381835006982e-06 e0_per_site=-1.281457723870731
 2026-07-19T13:35:51.005276Z job=10006182 event=left-queue note=check=1 scheduler entry left squeue
+2026-07-19T13:37:08.545009Z job=10006242 event=submitted note=submitted_at=2026-07-19T13:36:57Z
+2026-07-19T13:37:09.376008Z job=10006242 event=queue note=check=1 state=not-in-queue (completed or purged — use: classify <run> 10006242) reason=None category=None
+2026-07-19T13:37:10.140784Z job=10006242 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-L8/cells/L8/manifest.json
+2026-07-19T13:37:10.141820Z job=10006242 event=left-queue note=check=1 scheduler entry left squeue
+2026-07-19T13:38:19.098518Z job=10006253 event=submitted note=submitted_at=2026-07-19T13:38:07Z
+2026-07-19T13:38:20.532867Z job=10006253 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T13:38:20.533141Z job=10006253 event=PD->R note=check=1 first RUNNING state
+2026-07-19T13:38:22.084994Z job=10006253 event=tail-progress note=PROGRESS t=2026-07-19T13:38:21Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42
+2026-07-19T13:38:27.193734Z job=10006253 event=tail-progress note=Lanczos iteration 37
+2026-07-19T13:38:31.046295Z job=10006253 event=tail-progress note=Lanczos
+2026-07-19T13:38:39.641403Z job=10006253 event=tail-progress note=PROGRESS t=2026-07-19T13:38:38Z stage=residual residual=3.1808855701283654e-07 e0_per_site=-1.2745494843182366
+2026-07-19T13:38:43.313033Z job=10006253 event=queue note=check=6 state=not-in-queue (completed or purged — use: classify <run> 10006253) reason=None category=None
+2026-07-19T13:38:44.594507Z job=10006253 event=tail-progress note=Lanczos iteration 70
+2026-07-19T13:38:44.595443Z job=10006253 event=left-queue note=check=6 scheduler entry left squeue
+2026-07-19T13:39:57.718019Z job=10006258 event=submitted note=submitted_at=2026-07-19T13:39:47Z
+2026-07-19T13:39:59.051419Z job=10006258 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T13:39:59.051946Z job=10006258 event=PD->R note=check=1 first RUNNING state
+2026-07-19T13:40:00.397683Z job=10006258 event=tail-progress note=PROGRESS t=2026-07-19T13:39:57Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42
+2026-07-19T13:40:05.728088Z job=10006258 event=tail-progress note=Lanczos iteration 37
+2026-07-19T13:40:11.339048Z job=10006258 event=tail-progress note=Lanczos iterat
+2026-07-19T13:40:20.965869Z job=10006258 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-L20/cells/L20/manifest.json
+2026-07-19T13:40:24.990875Z job=10006258 event=queue note=check=6 state=not-in-queue (completed or purged — use: classify <run> 10006258) reason=None category=None
+2026-07-19T13:40:26.367612Z job=10006258 event=left-queue note=check=6 scheduler entry left squeue
+2026-07-19T13:41:23.227724Z job=10006261 event=submitted note=submitted_at=2026-07-19T13:41:10Z
+2026-07-19T13:41:24.958957Z job=10006261 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T13:41:24.959440Z job=10006261 event=PD->R note=check=1 first RUNNING state
+2026-07-19T13:41:26.420882Z job=10006261 event=tail-progress note=PROGRESS t=2026-07-19T13:41:22Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42
+2026-07-19T13:41:39.577214Z job=10006261 event=tail-progress note=Lanczos iteration 72
+2026-07-19T13:41:51.151651Z job=10006261 event=queue note=check=3 state=not-in-queue (completed or purged — use: classify <run> 10006261) reason=None category=None
+2026-07-19T13:41:53.169018Z job=10006261 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-L24/cells/L24/manifest.json
+2026-07-19T13:41:53.169568Z job=10006261 event=left-queue note=check=3 scheduler entry left squeue
+2026-07-19T13:42:37.335826Z job=10006265 event=submitted note=submitted_at=2026-07-19T13:42:28Z
+2026-07-19T13:42:38.139240Z job=10006265 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T13:42:38.139757Z job=10006265 event=PD->R note=check=1 first RUNNING state
+2026-07-19T13:42:38.856414Z job=10006265 event=tail-progress note=PROGRESS t=2026-07-19T13:42:35Z stage=setup L=28 J=1.0 h=1.0 boundary=PBC sector=k0
+2026-07-19T13:43:23.900928Z job=10006265 event=tail-progress note=PROGRESS t=2026-07-19T13:43:20Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42
+2026-07-19T13:44:08.629365Z job=10006265 event=tail-progress note=Lanczos iteration 37
+2026-07-19T13:44:31.648734Z job=10006265 event=tail-progress note=Lanczos iteration 72
+2026-07-19T13:45:17.326543Z job=10006265 event=tail-progress note=Lanczos iteration 6
+2026-07-19T13:46:03.362809Z job=10006265 event=tail-progress note=Lanczos iteration 56
+2026-07-19T13:46:47.335930Z job=10006265 event=queue note=check=12 state=not-in-queue (completed or purged — use: classify <run> 10006265) reason=None category=None
+2026-07-19T13:46:48.631295Z job=10006265 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-L28/cells/L28/manifest.json
+2026-07-19T13:46:48.631443Z job=10006265 event=left-queue note=check=12 scheduler entry left squeue
+2026-07-19T13:47:40.493822Z job=10006280 event=submitted note=submitted_at=2026-07-19T13:47:20Z
+2026-07-19T13:47:42.290468Z job=10006280 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T13:47:42.291275Z job=10006280 event=PD->R note=check=1 first RUNNING state
+2026-07-19T13:47:43.900376Z job=10006280 event=tail-progress note=PROGRESS t=2026-07-19T13:47:29Z stage=setup L=30 J=1.0 h=1.0 boundary=PBC sector=k0
+2026-07-19T13:50:35.994077Z job=10006280 event=tail-progress note=PROGRESS t=2026-07-19T13:50:31Z stage=operator term_count=60 isreal=true vector_bytes=286340544 solver_memory_estimate_bytes=859021632
+2026-07-19T13:51:18.471111Z job=10006280 event=tail-progress note=PROGRESS t=2026-07-19T13:50:41Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42
+2026-07-19T13:53:21.799422Z job=10006280 event=tail-progress note=Lanczos iteration 37
+2026-07-19T13:55:26.265133Z job=10006280 event=tail-progress note=Lanczos iteration 72
+2026-07-19T13:57:31.466749Z job=10006280 event=tail-progress note=Lanczos iteration 107
+2026-07-19T14:00:59.101293Z job=10006280 event=tail-progress note=Lanczos iteration 49

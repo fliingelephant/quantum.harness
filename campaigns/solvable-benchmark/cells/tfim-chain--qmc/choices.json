@@ -1,0 +1,74 @@
+[
+  {
+    "decision": "Hamiltonian and convention",
+    "choice": "H = -sum_i sigma_z[i] sigma_z[i+1] - sum_i sigma_x[i], J = h = 1, Pauli operators, even-L periodic chain",
+    "why": "This is the exact finite-size convention implemented by the oracle, with no operator rescaling.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "QMC algorithm route",
+    "choice": "Sign-free stochastic series expansion (SSE) in the eigenbasis of the original sigma_x field operator",
+    "why": "The ferromagnetic TFIM is an unfrustrated spin model and the method card makes SSE the QMC route for sign-free spin lattices and large-beta ground states.",
+    "card_ref": "skills/method-qmc/SKILL.md:32"
+  },
+  {
+    "decision": "Software",
+    "choice": "StochasticSeriesExpansion.jl on Carlo.jl",
+    "why": "This is the harness default software for the SSE route.",
+    "card_ref": "skills/method-qmc/SKILL.md:55"
+  },
+  {
+    "decision": "Model representation",
+    "choice": "Custom AbstractModel with one two-site bond type represented in the original sigma_x eigenbasis: H_b = -J X tensor X - (h/2)(Z tensor I + I tensor Z)",
+    "why": "Here X is the matrix of the original sigma_z and Z is the matrix of the original sigma_x; this is the unchanged oracle Hamiltonian in a local basis where the field is diagonal. The built-in MagnetModel has no matching spin-one-half transverse-field term, while the supported custom-model interface accepts the exact bond graph and matrix.",
+    "card_ref": "skills/using-sse/references/sse-api.md:439"
+  },
+  {
+    "decision": "Ground-state projection",
+    "choice": "Production beta sweep beta/L = [0.25, 0.5, 1.0]; report beta=L",
+    "why": "A ground-state claim requires a beta sweep, and the critical chain has z=1 so beta proportional to L keeps the projection scale tied to the finite-size gap.",
+    "card_ref": "skills/method-qmc/SKILL.md:112"
+  },
+  {
+    "decision": "Monte Carlo statistics",
+    "choice": "Smoke: 10000 measurement plus 2000 thermalization sweeps, binsize 100; production: 80000 measurement plus 16000 thermalization sweeps, binsize 400",
+    "why": "The tool card starts smoke tests at 10000 sweeps, tutorial-scale work at 80000 or more, and recommends 10-20 percent thermalization with larger care at criticality.",
+    "card_ref": "skills/using-sse/SKILL.md:97"
+  },
+  {
+    "decision": "Progress and checkpoint cadence",
+    "choice": "Ten independent Carlo replicas per Slurm run, each carrying one tenth of the total measurement and thermalization sweeps, with an energy/sign summary after each replica",
+    "why": "Independent chains are an explicit SSE precision knob and produce live intermediate estimates; their combined total remains 10000 smoke or 80000 production measurement sweeps.",
+    "card_ref": "skills/using-sse/SKILL.md:88"
+  },
+  {
+    "decision": "Parallelism",
+    "choice": "Two MPI ranks for each one-task smoke replica and four MPI ranks for each three-task production beta-sweep replica",
+    "why": "Carlo distributes independent tasks/runs across MPI ranks; the production task count is large enough to keep three worker ranks busy.",
+    "card_ref": "skills/using-sse/SKILL.md:103"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "Start at L=4 smoke, then L=8 and multiply L by four; project the next rung from measured core-hours and continue until the next projection exceeds 100 core-hours or a hard wall is evidenced",
+    "why": "The geometric ladder exposes the approximately L times beta cost growth while providing at least three sizes if the budget permits.",
+    "card_ref": "skills/using-sse/SKILL.md:101"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug, 2 CPUs, 00:30:00 (1.0 requested core-hour)",
+    "why": "Bootstrap confirms debug exists, and the active profile reserves it for free code debugging with a 30-minute cap.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:68"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u, four CPUs, rung-specific walltime capped so CPUs times walltime stays at or below 100 core-hours",
+    "why": "The queue probe showed idle nodes and the active profile identifies this plain-u partition as the cheapest default CPU pool.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "One Julia Project.toml and Manifest.toml under /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qmc/env, with a cell-private Julia depot",
+    "why": "This keeps all mutable package state inside the cell while preserving a fetched, reproducible manifest.",
+    "card_ref": "skills/using-sse/stack.toml:17"
+  }
+]

@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Render the VMC size ladder from result.json."""
+
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+cell_dir = Path(__file__).resolve().parent
+result = json.loads((cell_dir / "result.json").read_text())
+runs = [run for run in result["runs"] if run.get("obs")]
+sizes = np.asarray([run["size"] for run in runs], dtype=float)
+energies = np.asarray([run["obs"][0]["value"] for run in runs])
+oracles = np.asarray([run["obs"][0]["oracle"] for run in runs])
+sigmas = np.asarray([run["obs"][0]["sigma"] for run in runs])
+errors = np.abs(np.asarray([run["obs"][0]["rel_err"] for run in runs]))
+
+plt.rcParams.update(
+    {
+        "font.family": "sans-serif",
+        "font.size": 8,
+        "axes.labelsize": 9,
+        "xtick.labelsize": 7,
+        "ytick.labelsize": 7,
+    }
+)
+fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.8), constrained_layout=True)
+blue = "#0072B2"
+orange = "#E69F00"
+
+axes[0].plot(sizes, oracles, "--", color="black", linewidth=1.2, label="Exact finite-L")
+axes[0].errorbar(
+    sizes,
+    energies,
+    yerr=sigmas,
+    fmt="o-",
+    color=blue,
+    markerfacecolor="white",
+    capsize=2.5,
+    linewidth=1.2,
+    label="RBM VMC (mean ± combined SE)",
+)
+axes[0].set_xscale("log", base=2)
+axes[0].set_xlabel("Chain length L")
+axes[0].set_ylabel("Ground energy per site")
+axes[0].legend(frameon=False, fontsize=7)
+
+axes[1].plot(sizes, errors, "s-", color=orange, markerfacecolor="white", linewidth=1.2)
+axes[1].set_xscale("log", base=2)
+axes[1].set_yscale("log")
+axes[1].set_xlabel("Chain length L")
+axes[1].set_ylabel("Absolute relative error")
+
+for label, ax in zip(("A", "B"), axes):
+    ax.text(-0.16, 1.04, label, transform=ax.transAxes, fontweight="bold", fontsize=10)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(axis="y", color="0.9", linewidth=0.6)
+
+fig.savefig(cell_dir / "ladder.png", dpi=300)
+fig.savefig(cell_dir / "ladder.pdf")
+
