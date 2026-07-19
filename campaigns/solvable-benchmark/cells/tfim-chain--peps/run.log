@@ -5,3 +5,6 @@
 2026-07-19T13:14:17Z SKIP software-selection reason=procedure-step-1-scope-stop
 2026-07-19T13:14:17Z SKIP oracle-execution reason=procedure-step-1-scope-stop-precedes-step-3
 2026-07-19T13:14:17Z SLURM submissions=0 monitor_events=0 core_hours_total=0.0 largest_single_run_core_h=0.0 fuse_tripped=false
+2026-07-19T13:18:21Z PLOT svg=ladder.svg renderer=plot_ladder.py status=written
+2026-07-19T13:18:21Z PLOT_RETRY png initial_converter=magick initial_error=font-resolution remedy=explicit-/System/Library/Fonts/HelveticaNeue.ttc
+2026-07-19T13:18:21Z PLOT png=ladder.png dimensions_px=3750x2187 visual_inspection=scope-stop-and-zero-runs-visible

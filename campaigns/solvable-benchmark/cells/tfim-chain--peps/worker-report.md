@@ -40,5 +40,5 @@ Re-render the plot with:
 
 ```bash
 python3 campaigns/solvable-benchmark/cells/tfim-chain--peps/plot_ladder.py
-magick -density 300 campaigns/solvable-benchmark/cells/tfim-chain--peps/ladder.svg campaigns/solvable-benchmark/cells/tfim-chain--peps/ladder.png
+magick -font /System/Library/Fonts/HelveticaNeue.ttc -density 300 campaigns/solvable-benchmark/cells/tfim-chain--peps/ladder.svg campaigns/solvable-benchmark/cells/tfim-chain--peps/ladder.png
 ```
