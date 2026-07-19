@@ -117,6 +117,17 @@ timeline / pending_reason / monitor_events per R14.
   and stall lands in the run's `monitor_events`. Waiting blindly for job
   completion is an audit failure.
 
+- **R15 env isolation (one cell, one env; added 2026-07-19 by user after
+  wave-1 dispatch)** — workers own their cell's Julia/Python env setup per the
+  tool cards, but every cell gets its OWN isolated env: per-cell
+  `Project.toml`+`Manifest.toml` (Julia) or `uv` venv (Python), living under
+  `harness-runs/<cell>/` on the cluster. Shared read caches (Julia depot, uv
+  cache) are allowed. Writes to the shared remote checkout are limited to the
+  harness ship contract (`scripts/`, `results/`) with cell-slug-prefixed
+  names; everything else remote lives under `harness-runs/<cell>/`. Env
+  manifests are fetched back as cell artifacts. One cell never reuses or
+  mutates another cell's env.
+
 ## Record schemas (binding, verbatim)
 
 `result.json` (raw evidence only):

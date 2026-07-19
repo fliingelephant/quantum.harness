@@ -1,0 +1,14 @@
+[
+  {
+    "decision": "Campaign setup auto-confirmation",
+    "choice": "Use H = -J sum_i sigma^z_i sigma^z_{i+1} - h sum_i sigma^x_i with PBC, Pauli operators, and J = h = 1 by default; energy per site would be the headline observable if the method were applicable.",
+    "why": "R8 supplies standing authorization to confirm the oracle convention without interaction.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "PEPS method applicability gate",
+    "choice": "Stop before software selection or compute and record UNSUITABLE.",
+    "why": "The method card defines the PEPS/CTMRG track for two-dimensional quantum and classical lattice problems, whereas tfim-chain is a one-dimensional quantum chain. Substituting the card's 2D classical Ising onboarding target would violate R4.",
+    "card_ref": "skills/method-peps/SKILL.md:32"
+  }
+]
