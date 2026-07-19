@@ -1,0 +1,66 @@
+2026-07-19T20:15:00+08:00 CELL tfim-chain--qmc base_commit=e9fea1c13a3ea1fc841b20691f5003fbecfec7ea worker_model=gpt-5.6-sol
+2026-07-19T21:20:00+08:00 SETUP H=-sum sigma_z[i]sigma_z[i+1]-sum sigma_x[i] J=1 h=1 even-L PBC Pauli convention
+2026-07-19T21:21:00+08:00 ROUTE sign-free SSE large-beta projection; software=StochasticSeriesExpansion.jl+Carlo.jl
+2026-07-19T21:22:00+08:00 ORACLE local help and values checked with uv; e0(L=4)=-1.3065629648763768 e0(L=8)=-1.2814577238707532
+2026-07-19T21:24:00+08:00 DOC Context7 library lookup attempted three times; no StochasticSeriesExpansion.jl or Carlo.jl index entry was returned
+2026-07-19T21:25:00+08:00 DEVIATION official pinned package documentation/source at commit 0ee4bb3 used because Context7 had no relevant index
+2026-07-19T21:30:00+08:00 SHIP wrapper has no ship operation for plain scripts; rsync limited to scripts/tfim-chain--qmc_* under the pinned remote checkout
+2026-07-19T21:39:26+08:00 JOB 10006257 submit debug cpus=2 timelimit=00:30:00 request_core_h=1.0
+2026-07-19T21:39:27+08:00 JOB 10006257 PD->R; first environment progress observed
+2026-07-19T21:44:00+08:00 JOB 10006257 silent precompile investigated; compute process active, CPU and memory accumulating, no stall
+2026-07-19T21:47:20+08:00 JOB 10006257 FAILED exit=1:0 wall_s=473 CPUTimeRaw=946 named-project package precompile layout error
+2026-07-19T21:48:17+08:00 JOB 10006285 submit debug cpus=2 timelimit=00:30:00 request_core_h=1.0
+2026-07-19T21:48:18+08:00 JOB 10006285 PD->R; environment progress observed
+2026-07-19T21:48:34+08:00 JOB 10006285 FAILED exit=1:0 wall_s=16 CPUTimeRaw=32 MPI missing as direct environment dependency
+2026-07-19T21:49:13+08:00 JOB 10006290 submit debug cpus=2 timelimit=00:30:00 request_core_h=1.0
+2026-07-19T21:49:14+08:00 JOB 10006290 PD->R; first SSE progress observed
+2026-07-19T21:50:00+08:00 JOB 10006290 FAILED exit=1:0 wall_s=46 CPUTimeRaw=92 result extractor parse error after SSE completed
+2026-07-19T21:51:23+08:00 JOB 10006302 submit debug cpus=2 timelimit=00:30:00 request_core_h=1.0
+2026-07-19T21:51:24+08:00 JOB 10006302 PD->R; environment progress observed
+2026-07-19T21:51:41+08:00 JOB 10006302 FAILED exit=1:0 wall_s=17 CPUTimeRaw=34 non-idempotent MPI.install_mpiexecjl call
+2026-07-19T21:52:37+08:00 JOB 10006310 submit debug cpus=2 timelimit=00:30:00 request_core_h=1.0 pending_reason=Priority
+2026-07-19T21:52:38+08:00 JOB 10006310 PD->R
+2026-07-19T21:53:16+08:00 JOB 10006310 first valid SSE estimate observed, sign=1
+2026-07-19T21:53:40+08:00 JOB 10006310 FAILED exit=1:0 wall_s=62 CPUTimeRaw=124 Carlo-0.3.4/SSE-0.1.2 checkpoint-read method incompatibility
+2026-07-19T21:54:00+08:00 REMEDY replaced incompatible cumulative checkpoint chunks with card-supported independent chains; SSE algorithm unchanged
+2026-07-19T21:55:35+08:00 JOB 10006316 submit debug cpus=2 timelimit=00:30:00 request_core_h=1.0 pending_reason=MaxJobsPerAccount
+2026-07-19T21:56:38+08:00 JOB 10006316 PD->R
+2026-07-19T21:57:16+08:00 JOB 10006316 first estimate observed; periodic replica estimates followed
+2026-07-19T22:01:24+08:00 JOB 10006316 COMPLETED wall_s=286 CPUTimeRaw=572 L=4 beta=4 E=-1.00194375 sigma=0.0035802839495942423 sign=1; wrong local-basis update topology diagnosed
+2026-07-19T22:02:00+08:00 REMEDY rewrote the unchanged oracle Hamiltonian in the original sigma_x eigenbasis so exchange updates flip paired basis states
+2026-07-19T22:03:10+08:00 JOB 10006330 submit debug cpus=2 timelimit=00:30:00 request_core_h=1.0 pending_reason=Priority
+2026-07-19T22:03:12+08:00 JOB 10006330 PD->R; first corrected-basis progress observed
+2026-07-19T22:08:01+08:00 JOB 10006330 COMPLETED wall_s=289 CPUTimeRaw=578 L=4 beta=4 E=-1.2886000000000002 sigma=0.006318231034298906 sign=1; beta bias remained
+2026-07-19T22:08:56+08:00 JOB 10006365 submit debug cpus=4 timelimit=00:30:00 request_core_h=2.0 pending_reason=Priority
+2026-07-19T22:08:57+08:00 JOB 10006365 PD->R; beta-sweep progress observed
+2026-07-19T22:13:42+08:00 JOB 10006365 COMPLETED wall_s=285 CPUTimeRaw=1140 L=4 beta=16 E=-1.3080250000000007 sigma=0.0030316977762056127 sign=1; one post-thermalization resize warning
+2026-07-19T22:14:00+08:00 REMEDY set explicit extensive operator-string cutoff
+2026-07-19T22:14:48+08:00 JOB 10006379 submit debug cpus=4 timelimit=00:30:00 request_core_h=2.0
+2026-07-19T22:14:49+08:00 JOB 10006379 PD->R; first beta-sweep progress observed
+2026-07-19T22:19:43+08:00 JOB 10006379 COMPLETED wall_s=294 CPUTimeRaw=1176 L=4 beta=16 E=-1.30746875 sigma=0.0033620556165462846 sign=1; cutoff-controlled smoke accepted
+2026-07-19T22:22:31+08:00 JOB 10006408 submit+start i64m512u cpus=4 timelimit=01:00:00 request_core_h=4.0
+2026-07-19T22:23:10+08:00 JOB 10006408 first production estimate stream observed
+2026-07-19T22:23:16+08:00 JOB 10006408 post-thermalization resize warning at L=8; diagnostic allowed to finish while CPU accumulated
+2026-07-19T22:27:38+08:00 JOB 10006408 COMPLETED wall_s=307 CPUTimeRaw=1228 L=8 beta=32 E=-1.281587500000001 sigma=0.000702612075402776 sign=1; not accepted due warning
+2026-07-19T22:28:00+08:00 REMEDY raised cutoff factor to 8 and changed to Carlo trivial MPI independent-chain parallelism
+2026-07-19T22:28:21+08:00 JOB 10006430 submit+start i64m512u cpus=32 timelimit=00:30:00 request_core_h=16.0
+2026-07-19T22:28:59+08:00 JOB 10006430 MPI-chain progress observed; no resize warning
+2026-07-19T22:29:18+08:00 JOB 10006430 COMPLETED wall_s=57 CPUTimeRaw=1824 L=8 beta=32 E=-1.2803104073660698 sigma=0.0016929097634064611 sign=1; sweep-target semantics diagnostic
+2026-07-19T22:30:27+08:00 JOB 10006436 submit+start i64m512u cpus=32 timelimit=00:30:00 request_core_h=16.0
+2026-07-19T22:30:48+08:00 JOB 10006436 first MPI-chain progress observed; periodic tail and CPU checks active
+2026-07-19T22:31:09+08:00 JOB 10006436 COMPLETED wall_s=42 CPUTimeRaw=1344 L=8 beta=32 E=-1.2803176879882763 sigma=0.0006974613945650215 sign=1; accepted rung
+2026-07-19T22:31:46+08:00 JOB 10006446 submit+start i64m512u cpus=32 timelimit=00:30:00 request_core_h=16.0
+2026-07-19T22:32:08+08:00 JOB 10006446 first MPI-chain progress observed
+2026-07-19T22:32:32+08:00 JOB 10006446 periodic check: tasks advancing, no warnings, memory stable
+2026-07-19T22:32:55+08:00 JOB 10006446 COMPLETED wall_s=69 CPUTimeRaw=2208 L=32 beta=128 E=-1.2738082302317864 sigma=0.00018588099184549807 sign=1; accepted rung
+2026-07-19T22:33:47+08:00 JOB 10006452 submit+start i64m512u cpus=32 timelimit=00:30:00 request_core_h=16.0
+2026-07-19T22:34:09+08:00 JOB 10006452 first MPI-chain progress observed
+2026-07-19T22:35:30+08:00 JOB 10006452 periodic check: CPU accumulation positive, MaxRSS=23862804K, no warnings
+2026-07-19T22:37:04+08:00 JOB 10006452 beta=L task completed; dynamic workers advanced to lower-temperature tasks
+2026-07-19T22:39:41+08:00 JOB 10006452 beta=2L task completed; periodic CPU checks remained positive
+2026-07-19T22:43:00+08:00 JOB 10006452 low-temperature target reached; long chains draining, all 32 Julia ranks near 100 percent CPU, MaxRSS stable near 25528376K
+2026-07-19T22:46:59+08:00 JOB 10006452 COMPLETED wall_s=792 CPUTimeRaw=25344 L=128 beta=512 E=-1.273195289303274 sigma=0.00005475937819177121 sign=1; accepted rung
+2026-07-19T22:47:10+08:00 BUDGET actual_core_h_L128=7.04 scale_projection=16 next_L=512 projected_core_h=112.64 cap_core_h=100.0 stop_before_submission
+2026-07-19T22:47:20+08:00 ACCOUNTING CPUTimeRaw_total=36642 core_hours_total=10.178333333333333 largest_single_run_core_h=7.04 fuse_tripped=false
+2026-07-19T22:47:30+08:00 MONITOR harness_slurm.sh used for every submit/status/fetch; wrapper lacks tail, sstat, CPUTimeRaw detail, and cleanup operations, so read-only SSH supplied required R14 evidence
+2026-07-19T22:49:00+08:00 CLEANUP fetched artifacts verified; exact remote path /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qmc size=1.2G removed and absence confirmed

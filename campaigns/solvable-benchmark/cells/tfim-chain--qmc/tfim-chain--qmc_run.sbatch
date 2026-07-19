@@ -30,26 +30,16 @@ if [[ ! -x "${MPIEXEC}" ]]; then
     "${JULIA_BIN}" --project="${ENV_ROOT}" -e 'using MPI; MPI.install_mpiexecjl()'
 fi
 
-TOTAL_THERMALIZATION="${TFIM_THERMALIZATION}"
-export TFIM_SWEEPS=$((TFIM_FINAL_SWEEPS / TFIM_CHUNKS))
-export TFIM_THERMALIZATION=$((TOTAL_THERMALIZATION / TFIM_CHUNKS))
-for replica in $(seq 1 "${TFIM_CHUNKS}"); do
-    export TFIM_OUTPUT_PREFIX="${RUN_ROOT}/tfim_sse_replica_${replica}"
-    export TFIM_RESULTS_JSON="${TFIM_OUTPUT_PREFIX}.results.json"
-    export TFIM_MANIFEST_JSON="${RESULT_ROOT}/replica_${replica}.json"
-    echo "PROGRESS replica-start ${replica}/${TFIM_CHUNKS} sweeps=${TFIM_SWEEPS}"
-    "${MPIEXEC}" -n "${SLURM_CPUS_PER_TASK}" "${JULIA_BIN}" --project="${ENV_ROOT}" \
-        "${REPO_ROOT}/scripts/tfim-chain--qmc_sse.jl" run
-    "${JULIA_BIN}" --project="${ENV_ROOT}" \
-        "${REPO_ROOT}/scripts/tfim-chain--qmc_extract.jl"
-    cp "${TFIM_RESULTS_JSON}" "${RESULT_ROOT}/tfim_sse_replica_${replica}.results.json"
-    echo "PROGRESS replica-complete ${replica}/${TFIM_CHUNKS}"
-done
-
-export TFIM_REPLICA_ROOT="${RESULT_ROOT}"
+export TFIM_SWEEPS="${TFIM_FINAL_SWEEPS}"
+export TFIM_OUTPUT_PREFIX="${RUN_ROOT}/tfim_sse"
+export TFIM_RESULTS_JSON="${TFIM_OUTPUT_PREFIX}.results.json"
 export TFIM_MANIFEST_JSON="${RESULT_ROOT}/manifest.json"
-export TFIM_THERMALIZATION="${TOTAL_THERMALIZATION}"
-python3 "${REPO_ROOT}/scripts/tfim-chain--qmc_aggregate.py"
+echo "PROGRESS mpi-chains-start ranks=${SLURM_CPUS_PER_TASK} measurement_target=${TFIM_SWEEPS}"
+"${MPIEXEC}" -n "${SLURM_CPUS_PER_TASK}" "${JULIA_BIN}" --project="${ENV_ROOT}" \
+    "${REPO_ROOT}/scripts/tfim-chain--qmc_sse.jl" run
+"${JULIA_BIN}" --project="${ENV_ROOT}" \
+    "${REPO_ROOT}/scripts/tfim-chain--qmc_extract.jl"
+cp "${TFIM_RESULTS_JSON}" "${RESULT_ROOT}/tfim_sse.results.json"
 
 cp "${REPO_ROOT}/scripts/tfim-chain--qmc_active.env" "${RESULT_ROOT}/run.env"
 cp "${REPO_ROOT}/scripts/tfim-chain--qmc_sse.jl" "${RESULT_ROOT}/tfim_sse.jl"

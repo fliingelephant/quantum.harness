@@ -25,26 +25,32 @@
   },
   {
     "decision": "Ground-state projection",
-    "choice": "Production beta sweep beta/L = [0.25, 0.5, 1.0]; report beta=L",
-    "why": "A ground-state claim requires a beta sweep, and the critical chain has z=1 so beta proportional to L keeps the projection scale tied to the finite-size gap.",
+    "choice": "Production beta sweep beta/L = [1.0, 2.0, 4.0]; report beta=4L",
+    "why": "A ground-state claim requires a beta sweep, and the L=4 diagnostic showed beta=2L and 4L stable within uncertainty while beta=L retained a visible upward bias.",
     "card_ref": "skills/method-qmc/SKILL.md:112"
   },
   {
+    "decision": "Initial operator-string capacity",
+    "choice": "init_opstring_cutoff = ceil(8 L beta (J+h)) for each task",
+    "why": "The package default and then a factor-2 O(L beta) cutoff emitted after-thermalization resize warnings; factor 8 applies the card's remedy while retaining memory proportional to SSE work.",
+    "card_ref": "skills/using-sse/references/sse-api.md:359"
+  },
+  {
     "decision": "Monte Carlo statistics",
-    "choice": "Smoke: 10000 measurement plus 2000 thermalization sweeps, binsize 100; production: 80000 measurement plus 16000 thermalization sweeps, binsize 400",
-    "why": "The tool card starts smoke tests at 10000 sweeps, tutorial-scale work at 80000 or more, and recommends 10-20 percent thermalization with larger care at criticality.",
+    "choice": "Smoke: 10000 aggregate measurement sweeps plus 400 thermalization sweeps per MPI chain, binsize 100; production: 80000 aggregate measurement sweeps plus 1600 thermalization sweeps per chain, binsize 400",
+    "why": "Carlo's sweep target is shared across independent MPI runs while thermalization applies to each chain; these values retain the card's 10000/80000 measurement scales and conservative per-chain equilibration at criticality.",
     "card_ref": "skills/using-sse/SKILL.md:97"
   },
   {
-    "decision": "Progress and checkpoint cadence",
-    "choice": "Ten independent Carlo replicas per Slurm run, each carrying one tenth of the total measurement and thermalization sweeps, with an energy/sign summary after each replica",
-    "why": "Independent chains are an explicit SSE precision knob and produce live intermediate estimates; their combined total remains 10000 smoke or 80000 production measurement sweeps.",
+    "decision": "Independent sampling and progress",
+    "choice": "Carlo trivial MPI parallelism with multiple independent chains per beta task; Carlo shares the aggregate measurement target and merges their statistics",
+    "why": "Independent chains are the card's default MPI unit, use the allocation efficiently, and avoid the installed Carlo 0.3.4 / SSE 0.1.2 checkpoint-read incompatibility while preserving the aggregate sweep target.",
     "card_ref": "skills/using-sse/SKILL.md:88"
   },
   {
     "decision": "Parallelism",
-    "choice": "Two MPI ranks for each one-task smoke replica and four MPI ranks for each three-task production beta-sweep replica",
-    "why": "Carlo distributes independent tasks/runs across MPI ranks; the production task count is large enough to keep three worker ranks busy.",
+    "choice": "Two to four MPI ranks during smoke diagnosis, then 32 MPI ranks for each three-task production beta sweep",
+    "why": "Carlo's trivial MPI mode assigns independent chains dynamically across beta tasks; 32 ranks reduced production wall time while retaining the same aggregate sweep target and keeping every request below 100 core-hours.",
     "card_ref": "skills/using-sse/SKILL.md:103"
   },
   {
@@ -61,7 +67,7 @@
   },
   {
     "decision": "Production partition",
-    "choice": "i64m512u, four CPUs, rung-specific walltime capped so CPUs times walltime stays at or below 100 core-hours",
+    "choice": "i64m512u, 32 CPUs, 00:30:00 per accepted rung (16 requested core-hours)",
     "why": "The queue probe showed idle nodes and the active profile identifies this plain-u partition as the cheapest default CPU pool.",
     "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
   },

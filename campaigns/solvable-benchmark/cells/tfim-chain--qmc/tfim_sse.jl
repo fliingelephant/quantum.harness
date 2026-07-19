@@ -55,6 +55,7 @@ for beta_factor in beta_factors
     tm.beta = beta
     tm.beta_factor = beta_factor
     tm.T = inv(beta)
+    tm.init_opstring_cutoff = ceil(Int, 8 * L * beta * (J + h))
     task(tm)
 end
 
