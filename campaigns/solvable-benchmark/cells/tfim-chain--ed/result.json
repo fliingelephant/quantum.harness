@@ -1,0 +1,817 @@
+{
+  "cell": "tfim-chain--ed",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "worker_model": "gpt-5.6-sol",
+  "method_route": "matrix-free Lanczos ground-state eigenpair in the translation k=0 block",
+  "software": "XDiag.jl 0.5.0",
+  "status_runtime": "COMPLETED",
+  "failure": null,
+  "unsuitable": null,
+  "runs": [
+    {
+      "size": 8,
+      "slurm_job": 10006168,
+      "partition": "debug",
+      "core_h_request": 0.5,
+      "core_h_sacct": 0.10222222222222223,
+      "wall_s": 184,
+      "timeline": {
+        "submitted": "2026-07-19T21:29:37+08:00",
+        "started": "2026-07-19T21:29:37+08:00",
+        "ended": "2026-07-19T21:32:41+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:29:54.466080Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T13:29:36Z"
+        },
+        {
+          "t": "2026-07-19T13:29:55.291161Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T13:29:55.291587Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T13:29:56.162909Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start L=8 env=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ed/env"
+        },
+        {
+          "t": "2026-07-19T13:32:41.339469Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=2"
+        },
+        {
+          "t": "2026-07-19T13:32:47.820156Z",
+          "event": "queue",
+          "note": "check=26 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006168) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T13:32:49.504281Z",
+          "event": "tail-progress",
+          "note": "    println(\"PROGRESS t=$(Dates.format(now(UTC), dateformat\\\"yyyy-mm-ddTHH:MM:SSZ\\\")) $message\")"
+        },
+        {
+          "t": "2026-07-19T13:32:49.504725Z",
+          "event": "left-queue",
+          "note": "check=26 scheduler entry left squeue"
+        }
+      ],
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "obs": [],
+      "failure_evidence": "run.log:55",
+      "failure_event": "Julia timestamp string-macro parse error after environment setup"
+    },
+    {
+      "size": 8,
+      "slurm_job": 10006178,
+      "partition": "debug",
+      "core_h_request": 0.5,
+      "core_h_sacct": 0.006666666666666667,
+      "wall_s": 12,
+      "timeline": {
+        "submitted": "2026-07-19T21:33:58+08:00",
+        "started": "2026-07-19T21:33:58+08:00",
+        "ended": "2026-07-19T21:34:10+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T21:33:58+08:00",
+          "event": "PD->R",
+          "note": "Immediate harness_slurm.sh status check observed RUNNING; no pending interval."
+        },
+        {
+          "t": "2026-07-19T13:34:10.350800Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T13:33:56Z"
+        },
+        {
+          "t": "2026-07-19T13:34:11.180076Z",
+          "event": "queue",
+          "note": "check=1 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006178) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T13:34:12.120357Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:34:06Z stage=setup L=8 J=1.0 h=1.0 boundary=PBC sector=k0"
+        },
+        {
+          "t": "2026-07-19T13:34:12.120883Z",
+          "event": "left-queue",
+          "note": "check=1 scheduler entry left squeue"
+        }
+      ],
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "obs": [],
+      "failure_evidence": "run.log:69",
+      "failure_event": "installed XDiag v0.5.0 rejected positional backend argument"
+    },
+    {
+      "size": 8,
+      "slurm_job": 10006180,
+      "partition": "debug",
+      "core_h_request": 0.5,
+      "core_h_sacct": 0.005555555555555556,
+      "wall_s": 10,
+      "timeline": {
+        "submitted": "2026-07-19T21:34:49+08:00",
+        "started": "2026-07-19T21:34:49+08:00",
+        "ended": "2026-07-19T21:34:59+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T21:34:49+08:00",
+          "event": "PD->R",
+          "note": "Immediate harness_slurm.sh status check observed RUNNING; no pending interval."
+        },
+        {
+          "t": "2026-07-19T13:35:01.074293Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T13:34:48Z"
+        },
+        {
+          "t": "2026-07-19T13:35:01.947533Z",
+          "event": "queue",
+          "note": "check=1 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006180) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T13:35:03.001136Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:34:56Z stage=dimension block_dim=36 expected_dim=36"
+        },
+        {
+          "t": "2026-07-19T13:35:03.001773Z",
+          "event": "left-queue",
+          "note": "check=1 scheduler entry left squeue"
+        }
+      ],
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "obs": [],
+      "failure_evidence": "run.log:93",
+      "failure_event": "Julia top-level OpSum loop scoping error"
+    },
+    {
+      "size": 8,
+      "slurm_job": 10006182,
+      "partition": "debug",
+      "core_h_request": 0.5,
+      "core_h_sacct": 0.005555555555555556,
+      "wall_s": 10,
+      "timeline": {
+        "submitted": "2026-07-19T21:35:37+08:00",
+        "started": "2026-07-19T21:35:38+08:00",
+        "ended": "2026-07-19T21:35:48+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T21:35:38+08:00",
+          "event": "PD->R",
+          "note": "Immediate harness_slurm.sh status check observed RUNNING; no pending interval."
+        },
+        {
+          "t": "2026-07-19T13:35:49.284466Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T13:35:36Z"
+        },
+        {
+          "t": "2026-07-19T13:35:50.019090Z",
+          "event": "queue",
+          "note": "check=1 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006182) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T13:35:51.005118Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:35:46Z stage=residual residual=1.2700381835006982e-06 e0_per_site=-1.281457723870731"
+        },
+        {
+          "t": "2026-07-19T13:35:51.005276Z",
+          "event": "left-queue",
+          "note": "check=1 scheduler entry left squeue"
+        }
+      ],
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "obs": [],
+      "failure_evidence": "run.log:345",
+      "failure_event": "worker-introduced reconstructed-vector residual gate rejected 1.27e-6"
+    },
+    {
+      "size": 8,
+      "slurm_job": 10006242,
+      "partition": "debug",
+      "core_h_request": 0.5,
+      "core_h_sacct": 0.005555555555555556,
+      "wall_s": 10,
+      "timeline": {
+        "submitted": "2026-07-19T21:36:58+08:00",
+        "started": "2026-07-19T21:36:59+08:00",
+        "ended": "2026-07-19T21:37:09+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T21:36:59+08:00",
+          "event": "PD->R",
+          "note": "Immediate harness_slurm.sh status check observed RUNNING; no pending interval."
+        },
+        {
+          "t": "2026-07-19T13:37:08.545009Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T13:36:57Z"
+        },
+        {
+          "t": "2026-07-19T13:37:09.376008Z",
+          "event": "queue",
+          "note": "check=1 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006242) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T13:37:10.140784Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/tfim-chain--ed-L8/cells/L8/manifest.json"
+        },
+        {
+          "t": "2026-07-19T13:37:10.141820Z",
+          "event": "left-queue",
+          "note": "check=1 scheduler entry left squeue"
+        }
+      ],
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2814577238707527,
+          "oracle": -1.2814577238707532,
+          "rel_err": 3.4655002781414667e-16,
+          "sigma": null
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "slurm_job": 10006253,
+      "partition": "i64m512u",
+      "core_h_request": 4.0,
+      "core_h_sacct": 0.13333333333333333,
+      "wall_s": 30,
+      "timeline": {
+        "submitted": "2026-07-19T21:38:09+08:00",
+        "started": "2026-07-19T21:38:09+08:00",
+        "ended": "2026-07-19T21:38:39+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:38:19.098518Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T13:38:07Z"
+        },
+        {
+          "t": "2026-07-19T13:38:20.532867Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T13:38:20.533141Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T13:38:22.084994Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:38:21Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42"
+        },
+        {
+          "t": "2026-07-19T13:38:27.193734Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 37"
+        },
+        {
+          "t": "2026-07-19T13:38:31.046295Z",
+          "event": "tail-progress",
+          "note": "Lanczos"
+        },
+        {
+          "t": "2026-07-19T13:38:39.641403Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:38:38Z stage=residual residual=3.1808855701283654e-07 e0_per_site=-1.2745494843182366"
+        },
+        {
+          "t": "2026-07-19T13:38:43.313033Z",
+          "event": "queue",
+          "note": "check=6 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006253) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T13:38:44.594507Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 70"
+        },
+        {
+          "t": "2026-07-19T13:38:44.595443Z",
+          "event": "left-queue",
+          "note": "check=6 scheduler entry left squeue"
+        }
+      ],
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "obs": [],
+      "failure_evidence": "run.log:1338",
+      "failure_event": "worker-introduced reconstructed-vector residual gate rejected 3.18e-7"
+    },
+    {
+      "size": 20,
+      "slurm_job": 10006258,
+      "partition": "i64m512u",
+      "core_h_request": 4.0,
+      "core_h_sacct": 0.13777777777777778,
+      "wall_s": 31,
+      "timeline": {
+        "submitted": "2026-07-19T21:39:49+08:00",
+        "started": "2026-07-19T21:39:49+08:00",
+        "ended": "2026-07-19T21:40:20+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:39:57.718019Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T13:39:47Z"
+        },
+        {
+          "t": "2026-07-19T13:39:59.051419Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T13:39:59.051946Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T13:40:00.397683Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:39:57Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42"
+        },
+        {
+          "t": "2026-07-19T13:40:05.728088Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 37"
+        },
+        {
+          "t": "2026-07-19T13:40:11.339048Z",
+          "event": "tail-progress",
+          "note": "Lanczos iterat"
+        },
+        {
+          "t": "2026-07-19T13:40:20.965869Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/tfim-chain--ed-L20/cells/L20/manifest.json"
+        },
+        {
+          "t": "2026-07-19T13:40:24.990875Z",
+          "event": "queue",
+          "note": "check=6 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006258) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T13:40:26.367612Z",
+          "event": "left-queue",
+          "note": "check=6 scheduler entry left squeue"
+        }
+      ],
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2745494843182374,
+          "oracle": -1.2745494843182374,
+          "rel_err": 0.0,
+          "sigma": null
+        }
+      ]
+    },
+    {
+      "size": 24,
+      "slurm_job": 10006261,
+      "partition": "i64m512u",
+      "core_h_request": 8.0,
+      "core_h_sacct": 0.1688888888888889,
+      "wall_s": 38,
+      "timeline": {
+        "submitted": "2026-07-19T21:41:12+08:00",
+        "started": "2026-07-19T21:41:12+08:00",
+        "ended": "2026-07-19T21:41:50+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:41:23.227724Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T13:41:10Z"
+        },
+        {
+          "t": "2026-07-19T13:41:24.958957Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T13:41:24.959440Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T13:41:26.420882Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:41:22Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42"
+        },
+        {
+          "t": "2026-07-19T13:41:39.577214Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 72"
+        },
+        {
+          "t": "2026-07-19T13:41:51.151651Z",
+          "event": "queue",
+          "note": "check=3 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006261) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T13:41:53.169018Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/tfim-chain--ed-L24/cells/L24/manifest.json"
+        },
+        {
+          "t": "2026-07-19T13:41:53.169568Z",
+          "event": "left-queue",
+          "note": "check=3 scheduler entry left squeue"
+        }
+      ],
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2741490248898757,
+          "oracle": -1.2741490248898761,
+          "rel_err": 3.4853788777842917e-16,
+          "sigma": null
+        }
+      ]
+    },
+    {
+      "size": 28,
+      "slurm_job": 10006265,
+      "partition": "i64m512u",
+      "core_h_request": 16.0,
+      "core_h_sacct": 1.1022222222222222,
+      "wall_s": 248,
+      "timeline": {
+        "submitted": "2026-07-19T21:42:29+08:00",
+        "started": "2026-07-19T21:42:29+08:00",
+        "ended": "2026-07-19T21:46:37+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:42:37.335826Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T13:42:28Z"
+        },
+        {
+          "t": "2026-07-19T13:42:38.139240Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T13:42:38.139757Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T13:42:38.856414Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:42:35Z stage=setup L=28 J=1.0 h=1.0 boundary=PBC sector=k0"
+        },
+        {
+          "t": "2026-07-19T13:43:23.900928Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:43:20Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42"
+        },
+        {
+          "t": "2026-07-19T13:44:08.629365Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 37"
+        },
+        {
+          "t": "2026-07-19T13:44:31.648734Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 72"
+        },
+        {
+          "t": "2026-07-19T13:45:17.326543Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 6"
+        },
+        {
+          "t": "2026-07-19T13:46:03.362809Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 56"
+        },
+        {
+          "t": "2026-07-19T13:46:47.335930Z",
+          "event": "queue",
+          "note": "check=12 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006265) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T13:46:48.631295Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/tfim-chain--ed-L28/cells/L28/manifest.json"
+        },
+        {
+          "t": "2026-07-19T13:46:48.631443Z",
+          "event": "left-queue",
+          "note": "check=12 scheduler entry left squeue"
+        }
+      ],
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2739076456160763,
+          "oracle": -1.2739076456160767,
+          "rel_err": 3.486039285330577e-16,
+          "sigma": null
+        }
+      ]
+    },
+    {
+      "size": 30,
+      "slurm_job": 10006280,
+      "partition": "i64m512u",
+      "core_h_request": 32.0,
+      "core_h_sacct": 4.6177777777777775,
+      "wall_s": 1039,
+      "timeline": {
+        "submitted": "2026-07-19T21:47:22+08:00",
+        "started": "2026-07-19T21:47:22+08:00",
+        "ended": "2026-07-19T22:04:41+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:47:40.493822Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T13:47:20Z"
+        },
+        {
+          "t": "2026-07-19T13:47:42.290468Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T13:47:42.291275Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T13:47:43.900376Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:47:29Z stage=setup L=30 J=1.0 h=1.0 boundary=PBC sector=k0"
+        },
+        {
+          "t": "2026-07-19T13:50:35.994077Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:50:31Z stage=operator term_count=60 isreal=true vector_bytes=286340544 solver_memory_estimate_bytes=859021632"
+        },
+        {
+          "t": "2026-07-19T13:51:18.471111Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T13:50:41Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42"
+        },
+        {
+          "t": "2026-07-19T13:53:21.799422Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 37"
+        },
+        {
+          "t": "2026-07-19T13:55:26.265133Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 72"
+        },
+        {
+          "t": "2026-07-19T13:57:31.466749Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 107"
+        },
+        {
+          "t": "2026-07-19T14:00:59.101293Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 49"
+        },
+        {
+          "t": "2026-07-19T14:04:27.198564Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 100"
+        },
+        {
+          "t": "2026-07-19T14:05:08.192011Z",
+          "event": "queue",
+          "note": "check=26 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006280) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T14:05:09.185253Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/tfim-chain--ed-L30/cells/L30/manifest.json"
+        },
+        {
+          "t": "2026-07-19T14:05:09.185661Z",
+          "event": "left-queue",
+          "note": "check=26 scheduler entry left squeue"
+        }
+      ],
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2738215072864922,
+          "oracle": -1.2738215072864931,
+          "rel_err": 6.972550036402914e-16,
+          "sigma": null
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "slurm_job": 10006341,
+      "partition": "i64m512u",
+      "core_h_request": 64.0,
+      "core_h_sacct": 23.00888888888889,
+      "wall_s": 5177,
+      "timeline": {
+        "submitted": "2026-07-19T22:05:40+08:00",
+        "started": "2026-07-19T22:05:40+08:00",
+        "ended": "2026-07-19T23:31:57+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T14:05:52.171793Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:05:39Z"
+        },
+        {
+          "t": "2026-07-19T14:05:53.177759Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T14:05:53.178244Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T14:05:54.432506Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T14:05:52Z stage=setup L=32 J=1.0 h=1.0 boundary=PBC sector=k0"
+        },
+        {
+          "t": "2026-07-19T14:21:10.925260Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T14:20:24Z stage=lanczos_start precision=1.0e-16 max_iterations=1000 random_seed=42"
+        },
+        {
+          "t": "2026-07-19T14:31:57.908634Z",
+          "event": "tail-progress",
+          "note": "Lanczos iterati"
+        },
+        {
+          "t": "2026-07-19T14:42:47.960240Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 72"
+        },
+        {
+          "t": "2026-07-19T14:53:38.198773Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 107"
+        },
+        {
+          "t": "2026-07-19T15:09:06.352406Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 44"
+        },
+        {
+          "t": "2026-07-19T15:22:59.250085Z",
+          "event": "monitor-timeout",
+          "note": "still queued after 50 checks"
+        },
+        {
+          "t": "2026-07-19T15:23:21.520272Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:05:39Z"
+        },
+        {
+          "t": "2026-07-19T15:23:22.891847Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T15:23:22.892256Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T15:23:24.218813Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 44"
+        },
+        {
+          "t": "2026-07-19T15:26:30.144090Z",
+          "event": "tail-progress",
+          "note": "Lanczos iteration 94"
+        },
+        {
+          "t": "2026-07-19T15:32:40.296413Z",
+          "event": "queue",
+          "note": "check=7 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006341) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T15:32:41.807896Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/tfim-chain--ed-L32/cells/L32/manifest.json"
+        },
+        {
+          "t": "2026-07-19T15:32:41.808542Z",
+          "event": "left-queue",
+          "note": "check=7 scheduler entry left squeue"
+        }
+      ],
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2737510154435057,
+          "oracle": -1.2737510154435072,
+          "rel_err": 1.220263784389623e-15,
+          "sigma": null
+        }
+      ]
+    }
+  ],
+  "core_hours_total": 29.294444444444444,
+  "largest_single_run_core_h": 23.00888888888889,
+  "fuse_tripped": false,
+  "deviations": [
+    {
+      "cell": "tfim-chain--ed",
+      "rule": "R11/R14",
+      "what": "Used read-only direct ssh for sstat utilization checks and the final sacct CPUTimeRaw/timeline query.",
+      "why": "harness_slurm.sh status/classify does not expose CPU accumulation or CPUTimeRaw, while R14 stall investigation and R2 accounting require them.",
+      "evidence": "run.log:4"
+    },
+    {
+      "cell": "tfim-chain--ed",
+      "rule": "R4",
+      "what": "Expressed XDiag backend='auto' as a keyword rather than the positional form printed in the local API reference.",
+      "why": "The isolated environment resolved XDiag v0.5.0, whose runtime method table requires the keyword signature; algorithm, basis, and backend choice are unchanged.",
+      "evidence": "run.log:69"
+    },
+    {
+      "cell": "tfim-chain--ed",
+      "rule": "R12",
+      "what": "Used direct ssh to delete the exact validated remote cell run directory after fetch and verification.",
+      "why": "harness_slurm.sh has no cleanup subcommand, while R12 requires removal of the billed harness-runs/tfim-chain--ed directory.",
+      "evidence": "run.log:6"
+    }
+  ],
+  "artifacts": [
+    "choices.json",
+    "result.json",
+    "Project.toml",
+    "Manifest.toml",
+    "tfim_ed.jl",
+    "tfim-chain--ed_run.sh",
+    "monitor_job.py",
+    "assemble_results.py",
+    "accounting.tsv",
+    "oracle.tsv",
+    "monitor-events.jsonl",
+    "run.log",
+    "ladder.svg",
+    "ladder.png",
+    "worker-report.md"
+  ]
+}
