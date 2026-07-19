@@ -1,0 +1,14 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "Finite periodic transverse-field Ising chain with H = -J sum sigma_z(i) sigma_z(i+1) - h sum sigma_x(i), Pauli operators, and J = h = 1",
+    "why": "This is the exact oracle convention used to assess whether the PEPS method card applies.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "Method applicability",
+    "choice": "UNSUITABLE; stop before selecting software or submitting a ladder",
+    "why": "The requested target is a one-dimensional finite-chain ground-state energy, while the cited PEPS card defines this method family for two-dimensional quantum and classical lattice problems.",
+    "card_ref": "skills/method-peps/SKILL.md:32"
+  }
+]

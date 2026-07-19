@@ -1,0 +1,10 @@
+2026-07-19T21:23:07+08:00 cell=tfim-chain--peps event=worker-start
+2026-07-19T21:23:07+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
+2026-07-19T21:23:07+08:00 method_scope_ref=skills/method-peps/SKILL.md:32 method_scope="Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route."
+2026-07-19T21:23:07+08:00 exclusion_ref=skills/method-peps/SKILL.md:45-48 exclusion="Do not use this card as the full recipe for: Optimizing an iPEPS ground state. Finite PEPS contraction."
+2026-07-19T21:23:07+08:00 event=scope-gate status_runtime=UNSUITABLE reason="finite one-dimensional quantum-chain target is outside the card's two-dimensional PEPS/CTMRG scope"
+2026-07-19T21:23:07+08:00 event=no-software-selection software=none
+2026-07-19T21:23:07+08:00 event=no-slurm-submission runs=0 core_hours_total=0.0
+2026-07-19T21:23:07+08:00 event=no-remote-state cleanup=not-applicable
+2026-07-19T21:25:00+08:00 event=artifact-rendered artifact=ladder.png data_points=0
+2026-07-19T21:23:07+08:00 event=worker-stop status_runtime=UNSUITABLE
