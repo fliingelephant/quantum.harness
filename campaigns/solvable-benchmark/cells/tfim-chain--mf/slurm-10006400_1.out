@@ -1,0 +1,39 @@
+Cell selector: 1
+Run spec:   results/tfim-chain--mf/run_spec_L1048576.json
+Command:    scripts/tfim-chain--mf_entry.sh
+Started:  2026-07-19T14:20:26Z
+setup L=1048576 J=1.0 h=1.0 PBC=true alpha=0.3 order_tol=1.0e-8 energy_tol=1.0e-10 threads=16
+progress seed=pm iter=1 e0=-1 order_delta=0.000000e+00 energy_delta=Inf
+progress seed=pm iter=2 e0=-1 order_delta=0.000000e+00 energy_delta=0.000000e+00
+progress seed=fm_plus iter=1 e0=-1.249793874575508 order_delta=2.584272e-02 energy_delta=Inf
+progress seed=fm_plus iter=5 e0=-1.249972965650286 order_delta=9.131684e-03 energy_delta=1.792114e-05
+progress seed=fm_plus iter=10 e0=-1.249997880619319 order_delta=2.531349e-03 energy_delta=1.408100e-06
+progress seed=fm_plus iter=15 e0=-1.249999834204299 order_delta=7.060228e-04 energy_delta=1.102178e-07
+progress seed=fm_plus iter=20 e0=-1.249999987038761 order_delta=1.972584e-04 energy_delta=8.618618e-09
+progress seed=fm_plus iter=25 e0=-1.24999999898699 order_delta=5.513946e-05 energy_delta=6.738692e-10
+progress seed=fm_plus iter=30 e0=-1.249999999920648 order_delta=1.541517e-05 energy_delta=5.326428e-11
+progress seed=fm_plus iter=35 e0=-1.249999999993444 order_delta=4.309733e-06 energy_delta=3.649969e-12
+progress seed=fm_plus iter=40 e0=-1.249999999998676 order_delta=1.204917e-06 energy_delta=1.014300e-12
+progress seed=fm_plus iter=45 e0=-1.250000000000056 order_delta=3.368721e-07 energy_delta=1.147527e-12
+progress seed=fm_plus iter=50 e0=-1.249999999998792 order_delta=9.418321e-08 energy_delta=9.237056e-13
+progress seed=fm_plus iter=55 e0=-1.249999999998805 order_delta=2.633188e-08 energy_delta=1.175282e-12
+progress seed=fm_plus iter=59 e0=-1.2500000000003 order_delta=9.499237e-09 energy_delta=8.411050e-13
+progress seed=fm_minus iter=1 e0=-1.249793874575508 order_delta=2.584272e-02 energy_delta=Inf
+progress seed=fm_minus iter=5 e0=-1.249972965650286 order_delta=9.131684e-03 energy_delta=1.792114e-05
+progress seed=fm_minus iter=10 e0=-1.249997880619319 order_delta=2.531349e-03 energy_delta=1.408100e-06
+progress seed=fm_minus iter=15 e0=-1.249999834204299 order_delta=7.060228e-04 energy_delta=1.102178e-07
+progress seed=fm_minus iter=20 e0=-1.249999987038761 order_delta=1.972584e-04 energy_delta=8.618618e-09
+progress seed=fm_minus iter=25 e0=-1.24999999898699 order_delta=5.513946e-05 energy_delta=6.738692e-10
+progress seed=fm_minus iter=30 e0=-1.249999999920648 order_delta=1.541517e-05 energy_delta=5.326428e-11
+progress seed=fm_minus iter=35 e0=-1.249999999993444 order_delta=4.309733e-06 energy_delta=3.649969e-12
+progress seed=fm_minus iter=40 e0=-1.249999999998676 order_delta=1.204917e-06 energy_delta=1.014300e-12
+progress seed=fm_minus iter=45 e0=-1.250000000000056 order_delta=3.368721e-07 energy_delta=1.147527e-12
+progress seed=fm_minus iter=50 e0=-1.249999999998792 order_delta=9.418321e-08 energy_delta=9.237056e-13
+progress seed=fm_minus iter=55 e0=-1.249999999998805 order_delta=2.633188e-08 energy_delta=1.175282e-12
+progress seed=fm_minus iter=59 e0=-1.2500000000003 order_delta=9.499237e-09 energy_delta=8.411050e-13
+progress seed=neel iter=1 e0=0.278508012216685 order_delta=1.774157e+00 energy_delta=Inf
+progress seed=neel iter=5 e0=-0.9999955924333173 order_delta=2.571255e-03 energy_delta=4.354574e-04
+progress seed=neel iter=10 e0=-0.9999999999999996 order_delta=2.571281e-08 energy_delta=2.908784e-14
+progress seed=neel iter=11 e0=-1 order_delta=2.571281e-09 energy_delta=4.440892e-16
+completed L=1048576 selected_seed=fm_plus e0=-1.2500000000003 mean_abs_mz=0.8660254069508517 runtime_s=16.736417
+Finished: 2026-07-19T14:20:47Z

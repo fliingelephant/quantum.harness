@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "L": 1073741824,
+  "J": 1.0,
+  "h": 1.0,
+  "pbc": true,
+  "threads": 16,
+  "alpha": 0.3,
+  "order_tol": 1.0e-8,
+  "energy_tol": 1.0e-10,
+  "runtime_s": 15183.2476,
+  "started": "2026-07-19T14:38:58.939Z",
+  "ended": "2026-07-19T18:52:02.187Z",
+  "selected_seed": "fm_plus",
+  "e0_per_site": -1.2499999990674644,
+  "mean_mz": 0.86602540492672397,
+  "mean_abs_mz": 0.86602540492672397,
+  "order_delta": 3.4268533566361725e-09,
+  "energy_delta": 6.1830762732029143e-11,
+  "iterations": 63,
+  "limit_h0_e0": -1.0,
+  "limit_J0_e0": -1.0,
+  "solutions": [
+    {"seed": "pm", "converged": true, "iterations": 2, "energy": -1, "order_delta": 0, "energy_delta": 0, "mean_m": 0, "mean_abs_m": 0},
+    {"seed": "fm_plus", "converged": true, "iterations": 63, "energy": -1.2499999990674644, "order_delta": 3.4268533566361725e-09, "energy_delta": 6.1830762732029143e-11, "mean_m": 0.86602540492672397, "mean_abs_m": 0.86602540492672397},
+    {"seed": "fm_minus", "converged": true, "iterations": 63, "energy": -1.2499999990674644, "order_delta": 3.4268533566361725e-09, "energy_delta": 6.1830762732029143e-11, "mean_m": -0.86602540492672397, "mean_abs_m": 0.86602540492672397},
+    {"seed": "neel", "converged": true, "iterations": 11, "energy": -1, "order_delta": 2.5712806997956802e-09, "energy_delta": 4.4408920985006262e-16, "mean_m": 0, "mean_abs_m": 1.714187133197121e-09}
+  ]
+}

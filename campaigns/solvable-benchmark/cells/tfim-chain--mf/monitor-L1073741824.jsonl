@@ -1,0 +1,54 @@
+{"t": "2026-07-19T14:39:00.288162Z", "event": "PD->R", "note": "check=1 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T14:39:01.390262Z", "event": "tail-progress", "note": "setup L=1073741824 J=1.0 h=1.0 PBC=true alpha=0.3 order_tol=1.0e-8 energy_tol=1.0e-10 threads=16"}
+{"t": "2026-07-19T14:49:02.630961Z", "event": "PD->R", "note": "check=2 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T14:49:03.723619Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=1 e0=-1.249793873901216 order_delta=2.584272e-02 energy_delta=Inf"}
+{"t": "2026-07-19T14:59:05.238394Z", "event": "PD->R", "note": "check=3 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T14:59:06.373305Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=5 e0=-1.24997296590983 order_delta=9.131684e-03 energy_delta=1.792088e-05"}
+{"t": "2026-07-19T15:09:08.059052Z", "event": "PD->R", "note": "check=4 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T15:09:09.171651Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=10 e0=-1.249997880476472 order_delta=2.531349e-03 energy_delta=1.406107e-06"}
+{"t": "2026-07-19T15:19:10.495307Z", "event": "PD->R", "note": "check=5 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T15:19:11.539742Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=15 e0=-1.249999834531855 order_delta=7.060228e-04 energy_delta=1.103085e-07"}
+{"t": "2026-07-19T15:29:13.072771Z", "event": "PD->R", "note": "check=6 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T15:29:14.221118Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=25 e0=-1.249999998346023 order_delta=5.513946e-05 energy_delta=1.717799e-10"}
+{"t": "2026-07-19T15:39:15.696747Z", "event": "PD->R", "note": "check=7 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T15:39:16.919970Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=30 e0=-1.249999998756204 order_delta=1.541517e-05 energy_delta=2.749889e-10"}
+{"t": "2026-07-19T15:49:18.386029Z", "event": "PD->R", "note": "check=8 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T15:49:19.549429Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=35 e0=-1.250000000013629 order_delta=4.309733e-06 energy_delta=4.795919e-11"}
+{"t": "2026-07-19T15:59:20.969711Z", "event": "PD->R", "note": "check=9 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T15:59:22.122600Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=40 e0=-1.249999998991311 order_delta=1.204917e-06 energy_delta=2.291383e-10"}
+{"t": "2026-07-19T16:09:23.565557Z", "event": "PD->R", "note": "check=10 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T16:09:24.767619Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=45 e0=-1.249999999926269 order_delta=3.368721e-07 energy_delta=1.063490e-09"}
+{"t": "2026-07-19T16:19:26.164154Z", "event": "PD->R", "note": "check=11 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T16:19:27.224115Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=50 e0=-1.249999999050472 order_delta=9.418321e-08 energy_delta=2.301581e-10"}
+{"t": "2026-07-19T16:29:28.976114Z", "event": "PD->R", "note": "check=12 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T16:29:30.122101Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=55 e0=-1.249999999984523 order_delta=2.633188e-08 energy_delta=1.023500e-09"}
+{"t": "2026-07-19T16:39:31.482294Z", "event": "PD->R", "note": "check=13 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T16:39:32.900178Z", "event": "tail-progress", "note": "progress seed=fm_plus iter=63 e0=-1.249999999067464 order_delta=3.426853e-09 energy_delta=6.183076e-11"}
+{"t": "2026-07-19T16:49:34.451270Z", "event": "PD->R", "note": "check=14 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T16:49:35.629487Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=5 e0=-1.24997296590983 order_delta=9.131684e-03 energy_delta=1.792088e-05"}
+{"t": "2026-07-19T16:59:36.993002Z", "event": "PD->R", "note": "check=15 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T16:59:38.108473Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=10 e0=-1.249997880476472 order_delta=2.531349e-03 energy_delta=1.406107e-06"}
+{"t": "2026-07-19T17:09:38.912319Z", "event": "PD->R", "note": "check=16 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T17:09:39.398610Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=15 e0=-1.249999834531855 order_delta=7.060228e-04 energy_delta=1.103085e-07"}
+{"t": "2026-07-19T17:19:40.844207Z", "event": "PD->R", "note": "check=17 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T17:19:42.023223Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=20 e0=-1.249999986951457 order_delta=1.972584e-04 energy_delta=8.236926e-09"}
+{"t": "2026-07-19T17:29:43.319244Z", "event": "PD->R", "note": "check=18 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T17:29:44.452209Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=25 e0=-1.249999998346023 order_delta=5.513946e-05 energy_delta=1.717799e-10"}
+{"t": "2026-07-19T17:39:47.061517Z", "event": "PD->R", "note": "check=19 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T17:39:48.170320Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=30 e0=-1.249999998756204 order_delta=1.541517e-05 energy_delta=2.749889e-10"}
+{"t": "2026-07-19T17:49:49.573680Z", "event": "PD->R", "note": "check=20 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T17:49:50.646833Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=35 e0=-1.250000000013629 order_delta=4.309733e-06 energy_delta=4.795919e-11"}
+{"t": "2026-07-19T17:59:52.032400Z", "event": "PD->R", "note": "check=21 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T17:59:53.188304Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=45 e0=-1.249999999926269 order_delta=3.368721e-07 energy_delta=1.063490e-09"}
+{"t": "2026-07-19T18:09:54.919877Z", "event": "PD->R", "note": "check=22 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T18:09:56.145079Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=50 e0=-1.249999999050472 order_delta=9.418321e-08 energy_delta=2.301581e-10"}
+{"t": "2026-07-19T18:19:57.686711Z", "event": "PD->R", "note": "check=23 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T18:19:58.902088Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=55 e0=-1.249999999984523 order_delta=2.633188e-08 energy_delta=1.023500e-09"}
+{"t": "2026-07-19T18:30:00.311180Z", "event": "PD->R", "note": "check=24 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T18:30:01.669088Z", "event": "tail-progress", "note": "progress seed=fm_minus iter=60 e0=-1.250000001182646 order_delta=7.361909e-09 energy_delta=2.501293e-10"}
+{"t": "2026-07-19T18:40:03.038177Z", "event": "PD->R", "note": "check=25 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T18:40:04.320235Z", "event": "tail-progress", "note": "progress seed=neel iter=1 e0=0.2785080107186947 order_delta=1.774157e+00 energy_delta=Inf"}
+{"t": "2026-07-19T18:50:05.993156Z", "event": "PD->R", "note": "check=26 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T18:50:07.095676Z", "event": "tail-progress", "note": "progress seed=neel iter=5 e0=-0.9999955934223888 order_delta=2.571255e-03 energy_delta=4.354575e-04"}
+{"t": "2026-07-19T19:00:08.460462Z", "event": "PD->R", "note": "check=27 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006470) reason=None category=None"}
+{"t": "2026-07-19T19:00:09.843572Z", "event": "tail-progress", "note": "completed L=1073741824 selected_seed=fm_plus e0=-1.249999999067464 mean_abs_mz=0.866025404926724 runtime_s=15183.247600"}

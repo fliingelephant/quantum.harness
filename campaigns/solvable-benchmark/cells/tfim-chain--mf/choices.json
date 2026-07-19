@@ -1,0 +1,68 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "Periodic transverse-field Ising chain with H = -J sum_i sigma_z(i) sigma_z(i+1) - h sum_i sigma_x(i), Pauli operators, J = h = 1, and energy per site as the headline observable",
+    "why": "This exactly matches the finite-size oracle convention, including the Pauli normalization and PBC bond count.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "Method route",
+    "choice": "Zero-temperature Weiss mean-field decoupling with self-consistent longitudinal moments",
+    "why": "The assigned card explicitly includes Weiss mean-field decoupling of spin models, so the scope gate requires an attempt.",
+    "card_ref": "skills/method-mf/SKILL.md:29"
+  },
+  {
+    "decision": "Software",
+    "choice": "Direct Julia SCF implementation using only the standard library in a cell-isolated project",
+    "why": "The method card says there is no dedicated mean-field tool and directs a direct SCF loop on the canonical Julia stack.",
+    "card_ref": "skills/method-mf/SKILL.md:18"
+  },
+  {
+    "decision": "Decoupling and representation",
+    "choice": "Real-space factorized single-site Weiss fields m_i with explicit nearest-neighbor PBC updates",
+    "why": "The TFIM mean-field field has longitudinal component J times the neighboring moments and transverse component h; retaining site fields permits the required scan of distinct symmetry seeds.",
+    "card_ref": "skills/method-mf/references/mf-methodology.md:226"
+  },
+  {
+    "decision": "SCF stabilization",
+    "choice": "Linear mixing alpha = 0.3, max order-parameter residual below 1e-8, energy change below 1e-10, maximum 2000 iterations",
+    "why": "Alpha 0.3 is the card's recommended starting point and 1e-8 is the tight end of its prescribed convergence range; simultaneous energy stability implements the verification rule.",
+    "card_ref": "skills/method-mf/references/mf-methodology.md:263"
+  },
+  {
+    "decision": "Initial conditions",
+    "choice": "Scan paramagnetic, positive/negative ferromagnetic, and Neel seeds; choose the lowest converged product-state energy",
+    "why": "The card requires multiple symmetry seeds because SCF fixed points can be metastable and selects the physical mean-field solution by minimum energy at zero temperature.",
+    "card_ref": "skills/method-mf/references/mf-methodology.md:267"
+  },
+  {
+    "decision": "Ladder plan",
+    "choice": "Start at L = 8, then increase geometrically and project the next real-space O(L) rung from measured Slurm CPU time until its request would exceed 100 core-hours or a hard wall occurs",
+    "why": "System size is the method card's resolution knob; adaptive geometric growth reaches the campaign boundary without assuming local timing.",
+    "card_ref": "skills/method-mf/references/mf-methodology.md:262"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug with 4 CPU cores and a 5-minute walltime",
+    "why": "The live profile exposes the free debug partition with a 30-minute ceiling and 16-core user limit; the campaign bootstrap confirms it exists.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:69"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u with 16 CPU cores; walltime adjusted per measured rung while every request remains below 100 core-hours",
+    "why": "The profile identifies i64m512u as the largest low-price default CPU pool with 500 GB memory, matching this threaded, memory-bandwidth-bound calculation.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  },
+  {
+    "decision": "Production walltimes",
+    "choice": "L=1048576: 16 cores x 10 minutes = 2.6666666666666665 core-hours; L=67108864: 16 cores x 45 minutes = 12 core-hours; L=1073741824: 16 cores x 6 hours = 96 core-hours",
+    "why": "Each request was chosen from the preceding measured rung and remains at or below the binding 100 core-hour single-run limit.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--mf/brief.md:57"
+  },
+  {
+    "decision": "Largest-rung oracle evaluation",
+    "choice": "Use the exact critical-point specialization e0(L) = -2 csc(pi/(2L))/L of the oracle dispersion sum for the billion-site comparison",
+    "why": "It is algebraically identical to the card's finite-L antiperiodic-momentum sum at J=h=1 and avoids allocating oracle.py's O(L) momentum array; it was numerically matched to oracle.py at the smaller ladder rungs.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:21"
+  }
+]

@@ -1,0 +1,48 @@
+Cell selector: 1
+Run spec:   results/tfim-chain--mf/run_spec_L8.json
+Command:    scripts/tfim-chain--mf_entry.sh
+Started:  2026-07-19T14:18:11Z
+  No Changes to `~/harness-runs/tfim-chain--mf/Project.toml`
+  No Changes to `~/harness-runs/tfim-chain--mf/Manifest.toml`
+setup L=8 J=1.0 h=1.0 PBC=true alpha=0.3 order_tol=1.0e-8 energy_tol=1.0e-10 threads=4
+progress seed=pm iter=1 e0=-1 order_delta=0.000000e+00 energy_delta=Inf
+progress seed=pm iter=2 e0=-1 order_delta=0.000000e+00 energy_delta=0.000000e+00
+progress seed=fm_plus iter=1 e0=-1.249793874574858 order_delta=2.584272e-02 energy_delta=Inf
+progress seed=fm_plus iter=5 e0=-1.249972965649503 order_delta=9.131684e-03 energy_delta=1.792114e-05
+progress seed=fm_plus iter=10 e0=-1.249997880618951 order_delta=2.531349e-03 energy_delta=1.408099e-06
+progress seed=fm_plus iter=15 e0=-1.249999834204417 order_delta=7.060228e-04 energy_delta=1.102181e-07
+progress seed=fm_plus iter=20 e0=-1.249999987037577 order_delta=1.972584e-04 energy_delta=8.618597e-09
+progress seed=fm_plus iter=25 e0=-1.249999998986719 order_delta=5.513946e-05 energy_delta=6.737517e-10
+progress seed=fm_plus iter=30 e0=-1.249999999920795 order_delta=1.541517e-05 energy_delta=5.266609e-11
+progress seed=fm_plus iter=35 e0=-1.249999999993809 order_delta=4.309733e-06 energy_delta=4.116929e-12
+progress seed=fm_plus iter=40 e0=-1.249999999999516 order_delta=1.204917e-06 energy_delta=3.217426e-13
+progress seed=fm_plus iter=45 e0=-1.249999999999962 order_delta=3.368721e-07 energy_delta=2.531308e-14
+progress seed=fm_plus iter=50 e0=-1.249999999999997 order_delta=9.418321e-08 energy_delta=1.998401e-15
+progress seed=fm_plus iter=55 e0=-1.25 order_delta=2.633188e-08 energy_delta=2.220446e-16
+progress seed=fm_plus iter=59 e0=-1.25 order_delta=9.499237e-09 energy_delta=0.000000e+00
+progress seed=fm_minus iter=1 e0=-1.249793874574858 order_delta=2.584272e-02 energy_delta=Inf
+progress seed=fm_minus iter=5 e0=-1.249972965649503 order_delta=9.131684e-03 energy_delta=1.792114e-05
+progress seed=fm_minus iter=10 e0=-1.249997880618951 order_delta=2.531349e-03 energy_delta=1.408099e-06
+progress seed=fm_minus iter=15 e0=-1.249999834204417 order_delta=7.060228e-04 energy_delta=1.102181e-07
+progress seed=fm_minus iter=20 e0=-1.249999987037577 order_delta=1.972584e-04 energy_delta=8.618597e-09
+progress seed=fm_minus iter=25 e0=-1.249999998986719 order_delta=5.513946e-05 energy_delta=6.737517e-10
+progress seed=fm_minus iter=30 e0=-1.249999999920795 order_delta=1.541517e-05 energy_delta=5.266609e-11
+progress seed=fm_minus iter=35 e0=-1.249999999993809 order_delta=4.309733e-06 energy_delta=4.116929e-12
+progress seed=fm_minus iter=40 e0=-1.249999999999516 order_delta=1.204917e-06 energy_delta=3.217426e-13
+progress seed=fm_minus iter=45 e0=-1.249999999999962 order_delta=3.368721e-07 energy_delta=2.531308e-14
+progress seed=fm_minus iter=50 e0=-1.249999999999997 order_delta=9.418321e-08 energy_delta=1.998401e-15
+progress seed=fm_minus iter=55 e0=-1.25 order_delta=2.633188e-08 energy_delta=2.220446e-16
+progress seed=fm_minus iter=59 e0=-1.25 order_delta=9.499237e-09 energy_delta=0.000000e+00
+progress seed=neel iter=1 e0=0.2785080122175944 order_delta=1.774157e+00 energy_delta=Inf
+progress seed=neel iter=5 e0=-0.9999955924340724 order_delta=2.571255e-03 energy_delta=4.354574e-04
+progress seed=neel iter=10 e0=-0.9999999999999994 order_delta=2.571281e-08 energy_delta=4.363176e-14
+progress seed=neel iter=11 e0=-1 order_delta=2.571281e-09 energy_delta=5.551115e-16
+ERROR: LoadError: ParseError:
+# Error @ /hpc2hdd/home/hzhou361/quantum.harness/scripts/tfim-chain--mf_scf.jl:115:5
+    println(io, "  \"started\": \"$(Dates.format(started, dateformat\"yyyy-mm-ddTHH:MM:SS.sssZ\"))\",")
+    println(io, "  \"ended\": \"$(Dates.format(ended, dateformat\"yyyy-mm-ddTHH:MM:SS.sssZ\"))\",")
+#   └────────────────────────────────────────────────────────────────────────────────────────────┘ ── Expected `)`
+Stacktrace:
+ [1] top-level scope
+   @ ~/quantum.harness/scripts/tfim-chain--mf_scf.jl:115
+in expression starting at /hpc2hdd/home/hzhou361/quantum.harness/scripts/tfim-chain--mf_scf.jl:115

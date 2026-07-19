@@ -1,0 +1,13 @@
+tfim-chain--mf raw run record
+setup: H=-sum sigma_z(i)sigma_z(i+1)-sum sigma_x(i), Pauli, PBC, J=h=1
+route: zero-temperature real-space Weiss SCF; Julia standard library; alpha=0.3; order_tol=1e-8; energy_tol=1e-10
+oracle: local oracle.py --help and L=8,1048576,67108864 executed; critical finite-L closed form used for all machine records
+precheck: hpc2 reachable; debug and i64m512u live-probed; remote PINNED_COMMIT=e9fea1c13a3ea1fc841b20691f5003fbecfec7ea+47dd02d
+job=10006388 size=8 state=FAILED exit=1:0 partition=debug request_core_h=0.333333333 cpu_time_raw=52 core_h=0.0144444444444 wall_s=13 max_rss=3168K pending_reason=None
+job=10006397 size=8 state=COMPLETED exit=0:0 partition=debug request_core_h=0.333333333 cpu_time_raw=24 core_h=0.00666666666667 wall_s=6 max_rss=3168K pending_reason=MaxJobsPerAccount
+job=10006400 size=1048576 state=COMPLETED exit=0:0 partition=i64m512u request_core_h=2.66666667 cpu_time_raw=368 core_h=0.102222222222 wall_s=23 max_rss=3232K pending_reason=None
+job=10006403 size=67108864 state=COMPLETED exit=0:0 partition=i64m512u request_core_h=12 cpu_time_raw=15344 core_h=4.26222222222 wall_s=959 max_rss=1499612K pending_reason=None
+job=10006470 size=1073741824 state=COMPLETED exit=0:0 partition=i64m512u request_core_h=96 cpu_time_raw=243040 core_h=67.5111111111 wall_s=15190 max_rss=18001592K pending_reason=None
+termination=next_projection_exceeds_100_core_h next_size=2147483648 projected_next_core_h=135.022222222 total_core_h=71.8966666667
+deviation=R14 retry evidence=slurm-10006388_1.out:40
+remote_cleanup=confirmed path=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--mf

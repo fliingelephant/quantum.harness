@@ -1,0 +1,4 @@
+{"t": "2026-07-19T14:18:20.372526Z", "event": "PD->R", "note": "check=1 state=RUNNING reason=None category=queued"}
+{"t": "2026-07-19T14:18:21.027817Z", "event": "tail-progress", "note": "progress seed=neel iter=11 e0=-1 order_delta=2.571281e-09 energy_delta=5.551115e-16"}
+{"t": "2026-07-19T14:18:23.849291Z", "event": "PD->R", "note": "check=2 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006388) reason=None category=None"}
+{"t": "2026-07-19T14:18:24.457506Z", "event": "tail-progress", "note": "progress seed=neel iter=11 e0=-1 order_delta=2.571281e-09 energy_delta=5.551115e-16"}
