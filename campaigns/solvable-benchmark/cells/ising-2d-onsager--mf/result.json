@@ -1,0 +1,876 @@
+{
+  "cell": "ising-2d-onsager--mf",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "worker_model": "gpt-5.6-sol",
+  "method_route": "finite-temperature real-space Weiss mean-field SCF",
+  "software": "Julia 1.11.6 standard library in a cell-isolated project",
+  "status_runtime": "COMPLETED",
+  "failure": null,
+  "unsuitable": null,
+  "runs": [
+    {
+      "size": 8,
+      "slurm_job": 10007526,
+      "partition": "debug",
+      "core_h_request": 0.3333333333333333,
+      "core_h_sacct": 0.014444444444444444,
+      "wall_s": 13,
+      "timeline": {
+        "submitted": "2026-07-20T04:05:37",
+        "started": "2026-07-20T04:05:38",
+        "ended": "2026-07-20T04:05:51"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T20:05:35Z",
+          "t": "2026-07-19T20:05:39.055973Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T20:05:40.382565Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T20:05:40.383234Z"
+        },
+        {
+          "bytes": 156,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8/slurm-10007526_1.out",
+          "note": "Started:  2026-07-19T20:05:39Z",
+          "t": "2026-07-19T20:05:41.606117Z"
+        },
+        {
+          "bytes": 7541,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8/slurm-10007526_1.out",
+          "note": "PROGRESS seed=stripe iter=53 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=7.931231e-09 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T20:05:50.968928Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007526) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007526)",
+          "t": "2026-07-19T20:05:54.277442Z"
+        },
+        {
+          "bytes": 7734,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8/slurm-10007526_1.out",
+          "note": "COMPLETED L=8 selected_seed=fm_plus free_energy=-2.039342135973738 internal_energy=-1.833627905519652 magnetization=0.9575040223204424 tc_mf=4 runtime_s=2.050786",
+          "t": "2026-07-19T20:05:55.575178Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T20:05:55.575624Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site_T2",
+          "value": -1.8336279055196518,
+          "oracle": -1.7455645753125533,
+          "rel_err": 0.05044976934830974,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_T2",
+          "value": 0.9575040223204424,
+          "oracle": 0.911319377877496,
+          "rel_err": 0.05067887895735585,
+          "sigma": null
+        },
+        {
+          "name": "tc",
+          "value": 4,
+          "oracle": 2.269185314213022,
+          "rel_err": 0.762747174039086,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2",
+          "value": -2.0393421359737376,
+          "oracle": -2.0515856253898352,
+          "rel_err": 0.00596781789878801,
+          "sigma": null
+        }
+      ],
+      "run_status": "COMPLETED",
+      "exit_code": "0:0",
+      "max_rss": null,
+      "scf": {
+        "selected_seed": "fm_plus",
+        "iterations": 55,
+        "order_delta": 8.802796602758178e-09,
+        "free_energy_delta": 1.7763568394002505e-15,
+        "runtime_s": 2.05078642,
+        "all_seeds_converged": true
+      }
+    },
+    {
+      "size": 1024,
+      "slurm_job": 10007530,
+      "partition": "i64m512u",
+      "core_h_request": 2.6666666666666665,
+      "core_h_sacct": 0.09777777777777778,
+      "wall_s": 22,
+      "timeline": {
+        "submitted": "2026-07-20T04:06:44",
+        "started": "2026-07-20T04:06:45",
+        "ended": "2026-07-20T04:07:07"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T20:06:43Z",
+          "t": "2026-07-19T20:06:46.226519Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T20:06:47.617996Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T20:06:47.618291Z"
+        },
+        {
+          "bytes": 159,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L1024/slurm-10007530_1.out",
+          "note": "Started:  2026-07-19T20:06:46Z",
+          "t": "2026-07-19T20:06:48.872977Z"
+        },
+        {
+          "bytes": 1359,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L1024/slurm-10007530_1.out",
+          "note": "PROGRESS seed=fm_plus iter=15 free_energy=-2.03934208446179 internal_energy=-1.83295473456359 abs_m=0.9573282442724748 order_delta=8.786346e-04 free_energy_delta=4.018245e-08",
+          "t": "2026-07-19T20:06:55.837935Z"
+        },
+        {
+          "bytes": 5415,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L1024/slurm-10007530_1.out",
+          "note": "PROGRESS seed=neel iter=10 free_energy=-1.386294361117891 internal_energy=3.313885450185515e-16 abs_m=1.287222873124558e-08 order_delta=1.930834e-08 free_energy_delta=3.641532e-14",
+          "t": "2026-07-19T20:07:02.539650Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007530) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007530)",
+          "t": "2026-07-19T20:07:07.980983Z"
+        },
+        {
+          "bytes": 7484,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L1024/slurm-10007530_1.out",
+          "note": "COMPLETED L=1024 selected_seed=fm_plus free_energy=-2.039342135976032 internal_energy=-1.833627905521215 magnetization=0.9575040223207626 tc_mf=4 runtime_s=13.599199",
+          "t": "2026-07-19T20:07:09.297139Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T20:07:09.297955Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site_T2",
+          "value": -1.8336279055212155,
+          "oracle": -1.7455645753125533,
+          "rel_err": 0.05044976934920552,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_T2",
+          "value": 0.9575040223207626,
+          "oracle": 0.911319377877496,
+          "rel_err": 0.050678878957707195,
+          "sigma": null
+        },
+        {
+          "name": "tc",
+          "value": 4,
+          "oracle": 2.269185314213022,
+          "rel_err": 0.762747174039086,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2",
+          "value": -2.0393421359760318,
+          "oracle": -2.0515856253898352,
+          "rel_err": 0.00596781789766977,
+          "sigma": null
+        }
+      ],
+      "run_status": "COMPLETED",
+      "exit_code": "0:0",
+      "max_rss": null,
+      "scf": {
+        "selected_seed": "fm_plus",
+        "iterations": 55,
+        "order_delta": 8.802796602758178e-09,
+        "free_energy_delta": 1.7696955012524995e-12,
+        "runtime_s": 13.599199278,
+        "all_seeds_converged": true
+      }
+    },
+    {
+      "size": 8192,
+      "slurm_job": 10007532,
+      "partition": "i64m512u",
+      "core_h_request": 12.0,
+      "core_h_sacct": 3.3555555555555556,
+      "wall_s": 755,
+      "timeline": {
+        "submitted": "2026-07-20T04:07:35",
+        "started": "2026-07-20T04:07:36",
+        "ended": "2026-07-20T04:20:11"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T20:07:34Z",
+          "t": "2026-07-19T20:07:36.860188Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T20:07:38.187887Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T20:07:38.188205Z"
+        },
+        {
+          "bytes": 159,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "Started:  2026-07-19T20:07:38Z",
+          "t": "2026-07-19T20:07:39.418289Z"
+        },
+        {
+          "bytes": 835,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_plus iter=1 free_energy=-2.039151848222082 internal_energy=-1.792883251842632 abs_m=0.9468060127696183 order_delta=4.680601e-02 free_energy_delta=Inf",
+          "t": "2026-07-19T20:08:12.018371Z"
+        },
+        {
+          "bytes": 1185,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_plus iter=10 free_energy=-2.039341211910427 internal_energy=-1.83077678946783 abs_m=0.9567593191746561 order_delta=3.693510e-03 free_energy_delta=7.263433e-07",
+          "t": "2026-07-19T20:08:44.622620Z"
+        },
+        {
+          "bytes": 1362,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_plus iter=15 free_energy=-2.039342084779742 internal_energy=-1.832954734563824 abs_m=0.9573282442098101 order_delta=8.786346e-04 free_energy_delta=4.054344e-08",
+          "t": "2026-07-19T20:09:17.330939Z"
+        },
+        {
+          "bytes": 1715,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_plus iter=25 free_energy=-2.03934213537001 internal_energy=-1.833590097665077 abs_m=0.9574941508229737 order_delta=4.946466e-05 free_energy_delta=6.963274e-11",
+          "t": "2026-07-19T20:09:50.319783Z"
+        },
+        {
+          "bytes": 2067,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_plus iter=35 free_energy=-2.039342135913621 internal_energy=-1.833625785313409 abs_m=0.957503468736702 order_delta=2.782388e-06 free_energy_delta=2.794542e-10",
+          "t": "2026-07-19T20:10:23.106822Z"
+        },
+        {
+          "bytes": 2244,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_plus iter=40 free_energy=-2.039342135970869 internal_energy=-1.833627407681093 abs_m=0.9575038924523563 order_delta=6.598862e-07 free_energy_delta=1.066764e-10",
+          "t": "2026-07-19T20:10:55.644061Z"
+        },
+        {
+          "bytes": 2598,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_plus iter=50 free_energy=-2.039342135997366 internal_energy=-1.833627884034349 abs_m=0.9575040167198279 order_delta=3.711677e-08 free_energy_delta=4.243694e-10",
+          "t": "2026-07-19T20:11:28.456171Z"
+        },
+        {
+          "bytes": 3120,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_minus iter=1 free_energy=-2.039151848222082 internal_energy=-1.792883251842632 abs_m=0.9468060127696183 order_delta=4.680601e-02 free_energy_delta=Inf",
+          "t": "2026-07-19T20:12:01.076306Z"
+        },
+        {
+          "bytes": 3472,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_minus iter=10 free_energy=-2.039341211910427 internal_energy=-1.83077678946783 abs_m=0.9567593191746561 order_delta=3.693510e-03 free_energy_delta=7.263433e-07",
+          "t": "2026-07-19T20:12:33.642737Z"
+        },
+        {
+          "bytes": 3828,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_minus iter=20 free_energy=-2.039342133547887 internal_energy=-1.833468427188567 abs_m=0.9574623824102164 order_delta=2.085310e-04 free_energy_delta=2.814291e-09",
+          "t": "2026-07-19T20:13:06.556626Z"
+        },
+        {
+          "bytes": 4005,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_minus iter=25 free_energy=-2.03934213537001 internal_energy=-1.833590097665077 abs_m=0.9574941508229737 order_delta=4.946466e-05 free_energy_delta=6.963274e-11",
+          "t": "2026-07-19T20:13:39.279603Z"
+        },
+        {
+          "bytes": 4359,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_minus iter=35 free_energy=-2.039342135913621 internal_energy=-1.833625785313409 abs_m=0.957503468736702 order_delta=2.782388e-06 free_energy_delta=2.794542e-10",
+          "t": "2026-07-19T20:14:12.250173Z"
+        },
+        {
+          "bytes": 4715,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_minus iter=45 free_energy=-2.039342135996976 internal_energy=-1.833627792765477 abs_m=0.9575039929430337 order_delta=1.565019e-07 free_energy_delta=3.757243e-10",
+          "t": "2026-07-19T20:14:44.950408Z"
+        },
+        {
+          "bytes": 4893,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=fm_minus iter=50 free_energy=-2.039342135997366 internal_energy=-1.833627884034349 abs_m=0.9575040167198279 order_delta=3.711677e-08 free_energy_delta=4.243694e-10",
+          "t": "2026-07-19T20:15:17.685711Z"
+        },
+        {
+          "bytes": 5412,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=neel iter=1 free_energy=-5.624918351907347 internal_energy=1.792883251842632 abs_m=0.9468060127696183 order_delta=1.846806e+00 free_energy_delta=Inf",
+          "t": "2026-07-19T20:15:50.350290Z"
+        },
+        {
+          "bytes": 5949,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=neel iter=11 free_energy=-1.386294361186871 internal_energy=3.313885449969761e-18 abs_m=1.287222873176677e-09 order_delta=1.930834e-09 free_energy_delta=2.220446e-16",
+          "t": "2026-07-19T20:16:23.109232Z"
+        },
+        {
+          "bytes": 6224,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=stripe iter=5 free_energy=-1.386294361186871 internal_energy=-0 abs_m=0 order_delta=2.160900e-01 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T20:16:55.698599Z"
+        },
+        {
+          "bytes": 6510,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=stripe iter=15 free_energy=-1.386294361186871 internal_energy=-0 abs_m=0 order_delta=6.104008e-03 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T20:17:28.556221Z"
+        },
+        {
+          "bytes": 6653,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=stripe iter=20 free_energy=-1.386294361186871 internal_energy=-0 abs_m=0 order_delta=1.025901e-03 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T20:18:01.309330Z"
+        },
+        {
+          "bytes": 6939,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=stripe iter=30 free_energy=-1.386294361186871 internal_energy=-0 abs_m=0 order_delta=2.897915e-05 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T20:18:33.896783Z"
+        },
+        {
+          "bytes": 7082,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=stripe iter=35 free_energy=-1.386294361186871 internal_energy=-0 abs_m=0 order_delta=4.870526e-06 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T20:19:06.782460Z"
+        },
+        {
+          "bytes": 7368,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "PROGRESS seed=stripe iter=45 free_energy=-1.386294361186871 internal_energy=-0 abs_m=0 order_delta=1.375803e-07 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T20:19:39.359027Z"
+        },
+        {
+          "bytes": 7852,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L8192/slurm-10007532_1.out",
+          "note": "COMPLETED L=8192 selected_seed=fm_plus free_energy=-2.039342135547964 internal_energy=-1.833627907321006 magnetization=0.9575040228364723 tc_mf=4 runtime_s=746.996973",
+          "t": "2026-07-19T20:20:12.408732Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=25 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007532) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007532)",
+          "t": "2026-07-19T20:20:43.799499Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=25 scheduler entry left squeue",
+          "t": "2026-07-19T20:20:44.990258Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site_T2",
+          "value": -1.8336279073210056,
+          "oracle": -1.7455645753125533,
+          "rel_err": 0.050449770380270265,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_T2",
+          "value": 0.9575040228364723,
+          "oracle": 0.911319377877496,
+          "rel_err": 0.05067887952360068,
+          "sigma": null
+        },
+        {
+          "name": "tc",
+          "value": 4,
+          "oracle": 2.269185314213022,
+          "rel_err": 0.762747174039086,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2",
+          "value": -2.0393421355479644,
+          "oracle": -2.0515856253898352,
+          "rel_err": 0.005967818106321729,
+          "sigma": null
+        }
+      ],
+      "run_status": "COMPLETED",
+      "exit_code": "0:0",
+      "max_rss": null,
+      "scf": {
+        "selected_seed": "fm_plus",
+        "iterations": 56,
+        "order_delta": 6.601319602062006e-09,
+        "free_energy_delta": 8.622347280606846e-11,
+        "runtime_s": 746.996973267,
+        "all_seeds_converged": true
+      }
+    },
+    {
+      "size": 32768,
+      "slurm_job": 10007565,
+      "partition": "i64m512u",
+      "core_h_request": 96.0,
+      "core_h_sacct": 50.595555555555556,
+      "wall_s": 11384,
+      "timeline": {
+        "submitted": "2026-07-20T04:21:22",
+        "started": "2026-07-20T04:21:23",
+        "ended": "2026-07-20T07:31:07"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T20:21:21Z",
+          "t": "2026-07-19T20:21:24.363785Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T20:21:25.655832Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T20:21:25.656343Z"
+        },
+        {
+          "bytes": 160,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "Started:  2026-07-19T20:21:25Z",
+          "t": "2026-07-19T20:21:26.891551Z"
+        },
+        {
+          "bytes": 672,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=pm iter=2 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=0.000000e+00 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T20:25:29.471123Z"
+        },
+        {
+          "bytes": 838,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=1 free_energy=-2.03915184562624 internal_energy=-1.792883250451656 abs_m=0.9468060134684816 order_delta=4.680601e-02 free_energy_delta=Inf",
+          "t": "2026-07-19T20:29:32.046314Z"
+        },
+        {
+          "bytes": 1014,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=5 free_energy=-2.039325050263455 internal_energy=-1.821380556589457 abs_m=0.9543009384585264 order_delta=1.537343e-02 free_energy_delta=1.383019e-05",
+          "t": "2026-07-19T20:33:35.171336Z"
+        },
+        {
+          "bytes": 1190,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=10 free_energy=-2.039341206171222 internal_energy=-1.83077679188117 abs_m=0.9567593187397688 order_delta=3.693510e-03 free_energy_delta=7.287037e-07",
+          "t": "2026-07-19T20:37:36.342577Z"
+        },
+        {
+          "bytes": 1367,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=15 free_energy=-2.039342081471304 internal_energy=-1.832954734563827 abs_m=0.9573282449282363 order_delta=8.786346e-04 free_energy_delta=3.835581e-08",
+          "t": "2026-07-19T20:41:37.475972Z"
+        },
+        {
+          "bytes": 1543,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=20 free_energy=-2.039342139595102 internal_energy=-1.83346842554678 abs_m=0.9574623834672216 order_delta=2.085310e-04 free_energy_delta=8.031238e-09",
+          "t": "2026-07-19T20:45:38.642964Z"
+        },
+        {
+          "bytes": 1720,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=25 free_energy=-2.039342136910042 internal_energy=-1.833590094334425 abs_m=0.9574941490657255 order_delta=4.946466e-05 free_energy_delta=1.596794e-09",
+          "t": "2026-07-19T20:53:41.107921Z"
+        },
+        {
+          "bytes": 1897,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=30 free_energy=-2.039342133721476 internal_energy=-1.833618942224085 abs_m=0.9575016814887981 order_delta=1.173176e-05 free_energy_delta=3.254910e-09",
+          "t": "2026-07-19T20:57:42.668784Z"
+        },
+        {
+          "bytes": 2074,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=35 free_energy=-2.039342144155527 internal_energy=-1.833625782570578 abs_m=0.9575034681634258 order_delta=2.782388e-06 free_energy_delta=8.295226e-09",
+          "t": "2026-07-19T21:01:45.079381Z"
+        },
+        {
+          "bytes": 2251,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=40 free_energy=-2.039342133747062 internal_energy=-1.833627406035511 abs_m=0.9575038924795165 order_delta=6.598862e-07 free_energy_delta=8.704057e-09",
+          "t": "2026-07-19T21:05:46.588169Z"
+        },
+        {
+          "bytes": 2427,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=45 free_energy=-2.039342134838707 internal_energy=-1.83362779102292 abs_m=0.9575039912766173 order_delta=1.565019e-07 free_energy_delta=9.293272e-09",
+          "t": "2026-07-19T21:13:49.388097Z"
+        },
+        {
+          "bytes": 2603,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=50 free_energy=-2.03934213363523 internal_energy=-1.833627882715447 abs_m=0.9575040175852098 order_delta=3.711677e-08 free_energy_delta=3.374868e-09",
+          "t": "2026-07-19T21:17:50.771692Z"
+        },
+        {
+          "bytes": 2780,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_plus iter=55 free_energy=-2.039342137785204 internal_energy=-1.833627906370725 abs_m=0.9575040209937878 order_delta=8.802797e-09 free_energy_delta=2.975096e-10",
+          "t": "2026-07-19T21:21:52.282377Z"
+        },
+        {
+          "bytes": 3124,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=1 free_energy=-2.03915184562624 internal_energy=-1.792883250451656 abs_m=0.9468060134684816 order_delta=4.680601e-02 free_energy_delta=Inf",
+          "t": "2026-07-19T21:25:53.802340Z"
+        },
+        {
+          "bytes": 3301,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=5 free_energy=-2.039325050263455 internal_energy=-1.821380556589457 abs_m=0.9543009384585264 order_delta=1.537343e-02 free_energy_delta=1.383019e-05",
+          "t": "2026-07-19T21:29:55.435588Z"
+        },
+        {
+          "bytes": 3478,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=10 free_energy=-2.039341206171222 internal_energy=-1.83077679188117 abs_m=0.9567593187397688 order_delta=3.693510e-03 free_energy_delta=7.287037e-07",
+          "t": "2026-07-19T21:37:58.373657Z"
+        },
+        {
+          "bytes": 3656,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=15 free_energy=-2.039342081471304 internal_energy=-1.832954734563827 abs_m=0.9573282449282363 order_delta=8.786346e-04 free_energy_delta=3.835581e-08",
+          "t": "2026-07-19T21:42:00.074833Z"
+        },
+        {
+          "bytes": 3833,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=20 free_energy=-2.039342139595102 internal_energy=-1.83346842554678 abs_m=0.9574623834672216 order_delta=2.085310e-04 free_energy_delta=8.031238e-09",
+          "t": "2026-07-19T21:46:01.451399Z"
+        },
+        {
+          "bytes": 4011,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=25 free_energy=-2.039342136910042 internal_energy=-1.833590094334425 abs_m=0.9574941490657255 order_delta=4.946466e-05 free_energy_delta=1.596794e-09",
+          "t": "2026-07-19T21:50:03.483138Z"
+        },
+        {
+          "bytes": 4189,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=30 free_energy=-2.039342133721476 internal_energy=-1.833618942224085 abs_m=0.9575016814887981 order_delta=1.173176e-05 free_energy_delta=3.254910e-09",
+          "t": "2026-07-19T21:58:06.568025Z"
+        },
+        {
+          "bytes": 4367,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=35 free_energy=-2.039342144155527 internal_energy=-1.833625782570578 abs_m=0.9575034681634258 order_delta=2.782388e-06 free_energy_delta=8.295226e-09",
+          "t": "2026-07-19T22:02:09.367980Z"
+        },
+        {
+          "bytes": 4545,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=40 free_energy=-2.039342133747062 internal_energy=-1.833627406035511 abs_m=0.9575038924795165 order_delta=6.598862e-07 free_energy_delta=8.704057e-09",
+          "t": "2026-07-19T22:06:12.272962Z"
+        },
+        {
+          "bytes": 4722,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=45 free_energy=-2.039342134838707 internal_energy=-1.83362779102292 abs_m=0.9575039912766173 order_delta=1.565019e-07 free_energy_delta=9.293272e-09",
+          "t": "2026-07-19T22:10:15.159621Z"
+        },
+        {
+          "bytes": 4899,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=50 free_energy=-2.03934213363523 internal_energy=-1.833627882715447 abs_m=0.9575040175852098 order_delta=3.711677e-08 free_energy_delta=3.374868e-09",
+          "t": "2026-07-19T22:14:17.935118Z"
+        },
+        {
+          "bytes": 5077,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=fm_minus iter=55 free_energy=-2.039342137785204 internal_energy=-1.833627906370725 abs_m=0.9575040209937878 order_delta=8.802797e-09 free_energy_delta=2.975096e-10",
+          "t": "2026-07-19T22:22:23.405692Z"
+        },
+        {
+          "bytes": 5418,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=neel iter=1 free_energy=-5.624918346529552 internal_energy=1.792883250451656 abs_m=0.9468060134684816 order_delta=1.846806e+00 free_energy_delta=Inf",
+          "t": "2026-07-19T22:26:26.127079Z"
+        },
+        {
+          "bytes": 5594,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=neel iter=5 free_energy=-1.386304304448136 internal_energy=3.31385960048949e-06 abs_m=0.00128721785300093 order_delta=1.930827e-03 free_energy_delta=9.833738e-04",
+          "t": "2026-07-19T22:30:29.042246Z"
+        },
+        {
+          "bytes": 5773,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=neel iter=10 free_energy=-1.386294360897292 internal_energy=3.31388544754957e-16 abs_m=1.287222872774595e-08 order_delta=1.930834e-08 free_energy_delta=3.286260e-14",
+          "t": "2026-07-19T22:34:31.791378Z"
+        },
+        {
+          "bytes": 6085,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=stripe iter=1 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=9.000000e-01 free_energy_delta=Inf",
+          "t": "2026-07-19T22:38:34.605805Z"
+        },
+        {
+          "bytes": 6227,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=stripe iter=5 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=2.160900e-01 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T22:42:37.305665Z"
+        },
+        {
+          "bytes": 6370,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=stripe iter=10 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=3.631825e-02 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T22:46:40.057443Z"
+        },
+        {
+          "bytes": 6513,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=stripe iter=15 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=6.104008e-03 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T22:54:45.161992Z"
+        },
+        {
+          "bytes": 6656,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=stripe iter=20 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=1.025901e-03 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T22:58:47.950164Z"
+        },
+        {
+          "bytes": 6799,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=stripe iter=25 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=1.724231e-04 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T23:02:50.720555Z"
+        },
+        {
+          "bytes": 6942,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=stripe iter=30 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=2.897915e-05 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T23:10:56.127706Z"
+        },
+        {
+          "bytes": 7085,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=stripe iter=35 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=4.870526e-06 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T23:14:59.385338Z"
+        },
+        {
+          "bytes": 7228,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=stripe iter=40 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=8.185893e-07 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T23:19:02.260380Z"
+        },
+        {
+          "bytes": 7371,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "PROGRESS seed=stripe iter=45 free_energy=-1.386294360897292 internal_energy=-0 abs_m=0 order_delta=1.375803e-07 free_energy_delta=0.000000e+00",
+          "t": "2026-07-19T23:23:04.918567Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=48 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007565) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007565)",
+          "t": "2026-07-19T23:31:09.011856Z"
+        },
+        {
+          "bytes": 7858,
+          "event": "tail-progress",
+          "log": "results/ising-2d-onsager--mf-L32768/slurm-10007565_1.out",
+          "note": "COMPLETED L=32768 selected_seed=fm_plus free_energy=-2.039342135252477 internal_energy=-1.833627909473506 magnetization=0.9575040247448642 tc_mf=4 runtime_s=11369.455792",
+          "t": "2026-07-19T23:31:10.246707Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=48 scheduler entry left squeue",
+          "t": "2026-07-19T23:31:10.247092Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site_T2",
+          "value": -1.833627909473506,
+          "oracle": -1.7455645753125533,
+          "rel_err": 0.05044977161339588,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_T2",
+          "value": 0.9575040247448642,
+          "oracle": 0.911319377877496,
+          "rel_err": 0.050678881617698464,
+          "sigma": null
+        },
+        {
+          "name": "tc",
+          "value": 4,
+          "oracle": 2.269185314213022,
+          "rel_err": 0.762747174039086,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2",
+          "value": -2.039342135252477,
+          "oracle": -2.0515856253898352,
+          "rel_err": 0.005967818250350419,
+          "sigma": null
+        }
+      ],
+      "run_status": "COMPLETED",
+      "exit_code": "0:0",
+      "max_rss": null,
+      "scf": {
+        "selected_seed": "fm_plus",
+        "iterations": 59,
+        "order_delta": 2.783947405937681e-09,
+        "free_energy_delta": 3.2944313943517045e-11,
+        "runtime_s": 11369.455792099,
+        "all_seeds_converged": true
+      }
+    }
+  ],
+  "core_hours_total": 54.06333333333333,
+  "largest_single_run_core_h": 50.595555555555556,
+  "fuse_tripped": false,
+  "deviations": [],
+  "ladder_termination": {
+    "reason": "next_rung_projection_exceeds_100_core_h",
+    "next_size": 65536,
+    "projected_next_core_h": 202.38222222222223
+  },
+  "artifacts": [
+    "Project.toml",
+    "Manifest.toml",
+    "ising_mf.jl",
+    "ising-2d-onsager--mf_entry.sh",
+    "run.log",
+    "sacct.txt",
+    "ladder.png",
+    "ladder.pdf"
+  ]
+}

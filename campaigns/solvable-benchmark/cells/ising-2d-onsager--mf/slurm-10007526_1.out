@@ -1,0 +1,57 @@
+Cell selector: 1
+Run spec:   results/ising-2d-onsager--mf-L8/run_spec.json
+Command:    scripts/ising-2d-onsager--mf_entry.sh
+Started:  2026-07-19T20:05:39Z
+  No Changes to `~/harness-runs/ising-2d-onsager--mf/Project.toml`
+  No Changes to `~/harness-runs/ising-2d-onsager--mf/Manifest.toml`
+  0 dependencies successfully precompiled in 0 seconds
+
+The following 1 direct dependency failed to precompile:
+
+Ising2DOnsagerMFCell 
+
+Error: Missing source file for Base.PkgId(Base.UUID("4a96237e-92af-4ee4-9b58-6ddf91726a87"), "Ising2DOnsagerMFCell"setup L=8 N=64 J=1.0 T=2.0 PBC=true alpha=0.3 order_tol=1.0e-8 free_energy_tol=1.0e-10 threads=4
+PROGRESS seed=pm iter=1 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=0.000000e+00 free_energy_delta=Inf
+PROGRESS seed=pm iter=2 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=0.000000e+00 free_energy_delta=0.000000e+00
+PROGRESS seed=fm_plus iter=1 free_energy=-2.039151848042045 internal_energy=-1.792883251923697 abs_m=0.9468060128462684 order_delta=4.680601e-02 free_energy_delta=Inf
+PROGRESS seed=fm_plus iter=5 free_energy=-2.039325044324112 internal_energy=-1.821380558531932 abs_m=0.9543009374751587 order_delta=1.537343e-02 free_energy_delta=1.381930e-05
+PROGRESS seed=fm_plus iter=10 free_energy=-2.039341211513557 internal_energy=-1.830776789620991 abs_m=0.9567593191657427 order_delta=3.693510e-03 free_energy_delta=7.261410e-07
+PROGRESS seed=fm_plus iter=15 free_energy=-2.039342084460276 internal_energy=-1.832954734562254 abs_m=0.9573282442721136 order_delta=8.786346e-04 free_energy_delta=4.017676e-08
+PROGRESS seed=fm_plus iter=20 free_energy=-2.039342133082695 internal_energy=-1.833468427307085 abs_m=0.9574623823699508 order_delta=2.085310e-04 free_energy_delta=2.250991e-09
+PROGRESS seed=fm_plus iter=25 free_energy=-2.039342135811209 internal_energy=-1.833590097532098 abs_m=0.9574941507738045 order_delta=4.946466e-05 free_energy_delta=1.264930e-10
+PROGRESS seed=fm_plus iter=30 free_energy=-2.0393421359646 internal_energy=-1.833618944459752 abs_m=0.9575016826250891 order_delta=1.173176e-05 free_energy_delta=7.116085e-12
+PROGRESS seed=fm_plus iter=35 free_energy=-2.039342135973226 internal_energy=-1.833625785433655 abs_m=0.95750346877535 order_delta=2.782388e-06 free_energy_delta=4.001244e-13
+PROGRESS seed=fm_plus iter=40 free_energy=-2.039342135973709 internal_energy=-1.833627407844208 abs_m=0.9575038923796098 order_delta=6.598862e-07 free_energy_delta=2.042810e-14
+PROGRESS seed=fm_plus iter=45 free_energy=-2.039342135973735 internal_energy=-1.833627792621463 abs_m=0.9575039928432321 order_delta=1.565019e-07 free_energy_delta=0.000000e+00
+PROGRESS seed=fm_plus iter=50 free_energy=-2.039342135973739 internal_energy=-1.833627883877036 abs_m=0.9575040166696526 order_delta=3.711677e-08 free_energy_delta=1.776357e-15
+PROGRESS seed=fm_plus iter=55 free_energy=-2.039342135973738 internal_energy=-1.833627905519652 abs_m=0.9575040223204424 order_delta=8.802797e-09 free_energy_delta=1.776357e-15
+PROGRESS seed=fm_minus iter=1 free_energy=-2.039151848042045 internal_energy=-1.792883251923697 abs_m=0.9468060128462684 order_delta=4.680601e-02 free_energy_delta=Inf
+PROGRESS seed=fm_minus iter=5 free_energy=-2.039325044324112 internal_energy=-1.821380558531932 abs_m=0.9543009374751587 order_delta=1.537343e-02 free_energy_delta=1.381930e-05
+PROGRESS seed=fm_minus iter=10 free_energy=-2.039341211513557 internal_energy=-1.830776789620991 abs_m=0.9567593191657427 order_delta=3.693510e-03 free_energy_delta=7.261410e-07
+PROGRESS seed=fm_minus iter=15 free_energy=-2.039342084460276 internal_energy=-1.832954734562254 abs_m=0.9573282442721136 order_delta=8.786346e-04 free_energy_delta=4.017676e-08
+PROGRESS seed=fm_minus iter=20 free_energy=-2.039342133082695 internal_energy=-1.833468427307085 abs_m=0.9574623823699508 order_delta=2.085310e-04 free_energy_delta=2.250991e-09
+PROGRESS seed=fm_minus iter=25 free_energy=-2.039342135811209 internal_energy=-1.833590097532098 abs_m=0.9574941507738045 order_delta=4.946466e-05 free_energy_delta=1.264930e-10
+PROGRESS seed=fm_minus iter=30 free_energy=-2.0393421359646 internal_energy=-1.833618944459752 abs_m=0.9575016826250891 order_delta=1.173176e-05 free_energy_delta=7.116085e-12
+PROGRESS seed=fm_minus iter=35 free_energy=-2.039342135973226 internal_energy=-1.833625785433655 abs_m=0.95750346877535 order_delta=2.782388e-06 free_energy_delta=4.001244e-13
+PROGRESS seed=fm_minus iter=40 free_energy=-2.039342135973709 internal_energy=-1.833627407844208 abs_m=0.9575038923796098 order_delta=6.598862e-07 free_energy_delta=2.042810e-14
+PROGRESS seed=fm_minus iter=45 free_energy=-2.039342135973735 internal_energy=-1.833627792621463 abs_m=0.9575039928432321 order_delta=1.565019e-07 free_energy_delta=0.000000e+00
+PROGRESS seed=fm_minus iter=50 free_energy=-2.039342135973739 internal_energy=-1.833627883877036 abs_m=0.9575040166696526 order_delta=3.711677e-08 free_energy_delta=1.776357e-15
+PROGRESS seed=fm_minus iter=55 free_energy=-2.039342135973738 internal_energy=-1.833627905519652 abs_m=0.9575040223204424 order_delta=8.802797e-09 free_energy_delta=1.776357e-15
+PROGRESS seed=neel iter=1 free_energy=-5.624918351889439 internal_energy=1.792883251923697 abs_m=0.9468060128462684 order_delta=1.846806e+00 free_energy_delta=Inf
+PROGRESS seed=neel iter=5 free_energy=-1.386304302691382 internal_energy=3.313859604368501e-06 abs_m=0.001287217853428179 order_delta=1.930827e-03 free_energy_delta=9.833766e-04
+PROGRESS seed=neel iter=10 free_energy=-1.386294361119891 internal_energy=3.313885450184881e-16 abs_m=1.287222873123547e-08 order_delta=1.930834e-08 free_energy_delta=9.903189e-14
+PROGRESS seed=neel iter=11 free_energy=-1.386294361119891 internal_energy=3.31388545018488e-18 abs_m=1.287222873123548e-09 order_delta=1.930834e-09 free_energy_delta=6.661338e-16
+PROGRESS seed=stripe iter=1 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=9.000000e-01 free_energy_delta=Inf
+PROGRESS seed=stripe iter=5 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=2.160900e-01 free_energy_delta=0.000000e+00
+PROGRESS seed=stripe iter=10 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=3.631825e-02 free_energy_delta=0.000000e+00
+PROGRESS seed=stripe iter=15 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=6.104008e-03 free_energy_delta=0.000000e+00
+PROGRESS seed=stripe iter=20 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=1.025901e-03 free_energy_delta=0.000000e+00
+PROGRESS seed=stripe iter=25 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=1.724231e-04 free_energy_delta=0.000000e+00
+PROGRESS seed=stripe iter=30 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=2.897915e-05 free_energy_delta=0.000000e+00
+PROGRESS seed=stripe iter=35 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=4.870526e-06 free_energy_delta=0.000000e+00
+PROGRESS seed=stripe iter=40 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=8.185893e-07 free_energy_delta=0.000000e+00
+PROGRESS seed=stripe iter=45 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=1.375803e-07 free_energy_delta=0.000000e+00
+PROGRESS seed=stripe iter=50 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=2.312312e-08 free_energy_delta=0.000000e+00
+PROGRESS seed=stripe iter=53 free_energy=-1.386294361119891 internal_energy=-0 abs_m=0 order_delta=7.931231e-09 free_energy_delta=0.000000e+00
+COMPLETED L=8 selected_seed=fm_plus free_energy=-2.039342135973738 internal_energy=-1.833627905519652 magnetization=0.9575040223204424 tc_mf=4 runtime_s=2.050786
+Finished: 2026-07-19T20:05:51Z

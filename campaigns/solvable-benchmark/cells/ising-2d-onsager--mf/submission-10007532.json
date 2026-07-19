@@ -1,0 +1,8 @@
+{
+  "size": 8192,
+  "slurm_job": 10007532,
+  "partition": "i64m512u",
+  "walltime_request": "00:45:00",
+  "cpus": 16,
+  "submitted": "2026-07-19T20:07:34Z"
+}

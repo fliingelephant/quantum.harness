@@ -1,0 +1,4 @@
+{"event": "submitted", "job_id": 10007904, "note": "submitted_at=2026-07-19T23:32:00Z", "run": "ising-2d-onsager--mf-accounting", "t": "2026-07-19T23:32:02.314585Z"}
+{"event": "queue", "job_id": 10007904, "note": "check=1 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007904) reason=None category=None", "pending_reason": null, "run": "ising-2d-onsager--mf-accounting", "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007904)", "t": "2026-07-19T23:32:03.670131Z"}
+{"event": "PD->R", "job_id": 10007904, "note": "job left queue before first state sample; final sacct timeline supplies start evidence", "run": "ising-2d-onsager--mf-accounting", "t": "2026-07-19T23:32:05.240302Z"}
+{"event": "left-queue", "job_id": 10007904, "note": "check=1 scheduler entry left squeue", "run": "ising-2d-onsager--mf-accounting", "t": "2026-07-19T23:32:05.240791Z"}

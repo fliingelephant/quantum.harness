@@ -1,0 +1,68 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "Classical square-lattice Ising model H = -J sum_<ij> s_i s_j with s_i = +/-1, PBC, each bond counted once, J = k_B = 1, T = 2, and thermodynamic internal energy and spontaneous magnetization as headline observables",
+    "why": "This matches the oracle's Hamiltonian, normalization, Boltzmann ensemble, and observable definitions exactly.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7"
+  },
+  {
+    "decision": "Method route",
+    "choice": "Finite-temperature real-space Weiss mean-field SCF",
+    "why": "The assigned card explicitly includes mean-field decoupling of spin models and self-consistent field iterations, so the scope gate requires an attempt.",
+    "card_ref": "skills/method-mf/SKILL.md:29"
+  },
+  {
+    "decision": "Software",
+    "choice": "Direct Julia SCF implementation using only the standard library in a cell-isolated project",
+    "why": "The method card says there is no dedicated mean-field tool and directs a direct SCF loop on the canonical Julia stack.",
+    "card_ref": "skills/method-mf/SKILL.md:18"
+  },
+  {
+    "decision": "Decoupling and representation",
+    "choice": "Site-resolved molecular fields on an explicit L x L square torus, m_i = tanh[(J/T) sum_j m_j] over four nearest neighbors",
+    "why": "This is the card's Curie-Weiss self-consistency, retained in real space so the size ladder and competing symmetry seeds are explicit.",
+    "card_ref": "skills/method-mf/references/mf-methodology.md:211"
+  },
+  {
+    "decision": "SCF stabilization",
+    "choice": "Linear mixing alpha = 0.3, maximum order-parameter residual below 1e-8, free-energy change below 1e-10, maximum 2000 iterations",
+    "why": "Alpha 0.3 is the card's recommended starting value, 1e-8 is the tight end of its tolerance range, and simultaneous free-energy stability supplies the required energy check.",
+    "card_ref": "skills/method-mf/references/mf-methodology.md:263"
+  },
+  {
+    "decision": "Initial conditions",
+    "choice": "Scan paramagnetic, positive and negative ferromagnetic, Neel, and stripe seeds; select the lowest converged mean-field free energy",
+    "why": "The card requires multiple symmetry-broken seeds and comparison of their free energies because SCF fixed points can be metastable.",
+    "card_ref": "skills/method-mf/references/mf-methodology.md:267"
+  },
+  {
+    "decision": "Temperature and transition",
+    "choice": "Compute the ordered-phase observables at T = 2 and obtain T_c^MF = zJ = 4 from the linear instability of the same SCF equation",
+    "why": "The card gives the finite-temperature Curie-Weiss equation and its transition criterion; T = 2 is the oracle's magnetization benchmark.",
+    "card_ref": "skills/method-mf/references/mf-methodology.md:214"
+  },
+  {
+    "decision": "Ladder plan",
+    "choice": "Start at L = 8, increase geometrically on explicit O(L^2) site fields, and project the next rung from measured Slurm CPU time until its request would exceed 100 core-hours or a hard wall occurs",
+    "why": "System size is the card's resolution knob; geometric growth exposes the campaign budget boundary while preserving the real-space SCF code shape.",
+    "card_ref": "skills/method-mf/references/mf-methodology.md:262"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug with 4 CPU cores and a 5-minute walltime",
+    "why": "The active profile exposes the free debug partition with a 30-minute ceiling and the campaign bootstrap confirms it exists.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:69"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u with 16 CPU cores and rung-specific walltimes kept below 100 requested core-hours",
+    "why": "The profile selects i64m512u as the default low-price CPU pool and its 500 GB memory accommodates the explicit site fields.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:30"
+  },
+  {
+    "decision": "Production walltimes",
+    "choice": "L=1024: 16 cores x 10 minutes = 2.6666666666666665 core-hours; L=8192: 16 cores x 45 minutes = 12 core-hours; L=32768: 16 cores x 6 hours = 96 core-hours",
+    "why": "Each request was projected from the preceding measured rung and remains below the binding 100 core-hour single-run limit.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--mf/brief.md:57"
+  }
+]
