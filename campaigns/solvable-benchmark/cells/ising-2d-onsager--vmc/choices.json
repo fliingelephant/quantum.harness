@@ -1,0 +1,14 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "Classical square-lattice Ising model H({s}) = -J sum_<ij> s_i s_j with s_i = +/-1, J = 1, k_B = 1, periodic boundaries on an L x L torus, and finite-temperature internal energy per site u(T) as the default energy observable",
+    "why": "This is the oracle's Boltzmann-ensemble convention and the observable that the fixed VMC assignment would have to reproduce.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7-14"
+  },
+  {
+    "decision": "Method applicability",
+    "choice": "UNSUITABLE; stop before algorithm, software, environment, oracle execution, or Slurm submission",
+    "why": "The VMC methodology is explicitly scoped to zero-temperature ground-state Rayleigh-quotient minimization and states that finite-temperature variants are out of scope. The requested classical Boltzmann internal energy is therefore not expressible by the card's prescribed route.",
+    "card_ref": "skills/method-vmc/references/vmc-methodology.md:17-30"
+  }
+]
