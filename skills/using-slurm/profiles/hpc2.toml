@@ -1,0 +1,252 @@
+# HKUST-GZ HPC Phase II ("hkuhpc-ai") — built by /setup-cluster 2026-07-19
+# Live-probed (sinfo/scontrol) + docs crawl of https://docs.hpc.hkust-gz.edu.cn/en/docs/hpc12/
+
+[identity]
+name = "hpc2"
+purpose = "HKUST-GZ HPC Phase II — solvable-benchmark campaign + general harness compute"
+maintainer = "hzhou361 (albus.zhouhh@gmail.com)"
+
+[connection]
+repo_path_remote = "/hpc2hdd/home/hzhou361/quantum.harness"
+login_shell = true                   # /opt/slurm/bin only on login-shell PATH; wraps remote cmds in bash -lc
+
+[connection.ssh]
+alias = "hpc2"
+host = "hpc2login.hpc.hkust-gz.edu.cn"
+user = "hzhou361"
+identity_file = "~/.ssh/id_ed25519"
+port = 22
+
+[scheduler]
+type = "slurm"                      # 23.02.3 at /opt/slurm/bin, MaxArraySize=10000
+default_partition = "i64m512u"      # largest pool, cheapest tier (docs-confirmed)
+
+# Plain `u` suffix = shared low-price tier. Do NOT submit to `ue` (exclusive, 2x
+# price), `emergency_*` (3x price), or `r/re` (local-NVMe pool, 128-core cap)
+# without an explicit reason. Prices: CPU 0.02/0.04/0.06 CNY per core-hour
+# (Low/Medium/High tier); billed monthly to the supervising faculty account.
+
+[[partitions]]
+name = "i64m512u"
+class = "default-cpu"
+cores = 64
+memory = "500G"
+max_wall = "7-00:00:00"
+gpu = ""
+nodes = 106
+user_core_limit = 1024
+
+[[partitions]]
+name = "a128m512u"
+class = "default-cpu"
+cores = 128
+memory = "500G"
+max_wall = "7-00:00:00"
+gpu = ""
+nodes = 16
+user_core_limit = 256
+
+[[partitions]]
+name = "long_cpu"
+class = "long"
+cores = 64
+memory = "500G"
+max_wall = "14-00:00:00"
+gpu = ""
+user_core_limit = 1024
+
+[[partitions]]
+name = "i96m3tu"
+class = "high-mem"
+cores = 96
+memory = "3000G"
+max_wall = "7-00:00:00"
+gpu = ""
+nodes = 5
+user_core_limit = 192
+
+[[partitions]]
+name = "debug"
+class = "debug"
+cores = 16
+memory = "500G"
+max_wall = "00:30:00"
+gpu = "a40:2"
+user_core_limit = 16
+# Docs-listed, FREE, "only for code debugging". Not visible in plain `sinfo`
+# at probe time — verify with `sinfo -a` or a test submit before relying on it.
+
+[[partitions]]
+name = "emergency_cpu"
+class = "emergency"
+cores = 64
+memory = "500G"
+max_wall = "14-00:00:00"
+gpu = ""
+user_core_limit = 512
+
+[[partitions]]
+name = "i64m1tga800u"
+class = "gpu"
+cores = 64
+memory = "1000G"
+max_wall = "7-00:00:00"
+gpu = "a800:8"
+user_core_limit = 128
+
+[[partitions]]
+name = "i64m1tga40u"
+class = "gpu"
+cores = 64
+memory = "1000G"
+max_wall = "7-00:00:00"
+gpu = "a40:8"
+user_core_limit = 128
+
+[[partitions]]
+name = "long_gpu"
+class = "gpu"
+cores = 64
+memory = "1000G"
+max_wall = "14-00:00:00"
+gpu = "a800:8"
+user_core_limit = 128
+
+[filesystem]
+home = "/hpc2hdd/home/hzhou361"      # HDD (GPFS), free quota 1 TB then 0.50 CNY/TB/day
+scratch = "/hpc2hdd/home/hzhou361/harness-runs"
+project = ""
+quota = "billing thresholds, not hard limits: HDD 1TB free, SSD (~/jhspoolers -> /hpc2ssd spooler) 200GB free; sampled daily 00:00-01:00"
+
+[network]
+internet_from_login = true           # github + tuna verified live 2026-07-19
+internet_from_compute = false        # docs say platform-wide "Allow" for Phase I&II but never
+                                     # state compute-node egress explicitly; flip to true after
+                                     # a one-line `srun curl` test proves it
+
+[region]
+region = "mainland_china"            # tuna/nexus mirrors preferred
+
+[limits.hard]
+max_walltime = "48:00:00"
+max_nodes = 1
+max_cpus = 128
+max_array_size = 200
+
+[limits.soft]
+warn_walltime = "08:00:00"
+warn_cpus = 64
+unusual_partitions = ["i64m512ue", "i64m512r", "i64m512re", "a128m512ue", "i96m3tue", "emergency_cpu", "long_cpu", "i64m1tga800u", "i64m1tga40u", "long_gpu"]
+
+[limits.paths]
+allowed_roots = ["/hpc2hdd/home/hzhou361/quantum.harness", "/hpc2hdd/home/hzhou361/harness-runs"]
+
+[[documentation]]
+url = "https://docs.hpc.hkust-gz.edu.cn/en/docs/hpc12/connection"
+documents = "portal, WebSSH, ssh hosts (hpc1login=Phase I, hpc2login=Phase II), SSO"
+
+[[documentation]]
+url = "https://docs.hpc.hkust-gz.edu.cn/en/docs/hpc12/slurm/job2"
+documents = "Phase II Slurm submission: sbatch/srun/array examples, monitoring commands"
+
+[[documentation]]
+url = "https://docs.hpc.hkust-gz.edu.cn/en/docs/hpc12/slurm/queue"
+documents = "partition tables: priority, price tier, per-user core limits, runtimes, node specs"
+
+[[documentation]]
+url = "https://docs.hpc.hkust-gz.edu.cn/en/docs/hpc12/slurm/job-extend"
+documents = "runtime extension: portal-only, once, <=7 days extra"
+
+[[documentation]]
+url = "https://docs.hpc.hkust-gz.edu.cn/en/docs/hpc12/data/user-data"
+documents = "home dir layout, jhspoolers SSD symlink, web file manager"
+
+[[documentation]]
+url = "https://docs.hpc.hkust-gz.edu.cn/en/docs/charges/prices-phaseI%26II"
+documents = "CPU/GPU/storage prices, tier<->partition-priority mapping"
+
+[[documentation]]
+url = "https://docs.hpc.hkust-gz.edu.cn/en/docs/tools/module"
+documents = "Environment Modules usage (module avail/spider/load)"
+
+[[gotchas]]
+symptom = "sinfo/sbatch: command not found over non-interactive ssh"
+cause = "/opt/slurm/bin is added to PATH only by login shells"
+fix = "wrap remote commands in bash -lc, or use the absolute paths in [commands]"
+
+[[gotchas]]
+symptom = "job silently costs 2-3x expected"
+cause = "ue partitions bill Medium tier (2x), emergency_* bill High tier (3x)"
+fix = "submit to plain u partitions (i64m512u etc.); tiers differ only in price and priority"
+
+[[gotchas]]
+symptom = "Invalid partition name specified"
+cause = "docs' array-job example uses '#SBATCH -p normal', a Phase I queue absent from Phase II Slurm"
+fix = "use a real partition from sinfo (i64m512u etc.)"
+
+[[gotchas]]
+symptom = "Requested node configuration is not available"
+cause = "asking for more cores than one node has (64 on i64m512u, 128 on a128m512u)"
+fix = "stay within [limits.hard] max_cpus for the target partition; this campaign is single-node by design"
+
+[[gotchas]]
+symptom = "job pending forever with reason PartitionTimeLimit"
+cause = "--time exceeds the partition/QoS ceiling (7d on most, 14d on long_*)"
+fix = "lower --time, or use long_cpu; extensions are portal-only (once, <=7 days extra)"
+
+[[gotchas]]
+symptom = "identical script runs much slower on some nodes"
+cause = "known flaky nodes; the cluster FAQ's own example excludes cpu1-17,cpu1-108"
+fix = "add '#SBATCH -x cpu1-17,cpu1-108' if timing anomalies appear"
+
+[[gotchas]]
+symptom = "script fails with odd 'command not found' / '\\r' errors after editing on Windows"
+cause = "CRLF line endings"
+fix = "dos2unix <script>"
+
+[[gotchas]]
+symptom = "pip/conda slow or unreachable"
+cause = "mainland-china egress"
+fix = "pip -i https://pypi.tuna.tsinghua.edu.cn/simple; campus Nexus mirror nexus.hpc.hkust-gz.edu.cn as fallback"
+
+[[gotchas]]
+symptom = "storage bill appears despite 'quota' not being hit"
+cause = "HDD>1TB / SSD>200GB are billed daily (0.50 CNY per TB / per 100GB), rounded up in blocks; sampled 00:00-01:00"
+fix = "keep harness-runs/ lean; fetch results then delete remote run dirs"
+
+[[gotchas]]
+symptom = "surprise on the monthly bill"
+cause = "all compute is billed post-hoc to the supervising faculty PBMS account (students exempt from direct payment); statement on the 1st, verify by the 4th"
+fix = "estimate core-hours before campaigns (this one: <=7000 core-h ~= 140 CNY at Low tier); check Portal -> Billing System"
+
+[commands]
+squeue = "/opt/slurm/bin/squeue"
+sacct = "/opt/slurm/bin/sacct"
+sinfo = "/opt/slurm/bin/sinfo"
+quota_command = "/opt/slurm/bin/sshare -U"   # usage proxy only; real billing is Portal -> Billing System (no CLI)
+
+[sbatch]
+array_id_var = "SLURM_ARRAY_TASK_ID"
+output_pattern = "slurm-%j.out"
+single = """
+#!/bin/bash
+#SBATCH -p {partition}
+#SBATCH -c {cpus}
+#SBATCH -t {walltime}
+#SBATCH -o {output}
+export PYTHONUNBUFFERED=1
+{command}
+"""
+array = """
+#!/bin/bash
+#SBATCH -p {partition}
+#SBATCH -c {cpus}
+#SBATCH -t {walltime}
+#SBATCH -a {array_range}
+#SBATCH -o {output}
+export PYTHONUNBUFFERED=1
+{command}
+"""
+
+[notes]
+text = """Cluster 'hkuhpc-ai' = HPC Phase II (docs path 'hpc12' covers Phase I&II; Phase I is a separate unischeduler/jsub machine at hpc1login). Modules 5.3.1 available; no site module list published. No -A/--account or --qos flags needed (AllowAccounts=ALL). Monitoring: standard squeue/sacct/scancel plus site wrapper 'spartition -u <user>'. At probe time (2026-07-19): ~7 idle 64c nodes, 4 idle 128c AMD, 4 idle 96c/3TB bigmem; fairshare RawUsage=0. GPU pools (A800/A40, some 2TB-RAM A800 nodes) exist; campaign is CPU-only. Off-campus access needs campus VPN. Host key rotated ~2026-07 (reimage). I/O-heavy jobs: use ~/jhspoolers (SSD spooler) not HDD home. Publications should acknowledge the platform (regulation Art. 24)."""

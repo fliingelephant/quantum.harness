@@ -1,0 +1,11 @@
+{
+  "campaign": "solvable-benchmark",
+  "launched": "2026-07-19T20:15+08:00",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "worktree": "/Users/zhou/workflow/quantum.harness--solvable-campaign",
+  "branch": "campaign/solvable-benchmark",
+  "checks": {
+    "B1": {"status": "pass", "evidence": "worktree created from origin/main; base pinned; main was ff-synced same day"},
+    "B2": {"status": "pass", "evidence": "make skills: 21 Ion symlinks resolve in worktree; sample SKILL.md readable (brainstorming, using-git-worktrees)"}
+  }
+}

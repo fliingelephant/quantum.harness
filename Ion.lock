@@ -10,7 +10,7 @@ checksum = "sha256:7e5665b1d72138d28e50b371b63ee05b546bef14c16a949b1b1fc1d82bccd
 name = "beginner-training"
 source = ""
 kind = "local"
-checksum = "sha256:811b681ce4851843b8cf3875823ea1d6fefad0786b6232cf9bbb55d1ae51ebd8"
+checksum = "sha256:826fc630ae8b0ade69599511a2687482420a67284917d1bbb42e5ec32b2a58c1"
 
 [[skill]]
 name = "brainstorming"
@@ -36,7 +36,7 @@ checksum = "sha256:f11b2579ba73d96f25a68e02f833f7129a0ac04b65ba711419fa8abe956dd
 name = "challenge-report"
 source = ""
 kind = "local"
-checksum = "sha256:cef4d759f2c8eaf294430f594f5c1620e9ef82b1c669f16f7255e4e70c7441b2"
+checksum = "sha256:905cc0915508430a3ce702e7b82450ef3d4ccfcabe6b2ca35a929636040db7cf"
 
 [[skill]]
 name = "cluster-jobs"
@@ -49,8 +49,8 @@ name = "context7-cli"
 source = "https://github.com/upstash/context7.git"
 kind = "git"
 path = "skills/context7-cli"
-commit = "98baa58d3625e2529e000f1c9f658fff25081bbb"
-checksum = "sha256:775d76839d2304da676d7e2a2c46997b803482c49de322c8b999d512721183e7"
+commit = "8a6c029f659a5caa0702a1fd76016828a3c22398"
+checksum = "sha256:3be2d8debb56f5c3a339aeb2f4d2247d274cab132b838f29f28124b77ef1cc0b"
 
 [[skill]]
 name = "cross-method-check"
@@ -70,7 +70,7 @@ checksum = "sha256:e21044ae7496fc285f1df9ff3fb518a3a20bea6f5216c1f59f4987e12c769
 name = "download-ref"
 source = ""
 kind = "local"
-checksum = "sha256:d6be3a2980d736fed9ca1a90553e5b2205f7913579d0ed7b1d90c412b3a533ad"
+checksum = "sha256:c735cdde5775cf475afb2742023faab0b4723260758c31be652e2a5db0aa3edf"
 
 [[skill]]
 name = "executing-plans"
@@ -114,7 +114,7 @@ checksum = "sha256:c44e782cd1d086cb9e73017229fb581d811776150046a672e15ae21819d15
 name = "ion-cli"
 source = ""
 kind = "local"
-checksum = "sha256:4207f3d4f43e93120acd5fdc26c60badab389e59d1a2caab74724ab0776a49ff"
+checksum = "sha256:bd5d3a00554413b17ddca6c53aa2f639a7a0c5bdfd8d300126ea6a471d5d669c"
 
 [[skill]]
 name = "method-dfpt"
@@ -126,7 +126,7 @@ checksum = "sha256:39dd8ce99137e90d385214e8d9d75bcee5268a76158c8515059a8bc3fb548
 name = "method-ed"
 source = ""
 kind = "local"
-checksum = "sha256:dbe4c49558233ada5189da37f53b984a9e56d77258ad371b04dde65ef87a261d"
+checksum = "sha256:dae76a5efc3f2c6994989777ef3398f4bde4fea73a24596f97461e500731346c"
 
 [[skill]]
 name = "method-ltrg"
@@ -186,7 +186,7 @@ checksum = "sha256:4933f51cd996c5190babcaf5b85a8ea9ec0d8b5aca6d8888713f4bc4f2694
 name = "model"
 source = ""
 kind = "local"
-checksum = "sha256:2d27f7c2c9c6152608757e543375f647256f21df31f819a79131a7e21eb8bb38"
+checksum = "sha256:b34bcad782194e5b9170d663090608f777c8d95bd359c6f07fdadf53b22a99b3"
 
 [[skill]]
 name = "onboard"
@@ -218,13 +218,13 @@ checksum = "sha256:2760c85d4f4117b0006e7ba755f4bbd61f8f4c185f347999763c97f507274
 name = "report"
 source = ""
 kind = "local"
-checksum = "sha256:d3642e0acc77a57896014cfff02085381091b4b1f1b802c7dced6c82ce3de3ca"
+checksum = "sha256:977097485e1d4dc65af9d814a8e91b0b9fa63b5bb4ab641aae5b11dd45764d83"
 
 [[skill]]
 name = "reproduce-paper"
 source = ""
 kind = "local"
-checksum = "sha256:517f561fa60e0bbb9ec659c6c1bc821365624ded318e1348d25d722af1976eca"
+checksum = "sha256:aef7b08daab9fde8e76dc4e8b7050b72f81e4bfc65513c6771b03a8af6ae8574"
 
 [[skill]]
 name = "requesting-code-review"
@@ -245,7 +245,7 @@ name = "scientific-visualization"
 source = "https://github.com/HughYau/AcademicForge.git"
 kind = "git"
 path = "scientific-visualization"
-commit = "6cbb818a4a822a5e1e856b18919da7484ff58dd4"
+commit = "410d5b29ab28a96cbb5915114df872b2cbe7d2d3"
 checksum = "sha256:dfe730f72015268b902a22d2e5f389cfaf5478463749e26fb865f4dff390bc74"
 
 [[skill]]
@@ -264,7 +264,7 @@ checksum = "sha256:a4a5429d11fc4536ffe1715c1be027758e06d5c94320753f9fa2c279a6870
 name = "solve"
 source = ""
 kind = "local"
-checksum = "sha256:9bf5c3f4efc13da544ee233c0108594bba114123e2774489fc9ef3f93006cdbb"
+checksum = "sha256:25b6c7027b6f3cde3263578f84e1627990b9c8dd6be939588427081337702a34"
 
 [[skill]]
 name = "subagent-driven-development"
@@ -370,13 +370,13 @@ checksum = "sha256:43e136261b0cfd281ff7691bb482405f111fe7ec884ef4cc3179c7208a24f
 name = "using-quspin"
 source = ""
 kind = "local"
-checksum = "sha256:08f7edc6785d9cd7513fef6b92fff6b79531ec760f4850e4710e8bf1a9a3924b"
+checksum = "sha256:8d7b256f2a6746f127a0150ae0d5631636f39363daf5b689bb688951df9db237"
 
 [[skill]]
 name = "using-slurm"
 source = ""
 kind = "local"
-checksum = "sha256:6b02ad46daa12f1b0e927847923bb53852f6c612d86fd9a5f9d5385177ac17ef"
+checksum = "sha256:f84f9fac62544b58cfe0e8c0e90f5723d04e926301164fd77e98cec23bc62fe1"
 
 [[skill]]
 name = "using-sse"
@@ -408,7 +408,7 @@ checksum = "sha256:be51c73277d7a261fbeee72e45a3d796059098220b6c4768e42390281c366
 name = "using-xdiag"
 source = ""
 kind = "local"
-checksum = "sha256:3307432f05e84d371e94331192766026d364aff438494bd927b91d26a465ed78"
+checksum = "sha256:a73d0d90843578d448668976cd6eb67137f309dc46f30ebf49a06b67db0f3b1b"
 
 [[skill]]
 name = "verification-before-completion"
