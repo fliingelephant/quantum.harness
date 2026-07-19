@@ -1,0 +1,86 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "Thermodynamic square-lattice classical Ising model H = -J sum_<ij> s_i s_j with s_i = +/-1, J = 1, k_B = 1, PBC inherited from the row transfer network, evaluated at Onsager's T_c",
+    "why": "This is the supplied oracle convention and fixes the sign, coupling, ensemble, boundary, and comparison point.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7"
+  },
+  {
+    "decision": "Method applicability",
+    "choice": "Attempt LTRG rather than mark the pair unsuitable",
+    "why": "The method card includes finite-temperature 2D lattices and requires an analytic solution to be used only after the LTRG calculation as a benchmark.",
+    "card_ref": "skills/method-ltrg/SKILL.md:20"
+  },
+  {
+    "decision": "Software",
+    "choice": "ITensors.jl 0.9.x in one cell-isolated Julia environment",
+    "why": "ITensors.jl is the method card's default harness route for typed transfer tensors and maxdim/cutoff SVD truncation.",
+    "card_ref": "skills/method-ltrg/SKILL.md:45"
+  },
+  {
+    "decision": "Algorithm route",
+    "choice": "Baseline single-layer LTRG boundary contraction of the exact classical row transfer network, alternating even and odd projections; no LTRG++, XTRG, SETTN, CTMRG, QMC, or analytic substitution",
+    "why": "The card specifies layer absorption, reshape-plus-SVD truncation, normalization, and repetition as the baseline algorithm.",
+    "card_ref": "skills/method-ltrg/SKILL.md:123"
+  },
+  {
+    "decision": "Classical transfer-layer construction",
+    "choice": "Use the symmetric exact transfer layer V^(1/2) H V^(1/2), where V_ss' = exp(beta s s') and H contributes exp(beta s_i s_j), split across alternating bonds",
+    "why": "The oracle identifies the row-to-row transfer matrix as the exact classical representation; because the input is already classical, this introduces no Trotter approximation.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:20"
+  },
+  {
+    "decision": "Normalization and diagnostics",
+    "choice": "Divide each updated singular spectrum by its largest value, accumulate half the two projection log factors per site, and record discarded weight and normalization smoothness every 5% of the layer iteration",
+    "why": "The method card requires largest-singular-value normalization, one-time log-factor accounting, finite smooth factors, and discarded-weight tracking.",
+    "card_ref": "skills/method-ltrg/SKILL.md:125"
+  },
+  {
+    "decision": "Oracle-paired observables",
+    "choice": "Retain internal energy per site, free energy per site, and ln Z/N at every rung, each paired to the exact thermodynamic-limit oracle",
+    "why": "Free energy and internal energy are declared LTRG targets, and the oracle fixes f, u, and their relation to ln Z/N.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:14"
+  },
+  {
+    "decision": "Internal-energy estimator diagnosis",
+    "choice": "At fixed Dc = 256 sweep delta_beta over 5e-3, 5e-4, and 5e-5 before changing the algorithm",
+    "why": "u is the beta derivative of ln Z/N, so varying the finite-difference window directly tests the worker-selected estimator implicated by the frozen result.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:14"
+  },
+  {
+    "decision": "Critical side-point remedy",
+    "choice": "Keep delta_beta = 5e-4 and force both side-point contractions to at least 8192 rows; retain the 1e-10 over 8 rows residual only as the later fixed-point check",
+    "why": "The h sweep and a 2048-row extension exposed a pre-asymptotic residual plateau; continuing layer absorption is the baseline card remedy and 8192 rows made both side-point growth factors stationary to machine precision.",
+    "card_ref": "skills/method-ltrg/SKILL.md:125"
+  },
+  {
+    "decision": "SVD controls",
+    "choice": "cutoff = 1e-12 and maxdim = Dc, with discarded squared singular weight recorded for every projection",
+    "why": "These are the ITensors primitives prescribed for expressing LTRG truncation and its convergence evidence.",
+    "card_ref": "skills/using-itensors/SKILL.md:103"
+  },
+  {
+    "decision": "Validated Dc ladder",
+    "choice": "Recompute Dc = 4, 8, 16, 32, 64, 128, 512, and 1024 with delta_beta = 5e-4 and 8192-row side floors; retain the already validated Dc = 256 diagnostic as that rung",
+    "why": "Dc is the card's dominant accuracy lever and the audit-required remedy must be applied consistently across the ladder before assessing convergence.",
+    "card_ref": "skills/method-ltrg/SKILL.md:138"
+  },
+  {
+    "decision": "Cluster partition",
+    "choice": "Preserve the original debug smoke evidence; run all redo diagnostics and validated rungs on i64m512u",
+    "why": "The active profile names i64m512u as the largest low-price default CPU pool and the live queue probe showed idle capacity.",
+    "card_ref": "skills/using-slurm/profiles/active.toml:22"
+  },
+  {
+    "decision": "Redo resource requests",
+    "choice": "Use 2 CPUs for 02:00:00 at Dc <= 32 and 4 CPUs for 04:00:00 for diagnostics and Dc >= 64; every request is at most 16 core-hours",
+    "why": "Measured row-contraction timing set the requests, while the method card's cubic Dc cost and R2 cap govern the upper bound.",
+    "card_ref": "skills/method-ltrg/SKILL.md:76"
+  },
+  {
+    "decision": "Ladder termination projection",
+    "choice": "Preserve the accepted stop after Dc = 1024 because the next nominal rung Dc = 2048 projects to 320.284 core-hours from the last active-cap rung (Dc = 256, 0.625556 actual core-hours) using cost proportional to Dc^3",
+    "why": "The maxdim cap first became inactive above Dc = 256, so the nominal cubic algorithm cost is anchored at that last rung; the projection exceeds R2's 100 core-hour limit.",
+    "card_ref": "skills/method-ltrg/SKILL.md:76"
+  }
+]

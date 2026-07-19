@@ -1,0 +1,7 @@
+{
+  "cell": "ising-2d-onsager--ltrg",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "method_card": "skills/method-ltrg/SKILL.md",
+  "oracle_card": ".knowledge/solvable/ising-2d-onsager/ORACLE.md",
+  "audit": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ltrg/audit-findings.md"
+}

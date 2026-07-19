@@ -1,0 +1,73 @@
+{
+  "run_id": "ising-2d-onsager--ltrg-redo-validated-dc-scan",
+  "run_dir": "results/ising-2d-onsager--ltrg-redo-validated-dc-scan",
+  "axes": {
+    "Dc": [
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ]
+  },
+  "cells": [
+    {
+      "cell_id": "cell-0001",
+      "params": {
+        "Dc": 4
+      }
+    },
+    {
+      "cell_id": "cell-0002",
+      "params": {
+        "Dc": 8
+      }
+    },
+    {
+      "cell_id": "cell-0003",
+      "params": {
+        "Dc": 16
+      }
+    },
+    {
+      "cell_id": "cell-0004",
+      "params": {
+        "Dc": 32
+      }
+    },
+    {
+      "cell_id": "cell-0005",
+      "params": {
+        "Dc": 64
+      }
+    },
+    {
+      "cell_id": "cell-0006",
+      "params": {
+        "Dc": 128
+      }
+    },
+    {
+      "cell_id": "cell-0007",
+      "params": {
+        "Dc": 256
+      }
+    },
+    {
+      "cell_id": "cell-0008",
+      "params": {
+        "Dc": 512
+      }
+    },
+    {
+      "cell_id": "cell-0009",
+      "params": {
+        "Dc": 1024
+      }
+    }
+  ]
+}

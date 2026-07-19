@@ -1,0 +1,78 @@
+{
+  "run_id": "ising-2d-onsager--ltrg-redo-validated-dc-scan",
+  "run_dir": "results/ising-2d-onsager--ltrg-redo-validated-dc-scan",
+  "settings": {
+    "algorithm": "baseline single-layer LTRG contraction of the exact symmetric classical row transfer network",
+    "temperature": 2.269185314213022,
+    "delta_beta": 0.0005,
+    "side_min_rows": 8192,
+    "max_rows": 8192,
+    "fixed_point_tol": 1e-10,
+    "stable_rows": 8,
+    "cutoff": 1e-12,
+    "partition": "i64m512u"
+  },
+  "provenance": {
+    "cell": "ising-2d-onsager--ltrg",
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+    "method_card": "skills/method-ltrg/SKILL.md",
+    "oracle_card": ".knowledge/solvable/ising-2d-onsager/ORACLE.md",
+    "audit": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ltrg/audit-findings.md"
+  },
+  "cells": [
+    {
+      "cell_id": "cell-0001",
+      "params": {
+        "Dc": 4
+      }
+    },
+    {
+      "cell_id": "cell-0002",
+      "params": {
+        "Dc": 8
+      }
+    },
+    {
+      "cell_id": "cell-0003",
+      "params": {
+        "Dc": 16
+      }
+    },
+    {
+      "cell_id": "cell-0004",
+      "params": {
+        "Dc": 32
+      }
+    },
+    {
+      "cell_id": "cell-0005",
+      "params": {
+        "Dc": 64
+      }
+    },
+    {
+      "cell_id": "cell-0006",
+      "params": {
+        "Dc": 128
+      }
+    },
+    {
+      "cell_id": "cell-0007",
+      "params": {
+        "Dc": 256
+      }
+    },
+    {
+      "cell_id": "cell-0008",
+      "params": {
+        "Dc": 512
+      }
+    },
+    {
+      "cell_id": "cell-0009",
+      "params": {
+        "Dc": 1024
+      }
+    }
+  ]
+}

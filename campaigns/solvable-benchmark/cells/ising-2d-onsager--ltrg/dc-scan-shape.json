@@ -1,0 +1,12 @@
+{
+  "command": "scripts/parameter_scan.py shape --csv results/ising-2d-onsager--ltrg-redo-validated-dc-scan/parameter-scan.csv --x-axis Dc --value-col internal_energy_rel_err",
+  "result": {
+    "all": {
+      "label": "Extremum",
+      "metric": "interior-index-1"
+    }
+  },
+  "summary": {
+    "all": "Extremum"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "command": "cd .knowledge/solvable && uv run python ising-2d-onsager/oracle.py --T 2.269185314213022 --L 4",
+  "temperature": 2.269185314213022,
+  "beta": 0.44068679350977147,
+  "tc": 2.269185314213022,
+  "free_energy_per_site": -2.1096511446082067,
+  "internal_energy_per_site": -1.4142135623730951,
+  "logz_per_site_thermodynamic": 0.9296953983416099,
+  "logZ_finite_L4": 15.521915458755283,
+  "exact_centered_difference_internal_energy": {
+    "0.005": -1.414006572655846,
+    "0.0005": -1.4142104561539748,
+    "0.00005": -1.4142135210670759
+  }
+}

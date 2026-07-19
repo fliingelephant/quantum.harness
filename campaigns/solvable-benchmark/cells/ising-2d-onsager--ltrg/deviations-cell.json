@@ -1,0 +1,23 @@
+[
+  {
+    "cell": "ising-2d-onsager--ltrg",
+    "rule": "R13",
+    "what": "The original COMPLETED record was rejected and this one allowed redo diagnosed and corrected its frozen internal-energy estimator plateau while preserving accepted evidence.",
+    "why": "R3 did not permit stopping at an undiagnosed accuracy plateau while the free energy showed that the transfer contraction itself remained accurate.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ltrg/audit-findings.md:1"
+  },
+  {
+    "cell": "ising-2d-onsager--ltrg",
+    "rule": "R14",
+    "what": "The local submit wrapper for completed job 10007734 exited 127 after fetch and sacct because its on-disk shell script changed while the process was in flight; the observed immediate PENDING/Priority status was restored to the record without rerunning physics.",
+    "why": "The job had already completed with exit 0, emitted progress, transitioned to RUNNING, fetched all artifacts, and had exact sacct evidence; a duplicate submission would add no evidence.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ltrg/monitor-events.jsonl:381"
+  },
+  {
+    "cell": "ising-2d-onsager--ltrg",
+    "rule": "R12",
+    "what": "Used direct SSH for exact-path deletion of the fetched remote cell run directory.",
+    "why": "harness_slurm.sh has no cleanup operation; the validated deletion target was restricted to this cell's billed run directory.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--ltrg/cleanup-evidence.json:1"
+  }
+]
