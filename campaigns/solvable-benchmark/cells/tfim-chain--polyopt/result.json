@@ -1,8 +1,8 @@
 {
   "cell": "tfim-chain--polyopt",
   "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
-  "worker_model": "gpt-5.6-sol",
-  "method_route": "moment-SOHS dual with Pauli algebra, correlative sparsity, and term-sparsity refinement",
+  "worker_model": "gpt-5.6-sol (round 1) + opus-4.8-sol (round 2)",
+  "method_route": "moment-SOHS dual, Pauli algebra: CS/TS sparse route (scalable, vacuous bound) + translation-invariant momentum-sector route (near-exact bound, memory/time-walled beyond L~10^3)",
   "software": "NCTSSoS.jl main with Clarabel 0.11.1 on Julia 1.12.6",
   "status_runtime": "COMPLETED",
   "failure": null,
@@ -2053,10 +2053,189 @@
         -65535.999928076766,
         -65535.999928076766
       ]
+    },
+    {
+      "size": 65536,
+      "order": 3,
+      "refinements": 2,
+      "route": "sparse",
+      "run_name": "tfim-chain--polyopt-L65536-d3-r2",
+      "run_status": "COMPLETED",
+      "worker_model": "opus-4.8-sol (round 2)",
+      "slurm_job": 10006740,
+      "partition": "i64m512u",
+      "cpus": 1,
+      "core_h_sacct": 1.543055556,
+      "wall_s": 5555,
+      "provenance": "salvage-reuse",
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.9999999978035357,
+          "oracle": -1.2732395448570726,
+          "rel_err": 0.5707963249193972,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "algorithm": "moment-SOHS dual with correlative and term sparsity",
+      "symmetry_reduction": false,
+      "sign_symmetry": null,
+      "assembly_s": 2451.0937440395355,
+      "solve_wall_s": 2825.963814973831,
+      "solver_time_s": 91.119162715,
+      "moment_matrix_block_count": 394620,
+      "moment_matrix_max_block": 3,
+      "orbit_basis_size": null,
+      "momentum_sector_count": null,
+      "objective_history": [
+        -131071.99985605251,
+        -131071.99985605251,
+        -131071.99985605251
+      ]
+    },
+    {
+      "size": 8192,
+      "order": 2,
+      "refinements": 0,
+      "route": "translation",
+      "run_name": "tfim-chain--polyopt-tr-L8192-d2",
+      "run_status": "TIMEOUT",
+      "worker_model": "opus-4.8-sol (round 2)",
+      "slurm_job": 10015881,
+      "partition": "i64m512u",
+      "cpus": 1,
+      "core_h_sacct": 2.5080555555555555,
+      "wall_s": 9029,
+      "provenance": "new-run",
+      "obs": [],
+      "failure": {
+        "stage": "translation_assembly_timeout",
+        "evidence": "sacct TIMEOUT 02:30:29, MaxRSS 463 GB, log ended at phase=build; translation assembly is ~O(L^2) time and memory (L=1024: 205 s) so L=8192 needs ~3.6 h and ~500 GB \u2014 outside the 3 h cap"
+      }
+    },
+    {
+      "size": 114688,
+      "order": 3,
+      "refinements": 0,
+      "route": "sparse",
+      "run_name": "tfim-chain--polyopt-L114688-d3-r0",
+      "run_status": "COMPLETED",
+      "worker_model": "opus-4.8-sol (round 2)",
+      "slurm_job": 10016696,
+      "partition": "i64m512u",
+      "cpus": 1,
+      "core_h_sacct": 2.874722,
+      "wall_s": 10349,
+      "provenance": "new-run",
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.9999999978024547,
+          "oracle": -1.2732395447749703,
+          "rel_err": 0.570796325019838,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "algorithm": "moment-SOHS dual with correlative and term sparsity",
+      "symmetry_reduction": false,
+      "sign_symmetry": null,
+      "assembly_s": 9926.725038051605,
+      "solve_wall_s": 241.6282811164856,
+      "solver_time_s": 179.34921452,
+      "moment_matrix_block_count": 690664,
+      "moment_matrix_max_block": 3,
+      "orbit_basis_size": null,
+      "momentum_sector_count": null,
+      "objective_history": [
+        -229375.99974796793
+      ]
+    },
+    {
+      "size": 4096,
+      "order": 2,
+      "refinements": 0,
+      "route": "translation",
+      "run_name": "tfim-chain--polyopt-tr-L4096-d2",
+      "run_status": "TIMEOUT",
+      "worker_model": "opus-4.8-sol (round 2)",
+      "slurm_job": 10016697,
+      "partition": "i64m512u",
+      "cpus": 1,
+      "core_h_sacct": 3.0055555555555555,
+      "wall_s": 10820,
+      "provenance": "new-run",
+      "obs": [],
+      "failure": {
+        "stage": "translation_solve_timeout",
+        "evidence": "sacct TIMEOUT 03:00:20, MaxRSS 284 GB; assembly finished at 6462 s (measured assembly exponent ~L^2.5 from L=1024 anchor 205 s) but the SDP solve did not complete in the remaining ~1.2 h"
+      }
+    },
+    {
+      "size": 2048,
+      "order": 2,
+      "refinements": 0,
+      "route": "translation",
+      "run_name": "tfim-chain--polyopt-tr-L2048-d2",
+      "run_status": "FAILED",
+      "worker_model": "opus-4.8-sol (round 2)",
+      "slurm_job": 10017710,
+      "partition": "i64m512u",
+      "cpus": 1,
+      "core_h_sacct": 1.6472222222222221,
+      "wall_s": 5930,
+      "provenance": "new-run",
+      "obs": [],
+      "failure": {
+        "stage": "translation_solve_oom",
+        "evidence": "sacct FAILED exit 9:0 (OOM-killed) at 1:38:50, MaxRSS 496 GB on the 500 GB node; assembly completed in 1195 s (blocks=1025, max_block=26), the Clarabel solve phase exceeded node memory"
+      }
+    },
+    {
+      "size": 4,
+      "order": 2,
+      "refinements": 0,
+      "route": "translation",
+      "run_name": "tfim-chain--polyopt-reset-validate-L4-d2-t1",
+      "run_status": "COMPLETED",
+      "worker_model": "opus-4.8-sol (round 2)",
+      "slurm_job": 10015565,
+      "partition": "i64m512u",
+      "cpus": 1,
+      "core_h_sacct": 0.014444,
+      "wall_s": 52,
+      "provenance": "salvage-reuse",
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.306562933826965,
+          "oracle": -1.3065629648763768,
+          "rel_err": 2.3764190890970662e-08,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "algorithm": "translation-invariant Pauli moment-SOHS dual",
+      "symmetry_reduction": "translation momentum sectors",
+      "sign_symmetry": false,
+      "assembly_s": 7.50721287727356,
+      "solve_wall_s": 21.69959020614624,
+      "solver_time_s": 3.216732554,
+      "moment_matrix_block_count": 3,
+      "moment_matrix_max_block": 26,
+      "orbit_basis_size": 13,
+      "momentum_sector_count": 3,
+      "objective_history": [
+        -5.22625173530786
+      ]
     }
   ],
-  "core_hours_total": 1.2555555555555555,
-  "largest_single_run_core_h": 0.37972222222222224,
+  "core_hours_total": 12.84861044488889,
+  "largest_single_run_core_h": 3.0055555555555555,
   "fuse_tripped": false,
   "deviations": [
     {
@@ -2106,6 +2285,8 @@
     "run.log",
     "monitor-events.jsonl",
     "ladder.png",
-    "ladder.pdf"
+    "ladder.pdf",
+    "append_runs.py",
+    "tfim_polyopt_translation.jl"
   ]
 }
