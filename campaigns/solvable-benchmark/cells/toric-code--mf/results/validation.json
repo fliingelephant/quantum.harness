@@ -1,0 +1,66 @@
+{
+  "dtype": "float32",
+  "host": "cpu3-1",
+  "records": [
+    {
+      "L": 3,
+      "n_qubits": 18,
+      "e0": -0.5,
+      "n_iter": 2,
+      "engine": "stencil",
+      "seed": 1,
+      "dtype": "float32",
+      "wall_s": 0.09679508209228516,
+      "e0_oracle": -1.0,
+      "rel_err": 0.5,
+      "e0_mf_analytic": -0.5,
+      "peak_rss_gb": 0.029622272,
+      "cpus_avail": 128
+    },
+    {
+      "L": 1000,
+      "n_qubits": 2000000,
+      "e0": -0.5,
+      "n_iter": 2,
+      "engine": "stencil",
+      "seed": 1,
+      "dtype": "float32",
+      "wall_s": 0.07589316368103027,
+      "e0_oracle": -1.0,
+      "rel_err": 0.5,
+      "e0_mf_analytic": -0.5,
+      "peak_rss_gb": 0.08988672,
+      "cpus_avail": 128
+    },
+    {
+      "L": 10000,
+      "n_qubits": 200000000,
+      "e0": -0.5,
+      "n_iter": 2,
+      "engine": "stencil",
+      "seed": 1,
+      "dtype": "float32",
+      "wall_s": 10.685503959655762,
+      "e0_oracle": -1.0,
+      "rel_err": 0.5,
+      "e0_mf_analytic": -0.5,
+      "peak_rss_gb": 5.654269952,
+      "cpus_avail": 128
+    },
+    {
+      "L": 40000,
+      "n_qubits": 3200000000,
+      "e0": -0.5,
+      "n_iter": 2,
+      "engine": "stencil",
+      "seed": 1,
+      "dtype": "float32",
+      "wall_s": 169.41729378700256,
+      "e0_oracle": -1.0,
+      "rel_err": 0.5,
+      "e0_mf_analytic": -0.5,
+      "peak_rss_gb": 89.654255616,
+      "cpus_avail": 128
+    }
+  ]
+}

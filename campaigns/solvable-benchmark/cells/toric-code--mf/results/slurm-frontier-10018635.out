@@ -1,0 +1,11 @@
+host=cpu3-1 cpus=2 mem=481280MB start=04:40:12
+host=cpu3-1  dtype=float32  sizes=[88000]  cpus_avail=128  start=04:40:13
+ANALYTIC: exact e0 = -1 (all stabilisers +1); MF product-state min e0 = -1/2 (all-sigma^x) => rel_err = 0.5, size-independent.
+
+=== L=88000  n_qubits=15,488,000,000  (~465 GB est) ===
+    iter    1  e0=-0.499999880791  |de|=5.00e-01  t= 343.1s
+    iter    2  e0=-0.500000000000  |de|=1.19e-07  t= 688.2s
+--> L=88000 e0=-0.500000000 rel_err=0.500000 n_iter=2 wall=825.9s peakRSS=433.7GB
+
+DONE  wrote results/frontier.json  (1 sizes)
+exit=0 end=04:53:59

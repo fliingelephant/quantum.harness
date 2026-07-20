@@ -1,0 +1,26 @@
+host=cpu3-1 cpus=16 mem=? start=04:18:20
+host=cpu3-1  dtype=float32  sizes=[3, 1000, 10000, 40000]  cpus_avail=128  start=04:18:21
+ANALYTIC: exact e0 = -1 (all stabilisers +1); MF product-state min e0 = -1/2 (all-sigma^x) => rel_err = 0.5, size-independent.
+
+=== L=3  n_qubits=18  (~0 GB est) ===
+    iter    1  e0=-0.499999940395  |de|=5.00e-01  t=   0.0s
+    iter    2  e0=-0.500000000000  |de|=5.96e-08  t=   0.0s
+--> L=3 e0=-0.500000000 rel_err=0.500000 n_iter=2 wall=0.1s peakRSS=0.0GB
+
+=== L=1000  n_qubits=2,000,000  (~0 GB est) ===
+    iter    1  e0=-0.500000000000  |de|=5.00e-01  t=   0.0s
+    iter    2  e0=-0.500000000000  |de|=0.00e+00  t=   0.0s
+--> L=1000 e0=-0.500000000 rel_err=0.500000 n_iter=2 wall=0.1s peakRSS=0.1GB
+
+=== L=10000  n_qubits=200,000,000  (~6 GB est) ===
+    iter    1  e0=-0.500000000000  |de|=5.00e-01  t=   3.4s
+    iter    2  e0=-0.500000000000  |de|=0.00e+00  t=   6.8s
+--> L=10000 e0=-0.500000000 rel_err=0.500000 n_iter=2 wall=10.7s peakRSS=5.7GB
+
+=== L=40000  n_qubits=3,200,000,000  (~96 GB est) ===
+    iter    1  e0=-0.500000000000  |de|=5.00e-01  t=  53.6s
+    iter    2  e0=-0.500000000000  |de|=0.00e+00  t= 107.2s
+--> L=40000 e0=-0.500000000 rel_err=0.500000 n_iter=2 wall=169.4s peakRSS=89.7GB
+
+DONE  wrote results/validation.json  (4 sizes)
+exit=0 end=04:21:21
