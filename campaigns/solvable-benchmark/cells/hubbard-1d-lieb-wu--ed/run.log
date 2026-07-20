@@ -1,0 +1,36 @@
+2026-07-20T08:22:55.153623Z job=10015168 event=submitted note=submitted_at=2026-07-20T08:22:43Z
+2026-07-20T08:22:56.565108Z job=10015168 event=queue note=check=1 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:23:29.539625Z job=10015168 event=queue note=check=2 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:24:02.414999Z job=10015168 event=queue note=check=3 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:24:35.175173Z job=10015168 event=queue note=check=4 state=RUNNING reason=None category=queued
+2026-07-20T08:24:35.175590Z job=10015168 event=PD->R note=check=4 first RUNNING state
+2026-07-20T08:24:36.442273Z job=10015168 event=tail-progress note=PROGRESS stage=env_start env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ed/env
+2026-07-20T08:25:07.950485Z job=10015168 event=pulse note=check=5 state=RUNNING
+2026-07-20T08:25:40.932927Z job=10015168 event=pulse note=check=6 state=RUNNING
+2026-07-20T08:26:13.944082Z job=10015168 event=pulse note=check=7 state=RUNNING
+2026-07-20T08:26:47.310929Z job=10015168 event=pulse note=check=8 state=RUNNING
+2026-07-20T08:27:20.277873Z job=10015168 event=pulse note=check=9 state=RUNNING
+2026-07-20T08:27:21.594799Z job=10015168 event=tail-progress note=PROGRESS t=2026-07-20T08:27:17Z stage=dimension L=14 momentum=2 parity=0 block_dim=841330 expected_dim=841330
+2026-07-20T08:27:53.051909Z job=10015168 event=pulse note=check=10 state=RUNNING
+2026-07-20T08:27:54.459235Z job=10015168 event=tail-progress note=PROGRESS t=2026-07-20T08:27:50Z stage=dimension L=14 momentum=9 parity=0 block_dim=841330 expected_dim=841330
+2026-07-20T08:28:25.928839Z job=10015168 event=pulse note=check=11 state=RUNNING
+2026-07-20T08:28:27.256941Z job=10015168 event=tail-progress note=PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-validation/cells/validate/manifest.json
+2026-07-20T08:28:27.257969Z job=10015168 event=stall note=two fresh heartbeats without CPU accumulation cpu_ticks=0
+2026-07-20T08:29:25.669402Z job=10015182 event=submitted note=submitted_at=2026-07-20T08:29:16Z
+2026-07-20T08:29:27.124848Z job=10015182 event=queue note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T08:29:44.941497Z job=10015182 event=queue note=check=2 state=PENDING reason=Priority category=queued
+2026-07-20T08:30:02.881765Z job=10015182 event=queue note=check=3 state=PENDING reason=Priority category=queued
+2026-07-20T08:30:20.644826Z job=10015182 event=queue note=check=4 state=PENDING reason=Priority category=queued
+2026-07-20T08:30:38.353999Z job=10015182 event=queue note=check=5 state=PENDING reason=Priority category=queued
+2026-07-20T08:30:56.134413Z job=10015182 event=queue note=check=6 state=PENDING reason=Priority category=queued
+2026-07-20T08:31:13.920761Z job=10015182 event=queue note=check=7 state=PENDING reason=Priority category=queued
+2026-07-20T08:31:31.553810Z job=10015182 event=queue note=check=8 state=PENDING reason=Priority category=queued
+2026-07-20T08:31:49.209416Z job=10015182 event=queue note=check=9 state=PENDING reason=Priority category=queued
+2026-07-20T08:32:06.884041Z job=10015182 event=queue note=check=10 state=PENDING reason=Priority category=queued
+2026-07-20T08:32:24.968881Z job=10015182 event=queue note=check=11 state=PENDING reason=Priority category=queued
+2026-07-20T08:32:42.639531Z job=10015182 event=queue note=check=12 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:00.356526Z job=10015182 event=queue note=check=13 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:18.107994Z job=10015182 event=queue note=check=14 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:35.853288Z job=10015182 event=queue note=check=15 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:53.450543Z job=10015182 event=queue note=check=16 state=PENDING reason=Priority category=queued
+2026-07-20T08:34:11.346665Z job=10015182 event=queue note=check=17 state=PENDING reason=Priority category=queued

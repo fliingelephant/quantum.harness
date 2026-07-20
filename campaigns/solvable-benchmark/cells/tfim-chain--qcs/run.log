@@ -7,3 +7,93 @@
 2026-07-20T08:16:59.166731Z job=10015146 event=periodic-check note=no new output for 3 checks; utilization=10015146.batch|00:00:03|30800K
 2026-07-20T08:17:38.304906Z job=10015146 event=periodic-check note=no new output for 3 checks; utilization=10015146.batch|00:00:03|31032K
 2026-07-20T08:18:17.259204Z job=10015146 event=periodic-check note=no new output for 3 checks; utilization=10015146.batch|00:00:04|31032K
+2026-07-20T08:18:42.863967Z job=10015146 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs
+2026-07-20T08:19:08.543031Z job=10015146 event=tail-progress note=PROGRESS stack-smoke [CpuDevice(id=0)] 1.8.0
+2026-07-20T08:19:21.142869Z job=10015146 event=tail-progress note=PROGRESS completed L=4 representation=mps best_chi=4 best_depth=2 e_per_site=-1.19249845006445 total_wall_s=10.119294
+2026-07-20T08:19:32.609915Z job=10015146 event=queue-check note=check=22 state=not-in-queue (completed or purged — use: classify <run> 10015146) reason=None category=None
+2026-07-20T08:19:33.801069Z job=10015146 event=terminal note=check=22 scheduler entry left squeue
+2026-07-20T08:19:35.265250Z job=10015146 event=sacct note=10015146|COMPLETED|0:0|2|266|532|2026-07-20T16:14:54|2026-07-20T16:19:20|
+2026-07-20T08:19:36.829173Z job=10015146 event=fetch note=Transfer starting: 6 files
+./
+manifest.json
+pyproject.toml.remote
+requirements.lock.txt
+run_spec.json
+uv.lock
+
+sent 132 bytes  received 16042 bytes  161740000 bytes/sec
+total size is 50075  speedup is 3.10
+fetched -> results/tfim-chain--qcs-mps-smoke-L4/
+hostfile_replace_entries: mkstemp: Operation not permitted
+update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_hosts: Operation not permitted
+2026-07-20T08:20:50.965855Z job=10015160 event=submitted note=submitted_at=2026-07-20T16:22:00Z
+2026-07-20T08:20:52.465190Z job=10015160 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T08:20:52.465523Z job=10015160 event=PD->R note=check=1 first RUNNING state
+2026-07-20T08:21:06.797744Z job=10015160 event=tail-progress note=PROGRESS completed L=16 representation=mps best_chi=8 best_depth=4 e_per_site=-0.0488367586680336 total_wall_s=8.083651
+2026-07-20T08:21:18.430620Z job=10015160 event=queue-check note=check=3 state=not-in-queue (completed or purged — use: classify <run> 10015160) reason=None category=None
+2026-07-20T08:21:19.592289Z job=10015160 event=terminal note=check=3 scheduler entry left squeue
+2026-07-20T08:21:20.857691Z job=10015160 event=sacct note=10015160|COMPLETED|0:0|1|24|24|2026-07-20T16:20:42|2026-07-20T16:21:06|
+2026-07-20T08:21:22.279916Z job=10015160 event=fetch note=Transfer starting: 6 files
+./
+manifest.json
+pyproject.toml.remote
+requirements.lock.txt
+run_spec.json
+uv.lock
+
+sent 132 bytes  received 15932 bytes  160640000 bytes/sec
+total size is 50003  speedup is 3.11
+fetched -> results/tfim-chain--qcs-mps-scale-c1-L16/
+hostfile_replace_entries: mkstemp: Operation not permitted
+update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_hosts: Operation not permitted
+2026-07-20T08:21:43.109644Z job=10015165 event=submitted note=submitted_at=2026-07-20T16:23:00Z
+2026-07-20T08:21:44.579719Z job=10015165 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T08:21:44.580121Z job=10015165 event=PD->R note=check=1 first RUNNING state
+2026-07-20T08:21:45.805960Z job=10015165 event=tail-progress note=PROGRESS depth-start L=16 chi=8 depth=4
+2026-07-20T08:21:57.212815Z job=10015165 event=queue-check note=check=2 state=not-in-queue (completed or purged — use: classify <run> 10015165) reason=None category=None
+2026-07-20T08:21:58.251717Z job=10015165 event=tail-progress note=PROGRESS completed L=16 representation=mps best_chi=8 best_depth=4 e_per_site=-0.0488367615657977 total_wall_s=5.065782
+2026-07-20T08:21:58.252752Z job=10015165 event=terminal note=check=2 scheduler entry left squeue
+2026-07-20T08:21:59.553707Z job=10015165 event=sacct note=10015165|COMPLETED|0:0|8|15|120|2026-07-20T16:21:35|2026-07-20T16:21:50|
+2026-07-20T08:22:00.993101Z job=10015165 event=fetch note=Transfer starting: 6 files
+./
+manifest.json
+pyproject.toml.remote
+requirements.lock.txt
+run_spec.json
+uv.lock
+
+sent 132 bytes  received 15955 bytes  160870000 bytes/sec
+total size is 50060  speedup is 3.11
+fetched -> results/tfim-chain--qcs-mps-scale-c8-L16/
+hostfile_replace_entries: mkstemp: Operation not permitted
+update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_hosts: Operation not permitted
+2026-07-20T08:22:29.877296Z job=10015167 event=submitted note=submitted_at=2026-07-20T16:24:00Z
+2026-07-20T08:22:31.331706Z job=10015167 event=queue-check note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T08:22:49.117310Z job=10015167 event=queue-check note=check=2 state=PENDING reason=Priority category=queued
+2026-07-20T08:23:06.835355Z job=10015167 event=queue-check note=check=3 state=PENDING reason=Priority category=queued
+2026-07-20T08:23:24.468978Z job=10015167 event=queue-check note=check=4 state=PENDING reason=Priority category=queued
+2026-07-20T08:23:42.152599Z job=10015167 event=queue-check note=check=5 state=PENDING reason=Priority category=queued
+2026-07-20T08:23:59.680063Z job=10015167 event=queue-check note=check=6 state=PENDING reason=Priority category=queued
+2026-07-20T08:24:17.564017Z job=10015167 event=queue-check note=check=7 state=PENDING reason=Priority category=queued
+2026-07-20T08:24:35.200480Z job=10015167 event=queue-check note=check=8 state=PENDING reason=Priority category=queued
+2026-07-20T08:24:52.783323Z job=10015167 event=queue-check note=check=9 state=PENDING reason=Priority category=queued
+2026-07-20T08:25:10.512767Z job=10015167 event=queue-check note=check=10 state=PENDING reason=Priority category=queued
+2026-07-20T08:25:28.064057Z job=10015167 event=queue-check note=check=11 state=PENDING reason=Priority category=queued
+2026-07-20T08:25:45.651119Z job=10015167 event=queue-check note=check=12 state=PENDING reason=Priority category=queued
+2026-07-20T08:26:03.224523Z job=10015167 event=queue-check note=check=13 state=PENDING reason=Priority category=queued
+2026-07-20T08:26:20.769532Z job=10015167 event=queue-check note=check=14 state=PENDING reason=Priority category=queued
+2026-07-20T08:26:38.583869Z job=10015167 event=queue-check note=check=15 state=RUNNING reason=None category=queued
+2026-07-20T08:26:38.584344Z job=10015167 event=PD->R note=check=15 first RUNNING state
+2026-07-20T08:26:57.578687Z job=10015167 event=tail-progress note=PROGRESS depth-start L=32 chi=8 depth=2
+2026-07-20T08:27:15.115205Z job=10015167 event=tail-progress note=PROGRESS optimize L=32 chi=8 depth=2 seed=11 iter=1 e_per_site=-1.2049317134427
+2026-07-20T08:27:32.760350Z job=10015167 event=tail-progress note=PROGRESS depth-start L=32 chi=8 depth=4
+2026-07-20T08:27:50.368771Z job=10015167 event=tail-progress note=PROGRESS optimize L=32 chi=8 depth=4 seed=11 iter=1 e_per_site=-1.2403689372779
+2026-07-20T08:28:43.293718Z job=10015167 event=tail-progress note=PROGRESS optimize L=32 chi=8 depth=4 seed=11 iter=10 e_per_site=-1.24126158141412
+2026-07-20T08:29:36.342361Z job=10015167 event=tail-progress note=PROGRESS optimize L=32 chi=8 depth=4 seed=11 iter=20 e_per_site=-1.24714259447791
+2026-07-20T08:30:30.944843Z job=10015167 event=periodic-check note=no new output for 3 checks; utilization=10015167.batch|00:03:37|778712K
+2026-07-20T08:30:48.578215Z job=10015167 event=tail-progress note=PROGRESS depth-start L=32 chi=16 depth=2
+2026-07-20T08:31:06.312628Z job=10015167 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=2 seed=11 iter=10 e_per_site=-1.22799896342759
+2026-07-20T08:31:24.073831Z job=10015167 event=tail-progress note=PROGRESS depth-start L=32 chi=16 depth=4
+2026-07-20T08:31:59.301944Z job=10015167 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=1 e_per_site=-1.24329814366464
+2026-07-20T08:32:53.480091Z job=10015167 event=periodic-check note=no new output for 3 checks; utilization=10015167.batch|00:06:00|867032K
+2026-07-20T08:33:28.562923Z job=10015167 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=10 e_per_site=-1.24406952945967

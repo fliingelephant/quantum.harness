@@ -37,6 +37,7 @@ seeds = [int(x) for x in cfg.get("seeds", [11])]
 maxiter = int(cfg.get("maxiter", 180))
 progress_every = int(cfg.get("progress_every", 10))
 benchmark_only = bool(cfg.get("benchmark_only", False))
+gradient_mode = cfg.get("gradient_mode", "reverse-ad")
 
 K = tc.set_backend("jax")
 tc.set_dtype("complex128")
@@ -107,6 +108,7 @@ emit("PROGRESS setup " + json.dumps({
     "chis": chis,
     "seeds": seeds,
     "benchmark_only": benchmark_only,
+    "gradient_mode": gradient_mode,
 }, sort_keys=True))
 
 started = time.perf_counter()
@@ -119,24 +121,33 @@ for chi in chis:
     for depth_index, depth in enumerate(depths):
         emit(f"PROGRESS depth-start L={L} chi={chi} depth={depth}")
         objective = lambda params: energy_per_site(params, chi)
-        vg = jax.jit(jax.value_and_grad(objective))
         energy_jit = jax.jit(objective)
+        vg = jax.jit(jax.value_and_grad(objective)) if gradient_mode == "reverse-ad" else None
         run_seeds = [seeds[0]] if benchmark_only or depth_index < len(depths) - 1 else seeds
         depth_runs = []
         for seed in run_seeds:
             x0 = initial_angles(depth, seed, continuation)
             t0 = time.perf_counter()
-            compile_value, compile_grad = vg(jnp.asarray(x0))
-            jax.block_until_ready(compile_grad)
+            if vg is None:
+                compile_value = energy_jit(jnp.asarray(x0))
+                jax.block_until_ready(compile_value)
+                compile_grad = None
+            else:
+                compile_value, compile_grad = vg(jnp.asarray(x0))
+                jax.block_until_ready(compile_grad)
             compile_s = time.perf_counter() - t0
             warm_times = []
             for _ in range(3):
                 t0 = time.perf_counter()
-                warm_value, warm_grad = vg(jnp.asarray(x0))
-                jax.block_until_ready(warm_grad)
+                if vg is None:
+                    warm_value = energy_jit(jnp.asarray(x0))
+                    jax.block_until_ready(warm_value)
+                else:
+                    warm_value, warm_grad = vg(jnp.asarray(x0))
+                    jax.block_until_ready(warm_grad)
                 warm_times.append(time.perf_counter() - t0)
 
-            if gradient_check is None:
+            if gradient_check is None and vg is not None:
                 flat = x0.ravel()
                 eps = 1.0e-5
                 xp, xm = flat.copy(), flat.copy()
@@ -176,11 +187,6 @@ for chi in chis:
             else:
                 iteration = [0]
 
-                def scipy_value_grad(flat):
-                    value, grad = vg(jnp.asarray(flat.reshape(depth, 2)))
-                    jax.block_until_ready(grad)
-                    return float(value), np.asarray(grad, dtype=np.float64).ravel()
-
                 def callback(flat):
                     iteration[0] += 1
                     if iteration[0] == 1 or iteration[0] % progress_every == 0:
@@ -188,18 +194,42 @@ for chi in chis:
                         emit(f"PROGRESS optimize L={L} chi={chi} depth={depth} seed={seed} iter={iteration[0]} e_per_site={value:.15g}")
 
                 t0 = time.perf_counter()
-                result = optimize.minimize(
-                    scipy_value_grad,
-                    x0.ravel(),
-                    method="L-BFGS-B",
-                    jac=True,
-                    callback=callback,
-                    options={"maxiter": maxiter, "ftol": 1.0e-12, "gtol": 1.0e-8, "maxls": 30},
-                )
+                if vg is None:
+                    def scipy_value(flat):
+                        value = energy_jit(jnp.asarray(flat.reshape(depth, 2)))
+                        jax.block_until_ready(value)
+                        return float(value)
+
+                    result = optimize.minimize(
+                        scipy_value,
+                        x0.ravel(),
+                        method="Powell",
+                        callback=callback,
+                        options={"maxiter": maxiter, "ftol": 1.0e-10, "xtol": 1.0e-8},
+                    )
+                else:
+                    def scipy_value_grad(flat):
+                        value, grad = vg(jnp.asarray(flat.reshape(depth, 2)))
+                        jax.block_until_ready(grad)
+                        return float(value), np.asarray(grad, dtype=np.float64).ravel()
+
+                    result = optimize.minimize(
+                        scipy_value_grad,
+                        x0.ravel(),
+                        method="L-BFGS-B",
+                        jac=True,
+                        callback=callback,
+                        options={"maxiter": maxiter, "ftol": 1.0e-12, "gtol": 1.0e-8, "maxls": 30},
+                    )
                 optimizer_s = time.perf_counter() - t0
                 final_angles = result.x.reshape(depth, 2)
-                final_value, final_grad = vg(jnp.asarray(final_angles))
-                jax.block_until_ready(final_grad)
+                if vg is None:
+                    final_value = energy_jit(jnp.asarray(final_angles))
+                    jax.block_until_ready(final_value)
+                    final_grad = None
+                else:
+                    final_value, final_grad = vg(jnp.asarray(final_angles))
+                    jax.block_until_ready(final_grad)
                 result_success = bool(result.success)
                 result_status = int(result.status)
                 result_message = str(result.message)
@@ -211,7 +241,7 @@ for chi in chis:
                 "depth": depth,
                 "seed": seed,
                 "energy_per_site": float(final_value),
-                "grad_norm": float(np.linalg.norm(np.asarray(final_grad))),
+                "grad_norm": None if final_grad is None else float(np.linalg.norm(np.asarray(final_grad))),
                 "optimizer_success": result_success,
                 "optimizer_status": result_status,
                 "optimizer_message": result_message,
@@ -224,7 +254,7 @@ for chi in chis:
             }
             depth_runs.append(record)
             records.append(record)
-            emit(f"PROGRESS seed-done L={L} chi={chi} depth={depth} seed={seed} e_per_site={record['energy_per_site']:.15g} grad_norm={record['grad_norm']:.6g} nit={iterations} success={result_success}")
+            emit(f"PROGRESS seed-done L={L} chi={chi} depth={depth} seed={seed} e_per_site={record['energy_per_site']:.15g} grad_norm={record['grad_norm']} nit={iterations} success={result_success}")
         continuation = np.asarray(min(depth_runs, key=lambda x: x["energy_per_site"])["angles"])
 
 best = min(records, key=lambda x: x["energy_per_site"])
@@ -250,9 +280,9 @@ manifest = {
     "dtype": "complex128",
     "contractor": "greedy",
     "observable": "Pauli-sum energy per site",
-    "gradient": "reverse-mode automatic differentiation",
+    "gradient": "reverse-mode automatic differentiation" if gradient_mode == "reverse-ad" else "Powell gradient-free after failed MPS AD check",
     "jit_boundary": "full value-and-gradient objective",
-    "optimizer": "L-BFGS-B",
+    "optimizer": "L-BFGS-B" if gradient_mode == "reverse-ad" else "Powell",
     "versions": {"python": platform.python_version(), "jax": jax.__version__, "tensorcircuit": getattr(tc, "__version__", "unknown"), "numpy": np.__version__},
     "devices": [str(x) for x in jax.devices()],
     "cpu_affinity": sorted(os.sched_getaffinity(0)),

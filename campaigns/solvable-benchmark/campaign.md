@@ -35,18 +35,25 @@ ordering or skipping.
   cannot productively use ≥ 8 cores.** Cell fuse: cumulative core·h (all runs
   + retries) ≥ 200 → halt cell, record state. Smoke tests target the free `debug` partition if
   bootstrap confirmed it, else minimal i64m512u jobs.
-- **R3 ladder** — climb until the next rung's projection exceeds 100 core·h or
-  a hard wall: crash, OOM, or failure of the card's own convergence criteria
-  after applying the card's own remedies. **Allocation (amended 2026-07-20,
-  user-directed): SIZE-FIRST. The campaign's primary question is the largest
-  size achievable. Reach the largest rung that passes the card's minimal
-  acceptance criteria before spending budget on refinement (extra depths,
-  seeds, samples, tolerance-polishing) at smaller rungs; refine at the
-  frontier with residual budget. Smoke-measure per-iteration cost; when a
-  card-legal restructuring (kernel fusion/scan, batching, wider cores per
-  measured scaling) materially improves throughput, adopt it and record the
-  choice — a frontier understated by avoidable implementation overhead
-  defeats the Objective.** "Converged, stopping early" and any
+- **R3 frontier protocol (amended 2026-07-21, user-directed; replaces the
+  climb-ladder)** — do not climb a size ladder. Three steps: (1) **Validate**:
+  one small run (minutes-scale) checked against the exact reference and the
+  card's acceptance criteria — this is the bug gate and the rate measurement;
+  a frontier claim without it is unauditable. (2) **Jump**: from the measured
+  rate, the card's cost model, and node memory, compute the largest size
+  affordable under the 100 core·h per-run cap and submit it directly.
+  (3) **Bisect down on failure**: timeout, OOM, or failure of the card's
+  convergence criteria after the card's own remedies ⇒ retry at a size midway
+  to the last success, until the largest passing size is bracketed. Walls
+  must be recorded with the failing evidence. **Allocation stays SIZE-FIRST
+  (amended 2026-07-20, user-directed): the campaign's primary question is the
+  largest size achievable. No budget on refinement (extra depths, seeds,
+  samples, tolerance-polishing) below the frontier; refine at the frontier
+  with residual budget. When a card-legal restructuring (kernel fusion/scan,
+  batching, wider cores per measured scaling) or the card's symmetry levers
+  materially extend the affordable size, adopting them is mandatory and
+  recorded — a frontier understated by avoidable overhead or an unused card
+  lever defeats the Objective.** "Converged, stopping early" and any
   other discretionary give-up are illegal. Under-budget termination requires a
   recorded hard wall.
 - **R4 method fidelity** — the `method-*` SKILL.md is the spec: its algorithm

@@ -12,6 +12,7 @@ WALLTIME="${8:?walltime required}"
 CPUS="${9:?cpus required}"
 MAXITER="${10:-180}"
 BENCHMARK_ONLY="${11:-false}"
+GRADIENT_MODE="${12:-reverse-ad}"
 
 CELL_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "${CELL_DIR}/../../../.." && pwd)"
@@ -19,9 +20,9 @@ CELL_ROOT="/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs"
 REMOTE_RESULTS="/hpc2hdd/home/hzhou361/quantum.harness/results/${RUN}"
 SPEC="$(mktemp)"
 trap 'rm -f "$SPEC"' EXIT
-python3 - "$SPEC" "$RUN" "$REMOTE_RESULTS" "$SIZE" "$REPRESENTATION" "$DEPTHS" "$CHIS" "$SEEDS" "$MAXITER" "$BENCHMARK_ONLY" <<'PY'
+python3 - "$SPEC" "$RUN" "$REMOTE_RESULTS" "$SIZE" "$REPRESENTATION" "$DEPTHS" "$CHIS" "$SEEDS" "$MAXITER" "$BENCHMARK_ONLY" "$GRADIENT_MODE" <<'PY'
 import json, pathlib, sys
-path, run, run_dir, size, representation, depths, chis, seeds, maxiter, benchmark_only = sys.argv[1:]
+path, run, run_dir, size, representation, depths, chis, seeds, maxiter, benchmark_only, gradient_mode = sys.argv[1:]
 params = {
     "L": int(size), "J": 1.0, "h": 1.0, "representation": representation,
     "depths": [int(x) for x in depths.split(",")],
@@ -29,6 +30,7 @@ params = {
     "seeds": [int(x) for x in seeds.split(",")],
     "maxiter": int(maxiter), "progress_every": 10,
     "benchmark_only": benchmark_only.lower() == "true",
+    "gradient_mode": gradient_mode,
 }
 pathlib.Path(path).write_text(json.dumps({"run_id": run, "run_dir": run_dir, "cells": [{"cell_id": f"L{size}", "params": params}]}, indent=2) + "\n")
 PY

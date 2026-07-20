@@ -1,0 +1,92 @@
+[
+  {
+    "decision": "Hamiltonian and convention",
+    "choice": "H = -J sum_i sigma_z(i) sigma_z(i+1) - h sum_i sigma_x(i), J=h=1, Pauli operators, PBC",
+    "why": "R8 auto-confirms the oracle's finite-size setup; explicit Pauli matrices prevent spin-operator normalization drift.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "ED algorithm route",
+    "choice": "Matrix-free Lanczos ground-state eigenvalue via eigval0",
+    "why": "Energy per site needs only the lowest extremal eigenvalue; eigval0 avoids dense storage and the second Lanczos pass used to reconstruct an unneeded eigenvector.",
+    "card_ref": "skills/method-ed/SKILL.md:74"
+  },
+  {
+    "decision": "Software",
+    "choice": "XDiag.jl 0.5",
+    "why": "The unconstrained spin-half model needs symmetry-resolved Lanczos, so the method card's research-grade default applies.",
+    "card_ref": "skills/method-ed/SKILL.md:88"
+  },
+  {
+    "decision": "Spatial symmetry block",
+    "choice": "Trivial irrep of the full dihedral site-permutation group: translation k=0 and reflection parity +1",
+    "why": "The reset requires every exact symmetry XDiag can express, and its spatial Representation accepts a validated PermutationGroup with one-dimensional characters.",
+    "card_ref": "skills/using-xdiag/SKILL.md:29"
+  },
+  {
+    "decision": "Internal symmetry inventory",
+    "choice": "Global spin-flip Z2 remains unresolved; Sz is not conserved",
+    "why": "The transverse field removes U(1) Sz conservation, while XDiag's symmetry block API is limited to spatial site permutations and has no internal spin-flip quantum-number constructor.",
+    "card_ref": "skills/using-xdiag/SKILL.md:30"
+  },
+  {
+    "decision": "Operator representation",
+    "choice": "Explicit real Matrix operators for sigma_x and sigma_z tensor sigma_z",
+    "why": "The generic Matrix API encodes the oracle's Pauli normalization literally.",
+    "card_ref": "skills/using-xdiag/SKILL.md:65"
+  },
+  {
+    "decision": "Lanczos precision",
+    "choice": 1e-12,
+    "why": "The package starting point is four orders tighter than the oracle comparison tolerance of 1e-8.",
+    "card_ref": "skills/using-xdiag/SKILL.md:42"
+  },
+  {
+    "decision": "Lanczos iteration cap",
+    "choice": 1000,
+    "why": "Use the package default cap and treat non-convergence as a solver event rather than silently increasing work.",
+    "card_ref": "skills/using-xdiag/SKILL.md:43"
+  },
+  {
+    "decision": "Lanczos random seed",
+    "choice": 42,
+    "why": "A fixed starting vector makes every rung reproducible.",
+    "card_ref": "skills/using-xdiag/SKILL.md:46"
+  },
+  {
+    "decision": "Basis backend",
+    "choice": "auto",
+    "why": "The package card delegates large-spin basis encoding to XDiag's automatic sublattice-coder selection.",
+    "card_ref": "skills/using-xdiag/SKILL.md:47"
+  },
+  {
+    "decision": "Thread width",
+    "choice": "Benchmark 8, 16, 32, and 64 OpenMP threads on a representative matrix-free apply; use the widest productively scaling width",
+    "why": "Thread count controls the shared-memory matvec rate and the campaign requires measured wide-short allocation geometry.",
+    "card_ref": "skills/using-xdiag/SKILL.md:48"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "L=8 symmetry validation, thread scaling probe, then L=34, L=36, and +2 rungs until the next projection exceeds 100 core-hours or an evidenced hard wall",
+    "why": "The reset directive mandates this size-first frontier order and ED cost is governed by the symmetry-reduced dimension D.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--ed/reset-directive.md:15"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug",
+    "why": "Bootstrap B6 confirms the free debug partition exists, so campaign smoke allocations belong there.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--ed/brief.md:67"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u",
+    "why": "The cell brief fixes the default plain-u CPU partition and the queue probe confirmed it is available.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--ed/brief.md:20"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "Dedicated Project.toml, Manifest.toml, and Julia depot under harness-runs/tfim-chain--ed",
+    "why": "The campaign requires a cell-owned Julia environment and forbids mutation or reuse of another cell's environment.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--ed/brief.md:150"
+  }
+]

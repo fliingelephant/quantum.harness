@@ -1,0 +1,13 @@
+{
+  "cpus": 16,
+  "immediate_status": "state:    PENDING\nreason:   QOSMaxCpuPerUserLimit\ncategory: throttle\ntasks:    1",
+  "job_id": 10015168,
+  "mode": "validate",
+  "momentum": 0,
+  "parity": 0,
+  "partition": "debug",
+  "size": 14,
+  "submitted": "2026-07-20T08:22:43Z",
+  "suffix": "validation",
+  "walltime": "00:30:00"
+}

@@ -223,7 +223,11 @@ try:
 
     energies = np.asarray([result["energy_per_site"] for result in seed_results])
     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
+    seed_sem = (
+        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
+        if len(energies) > 1
+        else 0.0
+    )
     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
     aggregate = {
