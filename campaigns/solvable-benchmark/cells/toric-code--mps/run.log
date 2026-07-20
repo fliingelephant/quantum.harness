@@ -1,0 +1,36 @@
+# toric-code × mps — run log (2026-07-21, all times CST; cluster hpc2, base commit 598aa29)
+
+## Suitability
+method-mps SKILL.md:46 "Ground states … of 1D chains and narrow quasi-1D cylinders" → toric code on a cylinder is in scope; SKILL.md:69 "Genuinely 2D / wide systems → PEPS" is routing advice, not domain exclusion → attempt mandatory. Model card (.knowledge/models/toric-code/MODEL.md) itself lists "DMRG on cylinders" as the sanctioned numerical route.
+
+## Setup
+- Local lattice self-test (no ITensors): 2674 structural checks pass — torus N=2L² (8/18/32 for L=2/3/4, matches oracle n_qubits), star–plaquette overlaps all even (commutation), every edge in exactly 2 stars/2 plaquettes on the torus → E₀=−#terms exact; cylinder (2L−1)L edges, e₀=−1.
+- Remote cell env /hpc2hdd/home/hzhou361/harness-runs/toric-code--mps: Julia 1.11.6, cell-private Project.toml (ITensors/ITensorMPS/JSON), instantiated against shared depot cache (49 deps precompiled, 50 s).
+- Observable: e₀=E₀/N vs exact −1 (campaign default; oracle spectrum E=−N_s+2·#violated → E₀=−N_s).
+
+## Jobs (all sacct-verified; debug partition is the free 30-min-cap pool)
+| job | partition/cores | purpose | outcome |
+|---|---|---|---|
+| 10018118 | i64m512u/64 | first validation submit | cancelled while PD (pre-run bug fix: linkinds→linkind) — 0 core·h |
+| 10018124 | i64m512u/64 | resubmit | never started (queue saturated); cancelled — 0 core·h |
+| 10018135 | debug/16 | bug-gate attempt | FAILED at dispatch: JSON.jl v1 parses to JSON.Object, run_one(::Dict) MethodError; fixed signature + JSON.json writes. 0.21 core·h |
+| 10018145 | debug/16 | bug-gate, naive DMRG (random init, no noise) | torus L2/L3 PASS (e₀=−1, 7e−16/2e−16) — Hamiltonian vs oracle confirmed. Cylinders W6/W8/W9 STUCK in low-entanglement local minima (e₀ −0.61…−0.53, maxlink 4–8): the known toric-code DMRG trap. 0.27 core·h |
+| 10018160 | debug/16 | fix v1: |+⟩^N init + ramp noise | torus L2/L3 + cyl W4 EXACT (W4: maxlink=8=2^3, S=3·ln2 flat); W6 close but stuck at 6.6e−3. 0.87 core·h |
+| 10018184 | debug/16 | stronger ramp noise, hold 20 | W6 plateaued converged-but-stuck at 2.56e−3 (noise off during hold ⇒ cannot escape); W8 climbing well. Cancelled after diagnosis. 1.30 core·h |
+| 10018199 | debug/16 | fix v2: SUSTAINED noise plateau (1e−2 ramp → 1e−5 plateau → 0 tail), headroom test | W6 at cap 32/64/128 ALL exact (rel_err ≤7e−15, maxlink settles at 32=2^5 regardless) → exact-D cap suffices, recipe locked. 1.92 core·h |
+| 10018225 | debug/16 | + ExactStop observer; W8/W9 at exact D | W8 PASS rel_err 5.96e−12, early-stop at sweep 12/21, 131 s@16c. Cancelled during W9 (superseded by 64c ladder). 1.37 core·h |
+| 10018320 | debug/64 (requested i64m512u; moved to debug by orchestrator — i64m512u saturated) | frontier ladder [W8,W9] | W8: 167 s, rel_err 5.97e−12. W9: 1207 s, rel_err 5.52e−12, early-stop sweep 17, maxlink=256=2^8, S=8·ln2 exact, MaxRSS 4.4 GB. Manifest status ok. 30.86 core·h |
+
+Total (sacct CPUTimeRAW): 132544 s = 36.8 core·h. Largest single run 30.9 core·h. Fuse 200 core·h untouched.
+
+## Frontier decision
+Measured W8→W9 wall factor 7.2× (theory ≈ 8×1.275 ≈ 10, tempered by BLAS efficiency growing with D). W9→W10 factor ≈ (512/256)³×(190/153) ≈ 9.9× → W10 ≈ 3.0–3.3 h @64c ≈ 190–210 core·h > 100 cap; ≤32c ⇒ wall > 3 h cap; debug 30-min cap 6× short; 128c AMD node ⇒ ≥250 core·h. No legal geometry ⇒ frontier = L=9 (largest passing size). No bisection needed: L=9 succeeded, L=10 excluded by measured-rate cap arithmetic, not by failure.
+
+## Verification (within budget)
+- Oracle bug-gate: torus L=2 E₀=−8 (7e−16), L=3 E₀=−18 (2e−16) vs oracle.py.
+- Frustration-free bound: DMRG energy hits the rigorous lower bound −#terms → exact GS by construction.
+- Energy variance ⟨H²⟩−⟨H⟩²: ≤5e−9 at the frontier (exact stabilizer state ⇒ 0).
+- Schmidt rank: maxlinkdim = 2^(L−1) exactly at every converged size; entanglement S_mid = (L−1)·ln2 flat = L·ln2 − γ with γ = ln2 — the topological entanglement entropy of the model card reproduced.
+
+## Artifacts
+toric_dmrg.jl, toric_lattice.jl, lattice_selftest.jl, Project.toml (+ env-Manifest.toml fetched), spec_debug.json, run_debug.sbatch, spec_frontier.json, run_frontier.sbatch, results/ (slurm logs + manifests). Remote dir deleted after final fetch (R12).

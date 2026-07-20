@@ -1,0 +1,20 @@
+{
+  "cell": "toric-code--mps",
+  "status": "COMPLETED",
+  "software": "ITensorMPS.jl + ITensors.jl (Julia 1.11.6)",
+  "method_route": "finite DMRG on LxL cylinder (periodic circumference, open length), per skills/method-mps/SKILL.md quasi-1D cylinder scope; torus L=2,3 as oracle bug-gate. Levers: exact Schmidt-rank bond dim D=2^(L-1); |+>^N product init (all A_v satisfied); sustained-noise sweep schedule (1e-2 ramp -> 1e-5 plateau -> 0 tail) to escape stabilizer local minima; early-stop observer at the exact GS energy; 64-thread BLAS.",
+  "base_commit": "598aa29e4086c65c72c6493631fd2d49d27477fb",
+  "observable_note": "e0 = E0/N vs exact -1: H = -sum_v A_v - sum_p B_p is commuting-projector and frustration-free, so E0 = -(#terms) and #terms = N on both the torus (2L^2) and the open cylinder ((2L-1)L); torus formula matches oracle.py spectrum E = -N_s + 2(#violated). Bonus diagnostics verified: maxlinkdim = 2^(L-1) (exact Schmidt rank) and S_mid = (L-1) ln 2 = L ln 2 - gamma with gamma = ln 2 (topological entanglement entropy).",
+  "runs": [
+    {"size": 2, "geom": "torus 2x2", "N_qubits": 8, "observable": "e0", "value": -1.0, "oracle": -1.0, "rel_err": 6.661e-16, "maxdim": 16, "slurm_job": 10018160, "partition": "debug", "cores": 16, "wall_s": 34.6, "core_h": 0.154},
+    {"size": 3, "geom": "torus 3x3", "N_qubits": 18, "observable": "e0", "value": -1.0, "oracle": -1.0, "rel_err": 2.220e-16, "maxdim": 32, "slurm_job": 10018160, "partition": "debug", "cores": 16, "wall_s": 0.4, "core_h": 0.002},
+    {"size": 4, "geom": "cylinder 4x4", "N_qubits": 28, "observable": "e0", "value": -1.0, "oracle": -1.0, "rel_err": 0.0, "maxdim": 8, "slurm_job": 10018160, "partition": "debug", "cores": 16, "wall_s": 0.2, "core_h": 0.001},
+    {"size": 6, "geom": "cylinder 6x6", "N_qubits": 66, "observable": "e0", "value": -1.0, "oracle": -1.0, "rel_err": 7.327e-15, "maxdim": 32, "slurm_job": 10018199, "partition": "debug", "cores": 16, "wall_s": 46.3, "core_h": 0.206},
+    {"size": 8, "geom": "cylinder 8x8", "N_qubits": 120, "observable": "e0", "value": -0.9999999999940, "oracle": -1.0, "rel_err": 5.970e-12, "maxdim": 128, "slurm_job": 10018320, "partition": "debug", "cores": 64, "wall_s": 167.1, "core_h": 2.971},
+    {"size": 9, "geom": "cylinder 9x9", "N_qubits": 153, "observable": "e0", "value": -0.9999999999945, "oracle": -1.0, "rel_err": 5.522e-12, "maxdim": 256, "slurm_job": 10018320, "partition": "debug", "cores": 64, "wall_s": 1207.1, "core_h": 21.459}
+  ],
+  "core_hours_total": 36.8,
+  "largest_single_run_core_h": 30.9,
+  "fuse_tripped": false,
+  "stop_reason": "L=10 (D=512) cap-excluded by measured rate: W9->W10 cost factor = (512/256)^3 x (190/153 sites) ~ 9.9x; measured W9 = 1207 s at 64c -> W10 ~ 3.0-3.3 h at 64c ~ 190-210 core-h > 100 core-h per-run cap; at <=32c the wall exceeds the 3 h cap (BLAS speedup < 2x from 32->64 threads at D=512); debug partition wall cap 30 min is 6x short. No legal submission geometry exists for L=10, so the frontier is the largest passing size L=9. Cell fuse untouched (36.8/200 core-h)."
+}
