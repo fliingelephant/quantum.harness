@@ -7,8 +7,8 @@ to the user**. Everything you need is in this file, the repo's skills, and
 ## Objective
 
 For each cell (model × method) below: have a worker implement the method
-**exactly as the `method-*` skill card prescribes**, run it on hpc2, climb the
-size ladder to the largest size and best accuracy achievable, and record raw,
+**exactly as the `method-*` skill card prescribes**, run it on hpc2, reach the
+largest size achievable (R3 frontier protocol), and record raw,
 machine-checkable evidence against the model's exact oracle
 (`.knowledge/solvable/<model>/oracle.py`). Can it run, how large, how accurate —
 answered by numbers, never by narrative.
@@ -67,9 +67,10 @@ ordering or skipping.
   clearly exclude the pair, attempt is mandatory). Interpretive verdicts
   (OK / BUDGET_EXCEEDED / max_size_ok / accuracy_at_max) are computed post-hoc
   by `verdict.py` — never written by workers.
-- **R6 records** — per cell commit `brief.md`, `choices.json`, `result.json`,
-  `worker-report.md`, `run.log`, scripts, plots. `MATRIX.md` is generated from
-  `result.json` files only. All numbers machine-parsable; nothing hand-edited.
+- **R6 records** — per cell commit `brief.md`, `result.json`,
+  `worker-report.md`, `run.log`, scripts (legacy cells also carry
+  choices.json/plots). `MATRIX.md` is generated from `result.json` files
+  only. All numbers machine-parsable; nothing hand-edited.
 - **R7 deviations** — structured entries (schema below) per cell and in
   `deviations.jsonl`. An off-spec action without a deviation entry invalidates
   the cell (one redo, then `FAILED(audit)`).
@@ -93,10 +94,9 @@ ordering or skipping.
   Commit cell records to the branch as they are accepted.
 - **R10 workers** — GPT 5.6 Sol, effort high, via `codex exec` (exact model id
   + sandbox/network flags resolved at bootstrap B7, recorded in
-  `bootstrap.json`), cwd = worktree, one cell per invocation. The brief embeds
-  verbatim: this file's Rules, the cell's method-card text, the ORACLE.md, and
-  the record schemas. Workers select tool skills per the method card and embed
-  those cards too (read from `skills/`). Orchestrator never computes a cell.
+  `bootstrap.json`), cwd = worktree, one cell per invocation. Briefs are
+  minimal per R16; workers read method/tool/oracle cards directly from the
+  repo. Orchestrator never computes a cell.
 - **R11 compute locality** — all physics runs go through
   `scripts/harness_slurm.sh` against the active hpc2 profile, plain `u`
   partitions (default `i64m512u`). Local machine: orchestration, audits, smoke
