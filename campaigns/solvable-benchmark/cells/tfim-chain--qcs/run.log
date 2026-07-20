@@ -371,3 +371,50 @@ update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_h
 2026-07-20T10:07:13.516008Z job=10015516 event=periodic-check note=no new output for 3 checks; utilization=10015516.batch|00:10:30|5134180K
 2026-07-20T10:10:17.742147Z job=10015516 event=periodic-check note=no new output for 3 checks; utilization=10015516.batch|00:13:34|5134180K
 2026-07-20T10:11:18.996762Z job=10015516 event=tail-progress note=PROGRESS optimize L=256 chi=8 depth=4 seed=11 iter=1 e_per_site=-1.26139138557656
+
+================================================================================
+ROUND 2 — 2026-07-20 (re-run by claude-fable-5); supersedes the salvage round above.
+Objective: verify banked evidence, settle L=256, push to the largest size under
+per-run caps (<=100 core-h AND <=3 h walltime). base_commit 94c86774.
+================================================================================
+
+-- Banked verification (against oracle .knowledge/solvable/tfim-chain/oracle.py, PBC h=J=1) --
+  L=64  VQE=-1.2581914657  oracle=-1.2733673855  rel_err=1.19e-2  bound_ok (COMPLETED, banked)
+  L=128 VQE=-1.2604659897  oracle=-1.2732715032  rel_err=1.01e-2  bound_ok (COMPLETED, banked)
+  L=256 VQE=-1.2615996698  oracle=-1.2732475343  rel_err=9.15e-3  bound_ok (banked partial, no manifest -> re-run this round)
+  Note: rel_err DECREASES with L (depth-4 HVA per-site residual shrinks toward the bulk limit) -> favourable for size-first.
+
+-- Method/geometry decisions (evidence-backed) --
+  AD rejected: banked gradient-check AD=-0.340 vs FD=-0.479 (abs_diff 0.139) on truncated-SVD MPS -> gradient-free Nelder-Mead (card-legal, using-tensorcircuit-ng:40).
+  chi=16 chosen: depth-4 HVA needs bond 2^4=16 exactly -> zero truncation, residual is pure ansatz limit. chi=8 dropped (truncates depth-4, pure overhead).
+  Cores: MEASURED narrow. Banked scale smoke L=16: 1c warm-eval 0.0067s vs 8c 0.025s (3.7x SLOWER on tiny chi=16 tensors); compile single-threaded-dominant. R2 narrow-long clause satisfied.
+  Compile is the wall: XLA unrolls 2L Pauli terms -> compile_s ~O(L^1.8) [L64 35s, L128 129s, L256 450s(measured)]. Projection: L512 ~26min, L1024 ~1.5h, L2048 ~5.3h (>3h cap = hard wall).
+  Script change (deviation, R4): added incremental write_manifest() after each rung -> salvage-on-timeout (the banked L=256 lost its converged value to exactly a walltime kill). I/O-only, numerics untouched.
+
+2026-07-20T19:01Z job=10015845 event=submitted note=L=256 cold depths=[2,4] chi=16 1c i64m512u (first attempt)
+2026-07-20T19:02Z job=10015845 event=PD->R note=cpu1-97
+2026-07-20T19:05Z job=10015845 event=WARN note=depth-2 warmup stuck at -1.20639 (vs banked cold -1.243); Nelder-Mead FP/node-fragile on flat critical landscape
+2026-07-20T19:13Z job=10015845 event=hard-wall-cold note=depth-4 stuck ~-1.206 (rel_err ~5%), not converging -> CANCEL; switch to warm-start
+2026-07-20T19:01Z job=10015848 event=submitted note=64c compile-parallelism smoke L=128 benchmark_only
+2026-07-20T19:11Z job=10015848 event=cancelled note=MOOT: even if compile parallelizes, L=2048 on 64c > 100 core-h cap -> wide cores cannot extend frontier within budget; frontier is narrow-core-bound either way
+2026-07-20T19:14Z event=warm-source note=shipped banked L=128 chi16/depth4 angles (e=-1.2604660) to results/tfim-chain--qcs-warm-L128/manifest.json; HVA angles are L-independent -> valid init for any L
+2026-07-20T19:16Z job=10015914 event=submitted note=L=256 depths=[4] chi=16 WARM from L128, 1c, 00:30:00
+2026-07-20T19:16Z job=10015914 event=PD->R note=cpu1-97
+2026-07-20T19:24Z job=10015914 event=warm-validated note=iter=1 e=-1.26159948 (already converged; warm mechanism + L-independence confirmed)
+2026-07-20T19:26Z job=10015914 event=COMPLETED note=e0_per_site=-1.26159967 wall=489s compile_s=450.2 opt=38.7s nit=200; rel_err=9.15e-3 bound_ok; sacct CPUTimeRAW=495 (0.138 core-h); status=ok -> L=256 SETTLED
+2026-07-20T19:26Z job=10015984 event=submitted note=L=512 depths=[4] chi=16 WARM from L128, 1c, 01:10:00
+2026-07-20T19:26Z job=10015985 event=submitted note=L=1024 depths=[4] chi=16 WARM from L128, 1c, 02:55:00 (FRONTIER)
+2026-07-20T19:26Z jobs=10015984,10015985 event=PD->R note=both RUNNING on cpu1-97 (1 core each; parallel, warm from same L128 source)
+2026-07-20T20:09Z job=10015984 event=COMPLETED note=L=512 e0_per_site=-1.26215835 (iter=1 already -1.26215793: warm) wall=2527s compile_s=2447 opt=78s nit=200; oracle=-1.27324154 rel_err=8.70e-3 bound_ok; sacct CPUTimeRAW=2535 (0.704 core-h); manifest fetched, status=ok
+2026-07-20T20:11Z event=note note=compile contention observed: L=512 compile 2447s vs ~1600s clean projection (concurrent L=1024 compile on same node); L=1024 projection now 1.6-2.4h vs 2h55m wall -> tight but viable; salvage risk is compile-bounded (single rung writes manifest only after optimize). DECISION: wait for L=1024 (frontier; TIMEOUT itself would be hard-wall evidence).
+2026-07-20T22:21Z job=10015985 event=TIMEOUT note=L=1024 1c killed at 02:55:28 still MID-COMPILE (no iter=1, no manifest); sacct CPUTimeRAW=10528 (2.92 core-h). Compile series 35/129/450/2447/>10100s (L=64..1024): XLA unrolled-Pauli compile steepens to >x4/doubling at large L.
+2026-07-20T22:24Z event=retry-decision note=brief timeout-retry remedy invoked (ONE retry, deviation): banked c1-vs-c8 smoke shows COMPILE parallelizes (8.06s->5.00s, 1.61x at 8c); 10015985 also lost ~42min to node contention. Projection at 8c uncontended: ~1.75-2h compile + ~10min optimize < 3h wall.
+2026-07-20T22:25Z job=10016790 event=submitted note=retry v1 16c i64m512u 03:00:00 (16c = extrapolated geometry)
+2026-07-20T22:31Z job=10016790 event=cancelled note=6 min PD (partition congested: 57 alloc/47 mix/71 PD; 16c x 3h backfill hole scarce); drop to the MEASURED 8c geometry
+2026-07-20T22:32Z job=10016862 event=submitted note=retry v2 8c i64m512u 03:00:00
+2026-07-20T22:34Z job=10016862 event=cancelled note=still PD; probed a128m512u (plain-u, NOT in unusual_partitions): 1 idle node, 0 pending -> move
+2026-07-20T22:34Z job=10016867 event=submitted note=retry v3 8c a128m512u 03:00:00 WARM from L128 (same rung, same knobs; only cores/partition changed)
+2026-07-20T22:35Z job=10016867 event=PD->R note=cpu3-20 immediately; setup line confirms L=1024 chi=16 depth=4 warm, cpu_affinity 8 cores; compile deadline 01:35
+2026-07-21T00:00Z job=10016867 event=COMPLETED note=L=1024 e0_per_site=-1.26242113 (iter=1 already -1.26242056: warm) wall=5033s compile_s=4891 (8c: >2.1x vs 1c, beats 1.61x smoke) opt=140s nit=200; oracle=-1.27324004 rel_err=8.50e-3 bound_ok; sacct CPUTimeRAW=40488 (11.25 core-h <= 100 cap); manifest fetched, status=ok -> FRONTIER L=1024 SETTLED
+2026-07-21T00:05Z event=ladder-final note=L=64/128 (banked, verified) 1.19e-2/1.01e-2; L=256 9.15e-3; L=512 8.70e-3; L=1024 8.50e-3 — rel_err monotonically improving with size; residual = depth-4 HVA ansatz limit (chi=16 exact at this depth), NOT MPS truncation
+2026-07-21T00:05Z event=stop note=L=2048 projection: 8c compile ~5.5-7.5h > 3h wall cap; wider cores cannot rescue within 100 core-h cap -> budget-geometry stop per R3. Cell total this round 15.21 core-h (fuse 200 far clear).

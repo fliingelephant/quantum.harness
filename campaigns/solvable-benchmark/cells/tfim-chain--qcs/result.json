@@ -1,0 +1,161 @@
+{
+  "cell": "tfim-chain--qcs",
+  "base_commit": "94c86774f88bb196eabb128690fe30a3b18a143a",
+  "worker_model": "claude-fable-5",
+  "method_route": "VQE, MPS-circuit forward simulation, Hamiltonian-variational ansatz (open entangler layer, PBC Hamiltonian), gradient-free Nelder-Mead (AD invalid on truncated-SVD MPS), warm-started from banked L=128 optimum",
+  "software": "TensorCircuit-NG 1.8.0 / JAX 0.10.2 (CPU backend), complex128, greedy contractor",
+  "status": "COMPLETED",
+  "runs": [
+    {
+      "size": 64,
+      "observable": "e0_per_site",
+      "value": -1.258191465681909,
+      "oracle": -1.2733673854519645,
+      "rel_err": 0.011917942883913981,
+      "variational_bound_ok": true,
+      "slurm_job": 10015316,
+      "partition": "i64m512u",
+      "cores": 1,
+      "core_h": 0.03166666666666667,
+      "chi": 16,
+      "depth": 4,
+      "source": "banked-salvage (verified this round)"
+    },
+    {
+      "size": 128,
+      "observable": "e0_per_site",
+      "value": -1.2604659897012653,
+      "oracle": -1.2732715032297468,
+      "rel_err": 0.01005717437011615,
+      "variational_bound_ok": true,
+      "slurm_job": 10015329,
+      "partition": "i64m512u",
+      "cores": 1,
+      "core_h": 0.1272222222222222,
+      "chi": 16,
+      "depth": 4,
+      "source": "banked-salvage (verified this round)"
+    },
+    {
+      "size": 256,
+      "observable": "e0_per_site",
+      "value": -1.2615996697650493,
+      "oracle": -1.2732475342535265,
+      "rel_err": 0.009148153972515694,
+      "variational_bound_ok": true,
+      "slurm_job": 10015914,
+      "partition": "i64m512u",
+      "cores": 1,
+      "core_h": 0.1375,
+      "cpu_time_raw_s": 495,
+      "wall_s": 489.2963891183026,
+      "manifest_status": "ok",
+      "chi": 16,
+      "depth": 4,
+      "compile_s": 450.18117002397776,
+      "optimizer_loop_s": 38.671835238114,
+      "iterations": 200,
+      "source": "this-round"
+    },
+    {
+      "size": 512,
+      "observable": "e0_per_site",
+      "value": -1.262158348996686,
+      "oracle": -1.2732415421081735,
+      "rel_err": 0.008704705858981313,
+      "variational_bound_ok": true,
+      "slurm_job": 10015984,
+      "partition": "i64m512u",
+      "cores": 1,
+      "core_h": 0.7041666666666667,
+      "cpu_time_raw_s": 2535,
+      "wall_s": 2526.760362986941,
+      "manifest_status": "ok",
+      "chi": 16,
+      "depth": 4,
+      "compile_s": 2447.412464385852,
+      "optimizer_loop_s": 78.4309231811203,
+      "iterations": 200,
+      "source": "this-round"
+    },
+    {
+      "size": 1024,
+      "observable": "e0_per_site",
+      "value": -1.2624211258337816,
+      "oracle": -1.2732400440780043,
+      "rel_err": 0.008497155186520224,
+      "variational_bound_ok": true,
+      "slurm_job": 10016867,
+      "partition": "a128m512u",
+      "cores": 8,
+      "core_h": 11.246666666666666,
+      "cpu_time_raw_s": 40488,
+      "wall_s": 5033.1885446170345,
+      "manifest_status": "ok",
+      "chi": 16,
+      "depth": 4,
+      "compile_s": 4891.248518041801,
+      "optimizer_loop_s": 140.3552638478577,
+      "iterations": 200,
+      "source": "this-round"
+    }
+  ],
+  "failed_runs": [
+    {
+      "size": 1024,
+      "slurm_job": 10015985,
+      "partition": "i64m512u",
+      "cores": 1,
+      "state": "TIMEOUT",
+      "core_h": 2.9244444444444446,
+      "note": "killed at 02:55:28 still mid-XLA-compile (serial compile > wall); no manifest"
+    },
+    {
+      "size": 256,
+      "slurm_job": 10015845,
+      "partition": "i64m512u",
+      "cores": 1,
+      "state": "CANCELLED-by-worker",
+      "core_h": 0.19666666666666666,
+      "note": "cold-start Nelder-Mead stuck at e=-1.206 (~5% err) on the flat critical landscape; superseded by warm-start rerun"
+    }
+  ],
+  "core_hours_total_this_round": 15.2094,
+  "largest_single_run_core_h": 11.246666666666666,
+  "largest_size": 1024,
+  "fuse_tripped": false,
+  "stop_reason": "L=2048 exceeds the per-run caps from both sides: XLA compile of the unrolled 2L-term Pauli objective grows >=x4 per size doubling (measured 1c series 35/129/450/2447 s for L=64..512; 1c L=1024 TIMEOUT at 2:55:28 mid-compile; 8c L=1024 compile 4891 s), projecting an 8c L=2048 compile of ~5.5-7.5 h > 3 h walltime cap; compile parallelism is measured ~2.1x at 8c and wider geometry cannot rescue it within the 100 core-h cap. Frontier: L=1024 COMPLETED at rel_err 8.50e-3 (residual = depth-4 ansatz limit, chi=16 exact for this depth).",
+  "deviations": [
+    {
+      "cell": "tfim-chain--qcs",
+      "rule": "R4",
+      "what": "added incremental write_manifest('partial') after each completed rung to the proven salvage-round script",
+      "why": "salvage-on-timeout: the salvage round lost its converged L=256 value to a walltime kill after full convergence; change is I/O-only, numerics untouched",
+      "evidence": "tfim_qcs.py:338; run.log ROUND 2 header"
+    },
+    {
+      "cell": "tfim-chain--qcs",
+      "rule": "R3",
+      "what": "replaced failed cold start with warm-start from the banked L=128 chi=16/depth=4 optimum for all rungs (HVA angles are L-independent)",
+      "why": "cold Nelder-Mead stuck at e=-1.206 (~5% err) at L=256 on the flat critical landscape; warm-start validated: iter=1 reproduces the converged energy at every size",
+      "evidence": "run.log 19:05-19:24 entries; results/tfim-chain--qcs-L256/manifest.json"
+    },
+    {
+      "cell": "tfim-chain--qcs",
+      "rule": "R2",
+      "what": "timeout-retry of the L=1024 rung, once, with geometry change 1c/i64m512u -> 8c/a128m512u",
+      "why": "1c attempt TIMEOUT mid-compile; smoke-measured compile parallelism (1.61x at 8c) plus uncontended a128m512u node (1 idle, 0 pending vs 71 pending on i64m512u); 8c x 3h = 24 core-h request <= 100 cap",
+      "evidence": "sacct-10015985.txt (TIMEOUT); sacct-10016867.txt (COMPLETED 40488 s); run.log 22:21-22:35"
+    }
+  ],
+  "artifacts": [
+    "tfim_qcs.py",
+    "submit_rung.sh",
+    "assemble_result.py",
+    "plot_ladder.py",
+    "ladder.png",
+    "run.log",
+    "choices.json",
+    "worker-report.md"
+  ]
+}

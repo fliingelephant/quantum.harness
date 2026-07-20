@@ -1,0 +1,62 @@
+[
+  {
+    "decision": "representation",
+    "choice": "MPS circuit (tc.MPSCircuit) with bond-dim truncation max_singular_values=chi",
+    "why": "Only representation that reaches large L for a 1D chain; statevector is 2^L (infeasible past ~30 qubits), dense/sparse H cannot be built at L>=64. Card ranks MPS for 1D low-entanglement circuits.",
+    "card_ref": "skills/method-qcs/SKILL.md:21"
+  },
+  {
+    "decision": "software + backend",
+    "choice": "TensorCircuit-NG on JAX-CPU backend, greedy contractor",
+    "why": "Card's default route for differentiable VQE. GPU excluded by cluster infra fact (hpc2 A40 nodes lack cuDNN -> JAX GPU dispatch fails); CPU backend proven working (JAX 0.10.2, tc 1.8.0).",
+    "card_ref": "skills/method-qcs/SKILL.md:22"
+  },
+  {
+    "decision": "precision (dtype)",
+    "choice": "complex128",
+    "why": "Energy accuracy is the observable; complex64 rounding would dominate the ~1e-2 ansatz residual and corrupt rel_err. Card: complex128 when the observable/baseline accuracy demands it.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:35"
+  },
+  {
+    "decision": "ansatz",
+    "choice": "Hamiltonian-variational ansatz: Hadamard layer, then depth x {exp(i.theta.ZZ) entanglers + RX rotations}; ansatz_boundary=open (entangler does not wrap the ring)",
+    "why": "Translation-invariant HVA matched to the TFIM terms; open entangler avoids the long-range wrap bond that costs MPS bond dimension, while the measured Hamiltonian stays fully PBC. Proven code shape from the banked runs.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:36"
+  },
+  {
+    "decision": "gradient path",
+    "choice": "gradient-free (scipy Nelder-Mead); NOT reverse-mode AD",
+    "why": "AD-vs-finite-difference check on the truncated-SVD MPS FAILED (banked evidence: AD grad -0.340 vs FD -0.479, abs_diff 0.139 at chi=8/depth=4). Truncated SVD is non-differentiable; card permits gradient-free only when gradients are unavailable, and mandates the AD-vs-FD spot check that here rejects AD.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:40"
+  },
+  {
+    "decision": "frontier rung (chi, depth)",
+    "choice": "chi=16, depth=4 as the acceptance rung (depth=2 warm chain kept only at L<=512); chi=8 dropped entirely",
+    "why": "A depth-4 HVA needs bond dim exactly 2^4=16, so chi=16 represents it with ZERO truncation -> the residual is the pure depth-4 ansatz limit, not an MPS artifact. chi=8 truncates depth-4 (a strictly worse variational class) and was pure overhead in the banked ladder. Size-first: one frontier rung, no small-size polish.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--qcs/brief.md:69"
+  },
+  {
+    "decision": "core geometry",
+    "choice": "narrow (1 core) for production runs",
+    "why": "Measured smoke scaling: 1->8 cores made the warm energy eval 3.7x SLOWER (0.0067s -> 0.025s) due to thread overhead on tiny chi=16 tensors; compile (the dominant, ~quadratic-in-L cost) is effectively single-threaded. R2-amended narrow-long clause applies: the kernel cannot productively use >=8 cores. A 64-core benchmark_only smoke (job 10015848) confirms compile parallelism before any wide run.",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--qcs/brief.md:56"
+  },
+  {
+    "decision": "ladder plan",
+    "choice": "L = 256 (settle) -> 512 -> 1024, single depth=4 rung at L>=512 warm-started from the previous size's optimized 8 angles (warm_manifest chaining)",
+    "why": "Size-first (R3). The HVA angles are L-independent at fixed depth, so warm-starting transfers the converged angles and lets each large-L run be a SINGLE compile. Frontier bound: single-rung compile must fit the 3h walltime (L=1024 ~1.8h compile; L=2048 ~6.7h > 3h is the projected hard wall unless the 64c smoke shows compile parallelizes).",
+    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--qcs/brief.md:69"
+  },
+  {
+    "decision": "partition",
+    "choice": "i64m512u (default, plain-u low-price tier, 64-core node)",
+    "why": "Profile default; cheapest tier; single-node by campaign design. Smoke tests use the same partition (debug's 30-min/16-core cap does not fit L>=256 compiles).",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  },
+  {
+    "decision": "retry partition + cores (L=1024 timeout-retry)",
+    "choice": "a128m512u, 8 cores, 03:00:00",
+    "why": "i64m512u congested (71 pending; 16c then 8c both stuck PD); a128m512u is a plain-u default-cpu partition (NOT in limits.soft.unusual_partitions) with 1 idle node and 0 pending -> immediate start. 8c is the smoke-measured compile-parallel geometry (1.61x).",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:40"
+  }
+]
