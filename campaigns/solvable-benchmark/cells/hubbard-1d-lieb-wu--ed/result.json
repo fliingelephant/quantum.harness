@@ -1,0 +1,2442 @@
+{
+  "artifacts": [
+    "Project.toml",
+    "Manifest.toml",
+    "choices.json",
+    "result.json",
+    "worker-report.md",
+    "run.log",
+    "monitor-events.jsonl",
+    "accounting.tsv",
+    "projection.json",
+    "cleanup-evidence.json",
+    "hubbard_ed.jl",
+    "hubbard-1d-lieb-wu--ed_run.sh",
+    "submit_rung.sh",
+    "monitor_job.py",
+    "collect_accounting.sh",
+    "cleanup_remote.sh",
+    "assemble_results.py",
+    "validate_cell.py",
+    "plot_ladder.py",
+    "ladder.png",
+    "run-attempt1.log",
+    "result-attempt1.json",
+    "worker-report-attempt1.md",
+    "ladder-attempt1.png",
+    "plot_ladder_attempt1.py",
+    "worker-stdout.attempt1.log",
+    "worker-stdout.log",
+    "audit-findings.md",
+    "submission-10007933.json",
+    "submission-10007938.json",
+    "submission-10007941.json",
+    "submission-10007943.json",
+    "submission-10007946.json",
+    "submission-10007952.json",
+    "submission-10007982.json"
+  ],
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "cell": "hubbard-1d-lieb-wu--ed",
+  "core_hours_total": 81.01,
+  "deviations": [
+    {
+      "cell": "hubbard-1d-lieb-wu--ed",
+      "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/run-attempt1.log:10",
+      "rule": "R8/R7",
+      "what": "Context7 failed on all three permitted XDiag documentation-resolution attempts; used the canonical in-repo XDiag tool card and API reference as the documentation of record.",
+      "why": "The audit redo identifies the documentation outage as an interaction-gate fork and explicitly requires this recorded fallback; no method, Hamiltonian, or solver route changed."
+    },
+    {
+      "cell": "hubbard-1d-lieb-wu--ed",
+      "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/run.log:63",
+      "rule": "R4/R7",
+      "what": "Removed the documented backend argument from Electron(L,nup,ndn) after installed XDiag v0.5.0 rejected both the keyword form and the in-repo reference's positional signature.",
+      "why": "The installed Electron constructor exposes only the three-argument fixed-charge form; using it preserves XDiag's package basis, fixed sector, Hamiltonian, and Lanczos route."
+    },
+    {
+      "cell": "hubbard-1d-lieb-wu--ed",
+      "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/monitor-events.jsonl:44",
+      "rule": "R14/R7",
+      "what": "The first monitor version emitted a false stall event for completed retry job 10007938 after the scheduler entry had disappeared and the manifest was already fetched; the heartbeat parser was corrected before production rungs.",
+      "why": "It compared an old zero-tick environment heartbeat after completion instead of evaluating only new heartbeats while RUNNING; no physics retry or cancellation followed from the false event."
+    },
+    {
+      "cell": "hubbard-1d-lieb-wu--ed",
+      "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/monitor-events.jsonl:271",
+      "rule": "R14/R7",
+      "what": "The 4.71-hour L=18 run used 57 queue checks, marginally above R14's approximate 10-50-check target.",
+      "why": "The 5-minute cadence was retained through a run that lasted longer than its rate projection so each interval had fresh CPU and output evidence; no checks were blind waits."
+    }
+  ],
+  "failure": null,
+  "fuse_tripped": false,
+  "largest_single_run_core_h": 75.37333333333333,
+  "method_route": "matrix-free Lanczos for one extremal ground-state eigenpair in fixed N_up=N_down=L/2",
+  "runs": [
+    {
+      "core_h_request": 0.6666666666666666,
+      "core_h_sacct": 0.1111111111111111,
+      "exit_code": "1:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007933,
+          "note": "submitted_at=2026-07-19T23:49:19Z",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:49:26.503751Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007933,
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:49:27.932356Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007933,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:49:27.932690Z"
+        },
+        {
+          "bytes": 96,
+          "event": "tail-progress",
+          "job_id": 10007933,
+          "log": "results/hubbard-1d-lieb-wu--ed-L6/slurm-10007933_1.out",
+          "note": "PROGRESS stage=env_start L=6 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ed/env",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:49:29.432709Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=2 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:49:35.827049Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=3 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:49:43.529993Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=4 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:49:51.179772Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=5 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:49:58.826863Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=6 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:50:06.545020Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=7 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:50:14.137432Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=8 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:50:21.773703Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=9 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:50:29.356110Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=10 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:50:36.877411Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=11 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:50:44.838451Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=12 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:50:52.334293Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=13 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:51:00.070322Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=14 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:51:07.694370Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=15 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:51:15.255060Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=16 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:51:23.050735Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=17 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:51:30.662148Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=18 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:51:38.332066Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=19 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:51:45.906531Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=20 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:51:53.484707Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=21 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:01.003416Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=22 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:08.608376Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=23 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:16.493892Z"
+        },
+        {
+          "bytes": 3267,
+          "event": "tail-progress",
+          "job_id": 10007933,
+          "log": "results/hubbard-1d-lieb-wu--ed-L6/slurm-10007933_1.out",
+          "note": "PROGRESS t=2026-07-19T23:52:14Z stage=setup L=6 t=1.0 U=4.0 boundary=PBC nup=3 ndn=3 backend=auto",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:17.780749Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=24 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:24.306989Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=25 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:31.987095Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007933,
+          "note": "check=26 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:39.850080Z"
+        },
+        {
+          "bytes": 3306,
+          "event": "tail-progress",
+          "job_id": 10007933,
+          "log": "results/hubbard-1d-lieb-wu--ed-L6/slurm-10007933_1.out",
+          "note": "PROGRESS stage=julia_failed L=6 exit=1",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:41.286148Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007933,
+          "note": "check=27 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007933) reason=None category=None",
+          "pending_reason": null,
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007933)",
+          "t": "2026-07-19T23:52:47.656322Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007933,
+          "note": "check=27 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:48.952415Z"
+        }
+      ],
+      "obs": [],
+      "partition": "debug",
+      "pending_reason": null,
+      "size": 6,
+      "slurm_job": 10007933,
+      "state": "FAILED",
+      "timeline": {
+        "ended": "2026-07-20T07:52:41+08:00",
+        "started": "2026-07-20T07:49:21+08:00",
+        "submitted": "2026-07-20T07:49:20+08:00"
+      },
+      "wall_s": 200
+    },
+    {
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.01888888888888889,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007938,
+          "note": "submitted_at=2026-07-19T23:53:24Z",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:53:32.273493Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007938,
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:53:33.701823Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007938,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:53:33.702146Z"
+        },
+        {
+          "bytes": 660,
+          "event": "tail-progress",
+          "job_id": 10007938,
+          "log": "results/hubbard-1d-lieb-wu--ed-L6/slurm-10007938_1.out",
+          "note": "PROGRESS t=2026-07-19T23:53:34Z stage=probe matvec_s=0.000213169 hermiticity_error=1.1102230246251565e-16",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:53:34.945547Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007938,
+          "note": "check=2 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:53:41.358842Z"
+        },
+        {
+          "bytes": 14722,
+          "event": "tail-progress",
+          "job_id": 10007938,
+          "log": "results/hubbard-1d-lieb-wu--ed-L6/slurm-10007938_1.out",
+          "note": "Lanczos iteration 36",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:53:42.768875Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007938,
+          "note": "check=3 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:53:49.156910Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007938,
+          "note": "check=4 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:53:56.775237Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007938,
+          "note": "check=5 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007938) reason=None category=None",
+          "pending_reason": null,
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007938)",
+          "t": "2026-07-19T23:54:04.706467Z"
+        },
+        {
+          "bytes": 14814,
+          "event": "tail-progress",
+          "job_id": 10007938,
+          "log": "results/hubbard-1d-lieb-wu--ed-L6/slurm-10007938_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L6/cells/L6/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:54:05.967760Z"
+        },
+        {
+          "event": "stall",
+          "job_id": 10007938,
+          "note": "two heartbeats without CPU accumulation cpu_ticks=0",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:54:05.968205Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.06574818028197668,
+          "sigma": null,
+          "value": -0.6114510298121066
+        },
+        {
+          "name": "e0_per_site_finite_L6_crosscheck",
+          "oracle": -0.6114510298121615,
+          "rel_err": 8.969650019778556e-14,
+          "sigma": null,
+          "value": -0.6114510298121066
+        }
+      ],
+      "partition": "debug",
+      "pending_reason": null,
+      "size": 6,
+      "slurm_job": 10007938,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T07:54:01+08:00",
+        "started": "2026-07-20T07:53:27+08:00",
+        "submitted": "2026-07-20T07:53:26+08:00"
+      },
+      "wall_s": 34
+    },
+    {
+      "core_h_request": 0.6666666666666666,
+      "core_h_sacct": 0.04,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007941,
+          "note": "submitted_at=2026-07-19T23:54:39Z",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:54:47.683976Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007941,
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:54:48.981080Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007941,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:54:48.981463Z"
+        },
+        {
+          "bytes": 244,
+          "event": "tail-progress",
+          "job_id": 10007941,
+          "log": "results/hubbard-1d-lieb-wu--ed-L10/slurm-10007941_1.out",
+          "note": "PROGRESS stage=heartbeat L=10 pid=3644226 cpu_ticks=0 rss_kb=380",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:54:50.215324Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007941,
+          "note": "check=2 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:54:56.673123Z"
+        },
+        {
+          "bytes": 8980,
+          "event": "tail-progress",
+          "job_id": 10007941,
+          "log": "results/hubbard-1d-lieb-wu--ed-L10/slurm-10007941_1.out",
+          "note": "Lanczos iteration 37",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:54:58.092140Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007941,
+          "note": "check=3 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:55:04.575475Z"
+        },
+        {
+          "bytes": 17390,
+          "event": "tail-progress",
+          "job_id": 10007941,
+          "log": "results/hubbard-1d-lieb-wu--ed-L10/slurm-10007941_1.out",
+          "note": "PROGRESS t=2026-07-19T23:55:04Z stage=residual residual=4.3368267449334254e-06 e0_per_site=-0.58343226357692357",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:55:05.901080Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007941,
+          "note": "check=4 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:55:12.239114Z"
+        },
+        {
+          "bytes": 23268,
+          "event": "tail-progress",
+          "job_id": 10007941,
+          "log": "results/hubbard-1d-lieb-wu--ed-L10/slurm-10007941_1.out",
+          "note": "Lanczos iteration 58",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:55:13.716572Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007941,
+          "note": "check=5 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007941) reason=None category=None",
+          "pending_reason": null,
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007941)",
+          "t": "2026-07-19T23:55:20.086273Z"
+        },
+        {
+          "bytes": 23362,
+          "event": "tail-progress",
+          "job_id": 10007941,
+          "log": "results/hubbard-1d-lieb-wu--ed-L10/slurm-10007941_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L10/cells/L10/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:55:21.399340Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007941,
+          "note": "check=5 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:55:21.399634Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.016911973173014183,
+          "sigma": null,
+          "value": -0.5834322635769236
+        }
+      ],
+      "partition": "i64m512u",
+      "pending_reason": null,
+      "size": 10,
+      "slurm_job": 10007941,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T07:55:17+08:00",
+        "started": "2026-07-20T07:54:41+08:00",
+        "submitted": "2026-07-20T07:54:41+08:00"
+      },
+      "wall_s": 36
+    },
+    {
+      "core_h_request": 4.0,
+      "core_h_sacct": 0.08,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007943,
+          "note": "submitted_at=2026-07-19T23:55:44Z",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:55:51.576214Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007943,
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:55:52.902976Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007943,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:55:52.903311Z"
+        },
+        {
+          "bytes": 245,
+          "event": "tail-progress",
+          "job_id": 10007943,
+          "log": "results/hubbard-1d-lieb-wu--ed-L12/slurm-10007943_1.out",
+          "note": "PROGRESS stage=heartbeat L=12 pid=1271514 cpu_ticks=0 rss_kb=1416",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:55:54.098141Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007943,
+          "note": "check=2 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:56:05.512176Z"
+        },
+        {
+          "bytes": 17167,
+          "event": "tail-progress",
+          "job_id": 10007943,
+          "log": "results/hubbard-1d-lieb-wu--ed-L12/slurm-10007943_1.out",
+          "note": "Lanczos iteration 73",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:56:06.833524Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007943,
+          "note": "check=3 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:56:18.282827Z"
+        },
+        {
+          "bytes": 30284,
+          "event": "tail-progress",
+          "job_id": 10007943,
+          "log": "results/hubbard-1d-lieb-wu--ed-L12/slurm-10007943_1.out",
+          "note": "Lanczos iteration 76",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:56:19.615997Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007943,
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007943) reason=None category=None",
+          "pending_reason": null,
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007943)",
+          "t": "2026-07-19T23:56:31.153931Z"
+        },
+        {
+          "bytes": 30378,
+          "event": "tail-progress",
+          "job_id": 10007943,
+          "log": "results/hubbard-1d-lieb-wu--ed-L12/slurm-10007943_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L12/cells/L12/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:56:32.340431Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007943,
+          "note": "check=4 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:56:32.340844Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.0051710134927121015,
+          "sigma": null,
+          "value": -0.5766961302010226
+        }
+      ],
+      "partition": "i64m512u",
+      "pending_reason": null,
+      "size": 12,
+      "slurm_job": 10007943,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T07:56:21+08:00",
+        "started": "2026-07-20T07:55:45+08:00",
+        "submitted": "2026-07-20T07:55:45+08:00"
+      },
+      "wall_s": 36
+    },
+    {
+      "core_h_request": 16.0,
+      "core_h_sacct": 0.4266666666666667,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007946,
+          "note": "submitted_at=2026-07-19T23:56:49Z",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:56:56.385468Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007946,
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:56:57.777518Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007946,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:56:57.777918Z"
+        },
+        {
+          "bytes": 446,
+          "event": "tail-progress",
+          "job_id": 10007946,
+          "log": "results/hubbard-1d-lieb-wu--ed-L14/slurm-10007946_1.out",
+          "note": "PROGRESS t=2026-07-19T23:56:59Z stage=dimension block_dim=11778624 expected_dim=11778624",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:56:59.194412Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007946,
+          "note": "check=2 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:57:15.651037Z"
+        },
+        {
+          "bytes": 8991,
+          "event": "tail-progress",
+          "job_id": 10007946,
+          "log": "results/hubbard-1d-lieb-wu--ed-L14/slurm-10007946_1.out",
+          "note": "Lanczos iteration 37",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:57:17.007366Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007946,
+          "note": "check=3 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:57:33.399564Z"
+        },
+        {
+          "bytes": 17255,
+          "event": "tail-progress",
+          "job_id": 10007946,
+          "log": "results/hubbard-1d-lieb-wu--ed-L14/slurm-10007946_1.out",
+          "note": "Lanczos iteration 73",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:57:35.117267Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007946,
+          "note": "check=4 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:57:51.558798Z"
+        },
+        {
+          "bytes": 25447,
+          "event": "tail-progress",
+          "job_id": 10007946,
+          "log": "results/hubbard-1d-lieb-wu--ed-L14/slurm-10007946_1.out",
+          "note": "Lanczos iteration 32",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:57:52.820022Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007946,
+          "note": "check=5 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:58:09.189997Z"
+        },
+        {
+          "bytes": 25519,
+          "event": "tail-progress",
+          "job_id": 10007946,
+          "log": "results/hubbard-1d-lieb-wu--ed-L14/slurm-10007946_1.out",
+          "note": "eigs: -8.0342212622386PROGRESS stage=heartbeat L=14 pid=4172594 cpu_ticks=78106 rss_kb=812828",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:58:10.700852Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007946,
+          "note": "check=6 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007946) reason=None category=None",
+          "pending_reason": null,
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007946)",
+          "t": "2026-07-19T23:58:27.077760Z"
+        },
+        {
+          "bytes": 34577,
+          "event": "tail-progress",
+          "job_id": 10007946,
+          "log": "results/hubbard-1d-lieb-wu--ed-L14/slurm-10007946_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L14/cells/L14/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:58:28.572325Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007946,
+          "note": "check=6 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:58:28.572614Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.006989103277479621,
+          "sigma": null,
+          "value": -0.5777392217040199
+        }
+      ],
+      "partition": "i64m512u",
+      "pending_reason": null,
+      "size": 14,
+      "slurm_job": 10007946,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T07:58:26+08:00",
+        "started": "2026-07-20T07:56:50+08:00",
+        "submitted": "2026-07-20T07:56:50+08:00"
+      },
+      "wall_s": 96
+    },
+    {
+      "core_h_request": 16.0,
+      "core_h_sacct": 4.96,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007952,
+          "note": "submitted_at=2026-07-19T23:58:50Z",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-19T23:58:59.238963Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007952,
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:59:00.671340Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007952,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:59:00.671627Z"
+        },
+        {
+          "bytes": 585,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS t=2026-07-19T23:58:59Z stage=operator term_count=17 isreal=true vector_bytes=1325095200 solver_memory_estimate_bytes=3975285600",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-19T23:59:01.940705Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=2 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-19T23:59:33.340501Z"
+        },
+        {
+          "bytes": 876,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=24953 rss_kb=5478016",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-19T23:59:34.583337Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=3 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:00:05.924829Z"
+        },
+        {
+          "bytes": 949,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=62018 rss_kb=5478468",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:00:07.145793Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=4 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:00:38.500230Z"
+        },
+        {
+          "bytes": 1022,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=97609 rss_kb=5478472",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:00:39.734630Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=5 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:01:11.050630Z"
+        },
+        {
+          "bytes": 1096,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=135368 rss_kb=5478476",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:01:12.336320Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=6 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:01:43.791030Z"
+        },
+        {
+          "bytes": 1170,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=172372 rss_kb=5478520",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:01:45.240531Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=7 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:02:16.641899Z"
+        },
+        {
+          "bytes": 9436,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "eigs: -9.1790633688230692 -8.7135902023785565 -8PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=209832 rss_kb=5478752",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:02:17.897148Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=8 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:02:49.333021Z"
+        },
+        {
+          "bytes": 9510,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=247549 rss_kb=5479092",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:02:50.887649Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=9 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:03:22.197300Z"
+        },
+        {
+          "bytes": 9584,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=284633 rss_kb=5479600",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:03:23.412515Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=10 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:03:54.822020Z"
+        },
+        {
+          "bytes": 9658,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=322218 rss_kb=5479972",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:03:56.153038Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=11 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:04:27.547315Z"
+        },
+        {
+          "bytes": 17998,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "alpha: 15.979PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=397143 rss_kb=5480908",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:04:29.000617Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=12 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:05:00.538369Z"
+        },
+        {
+          "bytes": 18072,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=434921 rss_kb=5481008",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:05:01.804449Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=13 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:05:33.220127Z"
+        },
+        {
+          "bytes": 18146,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=472352 rss_kb=5481368",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:05:34.576181Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=14 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:06:05.975065Z"
+        },
+        {
+          "bytes": 18220,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=509194 rss_kb=5481664",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:06:07.264647Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=15 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:06:38.605472Z"
+        },
+        {
+          "bytes": 18294,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=534594 rss_kb=6880024",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:06:39.788390Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=16 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:07:11.203649Z"
+        },
+        {
+          "bytes": 26560,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "Lanczos iteration 10",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:07:12.547157Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=17 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:07:44.088420Z"
+        },
+        {
+          "bytes": 26634,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "eigs: -5.3087178391700611 -0.9759743630423384 3.6901697160022PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=580859 rss_kb=7366840",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:07:45.309188Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=18 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:08:17.082950Z"
+        },
+        {
+          "bytes": 26708,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=604564 rss_kb=6776332",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:08:18.312961Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=19 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:08:49.641113Z"
+        },
+        {
+          "bytes": 26782,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=627154 rss_kb=7697556",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:08:50.873176Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=20 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:09:22.327942Z"
+        },
+        {
+          "bytes": 26856,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=651429 rss_kb=6776332",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:09:23.798964Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=21 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:09:55.171916Z"
+        },
+        {
+          "bytes": 26930,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=673355 rss_kb=8070196",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:09:56.503331Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=22 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:10:27.875070Z"
+        },
+        {
+          "bytes": 27078,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=720142 rss_kb=6776388",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:10:29.185952Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=23 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:11:00.632660Z"
+        },
+        {
+          "bytes": 27152,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=745047 rss_kb=6923904",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:11:01.864660Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=24 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:11:33.252924Z"
+        },
+        {
+          "bytes": 27226,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=767489 rss_kb=6776388",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:11:34.492868Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=25 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:12:05.973064Z"
+        },
+        {
+          "bytes": 27300,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=791249 rss_kb=7390688",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:12:07.541229Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=26 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:12:38.929023Z"
+        },
+        {
+          "bytes": 27374,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=814883 rss_kb=6776464",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:12:40.232220Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=27 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:13:11.547297Z"
+        },
+        {
+          "bytes": 35640,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "beta: 12.50845PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=837459 rss_kb=7694212",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:13:12.788708Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=28 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:13:44.136282Z"
+        },
+        {
+          "bytes": 35714,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=861857 rss_kb=6776504",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:13:45.389769Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=29 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:14:16.896986Z"
+        },
+        {
+          "bytes": 35788,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=883652 rss_kb=7989572",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:14:18.157646Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=30 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:14:49.554267Z"
+        },
+        {
+          "bytes": 35862,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=908455 rss_kb=6776504",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:14:50.888985Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=31 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:15:22.218447Z"
+        },
+        {
+          "bytes": 35936,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=929839 rss_kb=6776516",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:15:23.510870Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=32 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:15:54.858572Z"
+        },
+        {
+          "bytes": 36010,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=954998 rss_kb=6776516",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:15:56.208382Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=33 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:16:27.608815Z"
+        },
+        {
+          "bytes": 36159,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=1001399 rss_kb=6848468",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:16:28.813960Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007952,
+          "note": "check=34 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:17:00.455861Z"
+        },
+        {
+          "bytes": 36234,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=heartbeat L=16 pid=4174869 cpu_ticks=1023408 rss_kb=6776528",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:17:01.758064Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007952,
+          "note": "check=35 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007952) reason=None category=None",
+          "pending_reason": null,
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007952)",
+          "t": "2026-07-20T00:17:33.123374Z"
+        },
+        {
+          "bytes": 42943,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L16/cells/L16/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:17:34.368236Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007952,
+          "note": "check=35 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:17:34.368609Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.003786746803350047,
+          "sigma": null,
+          "value": -0.575901935748332
+        }
+      ],
+      "partition": "i64m512u",
+      "pending_reason": null,
+      "size": 16,
+      "slurm_job": 10007952,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T08:17:28+08:00",
+        "started": "2026-07-20T07:58:52+08:00",
+        "submitted": "2026-07-20T07:58:51+08:00"
+      },
+      "wall_s": 1116
+    },
+    {
+      "core_h_request": 96.0,
+      "core_h_sacct": 75.37333333333333,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007982,
+          "note": "submitted_at=2026-07-20T00:18:09Z",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:18:19.249734Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007982,
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "state": "RUNNING",
+          "t": "2026-07-20T00:18:20.587506Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007982,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "state": "RUNNING",
+          "t": "2026-07-20T00:18:20.587847Z"
+        },
+        {
+          "bytes": 589,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS t=2026-07-20T00:18:20Z stage=operator term_count=19 isreal=true vector_bytes=18911235200 solver_memory_estimate_bytes=56733705600",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:18:21.803992Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=2 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:23:23.591629Z"
+        },
+        {
+          "bytes": 1554,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=288637 rss_kb=18770336",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:23:24.870652Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=3 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:28:26.286039Z"
+        },
+        {
+          "bytes": 2304,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=605361 rss_kb=74174652",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:28:27.627914Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=4 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:33:29.046185Z"
+        },
+        {
+          "bytes": 3054,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=935451 rss_kb=74174652",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:33:30.287557Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=5 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:38:31.629602Z"
+        },
+        {
+          "bytes": 3813,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=1290890 rss_kb=74174656",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:38:32.863583Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=6 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:43:34.252970Z"
+        },
+        {
+          "bytes": 4573,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=1629155 rss_kb=74174660",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:43:35.495815Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=7 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:48:37.019574Z"
+        },
+        {
+          "bytes": 5333,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=1990169 rss_kb=74174664",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:48:38.514662Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=8 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:53:39.883503Z"
+        },
+        {
+          "bytes": 6093,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=2331139 rss_kb=74174736",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:53:41.121415Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=9 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:58:42.861491Z"
+        },
+        {
+          "bytes": 15045,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=2691197 rss_kb=74174968",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:58:44.175580Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=10 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:03:45.634699Z"
+        },
+        {
+          "bytes": 15805,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=3036172 rss_kb=74175252",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:03:46.841970Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=11 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:08:48.129804Z"
+        },
+        {
+          "bytes": 16565,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=3389639 rss_kb=74175520",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:08:49.704761Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=12 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:13:51.121834Z"
+        },
+        {
+          "bytes": 17325,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=3744181 rss_kb=74175924",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:13:52.473204Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=13 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:18:53.967359Z"
+        },
+        {
+          "bytes": 18085,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=4087795 rss_kb=74176344",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:18:55.452995Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=14 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:23:56.903430Z"
+        },
+        {
+          "bytes": 18921,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=4479241 rss_kb=74176836",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:23:58.200871Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=15 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:28:59.857041Z"
+        },
+        {
+          "bytes": 19681,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=4838428 rss_kb=74177056",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:29:01.142061Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=16 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:34:02.593376Z"
+        },
+        {
+          "bytes": 28633,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=5188908 rss_kb=74177144",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:34:03.908012Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=17 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:39:05.332033Z"
+        },
+        {
+          "bytes": 29393,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=5533116 rss_kb=74177304",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:39:06.586445Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=18 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:44:08.056923Z"
+        },
+        {
+          "bytes": 30153,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=5894637 rss_kb=74177480",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:44:09.351343Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=19 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:49:10.954475Z"
+        },
+        {
+          "bytes": 30913,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=6237214 rss_kb=74177620",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:49:12.184045Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=20 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:54:13.574691Z"
+        },
+        {
+          "bytes": 31673,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=6600448 rss_kb=74177796",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:54:14.761140Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=21 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:59:16.152206Z"
+        },
+        {
+          "bytes": 32433,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=6946913 rss_kb=74178068",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T01:59:17.359065Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=22 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:04:18.725916Z"
+        },
+        {
+          "bytes": 41386,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=7239576 rss_kb=102555736",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:04:20.023237Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=23 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:09:21.389058Z"
+        },
+        {
+          "bytes": 42149,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=7451632 rss_kb=92646672",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:09:22.654342Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=24 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:14:24.097342Z"
+        },
+        {
+          "bytes": 42911,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=7690319 rss_kb=92646736",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:14:25.419377Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=25 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:19:26.877170Z"
+        },
+        {
+          "bytes": 43674,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=7920930 rss_kb=92646760",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:19:28.249111Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=26 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:24:29.857646Z"
+        },
+        {
+          "bytes": 44436,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=8141018 rss_kb=92646796",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:24:31.178100Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=27 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:29:32.537792Z"
+        },
+        {
+          "bytes": 45198,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=8354547 rss_kb=95210188",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:29:33.915189Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=28 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:34:35.301719Z"
+        },
+        {
+          "bytes": 46037,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=8572585 rss_kb=92646808",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:34:36.584696Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=29 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:39:37.961952Z"
+        },
+        {
+          "bytes": 46800,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=8801585 rss_kb=92646820",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:39:39.295036Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=30 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:44:40.982061Z"
+        },
+        {
+          "bytes": 47562,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=9034367 rss_kb=92646820",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:44:42.343420Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=31 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:49:43.690221Z"
+        },
+        {
+          "bytes": 48325,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=9266723 rss_kb=92646820",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:49:44.919838Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=32 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:54:46.281768Z"
+        },
+        {
+          "bytes": 49087,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=9484640 rss_kb=92883636",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:54:47.766095Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=33 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:59:49.256572Z"
+        },
+        {
+          "bytes": 49850,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=9697733 rss_kb=99834252",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T02:59:50.625462Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=34 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:04:52.005268Z"
+        },
+        {
+          "bytes": 50612,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=9910980 rss_kb=107097896",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:04:53.569202Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=35 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:09:54.936626Z"
+        },
+        {
+          "bytes": 51380,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=10124313 rss_kb=92646820",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:09:56.308722Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=36 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:14:57.754447Z"
+        },
+        {
+          "bytes": 52153,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=10357760 rss_kb=92646820",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:14:59.065940Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=37 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:20:00.464664Z"
+        },
+        {
+          "bytes": 61117,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=10594078 rss_kb=92646820",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:20:01.731251Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=38 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:25:03.152430Z"
+        },
+        {
+          "bytes": 61890,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=10823119 rss_kb=92646820",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:25:04.632805Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=39 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:30:06.062213Z"
+        },
+        {
+          "bytes": 62663,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=11036012 rss_kb=99257248",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:30:07.386951Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=40 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:35:09.132907Z"
+        },
+        {
+          "bytes": 63435,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=11248407 rss_kb=109390720",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:35:10.489706Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=41 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:40:11.955382Z"
+        },
+        {
+          "bytes": 64285,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=11515948 rss_kb=92646856",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:40:13.464687Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=42 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:45:15.849660Z"
+        },
+        {
+          "bytes": 65057,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=11737085 rss_kb=93103528",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:45:17.133020Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=43 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:50:18.620546Z"
+        },
+        {
+          "bytes": 65831,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=11949635 rss_kb=101871044",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:50:19.870330Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=44 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:55:21.296947Z"
+        },
+        {
+          "bytes": 66603,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=12164740 rss_kb=108935972",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T03:55:22.675251Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=45 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:00:23.821124Z"
+        },
+        {
+          "bytes": 67376,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=12385764 rss_kb=92646856",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:00:24.951583Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=46 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:05:25.740440Z"
+        },
+        {
+          "bytes": 68149,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=12613767 rss_kb=92646856",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:05:26.561010Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=47 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:10:27.282300Z"
+        },
+        {
+          "bytes": 68921,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=12845979 rss_kb=92646856",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:10:27.906637Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=48 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:15:28.639411Z"
+        },
+        {
+          "bytes": 69694,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=13079319 rss_kb=92646856",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:15:29.317451Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=49 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:20:30.205728Z"
+        },
+        {
+          "bytes": 70466,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=13308086 rss_kb=92646856",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:20:30.935804Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=50 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:25:32.516204Z"
+        },
+        {
+          "bytes": 71238,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=13524517 rss_kb=93076372",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:25:33.765782Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=51 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:30:35.223779Z"
+        },
+        {
+          "bytes": 72011,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=13740941 rss_kb=97723496",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:30:36.546034Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=52 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:35:37.993979Z"
+        },
+        {
+          "bytes": 72784,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=13957107 rss_kb=104156784",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:35:39.426437Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=53 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:40:40.897812Z"
+        },
+        {
+          "bytes": 81748,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=14173156 rss_kb=108932848",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:40:42.453405Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=54 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:45:43.857627Z"
+        },
+        {
+          "bytes": 82520,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=14389071 rss_kb=92646932",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:45:45.147606Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=55 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:50:46.540444Z"
+        },
+        {
+          "bytes": 83293,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=14621384 rss_kb=92646940",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:50:47.833723Z"
+        },
+        {
+          "event": "pulse",
+          "job_id": 10007982,
+          "note": "check=56 state=RUNNING",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:55:49.224021Z"
+        },
+        {
+          "bytes": 84142,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=heartbeat L=18 pid=1386907 cpu_ticks=14885743 rss_kb=92646944",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T04:55:50.548661Z"
+        },
+        {
+          "event": "queue",
+          "job_id": 10007982,
+          "note": "check=57 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007982) reason=None category=None",
+          "pending_reason": null,
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007982)",
+          "t": "2026-07-20T05:00:51.986767Z"
+        },
+        {
+          "bytes": 87453,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L18/cells/L18/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T05:00:53.337673Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007982,
+          "note": "check=57 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T05:00:53.338150Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.003786277154202124,
+          "sigma": null,
+          "value": -0.5759016662968233
+        }
+      ],
+      "partition": "i64m512u",
+      "pending_reason": null,
+      "size": 18,
+      "slurm_job": 10007982,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T13:00:50+08:00",
+        "started": "2026-07-20T08:18:11+08:00",
+        "submitted": "2026-07-20T08:18:10+08:00"
+      },
+      "wall_s": 16959
+    }
+  ],
+  "software": "XDiag.jl v0.5.0",
+  "status_runtime": "COMPLETED",
+  "unsuitable": null,
+  "worker_model": "gpt-5.6-sol"
+}

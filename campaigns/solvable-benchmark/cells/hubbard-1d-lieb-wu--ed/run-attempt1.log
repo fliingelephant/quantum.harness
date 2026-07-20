@@ -1,0 +1,28 @@
+CELL hubbard-1d-lieb-wu--ed
+BASE_COMMIT e9fea1c13a3ea1fc841b20691f5003fbecfec7ea
+WORKER_MODEL gpt-5.6-sol
+METHOD_SCOPE skills/method-ed/SKILL.md:41 exact oracle supported; attempt mandatory
+SETUP H=-sum_<i,sigma>(c†_i,sigma c_(i+1),sigma+h.c.)+4 sum_i n_i,up n_i,down; t=1; PBC; N_up=N_down=L/2
+ROUTE matrix-free Lanczos; XDiag.jl; one extremal ground-state eigenpair
+DOC_POLICY project AGENTS.md requires Context7 library resolution before current library/API use and forbids silent fallback
+ATTEMPT_1_COMMAND npx ctx7@latest library XDiag.jl "Implement a periodic half-filled 1D Hubbard model with Electron blocks, Hop and HubbardU operators, ground-state Lanczos eig0, solver precision and residual checks in Julia"
+ATTEMPT_1_EXECUTION outside default sandbox, as required by AGENTS.md
+ATTEMPT_1_EXIT 1
+ATTEMPT_1_STDERR ✖ fetch failed
+ATTEMPT_2_COMMAND npx ctx7@latest library XDiag "Implement a periodic half-filled 1D Hubbard model with Electron blocks, Hop and HubbardU operators, ground-state Lanczos eig0, solver precision and residual checks in Julia"
+ATTEMPT_2_EXECUTION outside default sandbox
+ATTEMPT_2_EXIT 1
+ATTEMPT_2_STDERR ✖ fetch failed
+ATTEMPT_3_COMMAND npx ctx7@latest library XDiag.jl "XDiag Julia Electron Hubbard model API: Electron(nsites,nup,ndn), OpSum Hop HubbardU, eig0 ground state and residual" --json
+ATTEMPT_3_EXECUTION outside default sandbox
+FAILURE ATTEMPT_3_EXIT=1 STDERR="✖ fetch failed"; all three permitted resolution attempts exhausted
+R8_ACTION blocker not absorbed by interaction override; status_runtime=FAILED
+SLURM_SUBMISSIONS 0
+CORE_HOURS_TOTAL 0.0
+REMOTE_RUN_DIR_CREATED false
+REMOTE_CLEANUP_REQUIRED false
+ORACLE_EXECUTED false
+PHYSICS_RUNS 0
+PLOT_RENDERED true
+JSON_VALIDATED true
+CARD_REFS_VALIDATED true

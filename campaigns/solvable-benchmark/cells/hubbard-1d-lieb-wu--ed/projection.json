@@ -1,0 +1,14 @@
+{
+  "cores": 16,
+  "dimension_ratio": 14.44,
+  "formula": "wall20=wall18*(D20/D18)*(20/18), using Lanczos matvec work proportional to z*D",
+  "from_block_dim": 2363904400,
+  "from_size": 18,
+  "from_wall_s_sacct": 16959,
+  "projected_core_h": 1209.3232592592592,
+  "projected_wall_s": 272097.73333333334,
+  "single_run_cap_core_h": 100.0,
+  "term_count_ratio": 1.1111111111111112,
+  "to_block_dim": 34134779536,
+  "to_size": 20
+}

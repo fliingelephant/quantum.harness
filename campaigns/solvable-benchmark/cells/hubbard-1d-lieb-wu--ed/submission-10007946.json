@@ -1,0 +1,9 @@
+{
+  "cpus": 16,
+  "immediate_status": "state:    RUNNING\nreason:   None\ncategory: queued\ntasks:    1",
+  "job_id": 10007946,
+  "partition": "i64m512u",
+  "size": 14,
+  "submitted": "2026-07-19T23:56:49Z",
+  "walltime": "01:00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "cpus": 2,
+  "immediate_status": "state:    RUNNING\nreason:   None\ncategory: queued\ntasks:    1",
+  "job_id": 10007938,
+  "partition": "debug",
+  "size": 6,
+  "submitted": "2026-07-19T23:53:24Z",
+  "walltime": "00:05:00"
+}

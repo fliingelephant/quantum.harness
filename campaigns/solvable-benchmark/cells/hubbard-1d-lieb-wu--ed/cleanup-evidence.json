@@ -1,0 +1,6 @@
+{
+  "evidence": "run.log:5895",
+  "removed": true,
+  "slurm_job": 10009095,
+  "target": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ed"
+}
