@@ -1,0 +1,713 @@
+════════ job-10016709.out ════════
+PROGRESS phase=job-start run=hubbard-L6-U4-d2-val L=6 U=4.0 order=2 cpus=8 node=cpu1-40
+PROGRESS phase=environment-install project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+  Installing known registries into `~/harness-runs/hubbard-1d-lieb-wu--polyopt/depot`
+       Added `General` registry to ~/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/registries
+     Cloning git-repo `https://github.com/QuantumSOS/NCTSSoS.jl`
+    Updating git-repo `https://github.com/QuantumSOS/NCTSSoS.jl`
+    Updating registry at `~/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/registries/General.toml`
+   Resolving package versions...
+ERROR: julia version requirement from Project.toml's compat section not satisfied for package at `/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/packages/NCTSSoS/pdqOs`
+Stacktrace:
+  [1] pkgerror(msg::String)
+    @ Pkg.Types ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/Types.jl:68
+  [2] collect_project(pkg::Pkg.Types.PackageSpec, path::String)
+    @ Pkg.Operations ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/Operations.jl:263
+  [3] collect_fixed!(env::Pkg.Types.EnvCache, pkgs::Vector{Pkg.Types.PackageSpec}, names::Dict{Base.UUID, String})
+    @ Pkg.Operations ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/Operations.jl:340
+  [4] resolve_versions!(env::Pkg.Types.EnvCache, registries::Vector{Pkg.Registry.RegistryInstance}, pkgs::Vector{Pkg.Types.PackageSpec}, julia_version::VersionNumber, installed_only::Bool)
+    @ Pkg.Operations ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/Operations.jl:404
+  [5] targeted_resolve(env::Pkg.Types.EnvCache, registries::Vector{Pkg.Registry.RegistryInstance}, pkgs::Vector{Pkg.Types.PackageSpec}, preserve::Pkg.Types.PreserveLevel, julia_version::VersionNumber)
+    @ Pkg.Operations ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/Operations.jl:1402
+  [6] tiered_resolve(env::Pkg.Types.EnvCache, registries::Vector{Pkg.Registry.RegistryInstance}, pkgs::Vector{Pkg.Types.PackageSpec}, julia_version::VersionNumber, try_all_installed::Bool)
+    @ Pkg.Operations ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/Operations.jl:1374
+  [7] _resolve(io::IOContext{IO}, env::Pkg.Types.EnvCache, registries::Vector{Pkg.Registry.RegistryInstance}, pkgs::Vector{Pkg.Types.PackageSpec}, preserve::Pkg.Types.PreserveLevel, julia_version::VersionNumber)
+    @ Pkg.Operations ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/Operations.jl:1412
+  [8] add(ctx::Pkg.Types.Context, pkgs::Vector{Pkg.Types.PackageSpec}, new_git::Set{Base.UUID}; allow_autoprecomp::Bool, preserve::Pkg.Types.PreserveLevel, platform::Base.BinaryPlatforms.Platform, target::Symbol)
+    @ Pkg.Operations ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/Operations.jl:1446
+  [9] add
+    @ ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/Operations.jl:1418 [inlined]
+ [10] add(ctx::Pkg.Types.Context, pkgs::Vector{Pkg.Types.PackageSpec}; preserve::Pkg.Types.PreserveLevel, platform::Base.BinaryPlatforms.Platform, target::Symbol, allow_autoprecomp::Bool, kwargs::@Kwargs{io::IOContext{IO}})
+    @ Pkg.API ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/API.jl:312
+ [11] add(pkgs::Vector{Pkg.Types.PackageSpec}; io::IOContext{IO}, kwargs::@Kwargs{})
+    @ Pkg.API ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/API.jl:159
+ [12] add(pkgs::Vector{Pkg.Types.PackageSpec})
+    @ Pkg.API ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/API.jl:148
+ [13] add(pkg::Pkg.Types.PackageSpec)
+    @ Pkg.API ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/Pkg/src/API.jl:146
+ [14] top-level scope
+    @ none:1
+
+════════ job-10016768.out ════════
+PROGRESS phase=job-start run=hubbard-L6-U4-d2-val L=6 U=4.0 order=2 cpus=8 node=cpu1-40
+PROGRESS phase=environment-install project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+Precompiling packages...
+ 112344.9 ms  ✓ Pkg (serial)
+  1 dependency successfully precompiled in 112 seconds
+    Updating git-repo `https://github.com/QuantumSOS/NCTSSoS.jl`
+    Updating registry at `~/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/registries/General.toml`
+   Resolving package versions...
+   Installed IrrationalConstants ───────── v0.2.6
+   Installed Crayons ───────────────────── v4.2.0
+   Installed IntegerMathUtils ──────────── v0.1.3
+   Installed LRUCache ──────────────────── v1.6.2
+   Installed DiffRules ─────────────────── v1.16.0
+   Installed ArnoldiMethod ─────────────── v0.4.0
+   Installed QDLDL ─────────────────────── v0.4.1
+   Installed TableTraits ───────────────── v1.0.1
+   Installed SymbolicWedderburn ────────── v0.4.4
+   Installed MutableArithmetics ────────── v1.8.0
+   Installed Preferences ───────────────── v1.5.2
+   Installed DiffResults ───────────────── v1.1.0
+   Installed JSON ──────────────────────── v1.6.1
+   Installed Collects ──────────────────── v1.1.0
+   Installed Inflate ───────────────────── v0.1.5
+   Installed PrettyTables ──────────────── v3.4.2
+   Installed Bzip2_jll ─────────────────── v1.0.9+0
+   Installed CodecBzip2 ────────────────── v0.8.5
+   Installed Parsers ───────────────────── v2.8.6
+   Installed Tables ────────────────────── v1.13.0
+   Installed SpecialFunctions ──────────── v2.8.0
+   Installed DataAPI ───────────────────── v1.16.0
+   Installed ChordalGraph ──────────────── v0.4.1
+   Installed Clarabel ──────────────────── v0.11.1
+   Installed FixedSizeArrays ───────────── v1.3.0
+   Installed TimerOutputs ──────────────── v0.5.29
+   Installed Primes ────────────────────── v0.5.7
+   Installed StaticArrays ──────────────── v1.9.18
+   Installed StaticArraysCore ──────────── v1.4.4
+   Installed NaNMath ───────────────────── v1.1.4
+   Installed IteratorInterfaceExtensions ─ v1.0.0
+   Installed JLLWrappers ───────────────── v1.8.0
+   Installed Cyclotomics ───────────────── v0.3.2
+   Installed DataValueInterfaces ───────── v1.0.0
+   Installed PrecompileTools ───────────── v1.3.4
+   Installed LaTeXStrings ──────────────── v1.4.0
+   Installed PermutationGroups ─────────── v0.6.4
+   Installed TranscodingStreams ────────── v0.11.3
+   Installed SnoopPrecompile ───────────── v1.0.3
+   Installed OrderedCollections ────────── v1.8.2
+   Installed AbstractTrees ─────────────── v0.4.5
+   Installed JuMP ──────────────────────── v1.30.1
+   Installed Reexport ──────────────────── v1.2.2
+   Installed AMD ───────────────────────── v0.5.3
+   Installed ForwardDiff ───────────────── v1.4.1
+   Installed FillArrays ────────────────── v1.16.0
+   Installed Statistics ────────────────── v1.11.1
+   Installed DataStructures ────────────── v0.19.6
+   Installed Memoize ───────────────────── v0.4.4
+   Installed CommonSubexpressions ──────── v0.3.1
+   Installed StarAlgebras ──────────────── v0.2.1
+   Installed GroupsCore ────────────────── v0.5.2
+   Installed LogExpFunctions ───────────── v1.0.1
+   Installed GenericLinearAlgebra ──────── v0.3.19
+   Installed MacroTools ────────────────── v0.5.16
+   Installed OpenSpecFun_jll ───────────── v0.5.6+0
+   Installed Graphs ────────────────────── v1.14.0
+   Installed CodecZlib ─────────────────── v0.7.8
+   Installed ExprTools ─────────────────── v0.1.10
+   Installed AbstractPermutations ──────── v0.3.3
+   Installed SimpleTraits ──────────────── v0.9.6
+   Installed StringManipulation ────────── v0.4.5
+   Installed StructUtils ───────────────── v2.8.2
+   Installed DocStringExtensions ───────── v0.9.5
+   Installed CliqueTrees ───────────────── v1.19.4
+   Installed MathOptInterface ──────────── v1.51.2
+  Installing 2 artifacts
+   Installed artifact OpenSpecFun 194.9 KiB
+   Installed artifact Bzip2       503.5 KiB
+    Updating `~/harness-runs/hubbard-1d-lieb-wu--polyopt/env/Project.toml`
+  [bfd54a76] + NCTSSoS v0.1.0 `https://github.com/QuantumSOS/NCTSSoS.jl#main`
+    Updating `~/harness-runs/hubbard-1d-lieb-wu--polyopt/env/Manifest.toml`
+  [14f7f29c] + AMD v0.5.3
+  [36d08e8a] + AbstractPermutations v0.3.3
+  [1520ce14] + AbstractTrees v0.4.5
+  [ec485272] + ArnoldiMethod v0.4.0
+  [60fd0770] + ChordalGraph v0.4.1
+  [61c947e1] + Clarabel v0.11.1
+  [60701a23] + CliqueTrees v1.19.4
+  [523fee87] + CodecBzip2 v0.8.5
+  [944b1d66] + CodecZlib v0.7.8
+  [08986516] + Collects v1.1.0
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [a8cc5b0e] + Crayons v4.2.0
+  [da8f5974] + Cyclotomics v0.3.2
+  [9a962f9c] + DataAPI v1.16.0
+  [864edb3b] + DataStructures v0.19.6
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [163ba53b] + DiffResults v1.1.0
+  [b552c78f] + DiffRules v1.16.0
+  [ffbed154] + DocStringExtensions v0.9.5
+  [e2ba6199] + ExprTools v0.1.10
+  [1a297f60] + FillArrays v1.16.0
+  [3821ddf9] + FixedSizeArrays v1.3.0
+  [f6369f11] + ForwardDiff v1.4.1
+⌅ [14197337] + GenericLinearAlgebra v0.3.19
+  [86223c79] + Graphs v1.14.0
+  [d5909c97] + GroupsCore v0.5.2
+  [d25df0c9] + Inflate v0.1.5
+  [18e54dd8] + IntegerMathUtils v0.1.3
+  [92d709cd] + IrrationalConstants v0.2.6
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.6.1
+  [4076af6c] + JuMP v1.30.1
+  [8ac3fa9e] + LRUCache v1.6.2
+  [b964fa9f] + LaTeXStrings v1.4.0
+  [2ab3a3ac] + LogExpFunctions v1.0.1
+  [1914dd2f] + MacroTools v0.5.16
+  [b8f27783] + MathOptInterface v1.51.2
+  [c03570c3] + Memoize v0.4.4
+  [d8a4904e] + MutableArithmetics v1.8.0
+  [bfd54a76] + NCTSSoS v0.1.0 `https://github.com/QuantumSOS/NCTSSoS.jl#main`
+  [77ba4419] + NaNMath v1.1.4
+⌅ [bac558e1] + OrderedCollections v1.8.2
+  [69de0a69] + Parsers v2.8.6
+  [8bc5a954] + PermutationGroups v0.6.4
+  [aea7be01] + PrecompileTools v1.3.4
+  [21216c6a] + Preferences v1.5.2
+  [08abe8d2] + PrettyTables v3.4.2
+  [27ebfcd6] + Primes v0.5.7
+  [bfc457fd] + QDLDL v0.4.1
+  [189a3867] + Reexport v1.2.2
+  [699a6c99] + SimpleTraits v0.9.6
+  [66db9d55] + SnoopPrecompile v1.0.3
+  [276daf66] + SpecialFunctions v2.8.0
+⌅ [0c0c59c1] + StarAlgebras v0.2.1
+  [90137ffa] + StaticArrays v1.9.18
+  [1e83bf80] + StaticArraysCore v1.4.4
+  [10745b16] + Statistics v1.11.1
+  [892a3eda] + StringManipulation v0.4.5
+  [ec057cc2] + StructUtils v2.8.2
+⌃ [858aa9a9] + SymbolicWedderburn v0.4.4
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.13.0
+  [a759f4b9] + TimerOutputs v0.5.29
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [6e34b625] + Bzip2_jll v1.0.9+0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.12.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.12.0
+  [f489334b] + StyledStrings v1.11.0
+  [4607b0f0] + SuiteSparse
+  [fa267f1f] + TOML v1.0.3
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.3.0+1
+  [4536629a] + OpenBLAS_jll v0.3.29+0
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [bea87d4a] + SuiteSparse_jll v7.8.3+2
+  [83775a58] + Zlib_jll v1.3.1+2
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+        Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`
+Precompiling packages...
+    576.8 ms  ✓ DataValueInterfaces
+    598.9 ms  ✓ IntegerMathUtils
+    617.9 ms  ✓ Unicode
+    591.4 ms  ✓ LaTeXStrings
+    646.2 ms  ✓ GroupsCore
+    928.7 ms  ✓ Serialization
+    572.9 ms  ✓ OpenLibm_jll
+    703.0 ms  ✓ LRUCache
+    698.5 ms  ✓ Inflate
+   1345.3 ms  ✓ FillArrays
+    849.0 ms  ✓ Primes
+    951.6 ms  ✓ Preferences
+    771.2 ms  ✓ AbstractTrees
+    601.7 ms  ✓ ExprTools
+    579.7 ms  ✓ IteratorInterfaceExtensions
+    813.7 ms  ✓ Statistics
+    617.7 ms  ✓ DataAPI
+   2220.8 ms  ✓ OrderedCollections
+    646.3 ms  ✓ CompilerSupportLibraries_jll
+    666.2 ms  ✓ SuiteSparse_jll
+    706.9 ms  ✓ StaticArraysCore
+    841.5 ms  ✓ TranscodingStreams
+    557.9 ms  ✓ Reexport
+   2088.9 ms  ✓ Collects
+    773.9 ms  ✓ DocStringExtensions
+   1146.8 ms  ✓ GenericLinearAlgebra
+    743.3 ms  ✓ AbstractPermutations
+   3161.3 ms  ✓ IrrationalConstants
+   2865.6 ms  ✓ Crayons
+    694.8 ms  ✓ LRUCache → SerializationExt
+    621.9 ms  ✓ SnoopPrecompile
+    642.7 ms  ✓ PrecompileTools
+    742.9 ms  ✓ JLLWrappers
+    538.1 ms  ✓ TableTraits
+   2433.5 ms  ✓ StructUtils
+   3291.6 ms  ✓ InteractiveUtils
+    629.2 ms  ✓ FillArrays → FillArraysStatisticsExt
+   2256.4 ms  ✓ NaNMath
+    760.7 ms  ✓ DiffResults
+   4263.6 ms  ✓ MacroTools
+    845.2 ms  ✓ CodecZlib
+    856.2 ms  ✓ LogExpFunctions
+   2152.9 ms  ✓ FixedSizeArrays
+   2595.3 ms  ✓ DataStructures
+   2496.8 ms  ✓ StringManipulation
+   1080.9 ms  ✓ OpenSpecFun_jll
+   1288.7 ms  ✓ Bzip2_jll
+   4587.8 ms  ✓ TimerOutputs
+    794.0 ms  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+   3002.1 ms  ✓ PermutationGroups
+    730.7 ms  ✓ CommonSubexpressions
+    534.6 ms  ✓ Memoize
+    539.5 ms  ✓ FixedSizeArrays → FixedSizeArraysRandomExt
+    986.7 ms  ✓ SimpleTraits
+   2757.1 ms  ✓ Tables
+    538.3 ms  ✓ StructUtils → StructUtilsTablesExt
+    640.3 ms  ✓ CodecBzip2
+   7617.3 ms  ✓ SparseArrays
+    729.1 ms  ✓ SuiteSparse
+   1120.7 ms  ✓ AMD
+   1426.9 ms  ✓ FillArrays → FillArraysSparseArraysExt
+   4457.5 ms  ✓ SpecialFunctions
+   6455.7 ms  ✓ Test
+   1639.4 ms  ✓ Statistics → SparseArraysExt
+   9377.0 ms  ✓ Parsers
+    954.4 ms  ✓ QDLDL
+   3160.3 ms  ✓ StarAlgebras
+    937.8 ms  ✓ DiffRules
+  11313.6 ms  ✓ StaticArrays
+    787.4 ms  ✓ StaticArrays → StaticArraysStatisticsExt
+    783.9 ms  ✓ FillArrays → FillArraysStaticArraysExt
+   2894.3 ms  ✓ Cyclotomics
+   2938.4 ms  ✓ ArnoldiMethod
+   5615.4 ms  ✓ JSON
+   6521.3 ms  ✓ MutableArithmetics
+   6000.2 ms  ✓ ForwardDiff
+    889.2 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+   7060.5 ms  ✓ Graphs
+   1280.2 ms  ✓ ChordalGraph
+   7176.4 ms  ✓ CliqueTrees
+   1620.2 ms  ✓ CliqueTrees → AMDExt
+  37564.0 ms  ✓ REPL
+  24566.6 ms  ✓ PrettyTables
+  53193.8 ms  ✓ MathOptInterface
+   2786.2 ms  ✓ MathOptInterface → MathOptInterfaceCliqueTreesExt
+  28503.4 ms  ✓ SymbolicWedderburn
+  28857.3 ms  ✓ JuMP
+  71034.9 ms  ✓ Clarabel
+  10905.5 ms  ✓ NCTSSoS
+  89 dependencies successfully precompiled in 158 seconds. 10 already precompiled.
+   Resolving package versions...
+    Updating `~/harness-runs/hubbard-1d-lieb-wu--polyopt/env/Project.toml`
+  [61c947e1] + Clarabel v0.11.1
+  [682c06a0] + JSON v1.6.1
+  [4076af6c] + JuMP v1.30.1
+    Manifest No packages added to or removed from `~/harness-runs/hubbard-1d-lieb-wu--polyopt/env/Manifest.toml`
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+PROGRESS phase=build size=6 modes=12 order=2 U=4.0 t=1.0 cs=MF ts=MMD refine=0
+PROGRESS phase=assembled size=6 order=2 cliques=8 max_basis=56 basis_hist=Dict("37" => 6, "56" => 2) assembly_s=8.53
+-------------------------------------------------------------
+           Clarabel.jl v0.11.1  -  Clever Acronym              
+
+                   (c) Paul Goulart                          
+                University of Oxford, 2022                   
+-------------------------------------------------------------
+
+problem:
+  variables     = 2208
+  constraints   = 2441
+  nnz(P)        = 0
+  nnz(A)        = 5096
+  cones (total) = 271
+    : Zero        = 1,  numel = 233
+    : PSDTriangle = 270,  numel = (10,10,21,21,...,3)
+
+settings:
+  linear algebra: direct / qdldl, precision: 64 bit (1 thread)
+  max iter = 2000, time limit = Inf,  max step = 0.990
+  tol_feas = 1.0e-08, tol_gap_abs = 1.0e-08, tol_gap_rel = 1.0e-08,
+  static reg : on, ϵ1 = 1.0e-08, ϵ2 = 4.9e-32
+  dynamic reg: on, ϵ = 1.0e-13, δ = 2.0e-07
+  iter refine: on, reltol = 1.0e-13, abstol = 1.0e-12, 
+               max iter = 10, stop ratio = 5.0
+  equilibrate: on, min_scale = 1.0e-04, max_scale = 1.0e+04
+               max iter = 10
+
+iter    pcost        dcost       gap       pres      dres      k/t        μ       step      
+---------------------------------------------------------------------------------------------
+  0   6.9881e+00   6.9881e+00  0.00e+00  8.55e-01  6.56e-01  1.00e+00  1.78e+00   ------   
+  1   1.3840e+01   1.4063e+01  1.61e-02  3.36e-01  2.00e-01  3.95e-01  6.61e-01  8.43e-01  
+  2   2.2821e+01   2.2914e+01  4.06e-03  9.36e-02  4.04e-02  1.27e-01  1.69e-01  8.22e-01  
+  3   2.2687e+01   2.2708e+01  9.12e-04  2.97e-02  1.43e-02  3.35e-02  6.54e-02  7.78e-01  
+  4   2.3597e+01   2.3601e+01  1.79e-04  7.00e-03  3.27e-03  7.23e-03  1.57e-02  7.92e-01  
+  5   2.3633e+01   2.3636e+01  1.19e-04  6.16e-03  2.87e-03  5.48e-03  1.38e-02  2.87e-01  
+  6   2.3928e+01   2.3928e+01  1.51e-05  1.17e-03  5.36e-04  8.66e-04  2.63e-03  8.56e-01  
+  7   2.3986e+01   2.3986e+01  5.65e-07  2.06e-04  9.44e-05  7.62e-05  4.67e-04  9.62e-01  
+  8   2.3998e+01   2.3998e+01  7.50e-08  2.65e-05  1.21e-05  9.71e-06  6.00e-05  8.74e-01  
+  9   2.3999e+01   2.3999e+01  4.37e-08  8.94e-06  4.09e-06  2.83e-06  2.02e-05  8.27e-01  
+ 10   2.4000e+01   2.4000e+01  7.90e-09  1.59e-06  7.24e-07  4.97e-07  3.58e-06  8.31e-01  
+ 11   2.4000e+01   2.4000e+01  3.06e-09  5.13e-07  2.34e-07  1.49e-07  1.16e-06  8.31e-01  
+ 12   2.4000e+01   2.4000e+01  6.04e-10  1.01e-07  4.58e-08  2.89e-08  2.26e-07  8.17e-01  
+ 13   2.4000e+01   2.4000e+01  1.74e-10  2.70e-08  1.23e-08  7.44e-09  6.06e-08  8.58e-01  
+ 14   2.4000e+01   2.4000e+01  3.68e-11  5.69e-09  2.58e-09  1.55e-09  1.27e-08  8.07e-01  
+---------------------------------------------------------------------------------------------
+Terminated with status = solved
+solve time =  1.95s
+PROGRESS phase=solved size=6 order=2 e_phs_per_site=-2.999999933750148 e0_lb_per_site=-1.9999999337501482
+PROGRESS phase=result size=6 status=OPTIMAL e0_lb_per_site=-1.9999999337501482 oracle_thermo=-0.5737293678984545 rel_err=2.485964020067615 valid_vs_ed=true max_block=6 solve_wall_s=33.78
+PROGRESS phase=manifest path=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-L6-U4-d2-val/manifest.json status=OPTIMAL
+PROGRESS phase=run-complete run=hubbard-L6-U4-d2-val job=10016768
+
+════════ job-10016857.out ════════
+PROGRESS phase=job-start run=hubbard-L6-U4-d3-probe L=6 U=4.0 order=3 cpus=8 node=cpu3-17
+PROGRESS phase=environment-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+Precompiling packages...
+ 101879.0 ms  ✓ Pkg (serial)
+  1 dependency successfully precompiled in 102 seconds
+Precompiling packages...
+    510.3 ms  ✓ DataValueInterfaces
+    576.1 ms  ✓ IntegerMathUtils
+    545.4 ms  ✓ LaTeXStrings
+    667.6 ms  ✓ Unicode
+    745.2 ms  ✓ GroupsCore
+    898.8 ms  ✓ Serialization
+    511.0 ms  ✓ OpenLibm_jll
+    470.1 ms  ✓ Reexport
+    642.1 ms  ✓ Inflate
+    685.0 ms  ✓ LRUCache
+   1491.4 ms  ✓ FillArrays
+    810.2 ms  ✓ DocStringExtensions
+    595.8 ms  ✓ ExprTools
+    463.7 ms  ✓ IteratorInterfaceExtensions
+    889.2 ms  ✓ AbstractTrees
+    764.9 ms  ✓ Statistics
+    546.8 ms  ✓ DataAPI
+    590.4 ms  ✓ CompilerSupportLibraries_jll
+   2353.5 ms  ✓ OrderedCollections
+    596.9 ms  ✓ SuiteSparse_jll
+    616.0 ms  ✓ StaticArraysCore
+    898.3 ms  ✓ TranscodingStreams
+    755.1 ms  ✓ Primes
+   1962.6 ms  ✓ Collects
+   1250.3 ms  ✓ GenericLinearAlgebra
+    861.9 ms  ✓ Preferences
+    706.7 ms  ✓ AbstractPermutations
+   3130.6 ms  ✓ IrrationalConstants
+   2835.3 ms  ✓ Crayons
+    628.4 ms  ✓ LRUCache → SerializationExt
+    493.5 ms  ✓ TableTraits
+    544.1 ms  ✓ FillArrays → FillArraysStatisticsExt
+   3100.8 ms  ✓ InteractiveUtils
+   2402.3 ms  ✓ StructUtils
+    628.5 ms  ✓ DiffResults
+   4105.8 ms  ✓ MacroTools
+   2134.1 ms  ✓ NaNMath
+    857.7 ms  ✓ CodecZlib
+    585.7 ms  ✓ SnoopPrecompile
+    573.6 ms  ✓ PrecompileTools
+    723.1 ms  ✓ JLLWrappers
+    790.1 ms  ✓ LogExpFunctions
+    513.0 ms  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+   2232.2 ms  ✓ FixedSizeArrays
+   3258.7 ms  ✓ DataStructures
+   4303.5 ms  ✓ TimerOutputs
+    941.6 ms  ✓ CommonSubexpressions
+    783.6 ms  ✓ Memoize
+   1032.8 ms  ✓ SimpleTraits
+   2790.7 ms  ✓ Tables
+    799.9 ms  ✓ Bzip2_jll
+   1074.0 ms  ✓ OpenSpecFun_jll
+   2458.9 ms  ✓ StringManipulation
+    FixedSizeArrays → FixedSizeArraysRandomExt Being precompiled by another machine (hostname: cpu3-20, pid: 2814748, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/FixedSizeArraysRandomExt/SK8sa_W2bhn.ji.pidfile)
+    SpecialFunctions Being precompiled by another machine (hostname: cpu3-20, pid: 2814748, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/SpecialFunctions/78gOt_W2bhn.ji.pidfile)
+    StructUtils → StructUtilsTablesExt Being precompiled by another machine (hostname: cpu3-20, pid: 2814748, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/StructUtilsTablesExt/SRnPs_W2bhn.ji.pidfile)
+    CodecBzip2 Being precompiled by another machine (hostname: cpu3-20, pid: 2814748, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/CodecBzip2/5pIlR_W2bhn.ji.pidfile)
+   2527.3 ms  ✓ PermutationGroups
+   5679.2 ms  ✓ Test
+   7606.4 ms  ✓ SparseArrays
+    640.6 ms  ✓ SuiteSparse
+    763.4 ms  ✓ FillArrays → FillArraysSparseArraysExt
+   1048.2 ms  ✓ AMD
+    727.6 ms  ✓ Statistics → SparseArraysExt
+    784.4 ms  ✓ QDLDL
+   2257.3 ms  ✓ StarAlgebras
+   2560.3 ms  ✓ Cyclotomics
+   8467.3 ms  ✓ Parsers
+   6891.1 ms  ✓ MutableArithmetics
+  10983.0 ms  ✓ StaticArrays
+    671.2 ms  ✓ StaticArrays → StaticArraysStatisticsExt
+    681.2 ms  ✓ FillArrays → FillArraysStaticArraysExt
+  10509.0 ms  ✓ FixedSizeArrays → FixedSizeArraysRandomExt
+  10250.1 ms  ✓ CodecBzip2
+  10252.2 ms  ✓ StructUtils → StructUtilsTablesExt
+  10254.6 ms  ✓ SpecialFunctions
+    ForwardDiff → ForwardDiffStaticArraysExt Being precompiled by another machine (hostname: cpu3-20, pid: 2814748, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/ForwardDiffStaticArraysExt/QQ4BU_W2bhn.ji.pidfile)
+   2914.3 ms  ✓ ArnoldiMethod
+   5446.6 ms  ✓ JSON
+   7562.6 ms  ✓ Graphs
+   1125.1 ms  ✓ ChordalGraph
+  10042.1 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+  10973.3 ms  ✓ CliqueTrees
+   5253.7 ms  ✓ CliqueTrees → AMDExt
+  39858.8 ms  ✓ REPL
+  23100.4 ms  ✓ PrettyTables
+  57640.6 ms  ✓ MathOptInterface
+   3086.5 ms  ✓ MathOptInterface → MathOptInterfaceCliqueTreesExt
+  28733.8 ms  ✓ SymbolicWedderburn
+  29286.3 ms  ✓ JuMP
+  68454.5 ms  ✓ Clarabel
+  12119.3 ms  ✓ NCTSSoS
+  87 dependencies successfully precompiled in 163 seconds. 12 already precompiled.
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+PROGRESS phase=build size=6 modes=12 order=3 U=4.0 t=1.0 cs=MF ts=MMD refine=0
+PROGRESS phase=assembled size=6 order=3 cliques=8 max_basis=176 basis_hist=Dict("93" => 6, "176" => 2) assembly_s=8.24
+-------------------------------------------------------------
+           Clarabel.jl v0.11.1  -  Clever Acronym              
+
+                   (c) Paul Goulart                          
+                University of Oxford, 2022                   
+-------------------------------------------------------------
+
+problem:
+  variables     = 7964
+  constraints   = 8313
+  nnz(P)        = 0
+  nnz(A)        = 19452
+  cones (total) = 665
+    : Zero        = 1,  numel = 349
+    : PSDTriangle = 664,  numel = (21,36,36,36,...,3)
+
+settings:
+  linear algebra: direct / qdldl, precision: 64 bit (1 thread)
+  max iter = 2000, time limit = Inf,  max step = 0.990
+  tol_feas = 1.0e-08, tol_gap_abs = 1.0e-08, tol_gap_rel = 1.0e-08,
+  static reg : on, ϵ1 = 1.0e-08, ϵ2 = 4.9e-32
+  dynamic reg: on, ϵ = 1.0e-13, δ = 2.0e-07
+  iter refine: on, reltol = 1.0e-13, abstol = 1.0e-12, 
+               max iter = 10, stop ratio = 5.0
+  equilibrate: on, min_scale = 1.0e-04, max_scale = 1.0e+04
+               max iter = 10
+
+iter    pcost        dcost       gap       pres      dres      k/t        μ       step      
+---------------------------------------------------------------------------------------------
+  0   4.2513e+00   4.2513e+00  8.36e-16  9.18e-01  7.39e-01  1.00e+00  1.38e+00   ------   
+  1   9.1395e+00   9.3427e+00  2.22e-02  3.08e-01  1.98e-01  3.48e-01  4.73e-01  9.17e-01  
+  2   1.7465e+01   1.7588e+01  7.05e-03  2.00e-01  7.97e-02  1.73e-01  2.20e-01  6.72e-01  
+  3   1.9744e+01   1.9775e+01  1.55e-03  6.59e-02  2.54e-02  4.75e-02  8.02e-02  7.79e-01  
+  4   2.1755e+01   2.1763e+01  3.79e-04  2.10e-02  7.75e-03  1.38e-02  2.69e-02  7.34e-01  
+  5   2.3825e+01   2.3825e+01  1.98e-06  1.81e-03  5.93e-04  4.36e-04  2.30e-03  9.90e-01  
+  6   2.3998e+01   2.3998e+01  2.23e-08  2.17e-05  7.07e-06  5.27e-06  2.76e-05  9.88e-01  
+  7   2.4000e+01   2.4000e+01  3.32e-10  3.24e-07  1.06e-07  7.91e-08  4.13e-07  9.85e-01  
+  8   2.4000e+01   2.4000e+01  1.10e-11  1.06e-08  3.46e-09  2.58e-09  1.35e-08  9.67e-01  
+  9   2.4000e+01   2.4000e+01  4.70e-13  4.04e-10  1.32e-10  9.77e-11  5.14e-10  9.62e-01  
+---------------------------------------------------------------------------------------------
+Terminated with status = solved
+solve time =  2.21s
+PROGRESS phase=solved size=6 order=3 e_phs_per_site=-2.999999995570558 e0_lb_per_site=-1.9999999955705579
+PROGRESS phase=result size=6 status=OPTIMAL e0_lb_per_site=-1.9999999955705579 oracle_thermo=-0.5737293678984545 rel_err=2.4859641278194804 valid_vs_ed=true max_block=6 solve_wall_s=32.16
+PROGRESS phase=manifest path=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-L6-U4-d3-probe/manifest.json status=OPTIMAL
+PROGRESS phase=run-complete run=hubbard-L6-U4-d3-probe job=10016857
+
+════════ job-10016858.out ════════
+PROGRESS phase=job-start run=hubbard-L256-U4-d2-rate L=256 U=4.0 order=2 cpus=8 node=cpu3-20
+PROGRESS phase=environment-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+Precompiling packages...
+    Pkg Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/Pkg/tUTdb_W2bhn.ji.pidfile)
+ 111587.6 ms  ✓ Pkg (serial)
+  1 dependency successfully precompiled in 112 seconds
+Precompiling packages...
+    SparseArrays Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/SparseArrays/P9ieR_W2bhn.ji.pidfile)
+    REPL Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/REPL/u0gqU_W2bhn.ji.pidfile)
+    Test Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/Test/JfdTE_W2bhn.ji.pidfile)
+    StaticArrays Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/StaticArrays/yY9vm_W2bhn.ji.pidfile)
+    PermutationGroups Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/PermutationGroups/RWNvH_W2bhn.ji.pidfile)
+    Parsers Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/Parsers/833b9_W2bhn.ji.pidfile)
+    572.0 ms  ✓ FixedSizeArrays → FixedSizeArraysRandomExt
+    506.2 ms  ✓ StructUtils → StructUtilsTablesExt
+    594.3 ms  ✓ CodecBzip2
+   3391.9 ms  ✓ SpecialFunctions
+    821.3 ms  ✓ DiffRules
+   5295.7 ms  ✓ ForwardDiff
+  10089.0 ms  ✓ SparseArrays
+  10137.3 ms  ✓ PermutationGroups
+  10143.3 ms  ✓ StaticArrays
+  10159.3 ms  ✓ Test
+  10176.1 ms  ✓ Parsers
+    ArnoldiMethod Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/ArnoldiMethod/zP00S_W2bhn.ji.pidfile)
+    JSON Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/JSON/uf6oy_W2bhn.ji.pidfile)
+    811.1 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+  10020.6 ms  ✓ ArnoldiMethod
+    CliqueTrees Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/CliqueTrees/mjGUD_W2bhn.ji.pidfile)
+  10031.9 ms  ✓ JSON
+    MathOptInterface Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/MathOptInterface/tyub8_W2bhn.ji.pidfile)
+  10240.2 ms  ✓ CliqueTrees
+    CliqueTrees → AMDExt Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/AMDExt/YpAEP_W2bhn.ji.pidfile)
+  40414.4 ms  ✓ REPL
+    PrettyTables Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/PrettyTables/kRdcL_W2bhn.ji.pidfile)
+  10053.7 ms  ✓ CliqueTrees → AMDExt
+  20194.4 ms  ✓ PrettyTables
+    SymbolicWedderburn Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/SymbolicWedderburn/4k6IM_W2bhn.ji.pidfile)
+  50460.0 ms  ✓ MathOptInterface
+    MathOptInterface → MathOptInterfaceCliqueTreesExt Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/MathOptInterfaceCliqueTreesExt/WCOJl_W2bhn.ji.pidfile)
+    JuMP Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/JuMP/DmXqY_W2bhn.ji.pidfile)
+    Clarabel Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/Clarabel/g676L_W2bhn.ji.pidfile)
+  10319.2 ms  ✓ MathOptInterface → MathOptInterfaceCliqueTreesExt
+  30244.2 ms  ✓ SymbolicWedderburn
+  30501.4 ms  ✓ JuMP
+  71585.8 ms  ✓ Clarabel
+    NCTSSoS Being precompiled by another machine (hostname: cpu3-17, pid: 289691, pidfile: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/depot/compiled/v1.12/NCTSSoS/8jM0K_W2bhn.ji.pidfile)
+  11415.1 ms  ✓ NCTSSoS
+  24 dependencies successfully precompiled in 155 seconds. 75 already precompiled.
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+PROGRESS phase=build size=256 modes=512 order=2 U=4.0 t=1.0 cs=MF ts=MMD refine=0
+PROGRESS phase=assembled size=256 order=2 cliques=508 max_basis=56 basis_hist=Dict("37" => 256, "56" => 252) assembly_s=10.76
+-------------------------------------------------------------
+           Clarabel.jl v0.11.1  -  Clever Acronym              
+
+                   (c) Paul Goulart                          
+                University of Oxford, 2022                   
+-------------------------------------------------------------
+
+problem:
+  variables     = 132208
+  constraints   = 142941
+  nnz(P)        = 0
+  nnz(A)        = 292096
+  cones (total) = 20021
+    : Zero        = 1,  numel = 10733
+    : PSDTriangle = 20020,  numel = (10,10,21,21,...,3)
+
+settings:
+  linear algebra: direct / qdldl, precision: 64 bit (1 thread)
+  max iter = 2000, time limit = Inf,  max step = 0.990
+  tol_feas = 1.0e-08, tol_gap_abs = 1.0e-08, tol_gap_rel = 1.0e-08,
+  static reg : on, ϵ1 = 1.0e-08, ϵ2 = 4.9e-32
+  dynamic reg: on, ϵ = 1.0e-13, δ = 2.0e-07
+  iter refine: on, reltol = 1.0e-13, abstol = 1.0e-12, 
+               max iter = 10, stop ratio = 5.0
+  equilibrate: on, min_scale = 1.0e-04, max_scale = 1.0e+04
+               max iter = 10
+
+iter    pcost        dcost       gap       pres      dres      k/t        μ       step      
+---------------------------------------------------------------------------------------------
+  0   2.9901e+02   2.9901e+02  3.80e-16  9.37e-01  6.86e-01  1.00e+00  1.75e+00   ------   
+  1   6.1246e+02   6.1271e+02  4.02e-04  4.48e-01  2.24e-01  4.20e-01  6.78e-01  8.49e-01  
+  2   9.8872e+02   9.8884e+02  1.18e-04  1.80e-01  5.81e-02  1.60e-01  2.18e-01  7.70e-01  
+  3   9.5552e+02   9.5554e+02  2.14e-05  4.23e-02  1.79e-02  3.47e-02  7.66e-02  8.37e-01  
+  4   1.0053e+03   1.0053e+03  4.45e-06  1.08e-02  4.22e-03  7.90e-03  1.89e-02  7.76e-01  
+  5   1.0072e+03   1.0073e+03  2.93e-06  9.64e-03  3.73e-03  5.97e-03  1.67e-02  2.85e-01  
+  6   1.0184e+03   1.0184e+03  6.62e-07  3.01e-03  1.15e-03  1.62e-03  5.25e-03  7.45e-01  
+  7   1.0203e+03   1.0203e+03  1.19e-07  1.90e-03  7.19e-04  7.12e-04  3.28e-03  6.48e-01  
+  8   1.0227e+03   1.0227e+03  2.19e-08  6.77e-04  2.55e-04  2.33e-04  1.17e-03  6.98e-01  
+  9   1.0232e+03   1.0232e+03  2.38e-08  4.02e-04  1.50e-04  9.94e-05  6.87e-04  7.32e-01  
+ 10   1.0237e+03   1.0237e+03  1.18e-08  1.56e-04  5.81e-05  3.59e-05  2.66e-04  6.97e-01  
+ 11   1.0238e+03   1.0238e+03  8.99e-09  7.79e-05  2.89e-05  1.47e-05  1.33e-04  8.37e-01  
+ 12   1.0239e+03   1.0239e+03  4.38e-09  3.45e-05  1.28e-05  6.08e-06  5.87e-05  8.26e-01  
+ 13   1.0240e+03   1.0240e+03  2.12e-09  1.61e-05  5.94e-06  2.77e-06  2.75e-05  8.19e-01  
+ 14   1.0240e+03   1.0240e+03  9.65e-10  7.20e-06  2.65e-06  1.23e-06  1.23e-05  8.39e-01  
+ 15   1.0240e+03   1.0240e+03  4.79e-10  3.55e-06  1.30e-06  6.04e-07  6.08e-06  7.62e-01  
+ 16   1.0240e+03   1.0240e+03  5.80e-11  4.29e-07  1.56e-07  7.31e-08  7.36e-07  8.89e-01  
+ 17   1.0240e+03   1.0240e+03  1.22e-11  9.00e-08  3.26e-08  1.53e-08  1.54e-07  9.10e-01  
+ 18   1.0240e+03   1.0240e+03  1.21e-12  8.96e-09  3.25e-09  1.53e-09  1.54e-08  9.09e-01  
+---------------------------------------------------------------------------------------------
+Terminated with status = solved
+solve time =  15.6s
+PROGRESS phase=solved size=256 order=2 e_phs_per_site=-2.9999998895273676 e0_lb_per_site=-1.9999998895273676
+PROGRESS phase=result size=256 status=OPTIMAL e0_lb_per_site=-1.9999998895273676 oracle_thermo=-0.5737293678984545 rel_err=2.4859639429881013 valid_vs_ed=nothing max_block=6 solve_wall_s=48.91
+PROGRESS phase=manifest path=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-L256-U4-d2-rate/manifest.json status=OPTIMAL
+PROGRESS phase=run-complete run=hubbard-L256-U4-d2-rate job=10016858
+
+════════ job-10016882.out ════════
+PROGRESS phase=job-start run=hubbard-L32768-U4-d2-frontier L=32768 U=4.0 order=2 cpus=8 node=cpu3-17
+PROGRESS phase=environment-reuse project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+PROGRESS phase=build size=32768 modes=65536 order=2 U=4.0 t=1.0 cs=MF ts=MMD refine=0
+slurmstepd: error: *** JOB 10016882 ON cpu3-17 CANCELLED AT 2026-07-20T23:14:36 ***
+
+════════ job-10017153.out ════════
+PROGRESS phase=job-start run=hubbard-L16384-U4-d2-frontier L=16384 U=4.0 order=2 cpus=8 node=cpu3-17
+PROGRESS phase=environment-reuse project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+PROGRESS phase=build size=16384 modes=32768 order=2 U=4.0 t=1.0 cs=MF ts=MMD refine=0
+PROGRESS phase=ham-built size=16384 ham_build_s=12.17
+PROGRESS phase=polyopt-built size=16384 polyopt_s=3.25
+PROGRESS phase=assembled size=16384 order=2 cliques=32764 max_basis=56 basis_hist=Dict("37" => 16384, "56" => 16380) assembly_s=3118.48
+-------------------------------------------------------------
+           Clarabel.jl v0.11.1  -  Clever Acronym              
+
+                   (c) Paul Goulart                          
+                University of Oxford, 2022                   
+-------------------------------------------------------------
+
+problem:
+  variables     = 8518768
+  constraints   = 9206877
+  nnz(P)        = 0
+  nnz(A)        = 18807040
+  cones (total) = 1294133
+    : Zero        = 1,  numel = 688109
+    : PSDTriangle = 1294132,  numel = (10,10,21,21,...,3)
+
+settings:
+  linear algebra: direct / qdldl, precision: 64 bit (1 thread)
+  max iter = 2000, time limit = Inf,  max step = 0.990
+  tol_feas = 1.0e-08, tol_gap_abs = 1.0e-08, tol_gap_rel = 1.0e-08,
+  static reg : on, ϵ1 = 1.0e-08, ϵ2 = 4.9e-32
+  dynamic reg: on, ϵ = 1.0e-13, δ = 2.0e-07
+  iter refine: on, reltol = 1.0e-13, abstol = 1.0e-12, 
+               max iter = 10, stop ratio = 5.0
+  equilibrate: on, min_scale = 1.0e-04, max_scale = 1.0e+04
+               max iter = 10
+
+iter    pcost        dcost       gap       pres      dres      k/t        μ       step      
+---------------------------------------------------------------------------------------------
+  0   1.9138e+04   1.9138e+04  2.93e-14  9.47e-01  6.88e-01  1.00e+00  1.75e+00   ------   
+  1   3.9230e+04   3.9231e+04  6.29e-06  4.62e-01  2.25e-01  4.21e-01  6.78e-01  8.49e-01  
+  2   6.3297e+04   6.3297e+04  1.85e-06  1.90e-01  5.87e-02  1.60e-01  2.18e-01  7.69e-01  
+  3   6.1134e+04   6.1134e+04  3.37e-07  4.39e-02  1.80e-02  3.48e-02  7.69e-02  8.37e-01  
+  4   6.4341e+04   6.4341e+04  6.98e-08  1.12e-02  4.26e-03  7.92e-03  1.90e-02  7.76e-01  
+  5   6.4464e+04   6.4464e+04  4.58e-08  1.00e-02  3.76e-03  5.98e-03  1.67e-02  2.85e-01  
+  6   6.5177e+04   6.5177e+04  1.04e-08  3.13e-03  1.16e-03  1.62e-03  5.26e-03  7.45e-01  
+  7   6.5303e+04   6.5303e+04  1.86e-09  1.98e-03  7.25e-04  7.13e-04  3.29e-03  6.48e-01  
+  8   6.5452e+04   6.5452e+04  3.44e-10  7.06e-04  2.57e-04  2.33e-04  1.17e-03  6.98e-01  
+  9   6.5483e+04   6.5483e+04  3.74e-10  4.20e-04  1.52e-04  9.94e-05  6.89e-04  7.32e-01  
+ 10   6.5515e+04   6.5515e+04  1.85e-10  1.63e-04  5.88e-05  3.59e-05  2.67e-04  6.97e-01  
+ 11   6.5525e+04   6.5525e+04  1.41e-10  8.15e-05  2.93e-05  1.47e-05  1.33e-04  8.37e-01  
+ 12   6.5531e+04   6.5531e+04  6.88e-11  3.61e-05  1.30e-05  6.08e-06  5.89e-05  8.26e-01  
+ 13   6.5534e+04   6.5534e+04  3.33e-11  1.69e-05  6.07e-06  2.77e-06  2.75e-05  8.19e-01  
+ 14   6.5535e+04   6.5535e+04  1.57e-11  7.84e-06  2.81e-06  1.27e-06  1.28e-05  8.16e-01  
+ 15   6.5536e+04   6.5536e+04  7.33e-12  3.66e-06  1.31e-06  5.89e-07  5.96e-06  8.16e-01  
+ 16   6.5536e+04   6.5536e+04  3.43e-12  1.71e-06  6.12e-07  2.74e-07  2.78e-06  8.16e-01  
+ 17   6.5536e+04   6.5536e+04  1.61e-12  7.99e-07  2.86e-07  1.28e-07  1.30e-06  8.16e-01  
+ 18   6.5536e+04   6.5536e+04  7.75e-13  3.73e-07  1.34e-07  5.99e-08  6.07e-07  8.16e-01  
+ 19   6.5536e+04   6.5536e+04  3.66e-13  1.74e-07  6.25e-08  2.80e-08  2.84e-07  8.16e-01  
+ 20   6.5536e+04   6.5536e+04  1.70e-13  8.16e-08  2.92e-08  1.31e-08  1.33e-07  8.16e-01  
+ 21   6.5536e+04   6.5536e+04  5.47e-14  3.81e-08  1.36e-08  6.13e-09  6.21e-08  8.16e-01  
+ 22   6.5536e+04   6.5536e+04  3.11e-14  1.78e-08  6.36e-09  2.87e-09  2.91e-08  8.16e-01  
+ 23   6.5536e+04   6.5536e+04  5.04e-14  8.32e-09  2.97e-09  1.34e-09  1.36e-08  8.16e-01  
+---------------------------------------------------------------------------------------------
+Terminated with status = solved
+solve time =  1142s
+PROGRESS phase=solved size=16384 order=2 e_phs_per_site=-2.9999999234638146 e0_lb_per_site=-1.9999999234638146
+PROGRESS phase=result size=16384 status=OPTIMAL e0_lb_per_site=-1.9999999234638146 oracle_thermo=-0.5737293678984545 rel_err=2.48596400213872 valid_vs_ed=nothing max_block=6 solve_wall_s=5134.88
+PROGRESS phase=manifest path=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-L16384-U4-d2-frontier/manifest.json status=OPTIMAL
+PROGRESS phase=run-complete run=hubbard-L16384-U4-d2-frontier job=10017153
+
+════════ job-10017246.out ════════
+PROGRESS phase=job-start run=hubbard-L32768-U4-d2-frontier2 L=32768 U=4.0 order=2 cpus=8 node=cpu3-17
+PROGRESS phase=environment-reuse project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--polyopt/env
+PROGRESS phase=build size=32768 modes=65536 order=2 U=4.0 t=1.0 cs=MF ts=MMD refine=0
+PROGRESS phase=ham-built size=32768 ham_build_s=25.78
+PROGRESS phase=polyopt-built size=32768 polyopt_s=11.31
+slurmstepd: error: *** JOB 10017246 ON cpu3-17 CANCELLED AT 2026-07-21T02:22:11 DUE TO TIME LIMIT ***
+
