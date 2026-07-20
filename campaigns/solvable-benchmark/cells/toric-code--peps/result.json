@@ -1,0 +1,88 @@
+{
+ "status": "COMPLETED",
+ "software": "PEPSKit.jl 0.8.0 + TensorKit.jl 0.16.5 (Julia 1.11.6)",
+ "runs": [
+  {
+   "size": "thermodynamic-limit iPEPS, chi_env=2",
+   "observable": "ground-state energy per qubit",
+   "value": -1.0000000000000004,
+   "oracle": -1.0,
+   "rel_err": 4.440892098500626e-16,
+   "slurm_job": 10018643,
+   "core_h": 0.058
+  },
+  {
+   "size": "thermodynamic-limit iPEPS, chi_env=4",
+   "observable": "ground-state energy per qubit",
+   "value": -1.0,
+   "oracle": -1.0,
+   "rel_err": 0.0,
+   "slurm_job": 10018643,
+   "core_h": 0.002
+  },
+  {
+   "size": "thermodynamic-limit iPEPS, chi_env=8",
+   "observable": "ground-state energy per qubit",
+   "value": -1.0,
+   "oracle": -1.0,
+   "rel_err": 0.0,
+   "slurm_job": 10018643,
+   "core_h": 0.002
+  },
+  {
+   "size": "thermodynamic-limit iPEPS, chi_env=16",
+   "observable": "ground-state energy per qubit",
+   "value": -0.9999999999999998,
+   "oracle": -1.0,
+   "rel_err": 2.220446049250313e-16,
+   "slurm_job": 10018643,
+   "core_h": 0.005
+  },
+  {
+   "size": "thermodynamic-limit iPEPS, chi_env=32",
+   "observable": "ground-state energy per qubit",
+   "value": -0.9999999999999998,
+   "oracle": -1.0,
+   "rel_err": 2.220446049250313e-16,
+   "slurm_job": 10018643,
+   "core_h": 0.014
+  },
+  {
+   "size": "thermodynamic-limit iPEPS, chi_env=64",
+   "observable": "ground-state energy per qubit",
+   "value": -1.0,
+   "oracle": -1.0,
+   "rel_err": 0.0,
+   "slurm_job": 10018643,
+   "core_h": 0.066
+  },
+  {
+   "size": "thermodynamic-limit iPEPS, chi_env=128",
+   "observable": "ground-state energy per qubit",
+   "value": -0.9999999999999997,
+   "oracle": -1.0,
+   "rel_err": 3.3306690738754696e-16,
+   "slurm_job": 10018643,
+   "core_h": 0.29
+  },
+  {
+   "size": "thermodynamic-limit iPEPS, chi_env=256",
+   "observable": "ground-state energy per qubit",
+   "value": -0.9999999999999999,
+   "oracle": -1.0,
+   "rel_err": 1.1102230246251565e-16,
+   "slurm_job": 10018643,
+   "core_h": 1.525
+  },
+  {
+   "size": "thermodynamic-limit iPEPS, chi_env=512",
+   "observable": "ground-state energy per qubit",
+   "value": -0.9999999999999998,
+   "oracle": -1.0,
+   "rel_err": 2.220446049250313e-16,
+   "slurm_job": 10018826,
+   "core_h": 0.651
+  }
+ ],
+ "stop_reason": "frontier chi_env=512 recorded; every point chi=2..512 machine-exact (D=2 toric PEPS is the exact ground state, so chi_env is a cost knob, not an accuracy knob). chi=1024 was cut by the debug-partition 30-min walltime in two jobs (10018643 TIMEOUT after chi<=256, continuation 10018826 TIMEOUT after chi=512); longer-wall partitions were saturated. Stopped on walltime + zero marginal information, well under the 200 core-h budget."
+}

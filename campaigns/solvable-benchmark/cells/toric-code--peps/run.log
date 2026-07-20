@@ -1,0 +1,83 @@
+# run.log — toric-code × peps (solvable-benchmark cell)
+
+## Route
+method-peps SKILL.md: 2D square-lattice quantum state -> CTMRG environment
+contraction of PEPS expectation values (thermodynamic limit); tool skill
+/using-pepskit -> PEPSKit.jl. In scope (2D quantum lattice problem, PEPS
+expectation values). Frontier axis: environment dimension chi_env.
+
+## Setup
+- State: exact D=2 toric-code ground-state iPEPS, 1x1 coarse-grained cell
+  (physical d=4 = the vertex's two edge-qubits h,v; virtual D=2).
+  T[p; N,E,S,W] = 1 iff W==S, s_h = W xor E, s_v = W xor N (p = 2 s_h + s_v).
+- Observable: e_per_qubit = -(<A_v> + <B_p>)/2; oracle e = -1 exactly
+  (E0 = -2 L^2, ORACLE.md; per-qubit -1 since n = 2L^2).
+- Software: PEPSKit.jl 0.8.0 + TensorKit.jl 0.16.5, Julia 1.11.6, cell-private
+  env at /hpc2hdd/home/hzhou361/harness-runs/toric-code--peps/julia-env.
+
+## Validation chain (bug gates)
+1. numpy exact torus contraction of the tensor (toric_peps_tensor.py):
+   L=2,3 -> <A_v>=<B_p>=1, E=-2L^2, rel_err <= 2e-16. Tensor is the exact GS.
+2. PEPSKit multi-site measurement machinery on a trivial product state
+   (toric_sanity.jl): 1/2/3-site operators incl. the L-shaped support all
+   read exactly +1/0 as expected. Machinery correct.
+3. Independent numpy contraction of the 2x2 CTMRG patch (patch_check.py &
+   inline session): identifies the correct environment and geometries (below).
+
+## Debugging arc (all-zero stabilizers)
+- Random-init CTMRG (dense, chi=2..8): converged (xi ~ 0.03) but EVERY
+  stabilizer candidate = 0. Same with Z2-graded env (0=>k,1=>k), with
+  even-sector-only env (0=>k), and with product-boundary biased inits
+  (delta_{v=0}; b0 = bra=ket; per-bond b0+b1).
+- Root cause (derived, then numpy-verified): the toric-code PEPS is
+  Z2-INJECTIVE. The double-layer boundary functional is the rank-2 SUM
+  B = sum_{c in 0,1} prod_bonds |v, v xor c> — a coherent sum of two product
+  boundaries glued by a global sector label c. It is NOT a product env
+  (delta/b0 drop a sector; per-bond b0+b1 adds spurious cross-sector terms),
+  and random/graded CTMRG converges into the degenerate mixture with broken
+  corner gluing, zeroing all charged patch contractions.
+- Exact environment: chi=2 sector-glued
+  edge[chi,v,v',chi'] = delta_{chi,chi'} delta_{v', v xor chi},
+  corner = delta_{chi,chi'}. Insensitive to ket/bra order and chi orientation.
+- Stabilizer geometry in the coarse-grained convention (numpy-verified):
+  star A_v = Xhv@v * Xh@west(v) * Xv@south(v);
+  plaq B_p = Zhv@v * Zh@north(v) * Zv@east(v).
+  With the sector-glued env: both = 1.0 exactly; wrong geometries = 0 exactly
+  (correct: non-stabilizer Pauli products vanish in the toric GS).
+- PEPSKit-side confirmation + login-node hangs: two early runs overlapped on
+  the shared depot (hung juliaup self-update); fixed with
+  JULIAUP_SKIP_SELF_UPDATE=1 and single-instance discipline.
+
+## Recorded run
+- toric_ctmrg_final.jl: geometry resolution (both row orientations measured at
+  chi=2, winner recorded) + bug gate on the raw sector-glued env (pre-CTMRG),
+  then per-chi: sector-glued init (+1e-8 noise padding) -> leading_boundary
+  (job 10018643: tol 1e-9, maxiter 300; continuation job 10018826: tol 1e-8,
+  maxiter 30) -> measure A_v, B_p. Incremental JSON per point.
+- Submission: scripts/harness_slurm.sh (profile hpc2), debug partition
+  (i64m512u saturated ~1 day; debug idle, 30-min cap), -c 16, chi ascending
+  2..2048 so a walltime kill only trims the frontier.
+
+## Results
+- Bug gate (chi=2 sector-glued env, pre-CTMRG): e/qubit = -1.0 exactly,
+  rel_err = 0.0; geometry resolution picked star=(W,S), plaq=(N,E) with the
+  wrong orientations reading exactly 0.
+- Frontier sweep (slurm job 10018643, debug, 8 CPUs, TIMEOUT at the 30-min cap
+  after chi=256; incremental JSON preserved all completed points):
+  chi_env = 2, 4, 8, 16, 32, 64, 128, 256 -> e/qubit = -1.000000000000000 at
+  EVERY chi, rel_err <= 4.4e-16 (machine precision), Av = Bp = 1 exactly,
+  post-CTMRG and init values agreeing. chi=256 point: 686 s (maxiter=300
+  spinning at the degenerate-spectrum residual floor ~1e-9 -- the cost lesson).
+- Continuation (job 10018826, 8 CPUs, debug; submitted as 10018808 at 16 CPUs
+  then cancelled/resubmitted under the 16-CPU-per-user debug QoS): chi=512 +
+  chi=1024 attempt with maxiter=30, tol=1e-8. Bug gate passed again (rel 0.0);
+  chi=512 CONVERGED before maxiter: e/qubit = -0.9999999999999998,
+  rel_err = 2.2e-16, Av = Bp = 1 to machine precision, 293 s. chi=1024 cut by
+  TIMEOUT at 30:28. FRONTIER RECORDED: chi_env = 512.
+- Stop decision: the D=2 toric PEPS is the exact ground state, so chi_env buys
+  no accuracy (every point chi=2..512 already machine-exact) -- chi=1024 at the
+  measured ~8x/step cost (~39 min) would bust another 30-min debug window for
+  zero added information. Stopped on walltime + zero marginal value.
+- Compute: job 10018643 = 4.03 core-h; job 10018826 = 4.06 core-h; login-node
+  diagnostics single-threaded, < 0.5 core-h. Total ~= 8.6 core-h (caps: 100/run,
+  200/cell).
