@@ -56,8 +56,15 @@ timeline / pending_reason / monitor_events per R14.
 
 - **R2 budget** — one run ≤ 100 core·h: reject any submission whose
   cores × walltime request could exceed it; verify actuals via
-  `sacct` `CPUTimeRaw`. Cell fuse: cumulative core·h (all runs + retries) ≥ 200
-  → halt cell, record state. Smoke tests target the free `debug` partition if
+  `sacct` `CPUTimeRaw`. **Geometry (amended 2026-07-20, user-directed):
+  prefer wide-and-short. Request the widest core count the kernel's measured
+  smoke scaling supports (up to the 64-core node), walltime from the measured
+  rate plus ~50% margin — e.g. 64c × 1.5h ≈ 96 core·h — and absorb runtime
+  uncertainty with the card's timeout-retry remedy (each retry a deviation
+  entry; the 200 fuse bounds total spend), not with narrow-long walltime
+  headroom. Narrow-long is legal only when measured scaling shows the kernel
+  cannot productively use ≥ 8 cores.** Cell fuse: cumulative core·h (all runs
+  + retries) ≥ 200 → halt cell, record state. Smoke tests target the free `debug` partition if
   bootstrap confirmed it, else minimal i64m512u jobs.
 - **R3 ladder** — climb until the next rung's projection exceeds 100 core·h or
   a hard wall: crash, OOM, or failure of the card's own convergence criteria

@@ -1,0 +1,98 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "PBC Hubbard chain with H = -sum_{i,sigma}(c†_i,sigma c_{i+1,sigma}+h.c.) + 4 sum_i n_i,up n_i,down, t = 1, half filling, and physical-H energy per site as the headline observable",
+    "why": "This exactly matches the supplied Lieb-Wu oracle convention and needs no sign or normalization translation.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:7"
+  },
+  {
+    "decision": "Method applicability",
+    "choice": "Attempt LTRG rather than mark the pair unsuitable",
+    "why": "The method card explicitly includes finite-temperature thermodynamics of one-dimensional quantum lattice models.",
+    "card_ref": "skills/method-ltrg/SKILL.md:20"
+  },
+  {
+    "decision": "Half-filling sector",
+    "choice": "Evolve K = H - (U/2)N in the particle-hole-symmetric grand-canonical ensemble and insert the unshifted H bond for the reported energy",
+    "why": "The oracle fixes half filling; mu = U/2 pins density one by particle-hole symmetry while preserving the requested physical-H observable.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:9"
+  },
+  {
+    "decision": "Software",
+    "choice": "ITensors.jl 0.9.x in a cell-isolated Julia 1.11 environment",
+    "why": "ITensors.jl is the method card's default harness route and directly supplies typed contraction, gate exponentiation, and truncated SVD primitives.",
+    "card_ref": "skills/method-ltrg/SKILL.md:45"
+  },
+  {
+    "decision": "Algorithm variant",
+    "choice": "Baseline single-layer, linear-cooling LTRG with a two-site operator-space boundary; no LTRG++, XTRG, SETTN, purification, TEBD, or DMRG substitution",
+    "why": "The fixed assignment measures canonical LTRG, whose specified loop absorbs a Trotter layer, SVD-truncates, normalizes, and repeats.",
+    "card_ref": "skills/method-ltrg/SKILL.md:120"
+  },
+  {
+    "decision": "Fermion convention",
+    "choice": "Local basis |0>, |up>, |down>, |up down> with explicit two-site Jordan-Wigner signs in orbital order (1up, 1down, 2up, 2down)",
+    "why": "The software card identifies the four-state Electron local Hilbert space and spinful fermion operators; explicit local signs make the gate convention auditable.",
+    "card_ref": "skills/using-itensors/SKILL.md:63"
+  },
+  {
+    "decision": "Trotter split and step study",
+    "choice": "Symmetric even-half / odd-full / even-half split with tau = 0.1, 0.05, 0.02, 0.01 and linear extrapolation in tau squared",
+    "why": "The card states symmetric-split error is proportional to tau squared, lists these four steps, and requires tau-to-zero extrapolation.",
+    "card_ref": "skills/method-ltrg/SKILL.md:69"
+  },
+  {
+    "decision": "Bond-dimension study",
+    "choice": "Dc = 50, 100, 150 with cutoff = 1e-12 for production; headline is the tau-to-zero estimate at Dc = 150",
+    "why": "These are the card's benchmark dimensions, and final verification requires the observable to stop moving as Dc grows.",
+    "card_ref": "skills/method-ltrg/SKILL.md:138"
+  },
+  {
+    "decision": "Normalization and diagnostics",
+    "choice": "Divide every updated singular spectrum by its largest value, accumulate each log factor once, normalize spatial matrix products, and record discarded weight plus normalization ranges incrementally",
+    "why": "This is the method card's scale bookkeeping and mid-run sanity evidence.",
+    "card_ref": "skills/method-ltrg/SKILL.md:125"
+  },
+  {
+    "decision": "Observable route",
+    "choice": "Direct physical-H impurity insertion into the final spatial transfer contraction, with a density insertion and free energy of K reconstructed from logged factors",
+    "why": "The method card obtains derived thermodynamics after the remaining boundary contraction; direct insertion avoids finite-difference noise.",
+    "card_ref": "skills/method-ltrg/SKILL.md:126"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "Even PBC lengths doubled from L = 4 with beta = L/2; every production rung retains the full tau and Dc convergence grid",
+    "why": "K = beta/tau controls the low-temperature approach while the method card requires both tau and Dc studies rather than a single-point result.",
+    "card_ref": "skills/method-ltrg/SKILL.md:113"
+  },
+  {
+    "decision": "Cluster partition",
+    "choice": "debug for the compile/smallest-instance smoke test, then the plain-u i64m512u partition for production",
+    "why": "Bootstrap confirms debug exists for smoke tests, while the active profile identifies i64m512u as the largest, cheapest default CPU pool.",
+    "card_ref": "skills/using-slurm/profiles/active.toml:22"
+  },
+  {
+    "decision": "Initial smoke budget",
+    "choice": "1 core for 00:30:00 on debug (0.5 requested core-hours), L = 4, beta = 0.2, tau = 0.1, Dc = 8",
+    "why": "The active profile caps debug at 30 minutes, and first-run Julia precompilation is setup time that should be separated from physics scaling.",
+    "card_ref": "skills/using-slurm/profiles/active.toml:69"
+  },
+  {
+    "decision": "Authorized dirty-worktree shipment",
+    "choice": "Package only Project.toml, hubbard_ltrg.jl, and run_ltrg.sh into the wrapper submission; do not rsync unrelated campaign workers' dirty files",
+    "why": "The campaign brief pre-authorizes shipping this cell while the Slurm card requires dirty status to be captured and user changes to remain isolated.",
+    "card_ref": "skills/using-slurm/SKILL.md:19"
+  },
+  {
+    "decision": "First production budget",
+    "choice": "4 CPU cores on i64m512u for 04:00:00 (16 requested core-hours), L = 4, beta = 2, with the complete tau and Dc grid",
+    "why": "The smoke loop completed in seconds after setup; the q=4 transfer SVD is the dominant operation, so this allocation leaves scaling headroom while staying far below the 100 core-hour ceiling.",
+    "card_ref": "skills/method-ltrg/SKILL.md:76"
+  },
+  {
+    "decision": "L = 8 production budget",
+    "choice": "4 CPU cores on i64m512u for 04:00:00 (16 requested core-hours), beta = 4, with the complete tau and Dc grid",
+    "why": "The L = 4 rung used 3.5822 core-hours; doubling beta projects about 7.2 core-hours and therefore requires the next ladder rung under R3.",
+    "card_ref": "skills/method-ltrg/SKILL.md:76"
+  }
+]

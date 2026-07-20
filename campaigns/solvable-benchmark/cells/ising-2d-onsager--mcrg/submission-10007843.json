@@ -1,0 +1,9 @@
+{
+  "run_id": "ising-2d-onsager--mcrg-L45-cpu",
+  "size": 45,
+  "slurm_job": 10007843,
+  "partition": "i64m512u",
+  "walltime_request": "1-00:00:00",
+  "cpus": 2,
+  "submitted": "2026-07-19T22:52:59Z"
+}

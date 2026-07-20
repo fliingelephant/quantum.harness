@@ -1,0 +1,128 @@
+[
+  {
+    "decision": "Hamiltonian and convention",
+    "choice": "H = -sum(cdagger_i_sigma c_(i+1)_sigma + h.c.) + 4 sum n_i_up n_i_down, t=1, half filling",
+    "why": "The campaign override auto-confirms the oracle convention; MPSKit optimization uses mu=U/2 to select half filling and adds mu times the measured density back before comparison.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:7"
+  },
+  {
+    "decision": "Geometry and observable",
+    "choice": "Infinite two-site unit cell; thermodynamic-limit ground-state energy per site",
+    "why": "The oracle target is thermodynamic and the method card's Hubbard worked example uses a two-site infinite cell.",
+    "card_ref": "skills/method-mps/SKILL.md:61"
+  },
+  {
+    "decision": "Algorithm",
+    "choice": "VUMPS",
+    "why": "VUMPS is the method card's default for infinite critical ground states.",
+    "card_ref": "skills/method-mps/SKILL.md:90"
+  },
+  {
+    "decision": "Software",
+    "choice": "MPSKit.jl with MPSKitModels.jl and TensorKit.jl",
+    "why": "The routing rule requires MPSKit whenever VUMPS is selected.",
+    "card_ref": "skills/method-mps/SKILL.md:97"
+  },
+  {
+    "decision": "Bond-dimension ladder",
+    "choice": "D = 4, 8, 16, ...; double until the next projected rung exceeds 100 core-hours or an evidenced hard wall",
+    "why": "The gapless spin sector requires a D-series, and the card gives approximately cubic D scaling for cost projection.",
+    "card_ref": "skills/using-mpskit/SKILL.md:29"
+  },
+  {
+    "decision": "Unit cell",
+    "choice": "Two sites",
+    "why": "The method card's Hubbard-chain worked example fixes a two-site cell, which also accommodates antiferromagnetic correlations.",
+    "card_ref": "skills/method-mps/SKILL.md:61"
+  },
+  {
+    "decision": "Convergence criterion",
+    "choice": "Tangent-space gradient norm bnorm <= 1e-10",
+    "why": "The tool card requires calc_galerkin rather than energy change and recommends 1e-10 to 1e-12.",
+    "card_ref": "skills/using-mpskit/SKILL.md:32"
+  },
+  {
+    "decision": "Iteration cap",
+    "choice": "500 VUMPS iterations",
+    "why": "The cap is in the card's hundreds-scale guidance; reaching it without satisfying bnorm is a hard convergence wall.",
+    "card_ref": "skills/using-mpskit/SKILL.md:33"
+  },
+  {
+    "decision": "Symmetry",
+    "choice": "Fermion parity only; no particle-number or spin block symmetry",
+    "why": "This preserves an exact total bond dimension D while matching the card's no-symmetry benchmark route; fermion parity is intrinsic to the MPSKitModels local space.",
+    "card_ref": "skills/using-mpskit/SKILL.md:31"
+  },
+  {
+    "decision": "Initial state",
+    "choice": "Reproducibly seeded random InfiniteMPS at each D",
+    "why": "A random InfiniteMPS is card-supported and the fixed D-dependent seed makes every rung reproducible.",
+    "card_ref": "skills/using-mpskit/SKILL.md:35"
+  },
+  {
+    "decision": "Progress probe",
+    "choice": "VUMPS finalize callback logs energy, density, and bnorm at iteration 1 and every 10 iterations with explicit stdout flush",
+    "why": "The public finalize callback is the card-prescribed trajectory hook; the cadence yields about 10-50 estimates for typical runs.",
+    "card_ref": "skills/using-mpskit/SKILL.md:74"
+  },
+  {
+    "decision": "CPU threading",
+    "choice": "One Julia thread and four BLAS threads",
+    "why": "The card makes thread count a recorded resource knob; four BLAS threads match the Slurm request.",
+    "card_ref": "skills/using-mpskit/SKILL.md:46"
+  },
+  {
+    "decision": "Smoke partition and walltime",
+    "choice": "debug, 4 CPUs, 00:30:00 (2.0 core-hours requested)",
+    "why": "bootstrap.json proves debug exists, and R2 directs smoke jobs there; the request is below the per-run cap.",
+    "card_ref": "skills/using-slurm/profiles/active.toml:69"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u with each walltime chosen from the measured lower-rung D-cubed projection",
+    "why": "It is the active profile's default plain-u CPU partition and the live probe showed idle nodes.",
+    "card_ref": "skills/using-slurm/profiles/active.toml:30"
+  },
+  {
+    "decision": "D=8 walltime",
+    "choice": "4 CPUs for 00:15:00 (1.0 core-hour requested)",
+    "why": "The D=4 VUMPS phase took 54.531 seconds; the D-cubed projection plus cached-environment startup fits conservatively inside fifteen minutes.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "D=16 walltime",
+    "choice": "4 CPUs for 00:15:00 (1.0 core-hour requested)",
+    "why": "The D=8 VUMPS phase took 59.418 seconds; its eightfold D-cubed projection is 475.344 seconds, within fifteen minutes.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "D=32 walltime",
+    "choice": "4 CPUs for 00:15:00 (1.0 core-hour requested)",
+    "why": "The D=16 VUMPS phase took 64.554 seconds; its eightfold D-cubed projection is 516.432 seconds, within fifteen minutes.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "D=64 walltime",
+    "choice": "4 CPUs for 00:30:00 (2.0 core-hours requested)",
+    "why": "The D=32 VUMPS phase took 64.123 seconds; its eightfold D-cubed projection is 512.984 seconds, and thirty minutes leaves startup margin.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "D=128 walltime",
+    "choice": "4 CPUs for 01:00:00 (4.0 core-hours requested)",
+    "why": "The D=64 VUMPS phase took 127.745 seconds; its eightfold D-cubed projection is 1021.960 seconds, and one hour leaves convergence margin.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "D=256 walltime",
+    "choice": "4 CPUs for 06:00:00 (24.0 core-hours requested)",
+    "why": "The D=128 VUMPS phase took 678.895 seconds; its eightfold D-cubed projection is 5431.160 seconds, and six hours leaves critical-convergence margin while staying below 100 core-hours.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "D=256 convergence remedy",
+    "choice": "Rerun the identical D=256 calculation with maxiter raised from 500 to 1000; 4 CPUs for 06:00:00 (24.0 core-hours requested)",
+    "why": "Attempt 1 reached its iteration cap with bnorm=4.36990392092554e-9; the card says hitting maxiter is not converged and requires raising it.",
+    "card_ref": "skills/using-mpskit/SKILL.md:33"
+  }
+]

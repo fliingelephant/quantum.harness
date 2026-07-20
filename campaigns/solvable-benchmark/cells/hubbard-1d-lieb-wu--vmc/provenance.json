@@ -1,0 +1,11 @@
+{
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "method_card": "skills/method-vmc/SKILL.md",
+  "software_card": "skills/using-netket/SKILL.md",
+  "oracle_card": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md",
+  "hamiltonian": "H = -t sum_i,sigma (cdag_i,sigma c_i+1,sigma + h.c.) + U sum_i n_i,up n_i,down",
+  "boundary": "PBC",
+  "sector": "half filling, N_up=N_down=L/2",
+  "t": 1.0,
+  "U": 4.0
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "PBC transverse-field Ising chain with H = -J sum sigma_z(i) sigma_z(i+1) - h sum sigma_x(i), Pauli operators, J = h = 1, and energy per site as the headline observable",
+    "why": "This exactly matches the supplied oracle convention; no Pauli-to-spin rescaling is required.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "Method applicability",
+    "choice": "Attempt LTRG rather than mark the pair unsuitable",
+    "why": "The card explicitly includes finite-temperature thermodynamics of one-dimensional chains and says an exact solution is a benchmark after LTRG, not a substitute.",
+    "card_ref": "skills/method-ltrg/SKILL.md:20"
+  },
+  {
+    "decision": "Software",
+    "choice": "ITensors.jl 0.9.x in a cell-isolated Julia environment",
+    "why": "ITensors.jl is the method card's default harness route and directly supplies typed contraction and truncated SVD primitives.",
+    "card_ref": "skills/method-ltrg/SKILL.md:45"
+  },
+  {
+    "decision": "Algorithm variant",
+    "choice": "Baseline single-layer, linear-cooling LTRG with a two-site operator-space boundary; no LTRG++, XTRG, SETTN, purification, TEBD, or DMRG substitution",
+    "why": "The fixed assignment measures canonical LTRG, whose specified loop absorbs one Trotter layer, reshapes, SVD-truncates, normalizes, and repeats.",
+    "card_ref": "skills/method-ltrg/SKILL.md:120"
+  },
+  {
+    "decision": "Trotter split and step study",
+    "choice": "Symmetric even-half / odd-full / even-half split with tau = 0.1, 0.05, 0.02, 0.01 and linear extrapolation in tau squared",
+    "why": "The card states symmetric-split error is proportional to tau squared, lists these four steps, and requires tau-to-zero extrapolation.",
+    "card_ref": "skills/method-ltrg/SKILL.md:69"
+  },
+  {
+    "decision": "Bond-dimension study",
+    "choice": "Dc = 50, 100, 150 with cutoff = 1e-12; headline is the tau-to-zero estimate at Dc = 150",
+    "why": "These are the card's benchmark dimensions, and the implementation-stage verification requires the observable to stop moving as Dc grows.",
+    "card_ref": "skills/method-ltrg/SKILL.md:138"
+  },
+  {
+    "decision": "Normalization and diagnostics",
+    "choice": "Divide every updated singular spectrum by its largest value, accumulate each log factor once, normalize every spatial matrix product, and record discarded weight plus normalization ranges incrementally",
+    "why": "This is the method card's required scale bookkeeping and mid-run sanity evidence.",
+    "card_ref": "skills/method-ltrg/SKILL.md:125"
+  },
+  {
+    "decision": "Observable route",
+    "choice": "Direct energy-impurity insertion into the final spatial transfer contraction, paired with free energy reconstructed from logged factors",
+    "why": "The card permits derived thermodynamics after the boundary contraction; direct insertion avoids numerical differentiation noise while retaining the required Z bookkeeping.",
+    "card_ref": "skills/method-ltrg/SKILL.md:126"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "Even PBC lengths doubled rung by rung with beta = 2L; each rung includes the full tau and Dc convergence grid",
+    "why": "K = beta/tau controls the low-temperature reach, while the card requires both tau and Dc studies rather than a single-point result.",
+    "card_ref": "skills/method-ltrg/SKILL.md:113"
+  },
+  {
+    "decision": "Cluster partition",
+    "choice": "debug for the compile/smallest-instance smoke test, then the plain-u i64m512u partition for production",
+    "why": "Bootstrap confirms debug exists for smoke tests, while the active profile identifies i64m512u as the largest, cheapest default CPU pool.",
+    "card_ref": "skills/using-slurm/profiles/active.toml:22"
+  },
+  {
+    "decision": "Initial smoke budget",
+    "choice": "1 core for 00:30:00 on debug (0.5 requested core-hours)",
+    "why": "The active profile caps debug at 30 minutes, and first-run Julia precompilation is setup time that should be measured separately from physics timing.",
+    "card_ref": "skills/using-slurm/profiles/active.toml:69"
+  },
+  {
+    "decision": "Production resources through L = 64",
+    "choice": "Four CPU cores on i64m512u; requested 8 core-hours for L = 8, 4 core-hours for L = 16, 8 core-hours for L = 32, and 16 core-hours for L = 64",
+    "why": "The transfer-tensor SVD is the dominant operation; each allocation keeps the fixed full convergence grid and leaves walltime headroom while remaining far below the 100 core-hour per-run ceiling.",
+    "card_ref": "skills/method-ltrg/SKILL.md:76"
+  },
+  {
+    "decision": "Production resources for L = 128",
+    "choice": "Four CPU cores on i64m512u for 08:00:00 (32 requested core-hours)",
+    "why": "Measured ladder growth required the next doubled length, and this request preserved the full tau and Dc grid while remaining below the 100 core-hour per-run ceiling.",
+    "card_ref": "skills/method-ltrg/SKILL.md:76"
+  },
+  {
+    "decision": "Production resources for L = 256",
+    "choice": "Four CPU cores on i64m512u for 16:00:00 (64 requested core-hours)",
+    "why": "The L = 128 measurement projected the doubled rung within the single-run budget, so the ladder continued with walltime scaled by the observed contraction cost.",
+    "card_ref": "skills/method-ltrg/SKILL.md:76"
+  }
+]

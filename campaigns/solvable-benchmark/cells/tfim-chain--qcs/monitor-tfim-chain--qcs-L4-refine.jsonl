@@ -1,0 +1,8 @@
+{"event": "submitted", "job_id": 10006637, "note": "submitted_at=2026-07-19T15:11:05Z", "run": "tfim-chain--qcs-L4-refine", "t": "2026-07-19T15:10:36.626691Z"}
+{"event": "queue-check", "job_id": 10006637, "note": "check=1 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "tfim-chain--qcs-L4-refine", "state": "RUNNING", "t": "2026-07-19T15:10:38.009375Z"}
+{"event": "PD->R", "job_id": 10006637, "note": "check=1 first RUNNING state", "run": "tfim-chain--qcs-L4-refine", "state": "RUNNING", "t": "2026-07-19T15:10:38.009681Z"}
+{"bytes": 2544, "event": "tail-progress", "job_id": 10006637, "note": "PROGRESS completed L=4 best_depth=4 e_per_site=-1.30656278598941 total_wall_s=8.987461", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs/job-10006637.out", "run": "tfim-chain--qcs-L4-refine", "t": "2026-07-19T15:10:39.165688Z"}
+{"event": "queue-check", "job_id": 10006637, "note": "check=2 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006637) reason=None category=None", "pending_reason": null, "run": "tfim-chain--qcs-L4-refine", "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006637)", "t": "2026-07-19T15:10:50.649495Z"}
+{"event": "terminal", "job_id": 10006637, "note": "check=2 scheduler entry left squeue", "run": "tfim-chain--qcs-L4-refine", "t": "2026-07-19T15:10:51.792710Z"}
+{"event": "sacct", "job_id": 10006637, "note": "10006637|COMPLETED|0:0|2|12|24|2026-07-19T23:10:26|2026-07-19T23:10:38|", "run": "tfim-chain--qcs-L4-refine", "t": "2026-07-19T15:10:53.153672Z"}
+{"event": "fetch", "job_id": 10006637, "note": "fetched results/tfim-chain--qcs-L4-refine", "run": "tfim-chain--qcs-L4-refine", "t": "2026-07-19T15:10:54.418222Z"}

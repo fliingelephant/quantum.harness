@@ -1,0 +1,120 @@
+# hubbard-1d-lieb-wu × baseline LTRG raw campaign log
+2026-07-20 setup: H = -sum_{i,sigma}(c†_i,sigma c_{i+1,sigma}+h.c.) + 4 sum_i n_i,up n_i,down, PBC, t=1; half filling selected with mu=U/2 during thermal evolution; reported impurity is the unshifted physical-H energy per site.
+2026-07-20 oracle: e0_thermodynamic(U=4)=-0.5737293678984545; local oracle command completed with UV_CACHE_DIR=/private/tmp/hubbard-ltrg-uv-cache.
+2026-07-20 cluster precheck: profile=skills/using-slurm/profiles/active.toml alias=hpc2 repo=/hpc2hdd/home/hzhou361/quantum.harness ssh_ok=true dirty=193; shipment restricted to this cell's three-file payload.
+2026-07-20 partition probe: debug has 5 idle and 1 mixed nodes; i64m512u has 49 mixed, 48 allocated, 7 planned nodes; selected debug for smoke as authorized by bootstrap B6.
+2026-07-20 smoke job 10009159: RUNNING on first queue check; first live line was env instantiation; ITensors=0.9.30; baseline LTRG completed L=4 beta=0.2 tau=0.1 Dc=8 with energy=0.710518410275673, density=0.999900009999, exit=0; sacct COMPLETED, elapsed=341 s, CPUTimeRaw=341 s, requested=0.5 core-h, actual=0.0947222222222222 core-h.
+2026-07-20 production job 10009399: pending for five checks because nodes were down/drained/reserved, then PD->R on check 6; full L=4 beta=2 tau={0.1,0.05,0.02,0.01} Dc={50,100,150} grid completed with energy_tau0_Dc150=0.235868541529152, density=0.999999999999975, dc_delta=0.000377308566467977, tau_fit_rms_Dc150=0.0000227006728862537; sacct COMPLETED, elapsed=3224 s, CPUTimeRaw=12896 s, requested=16 core-h, actual=3.58222222222222 core-h, MaxRSS=1529988K.
+2026-07-20T05:24:52.887697Z job=10009159 run=hubbard-ltrg-smoke event=submitted note=submitted_at=2026-07-20T00:00:00Z
+2026-07-20T05:24:54.281263Z job=10009159 run=hubbard-ltrg-smoke event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T05:24:54.281614Z job=10009159 run=hubbard-ltrg-smoke event=PD->R note=check=1 first RUNNING state
+2026-07-20T05:24:55.421273Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/env
+2026-07-20T05:25:42.818663Z job=10009159 run=hubbard-ltrg-smoke event=pulse note=no new output for 6 intervals; utilization=10009159.batch|00:00:30|815740K
+2026-07-20T05:26:30.167108Z job=10009159 run=hubbard-ltrg-smoke event=pulse note=no new output for 6 intervals; utilization=10009159.batch|00:01:18|2230748K
+2026-07-20T05:26:53.019067Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/env
+2026-07-20T05:27:00.474389Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/env
+2026-07-20T05:27:08.265144Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=   5448.9 ms  ✓ Unicode
+2026-07-20T05:27:15.912330Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=   5727.2 ms  ✓ CompositionsBase
+2026-07-20T05:27:23.490611Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=   7447.9 ms  ✓ Requires
+2026-07-20T05:27:31.094765Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=   5042.5 ms  ✓ PrecompileTools
+2026-07-20T05:27:38.747282Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=  10336.7 ms  ✓ Tables
+2026-07-20T05:27:46.487707Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=  26504.9 ms  ✓ Distributed
+2026-07-20T05:27:54.464375Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=  13066.1 ms  ✓ Setfield
+2026-07-20T05:28:02.000963Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=  19421.9 ms  ✓ Accessors
+2026-07-20T05:28:09.681332Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=  45710.2 ms  ✓ SparseArrays
+2026-07-20T05:28:17.147517Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=   7565.9 ms  ✓ FillArrays → FillArraysSparseArraysExt
+2026-07-20T05:28:24.793012Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=   2946.6 ms  ✓ TypeParameterAccessors → TypeParameterAccessorsStridedViewsExt
+2026-07-20T05:28:32.358658Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=  11549.1 ms  ✓ Transducers
+2026-07-20T05:28:40.237849Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=   4211.6 ms  ✓ Transducers → TransducersReferenceablesExt
+2026-07-20T05:28:47.878866Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=   8949.8 ms  ✓ Folds
+2026-07-20T05:29:33.712598Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=  74503.3 ms  ✓ Strided
+2026-07-20T05:29:41.348415Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=   2376.0 ms  ✓ Transducers → TransducersBlockArraysExt
+2026-07-20T05:29:48.891843Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=   3698.8 ms  ✓ NDTensors
+2026-07-20T05:29:56.530301Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=ENV_READY ITensors=0.9.30
+2026-07-20T05:30:04.087615Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=PROGRESS stage=start model=hubbard-1d-lieb-wu method=ltrg L=4 beta=0.2 t=1 U=4 mu=2 taus=0.1 dcs=8 cutoff=1.000e-12
+2026-07-20T05:30:26.935439Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=FINAL L=4 beta=0.2 energy_tau0_Dc8=0.710518410275673 density=0.999900009999 dc_delta=NaN output=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/runs/hubbard-ltrg-smoke/rung.json
+2026-07-20T05:30:33.283317Z job=10009159 run=hubbard-ltrg-smoke event=queue note=check=45 state=not-in-queue (completed or purged — use: classify <run> 10009159) reason=None category=None
+2026-07-20T05:30:34.376062Z job=10009159 run=hubbard-ltrg-smoke event=tail-progress note=PROGRESS stage=finished run=hubbard-ltrg-smoke L=4 ended=2026-07-20T05:30:27Z exit_code=0
+2026-07-20T05:30:34.377119Z job=10009159 run=hubbard-ltrg-smoke event=left-queue note=check=45 scheduler entry left squeue
+2026-07-20T05:30:37.109433Z job=10009159 run=hubbard-ltrg-smoke event=sacct note=10009159|COMPLETED|0:0|1|341|341|2026-07-20T13:24:47|2026-07-20T13:24:47|2026-07-20T13:30:28|
+2026-07-20T05:31:37.094235Z job=10009399 run=hubbard-ltrg-L4 event=submitted note=submitted_at=2026-07-20T05:31:00Z
+2026-07-20T05:31:38.485435Z job=10009399 run=hubbard-ltrg-L4 event=queue note=check=1 state=PENDING reason=Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions category=other
+2026-07-20T05:32:41.001680Z job=10009399 run=hubbard-ltrg-L4 event=queue note=check=2 state=PENDING reason=Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions category=other
+2026-07-20T05:33:43.470163Z job=10009399 run=hubbard-ltrg-L4 event=queue note=check=3 state=PENDING reason=Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions category=other
+2026-07-20T05:34:46.212981Z job=10009399 run=hubbard-ltrg-L4 event=queue note=check=4 state=PENDING reason=Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions category=other
+2026-07-20T05:35:49.014804Z job=10009399 run=hubbard-ltrg-L4 event=queue note=check=5 state=PENDING reason=Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions category=other
+2026-07-20T05:36:51.637660Z job=10009399 run=hubbard-ltrg-L4 event=queue note=check=6 state=RUNNING reason=None category=queued
+2026-07-20T05:36:51.638069Z job=10009399 run=hubbard-ltrg-L4 event=PD->R note=check=6 first RUNNING state
+2026-07-20T05:36:52.736169Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS stage=start model=hubbard-1d-lieb-wu method=ltrg L=4 beta=2 t=1 U=4 mu=2 taus=0.1,0.05,0.02,0.01 dcs=50,100,150 cutoff=1.000e-12
+2026-07-20T05:37:55.345609Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=50 step=12/100 beta=0.24 chi_a=50 chi_b=50 discarded=5.555540e-11 logn=[1.585726e-02,3.550015e-02,1.970540e-02]
+2026-07-20T05:38:58.121285Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=50 step=25/200 beta=0.25 chi_a=50 chi_b=50 discarded=2.152182e-11 logn=[8.102185e-03,1.810419e-02,1.001530e-02]
+2026-07-20T05:40:00.672495Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=50 step=150/200 beta=1.5 chi_a=50 chi_b=50 discarded=2.898628e-07 logn=[1.057297e-02,2.499612e-02,1.433252e-02]
+2026-07-20T05:41:03.210517Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.1 Dc=100 step=16/20 beta=1.6 chi_a=100 chi_b=100 discarded=2.397005e-06 logn=[1.064556e-01,2.524863e-01,1.425367e-01]
+2026-07-20T05:42:05.830915Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.05 Dc=100 step=25/40 beta=1.25 chi_a=100 chi_b=100 discarded=2.588791e-07 logn=[5.273258e-02,1.234482e-01,7.000972e-02]
+2026-07-20T05:43:08.417980Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=100 step=12/100 beta=0.24 chi_a=75 chi_b=67 discarded=9.575346e-13 logn=[1.585726e-02,3.550017e-02,1.970539e-02]
+2026-07-20T05:44:10.994889Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=100 step=36/100 beta=0.72 chi_a=100 chi_b=100 discarded=1.004390e-09 logn=[2.029690e-02,4.622870e-02,2.586737e-02]
+2026-07-20T05:45:13.557119Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=100 step=60/100 beta=1.2 chi_a=100 chi_b=100 discarded=3.530300e-08 logn=[2.103566e-02,4.912787e-02,2.799377e-02]
+2026-07-20T05:46:15.944807Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=100 step=84/100 beta=1.68 chi_a=100 chi_b=100 discarded=1.818933e-07 logn=[2.119603e-02,5.031633e-02,2.902838e-02]
+2026-07-20T05:47:16.973913Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=25/200 beta=0.25 chi_a=67 chi_b=62 discarded=9.922597e-13 logn=[8.102185e-03,1.810421e-02,1.001527e-02]
+2026-07-20T05:48:18.415750Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=50/200 beta=0.5 chi_a=100 chi_b=100 discarded=8.986631e-12 logn=[9.624383e-03,2.172072e-02,1.208584e-02]
+2026-07-20T05:49:19.631370Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=75/200 beta=0.75 chi_a=100 chi_b=100 discarded=3.706708e-10 logn=[1.019850e-02,2.326043e-02,1.304430e-02]
+2026-07-20T05:50:20.779058Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=100/200 beta=1 chi_a=100 chi_b=100 discarded=2.909506e-09 logn=[1.042826e-02,2.410706e-02,1.366966e-02]
+2026-07-20T05:51:23.329292Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=125/200 beta=1.25 chi_a=100 chi_b=100 discarded=1.132060e-08 logn=[1.052823e-02,2.462148e-02,1.411196e-02]
+2026-07-20T05:52:25.926069Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=150/200 beta=1.5 chi_a=100 chi_b=100 discarded=2.824910e-08 logn=[1.057469e-02,2.494414e-02,1.441862e-02]
+2026-07-20T05:53:28.543512Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=175/200 beta=1.75 chi_a=100 chi_b=100 discarded=5.390882e-08 logn=[1.059758e-02,2.515053e-02,1.462751e-02]
+2026-07-20T05:54:31.602426Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.1 Dc=150 step=8/20 beta=0.8 chi_a=150 chi_b=150 discarded=2.528571e-09 logn=[1.023271e-01,2.341672e-01,1.301642e-01]
+2026-07-20T05:55:34.242464Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.1 Dc=150 step=16/20 beta=1.6 chi_a=150 chi_b=150 discarded=3.455317e-07 logn=[1.064562e-01,2.524494e-01,1.426094e-01]
+2026-07-20T05:56:36.763909Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.05 Dc=150 step=10/40 beta=0.5 chi_a=150 chi_b=150 discarded=1.481015e-11 logn=[4.761447e-02,1.079059e-01,6.006529e-02]
+2026-07-20T05:57:39.675738Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.05 Dc=150 step=20/40 beta=1 chi_a=150 chi_b=150 discarded=4.920478e-09 logn=[5.218105e-02,1.206462e-01,6.790835e-02]
+2026-07-20T05:58:42.635427Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.05 Dc=150 step=25/40 beta=1.25 chi_a=150 chi_b=150 discarded=2.166280e-08 logn=[5.273297e-02,1.234502e-01,7.001564e-02]
+2026-07-20T05:59:45.284351Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.05 Dc=150 step=35/40 beta=1.75 chi_a=150 chi_b=150 discarded=1.419413e-07 logn=[5.310935e-02,1.264201e-01,7.239720e-02]
+2026-07-20T06:00:47.883865Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=12/100 beta=0.24 chi_a=75 chi_b=67 discarded=9.575346e-13 logn=[1.585726e-02,3.550017e-02,1.970539e-02]
+2026-07-20T06:01:50.215069Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=24/100 beta=0.48 chi_a=150 chi_b=135 discarded=1.736479e-12 logn=[1.904633e-02,4.300590e-02,2.392538e-02]
+2026-07-20T06:02:53.011498Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=36/100 beta=0.72 chi_a=150 chi_b=150 discarded=9.419161e-11 logn=[2.029690e-02,4.622895e-02,2.586723e-02]
+2026-07-20T06:03:55.642031Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=48/100 beta=0.96 chi_a=150 chi_b=150 discarded=8.408664e-10 logn=[2.080891e-02,4.801394e-02,2.711567e-02]
+2026-07-20T06:06:00.850463Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=60/100 beta=1.2 chi_a=150 chi_b=150 discarded=2.797797e-09 logn=[2.103585e-02,4.913564e-02,2.798878e-02]
+2026-07-20T06:07:03.460568Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=72/100 beta=1.44 chi_a=150 chi_b=150 discarded=8.329205e-09 logn=[2.114316e-02,4.986493e-02,2.859458e-02]
+2026-07-20T06:09:08.906851Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=84/100 beta=1.68 chi_a=150 chi_b=150 discarded=1.900691e-08 logn=[2.119688e-02,5.034602e-02,2.901021e-02]
+2026-07-20T06:10:11.486355Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=96/100 beta=1.92 chi_a=150 chi_b=150 discarded=3.500135e-08 logn=[2.122553e-02,5.066806e-02,2.929531e-02]
+2026-07-20T06:11:15.107699Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=25/200 beta=0.25 chi_a=67 chi_b=62 discarded=9.922597e-13 logn=[8.102185e-03,1.810421e-02,1.001527e-02]
+2026-07-20T06:12:17.719724Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=50/200 beta=0.5 chi_a=141 chi_b=113 discarded=9.981938e-13 logn=[9.624383e-03,2.172072e-02,1.208584e-02]
+2026-07-20T06:15:26.185637Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=75/200 beta=0.75 chi_a=150 chi_b=150 discarded=2.119405e-11 logn=[1.019851e-02,2.326120e-02,1.304356e-02]
+2026-07-20T06:17:32.519698Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=100/200 beta=1 chi_a=150 chi_b=150 discarded=1.955657e-10 logn=[1.042831e-02,2.411666e-02,1.366035e-02]
+2026-07-20T06:20:41.665827Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=125/200 beta=1.25 chi_a=150 chi_b=150 discarded=8.995864e-10 logn=[1.052840e-02,2.465046e-02,1.408446e-02]
+2026-07-20T06:23:50.020065Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=150/200 beta=1.5 chi_a=150 chi_b=150 discarded=2.654392e-09 logn=[1.057505e-02,2.499416e-02,1.437232e-02]
+2026-07-20T06:26:58.176529Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=175/200 beta=1.75 chi_a=150 chi_b=150 discarded=5.855225e-09 logn=[1.059819e-02,2.521902e-02,1.456577e-02]
+2026-07-20T06:31:08.738244Z job=10009399 run=hubbard-ltrg-L4 event=queue note=check=58 state=not-in-queue (completed or purged — use: classify <run> 10009399) reason=None category=None
+2026-07-20T06:31:10.341360Z job=10009399 run=hubbard-ltrg-L4 event=tail-progress note=PROGRESS stage=finished run=hubbard-ltrg-L4 L=4 ended=2026-07-20T06:30:11Z exit_code=0
+2026-07-20T06:31:10.342134Z job=10009399 run=hubbard-ltrg-L4 event=left-queue note=check=58 scheduler entry left squeue
+2026-07-20T06:31:13.046318Z job=10009399 run=hubbard-ltrg-L4 event=sacct note=10009399|COMPLETED|0:0|4|3224|12896|2026-07-20T13:31:30|2026-07-20T13:36:27|2026-07-20T14:30:11|
+2026-07-20T06:33:17.746795Z job=10011777 run=hubbard-ltrg-L8 event=submitted note=submitted_at=2026-07-20T06:32:00Z
+2026-07-20T06:33:19.142829Z job=10011777 run=hubbard-ltrg-L8 event=queue note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T06:36:21.699306Z job=10011777 run=hubbard-ltrg-L8 event=queue note=check=2 state=PENDING reason=Priority category=queued
+2026-07-20T06:39:24.510117Z job=10011777 run=hubbard-ltrg-L8 event=queue note=check=3 state=RUNNING reason=None category=queued
+2026-07-20T06:39:24.510423Z job=10011777 run=hubbard-ltrg-L8 event=PD->R note=check=3 first RUNNING state
+2026-07-20T06:39:25.600470Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=50 step=125/200 beta=2.5 chi_a=50 chi_b=50 discarded=2.606901e-06 logn=[2.124933e-02,5.209695e-02,2.850087e-02]
+2026-07-20T06:42:28.205981Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=50 step=250/400 beta=2.5 chi_a=50 chi_b=50 discarded=6.168867e-07 logn=[1.061785e-02,2.521315e-02,1.510966e-02]
+2026-07-20T06:45:31.872872Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.05 Dc=100 step=10/80 beta=0.5 chi_a=100 chi_b=100 discarded=1.595224e-10 logn=[4.761447e-02,1.079059e-01,6.006529e-02]
+2026-07-20T06:48:34.884362Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=100 step=1/200 beta=0.02 chi_a=15 chi_b=15 discarded=2.302245e-13 logn=[1.396394e+00,2.069983e-02,1.079915e-02]
+2026-07-20T06:51:37.580999Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=100 step=75/200 beta=1.5 chi_a=100 chi_b=100 discarded=1.114429e-07 logn=[2.115956e-02,4.998360e-02,2.872686e-02]
+2026-07-20T06:54:40.133991Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=100 step=150/200 beta=3 chi_a=100 chi_b=100 discarded=4.423364e-07 logn=[2.126357e-02,5.124408e-02,2.980354e-02]
+2026-07-20T06:57:42.781957Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=50/400 beta=0.5 chi_a=100 chi_b=100 discarded=8.986631e-12 logn=[9.624383e-03,2.172072e-02,1.208584e-02]
+2026-07-20T07:00:45.454192Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=100/400 beta=1 chi_a=100 chi_b=100 discarded=2.909506e-09 logn=[1.042826e-02,2.410706e-02,1.366966e-02]
+2026-07-20T07:03:48.021585Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=150/400 beta=1.5 chi_a=100 chi_b=100 discarded=2.824910e-08 logn=[1.057469e-02,2.494414e-02,1.441862e-02]
+2026-07-20T07:06:50.508484Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=250/400 beta=2.5 chi_a=100 chi_b=100 discarded=1.503524e-07 logn=[1.062068e-02,2.543645e-02,1.493327e-02]
+2026-07-20T07:09:53.262466Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=100 step=300/400 beta=3 chi_a=100 chi_b=100 discarded=1.264577e-07 logn=[1.062576e-02,2.532655e-02,1.520502e-02]
+2026-07-20T07:12:55.790712Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.1 Dc=150 step=1/40 beta=0.1 chi_a=16 chi_b=50 discarded=9.241364e-13 logn=[1.438792e+00,1.173921e-01,6.948682e-02]
+2026-07-20T07:15:58.433338Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.1 Dc=150 step=25/40 beta=2.5 chi_a=150 chi_b=150 discarded=1.917211e-06 logn=[1.068723e-01,2.573569e-01,1.462282e-01]
+2026-07-20T07:19:01.004105Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.05 Dc=150 step=10/80 beta=0.5 chi_a=150 chi_b=150 discarded=1.481015e-11 logn=[4.761447e-02,1.079059e-01,6.006529e-02]
+2026-07-20T07:22:02.120777Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.05 Dc=150 step=30/80 beta=1.5 chi_a=150 chi_b=150 discarded=6.413298e-08 logn=[5.298593e-02,1.252495e-01,7.144127e-02]
+2026-07-20T07:25:05.238992Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.05 Dc=150 step=60/80 beta=3 chi_a=150 chi_b=150 discarded=7.400968e-07 logn=[5.326922e-02,1.285852e-01,7.406733e-02]
+2026-07-20T07:28:07.863055Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=1/200 beta=0.02 chi_a=15 chi_b=15 discarded=2.302245e-13 logn=[1.396394e+00,2.069983e-02,1.079915e-02]
+2026-07-20T07:31:10.636820Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=25/200 beta=0.5 chi_a=150 chi_b=143 discarded=2.653993e-12 logn=[1.920088e-02,4.337406e-02,2.413541e-02]
+2026-07-20T07:34:11.913941Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=50/200 beta=1 chi_a=150 chi_b=150 discarded=1.098515e-09 logn=[2.086004e-02,4.823695e-02,2.728361e-02]
+2026-07-20T07:37:14.869602Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=75/200 beta=1.5 chi_a=150 chi_b=150 discarded=1.047740e-08 logn=[2.116010e-02,5.000428e-02,2.871368e-02]
+2026-07-20T07:40:17.585873Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=100/200 beta=2 chi_a=150 chi_b=150 discarded=4.110184e-08 logn=[2.123199e-02,5.075047e-02,2.936914e-02]
+2026-07-20T07:43:20.316948Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=125/200 beta=2.5 chi_a=150 chi_b=150 discarded=7.839112e-08 logn=[2.125605e-02,5.109037e-02,2.967407e-02]
+2026-07-20T07:46:23.007002Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=150/200 beta=3 chi_a=150 chi_b=150 discarded=1.220449e-07 logn=[2.126892e-02,5.127951e-02,2.980368e-02]
+2026-07-20T07:49:24.287992Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.02 Dc=150 step=175/200 beta=3.5 chi_a=150 chi_b=150 discarded=1.662644e-07 logn=[2.127888e-02,5.140508e-02,2.984869e-02]
+2026-07-20T07:52:27.061265Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=50/400 beta=0.5 chi_a=141 chi_b=113 discarded=9.981938e-13 logn=[9.624383e-03,2.172072e-02,1.208584e-02]
+2026-07-20T07:58:32.495077Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=100/400 beta=1 chi_a=150 chi_b=150 discarded=1.955657e-10 logn=[1.042831e-02,2.411666e-02,1.366035e-02]

@@ -1,0 +1,3 @@
+{"event": "submitted", "note": "job 10007837 submitted", "submitted": "2026-07-19T22:52:14Z", "t": "2026-07-19T22:50:22.321035Z"}
+{"event": "state-transition", "note": "SUBMITTED->not-in-queue (completed or purged \u2014 use: classify <run> 10007837)", "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007837)", "t": "2026-07-19T22:50:23.712112Z"}
+{"event": "left-queue", "note": "job left squeue; fetch and sacct classification required", "pending_reason": null, "t": "2026-07-19T22:50:26.039788Z"}

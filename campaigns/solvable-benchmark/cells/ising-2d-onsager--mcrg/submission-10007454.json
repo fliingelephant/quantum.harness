@@ -1,0 +1,9 @@
+{
+  "run_id": "ising-2d-onsager--mcrg-probe-L45",
+  "size": 45,
+  "slurm_job": 10007454,
+  "partition": "debug",
+  "walltime_request": "00:30:00",
+  "cpus": 16,
+  "submitted": "2026-07-19T19:30:22Z"
+}

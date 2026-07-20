@@ -1,0 +1,8 @@
+[project]
+name = "hubbard-1d-lieb-wu-vmc"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "matplotlib>=3.10,<4",
+  "netket>=3.20,<4",
+]

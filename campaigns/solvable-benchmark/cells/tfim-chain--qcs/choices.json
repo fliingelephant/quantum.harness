@@ -1,0 +1,92 @@
+[
+  {
+    "decision": "Hamiltonian and convention",
+    "choice": "H = -sum_i sigma_z[i] sigma_z[i+1] - sum_i sigma_x[i], J = h = 1, Pauli operators, periodic chain",
+    "why": "This is the oracle's finite-size convention and requires no rescaling.",
+    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
+  },
+  {
+    "decision": "QCS route",
+    "choice": "VQE-like variational energy minimization with exact full-statevector forward simulation",
+    "why": "The task is a differentiable variational energy objective, and statevector is the card's exact small/full-state representation.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:33"
+  },
+  {
+    "decision": "Software",
+    "choice": "TensorCircuit-NG on the JAX backend",
+    "why": "This is the method card's default stack for differentiable VQE with reverse-mode gradients and JIT.",
+    "card_ref": "skills/method-qcs/SKILL.md:33"
+  },
+  {
+    "decision": "Ansatz",
+    "choice": "Translation-invariant Hamiltonian variational circuit from |+> with alternating periodic exp(-i gamma ZZ) and RX layers; deepen through L when needed for the card's depth-stability check",
+    "why": "The card requires a parameterized ansatz and depth sweep; TensorCircuit-NG's documented Ising primitives implement this Hamiltonian-aligned circuit without changing the model.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:36"
+  },
+  {
+    "decision": "Hamiltonian representation",
+    "choice": "Matrix-free Pauli-sum action on the statevector",
+    "why": "This avoids the dense-Hamiltonian memory blowup while retaining the exact Pauli Hamiltonian.",
+    "card_ref": "skills/method-qcs/SKILL.md:69"
+  },
+  {
+    "decision": "Precision",
+    "choice": "complex128 with JAX x64 enabled",
+    "why": "The observable is compared against an exact finite-size oracle, so the card directs precision-sensitive checks to complex128.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:35"
+  },
+  {
+    "decision": "Gradient and compilation",
+    "choice": "Reverse-mode automatic differentiation with one JIT around the full value-and-gradient function",
+    "why": "This is the card's simulation gradient route and benchmarkable JIT boundary.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:38"
+  },
+  {
+    "decision": "Optimizer",
+    "choice": "L-BFGS-B with depth continuation, three final-depth seeds, max 180 iterations initially and 500 for the card-mandated convergence remedy, progress every 10 iterations; deepen when the energy has not stabilized",
+    "why": "The objective is smooth and low-dimensional; the card recommends L-BFGS for smooth tensor-network objectives and requires seed/depth stability evidence.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:40"
+  },
+  {
+    "decision": "Contractor",
+    "choice": "greedy for the smoke and moderate full-statevector ladder",
+    "why": "Greedy is the card's starting contractor for smoke and moderate circuits.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:51"
+  },
+  {
+    "decision": "Device",
+    "choice": "CPU allocation on hpc2; no silent GPU fallback",
+    "why": "The selected sizes begin as small CPU runs, and the JAX card identifies CPU as appropriate for debug and small runs.",
+    "card_ref": "skills/using-jax/SKILL.md:29"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "L = 4 smoke, then 8, 12, 16, ...; project each next rung from measured statevector wall/core-hour scaling",
+    "why": "Statevector memory doubles per added qubit, so increments of four expose the exponential wall without skipping the budget boundary.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:95"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug, 2 CPUs, 00:30:00 (1 requested core-hour)",
+    "why": "Bootstrap confirms the free debug partition exists and the profile reserves it for code debugging.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:76"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u with request geometry capped below 100 core-hours",
+    "why": "The active profile marks this plain-u pool as the default cheapest CPU partition, and the live probe found idle nodes.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "Cell-private uv project, lockfile, Python installation, and .venv under /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs",
+    "why": "The selected stack is Python-based and the stack contract requires JAX to be installed and smoke-tested before TensorCircuit-NG.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:24"
+  },
+  {
+    "decision": "L=20 resource geometry",
+    "choice": "i64m512u, 2 CPUs, 48:00:00 (96 requested core-hours), depths 30/40/50 with 500 optimizer iterations",
+    "why": "The measured L=16 cost projected to 98.1556 core-hours after the statevector factor of 16 and depth factor of 1.25; reducing idle CPU allocation kept the request itself below the binding cap.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:95"
+  }
+]

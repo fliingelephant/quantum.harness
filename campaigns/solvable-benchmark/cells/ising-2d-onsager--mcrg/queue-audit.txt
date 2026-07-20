@@ -1,0 +1,14 @@
+2026-07-19T22:44:11Z A40 queue audit for job 10007487
+command: squeue -p i64m1tga40u -o "%i|%t|%M|%l|%R|%Q"
+10006082|PD|0:00|7-00:00:00|(Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions)|4294082282
+10007487|PD|0:00|4:00:00|(Priority)|4294081675
+job 10007487 was the first runnable pending job; all 24 A40 GPUs on gpu3-[1,6,13] were allocated.
+
+2026-07-19T22:48:26Z declared end-time audit
+command: squeue -p i64m1tga40u -t R -o "%i|%N|%L|%e|%j"
+9977684|gpu3-1|1-16:47:01|2026-07-21T23:36:10|wrap
+The earliest declared A40 release was 2026-07-21T23:36:10, about 41 hours after this audit.
+
+2026-07-19T22:48:26Z alternative A800 audit
+command: squeue -p i64m1tga800u -o "%i|%t|%M|%l|%R|%Q"
+The A800 queue contained 45 higher-priority PENDING jobs, so switching GPU pools would worsen queue position.

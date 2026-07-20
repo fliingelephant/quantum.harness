@@ -1,0 +1,9 @@
+[
+  {
+    "cell": "hubbard-1d-lieb-wu--qmc",
+    "rule": "R14",
+    "what": "A second smoke retry (job 10008482) followed jobs 10008464 and 10008471 failing before physics because the shipped MATLAB driver basename contained hyphens; the remote basename was corrected to a valid MATLAB identifier.",
+    "why": "The first retry added extended MATLAB stack reporting but repeated the same pre-physics parse error; the invalid shipped basename became clear only after comparing it with the valid local source basename. Physics parameters were unchanged.",
+    "evidence": "raw/slurm-logs/slurm-10008471_1.out:4"
+  }
+]

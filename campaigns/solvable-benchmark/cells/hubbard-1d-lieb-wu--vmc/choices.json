@@ -1,0 +1,152 @@
+[
+  {
+    "decision": "Target setup",
+    "choice": "Periodic half-filled spinful Hubbard chain with H = -t sum(cdag c + h.c.) + U sum n_up n_down, t=1, U=4, and N_up=N_down=L/2",
+    "why": "This exactly matches the oracle convention and benchmark point.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:5"
+  },
+  {
+    "decision": "Method applicability",
+    "choice": "Attempt VMC despite the card's 1D efficiency warning",
+    "why": "The campaign precedent classifies this as routing advice rather than a domain exclusion, and NetKet can express the Hamiltonian and observable.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/brief.md:37"
+  },
+  {
+    "decision": "Software",
+    "choice": "NetKet with JAX",
+    "why": "The VMC method route explicitly delegates model, sampler, optimizer, training, and timing to NetKet and backend setup to JAX.",
+    "card_ref": "skills/method-vmc/SKILL.md:13"
+  },
+  {
+    "decision": "Hamiltonian implementation",
+    "choice": "SpinOrbitalFermions plus FermiHubbardJax on a periodic Chain graph",
+    "why": "The local API card identifies FermiHubbardJax as NetKet's second-quantized fermionic Hubbard operator.",
+    "card_ref": "skills/using-netket/references/netket-api.md:128"
+  },
+  {
+    "decision": "Ansatz",
+    "choice": "Complex-parameter RBM with alpha=2",
+    "why": "RBM is the card's entry architecture, alpha=2 is within its 2-4 starting range, and complex weights are required to represent fermionic sign structure.",
+    "card_ref": "skills/using-netket/SKILL.md:43"
+  },
+  {
+    "decision": "Sampler",
+    "choice": "MetropolisFermionHop with 16 chains, same-spin nearest-neighbor hops, sweep_size=2L, and 16 discarded samples per chain",
+    "why": "The fixed N_up and N_down sector requires particle-conserving moves, while full sweeps and burn-in address autocorrelation.",
+    "card_ref": "skills/method-vmc/references/vmc-methodology.md:75"
+  },
+  {
+    "decision": "Optimizer",
+    "choice": "SGD with learning_rate=0.01",
+    "why": "This is the card's concrete SGD starting value and matches its canonical VMC code shape.",
+    "card_ref": "skills/using-netket/SKILL.md:45"
+  },
+  {
+    "decision": "Stochastic reconfiguration",
+    "choice": "SR with diag_shift=0.01",
+    "why": "This is the card's concrete SR regularization starting value.",
+    "card_ref": "skills/using-netket/SKILL.md:46"
+  },
+  {
+    "decision": "Sampling",
+    "choice": "1024 samples per optimization step and 4096 final samples",
+    "why": "Both counts lie in the card's 1024-4096 starting range; the larger final sample measures the reported uncertainty.",
+    "card_ref": "skills/using-netket/SKILL.md:44"
+  },
+  {
+    "decision": "Training and progress",
+    "choice": "500 iterations with progress every 25 iterations",
+    "why": "Five hundred iterations are the card's entry value; progress yields 20 flushed checkpoints per seed.",
+    "card_ref": "skills/using-netket/SKILL.md:47"
+  },
+  {
+    "decision": "Seed policy",
+    "choice": "Independent seeds 1234, 2345, and 3456",
+    "why": "Three independent optimizations satisfy the method card's 3-5 seed validation requirement.",
+    "card_ref": "skills/method-vmc/SKILL.md:62"
+  },
+  {
+    "decision": "Convergence gates",
+    "choice": "Require variance reduction for every seed, seed spread <0.02 per site, tail drift <0.01 per site, and max R_hat <1.1",
+    "why": "These numeric gates operationalize the card's variance, independent-seed, autocorrelation, and stability checks.",
+    "card_ref": "skills/using-netket/SKILL.md:35"
+  },
+  {
+    "decision": "JAX device",
+    "choice": "CPU backend",
+    "why": "CPU matches the campaign's plain-u CPU allocation and is appropriate for the smoke and initial ladder sizes.",
+    "card_ref": "skills/using-jax/SKILL.md:29"
+  },
+  {
+    "decision": "JAX precision",
+    "choice": "Enable 64-bit mode",
+    "why": "Double precision is appropriate for an accuracy-sensitive ground-state energy.",
+    "card_ref": "skills/using-jax/SKILL.md:31"
+  },
+  {
+    "decision": "JAX compilation boundary",
+    "choice": "Use NetKet's whole-driver JIT boundary",
+    "why": "One compute-heavy JIT boundary minimizes steady-state dispatch overhead after first compilation.",
+    "card_ref": "skills/using-jax/SKILL.md:40"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "Dedicated uv project, lockfile, and .venv under /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc",
+    "why": "The campaign requires one cell-owned Python environment and permits only a shared download cache.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/brief.md:134"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "Start at L=6, then double L and project each next rung from measured core-hours until its request would exceed 100 core-hours or a hard wall occurs",
+    "why": "L=6 has the oracle's finite-size ED anchor, and geometric growth exposes scaling while obeying the mandatory budget geometry.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/brief.md:62"
+  },
+  {
+    "decision": "Smoke resources",
+    "choice": "debug, 16 CPUs, 00:30:00 (8.0 requested core-hours)",
+    "why": "Bootstrap proves debug exists and the live probe found five idle nodes; the maximum debug allocation provides installation and first-JIT margin.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:68"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u with rung-specific CPU and walltime requests below 100 core-hours",
+    "why": "The live probe found available capacity and the active profile identifies this plain-u partition as the low-price default CPU pool.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  },
+  {
+    "decision": "L=12 resources",
+    "choice": "i64m512u, 8 CPUs, 00:30:00 (4.0 requested core-hours)",
+    "why": "L=6 consumed 0.8711111111111111 core-hours with 324 parameters; L=12 has 1224 RBM parameters, projecting about 3.29 core-hours after environment warmup.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/brief.md:57"
+  },
+  {
+    "decision": "L=24 resources",
+    "choice": "i64m512u, 8 CPUs, 01:00:00 (8.0 requested core-hours)",
+    "why": "L=12 consumed 1.6977777777777778 core-hours with 1224 parameters; L=24 has 4752 RBM parameters, projecting about 6.59 core-hours.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/brief.md:57"
+  },
+  {
+    "decision": "L=24 retry resources",
+    "choice": "i64m512u, 8 CPUs, 02:00:00 (16.0 requested core-hours)",
+    "why": "The first request measured 25 iterations/minute and projected about 60 minutes before final measurement, leaving no scheduler margin; the retry doubles walltime while remaining far below R2.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/brief.md:57"
+  },
+  {
+    "decision": "L=24 SR convergence remedy",
+    "choice": "Increase diag_shift from 0.01 to 0.1",
+    "why": "The completed run showed reproducible SR spikes and failed the tail-drift gate; the card identifies 0.01-0.1 as the stability range for a near-singular QGT.",
+    "card_ref": "skills/using-netket/references/netket-api.md:600"
+  },
+  {
+    "decision": "L=24 sampling convergence remedy",
+    "choice": "Increase to 32 chains, sweep_size=4L, and 32 discarded samples per chain while retaining the same three seeds",
+    "why": "The completed run failed R_hat; more chains improve R_hat diagnostics and longer sweeps provide greater decorrelation.",
+    "card_ref": "skills/using-netket/references/netket-api.md:595"
+  },
+  {
+    "decision": "L=24 remedy resources",
+    "choice": "i64m512u, 8 CPUs, 03:00:00 (24.0 requested core-hours)",
+    "why": "The baseline completed in 7.704444444444444 core-hours; doubling the sweep size projects about 15.41 core-hours, and the 24-core-hour request leaves scheduler margin below R2.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/brief.md:57"
+  }
+]

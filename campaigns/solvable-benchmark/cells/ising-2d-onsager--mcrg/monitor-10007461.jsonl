@@ -1,0 +1,35 @@
+{"event": "submitted", "note": "job 10007461 submitted", "submitted": "2026-07-19T19:33:00Z", "t": "2026-07-19T19:33:59.443761Z"}
+{"event": "state-transition", "note": "SUBMITTED->RUNNING", "state": "RUNNING", "t": "2026-07-19T19:34:00.741848Z"}
+{"cpu_time_raw": 80, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:34:02.967831Z"}
+{"cpu_time_raw": 224, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:34:21.649741Z"}
+{"cpu_time_raw": 376, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:34:40.547354Z"}
+{"cpu_time_raw": 528, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:34:59.234286Z"}
+{"cpu_time_raw": 680, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:35:18.068873Z"}
+{"cpu_time_raw": 824, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:35:36.877686Z"}
+{"cpu_time_raw": 976, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:35:55.608199Z"}
+{"cpu_time_raw": 1128, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:36:14.267632Z"}
+{"cpu_time_raw": 1280, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:36:32.984452Z"}
+{"cpu_time_raw": 1424, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:36:51.582010Z"}
+{"cpu_time_raw": 1576, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:37:10.145858Z"}
+{"cpu_time_raw": 1720, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:37:28.858832Z"}
+{"cpu_time_raw": 1872, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:37:47.302346Z"}
+{"cpu_time_raw": 2024, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:38:06.214920Z"}
+{"cpu_time_raw": 2176, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:38:24.988838Z"}
+{"cpu_time_raw": 2320, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:38:43.579630Z"}
+{"cpu_time_raw": 2472, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:39:02.279949Z"}
+{"cpu_time_raw": 2624, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:39:21.129106Z"}
+{"cpu_time_raw": 2776, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:39:40.017729Z"}
+{"cpu_time_raw": 2928, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:39:58.999661Z"}
+{"cpu_time_raw": 3072, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:40:17.904018Z"}
+{"cpu_time_raw": 3224, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:40:36.688604Z"}
+{"cpu_time_raw": 3376, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:40:55.650593Z"}
+{"cpu_time_raw": 3528, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:41:14.430947Z"}
+{"cpu_time_raw": 3680, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:41:32.958615Z"}
+{"cpu_time_raw": 3824, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:41:51.819977Z"}
+{"cpu_time_raw": 3976, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:42:10.472185Z"}
+{"cpu_time_raw": 4128, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:42:28.958878Z"}
+{"event": "first-progress", "note": "PROGRESS {\"acceptance\": 0.8308641975308643, \"elapsed_s\": 2.3246855842880905, \"gradient_per_block_site\": 0.11151592921702173, \"phase\": \"vrg-level-2\", \"running_mean_rel_change\": 0.03790906989399932, \"step\": 10}", "state": "RUNNING", "t": "2026-07-19T19:42:46.425201Z", "visible_progress_lines": 22}
+{"cpu_time_raw": 4272, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-19T19:42:47.587172Z"}
+{"event": "state-transition", "note": "RUNNING->not-in-queue (completed or purged \u2014 use: classify <run> 10007461)", "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007461)", "t": "2026-07-19T19:43:03.963359Z"}
+{"event": "tail-progress", "note": "RESULT {\"beta_exponent\": {\"sigma\": 7.399090996475308, \"value\": 8.909198913150624}, \"critical_temperature_estimate\": {\"sigma\": null, \"value\": 2.293577981651376}, \"y_h\": {\"sigma\": 1.993441463403211, \"value\": -0.651811824919039}, \"y_t\": {\"sigma\": 0.10508111630905587, \"value\": 0.29764873932770464}}", "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007461)", "t": "2026-07-19T19:43:05.029933Z", "visible_progress_lines": 28}
+{"event": "left-queue", "note": "job left squeue; fetch and sacct classification required", "pending_reason": null, "t": "2026-07-19T19:43:06.219358Z"}

@@ -1,0 +1,272 @@
+2026-07-19T22:00:00+08:00 cell=tfim-chain--polyopt event=worker-start
+2026-07-19T22:00:00+08:00 event=scope-gate status=attempt card_ref=skills/method-polyopt/SKILL.md:79 reason="operator optimization explicitly includes Hamiltonian minima"
+2026-07-19T22:00:00+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
+2026-07-19T22:00:00+08:00 event=software-selection software=NCTSSoS.jl solver=Clarabel route="moment-SOHS dual with CS/TS"
+2026-07-19T22:00:00+08:00 event=context7-resolution outcome=no-library-entry attempts=3 consequence="use tool-card local API reference and compile against isolated package"
+2026-07-19T22:00:00+08:00 event=oracle-help outcome=ok command="UV_CACHE_DIR=/private/tmp/tfim-polyopt-uv-cache uv run python tfim-chain/oracle.py --help"
+2026-07-19T22:00:00+08:00 event=precheck cluster=hpc2 ssh_ok=true dirty_files=15 ship_scope="cell payload through harness_slurm.sh submit wrapper"
+2026-07-19T22:00:00+08:00 event=partition-probe smoke="debug:5 idle" production="i64m512u:3 idle"
+2026-07-19T22:24:10+08:00 job=10006394 event=failed stage=api-smoke evidence="NCTSSoS v0.1.0 UndefVarError create_pauli_variables at tfim_polyopt.jl:17" cpu_time_raw_s=620
+2026-07-19T22:25:00+08:00 event=root-cause evidence="installed stable v0.1.0 API uses @ncpolyvar/manual Pauli constraints and lacks both create_pauli_variables and compute_sparsity required by the tool card's current API/probe protocol"
+2026-07-19T22:25:00+08:00 event=remedy choice="pin official NCTSSoS main branch named by the checked-in API reference; preserve exact Pauli constructor and pre-solve sparsity probe"
+2026-07-19T22:27:28+08:00 job=10006424 event=failed stage=environment evidence="NCTSSoS main Project.toml requires Julia 1.12; cluster default is 1.11.6" cpu_time_raw_s=32
+2026-07-19T22:30:00+08:00 event=setup-julia incompatibility="scripts/setup-julia.sh install short-circuits on Julia 1.11 without checking requested 1.12; global juliaup lock held by unrelated 1h process"
+2026-07-19T22:32:00+08:00 event=julia-channel-installed channel=1.12.6 location="/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/juliaup" default_unchanged=1.11.6
+2026-07-19T22:42:01+08:00 job=10006453 event=failed stage=diagnostic-serialization evidence="SDP solved in 1.65 s with Clarabel pres=4.54e-9 gap=5.32e-11, then unqualified raw_status raised UndefVarError" cpu_time_raw_s=960
+2026-07-19T22:43:00+08:00 event=remedy choice="qualify all JuMP diagnostic accessors; no physics/model/solver change"
+2026-07-19T22:43:50+08:00 job=10006490 event=completed size=4 order=2 refinements=0 e_lb_per_site=-1.999999976630995 solver_status=OPTIMAL solver_time_s=1.645832157 cpu_time_raw_s=100
+2026-07-19T22:45:54+08:00 job=10006497 event=failed stage=term-sparsity-refinement evidence="Julia top-level loop soft scope shadowed result before cs_nctssos_higher call" cpu_time_raw_s=100
+2026-07-19T22:46:30+08:00 event=remedy choice="declare global result assignment in top-level two-pass refinement loop"
+2026-07-19T14:19:25.491990Z job=10006394 event=submitted note=submitted_at=2026-07-19T14:19:20Z
+2026-07-19T14:19:26.214054Z job=10006394 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:19:26.214495Z job=10006394 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:19:59.890773Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:00:37|1382072K
+2026-07-19T14:20:49.134257Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:01:46|2329044K
+2026-07-19T14:21:54.747246Z job=10006394 event=monitor-resume note=resumed after correcting literal SLURM_JOB_ID log path
+2026-07-19T14:21:55.445805Z job=10006394 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:21:55.446062Z job=10006394 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:21:55.891747Z job=10006394 event=tail-progress note=PROGRESS phase=environment-install project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:22:45.343904Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:03:12|2329044K
+2026-07-19T14:23:34.886493Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:04:02|3093904K
+2026-07-19T14:24:08.093161Z job=10006394 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:24:23.892698Z job=10006394 event=queue note=check=10 state=not-in-queue (completed or purged — use: classify <run> 10006394) reason=None category=None
+2026-07-19T14:24:24.424266Z job=10006394 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
+2026-07-19T14:24:24.424947Z job=10006394 event=left-queue note=check=10 scheduler entry left squeue
+2026-07-19T14:24:24.988949Z job=10006394 event=sacct note=10006394|FAILED|1:0|2|310|620|2026-07-19T22:19:00|2026-07-19T22:24:10|
+2026-07-19T14:27:22.923071Z job=10006424 event=submitted note=submitted_at=2026-07-19T14:27:00Z
+2026-07-19T14:27:24.295388Z job=10006424 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:27:24.295635Z job=10006424 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:27:25.471893Z job=10006424 event=tail-progress note=PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:27:41.896433Z job=10006424 event=queue note=check=2 state=not-in-queue (completed or purged — use: classify <run> 10006424) reason=None category=None
+2026-07-19T14:27:43.075607Z job=10006424 event=tail-progress note=PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:27:43.075981Z job=10006424 event=left-queue note=check=2 scheduler entry left squeue
+2026-07-19T14:27:44.250017Z job=10006424 event=sacct note=10006424|FAILED|1:0|2|16|32|2026-07-19T22:27:12|2026-07-19T22:27:28|
+2026-07-19T14:34:12.118025Z job=10006453 event=submitted note=submitted_at=2026-07-19T14:35:00Z
+2026-07-19T14:34:13.576725Z job=10006453 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:34:13.577208Z job=10006453 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:34:14.676128Z job=10006453 event=tail-progress note=PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:35:09.039016Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:00:20|1081864K
+2026-07-19T14:36:03.505880Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:01:40|2390912K
+2026-07-19T14:36:58.216101Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:01:59|2390912K
+2026-07-19T14:37:52.217408Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:03:00|2535784K
+2026-07-19T14:38:46.205658Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:03:44|2535784K
+2026-07-19T14:39:40.448126Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:04:35|2535784K
+2026-07-19T14:40:34.567370Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:05:25|2857088K
+2026-07-19T14:41:26.966234Z job=10006453 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
+2026-07-19T14:41:44.611526Z job=10006453 event=tail-progress note=PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.18845009803772
+2026-07-19T14:42:02.138413Z job=10006453 event=tail-progress note=Terminated with status = solved
+2026-07-19T14:42:18.547739Z job=10006453 event=queue note=check=28 state=not-in-queue (completed or purged — use: classify <run> 10006453) reason=None category=None
+2026-07-19T14:42:19.730432Z job=10006453 event=left-queue note=check=28 scheduler entry left squeue
+2026-07-19T14:42:21.269032Z job=10006453 event=sacct note=10006453|FAILED|1:0|2|480|960|2026-07-19T22:34:01|2026-07-19T22:42:01|
+2026-07-19T14:43:14.685258Z job=10006490 event=submitted note=submitted_at=2026-07-19T14:44:00Z
+2026-07-19T14:43:16.125423Z job=10006490 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:43:16.125660Z job=10006490 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:43:17.219412Z job=10006490 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
+2026-07-19T14:43:30.025287Z job=10006490 event=tail-progress note=PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.203110933303833
+2026-07-19T14:43:54.560926Z job=10006490 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006490) reason=None category=None
+2026-07-19T14:43:55.799620Z job=10006490 event=tail-progress note=PROGRESS phase=run-complete size=4 order=2 job=10006490
+2026-07-19T14:43:55.800258Z job=10006490 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:43:57.036644Z job=10006490 event=sacct note=10006490|COMPLETED|0:0|2|50|100|2026-07-19T22:43:00|2026-07-19T22:43:50|
+2026-07-19T14:45:18.333164Z job=10006497 event=submitted note=submitted_at=2026-07-19T14:46:00Z
+2026-07-19T14:45:19.708115Z job=10006497 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:45:19.708523Z job=10006497 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:45:20.795601Z job=10006497 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
+2026-07-19T14:45:33.615869Z job=10006497 event=tail-progress note=PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.355749845504761
+2026-07-19T14:45:57.976819Z job=10006497 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006497) reason=None category=None
+2026-07-19T14:45:59.067339Z job=10006497 event=tail-progress note=Terminated with status = solved
+2026-07-19T14:45:59.067601Z job=10006497 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:46:00.245305Z job=10006497 event=sacct note=10006497|FAILED|1:0|2|50|100|2026-07-19T22:45:04|2026-07-19T22:45:54|
+2026-07-19T14:46:44.147248Z job=10006513 event=submitted note=submitted_at=2026-07-19T14:48:00Z
+2026-07-19T14:46:45.507008Z job=10006513 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:46:45.507421Z job=10006513 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:46:46.735768Z job=10006513 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
+2026-07-19T14:46:59.187245Z job=10006513 event=tail-progress note=PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.513830184936523
+2026-07-19T14:47:23.265589Z job=10006513 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006513) reason=None category=None
+2026-07-19T14:47:24.525214Z job=10006513 event=tail-progress note=PROGRESS phase=run-complete size=4 order=2 job=10006513
+2026-07-19T14:47:24.526280Z job=10006513 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:47:25.658460Z job=10006513 event=sacct note=10006513|COMPLETED|0:0|2|49|98|2026-07-19T22:46:32|2026-07-19T22:47:21|
+2026-07-19T14:47:54.794088Z job=10006516 event=submitted note=submitted_at=2026-07-19T14:48:00Z
+2026-07-19T14:47:56.197736Z job=10006516 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:47:56.198091Z job=10006516 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:47:57.379094Z job=10006516 event=tail-progress note=PROGRESS phase=build size=4 order=3 J=1.0 h=1.0
+2026-07-19T14:48:09.895198Z job=10006516 event=tail-progress note=PROGRESS phase=assembled size=4 order=3 cliques=6 basis_sizes=[8, 8, 2, 2, 2, 2] assembly_s=7.225593090057373
+2026-07-19T14:48:34.229969Z job=10006516 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006516) reason=None category=None
+2026-07-19T14:48:35.435775Z job=10006516 event=tail-progress note=PROGRESS phase=run-complete size=4 order=3 job=10006516
+2026-07-19T14:48:35.436207Z job=10006516 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:48:36.639624Z job=10006516 event=sacct note=10006516|COMPLETED|0:0|2|49|98|2026-07-19T22:47:44|2026-07-19T22:48:33|
+2026-07-19T14:49:58.108314Z job=10006550 event=submitted note=submitted_at=2026-07-19T14:49:00Z
+2026-07-19T14:49:59.554521Z job=10006550 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:49:59.554813Z job=10006550 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:50:00.612286Z job=10006550 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:50:13.127397Z job=10006550 event=tail-progress note=PROGRESS phase=build size=8 order=3 J=1.0 h=1.0
+2026-07-19T14:50:25.729573Z job=10006550 event=tail-progress note=PROGRESS phase=assembled size=8 order=3 cliques=14 basis_sizes=[8, 8, 8, 8, 8, 8, 2, 2, 2, 2, 2, 2, 2, 2] assembly_s=7.29967999458313
+2026-07-19T14:50:49.957795Z job=10006550 event=queue note=check=5 state=not-in-queue (completed or purged — use: classify <run> 10006550) reason=None category=None
+2026-07-19T14:50:51.242067Z job=10006550 event=tail-progress note=PROGRESS phase=run-complete size=8 order=3 job=10006550
+2026-07-19T14:50:51.243094Z job=10006550 event=left-queue note=check=5 scheduler entry left squeue
+2026-07-19T14:50:52.559698Z job=10006550 event=sacct note=10006550|COMPLETED|0:0|1|64|64|2026-07-19T22:49:42|2026-07-19T22:50:46|
+2026-07-19T14:52:45.265685Z job=10006560 event=submitted note=submitted_at=2026-07-19T14:52:42.142989Z
+2026-07-19T14:52:46.614552Z job=10006560 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:52:46.615077Z job=10006560 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:52:47.765751Z job=10006560 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:53:05.274091Z job=10006560 event=tail-progress note=PROGRESS phase=assembled size=16 order=3 cliques=30 max_basis=8 basis_hist=Dict("2" => 16, "8" => 14) assembly_s=7.2714550495147705
+2026-07-19T14:53:39.013681Z job=10006560 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006560) reason=None category=None
+2026-07-19T14:53:40.108877Z job=10006560 event=tail-progress note=PROGRESS phase=run-complete size=16 order=3 job=10006560
+2026-07-19T14:53:40.109597Z job=10006560 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:53:41.253535Z job=10006560 event=sacct note=10006560|COMPLETED|0:0|1|49|49|2026-07-19T22:52:44|2026-07-19T22:53:33|
+2026-07-19T14:53:45.698499Z job=10006562 event=submitted note=submitted_at=2026-07-19T14:53:42.546434Z
+2026-07-19T14:53:47.135505Z job=10006562 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:53:47.135960Z job=10006562 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:53:48.292076Z job=10006562 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:54:06.020759Z job=10006562 event=tail-progress note=PROGRESS phase=assembled size=32 order=3 cliques=62 max_basis=8 basis_hist=Dict("2" => 32, "8" => 30) assembly_s=7.27156400680542
+2026-07-19T14:54:39.957843Z job=10006562 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006562) reason=None category=None
+2026-07-19T14:54:41.365891Z job=10006562 event=tail-progress note=PROGRESS phase=run-complete size=32 order=3 job=10006562
+2026-07-19T14:54:41.367089Z job=10006562 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:54:42.642496Z job=10006562 event=sacct note=10006562|COMPLETED|0:0|1|48|48|2026-07-19T22:53:44|2026-07-19T22:54:32|
+2026-07-19T14:54:47.054282Z job=10006565 event=submitted note=submitted_at=2026-07-19T14:54:43.982630Z
+2026-07-19T14:54:48.525330Z job=10006565 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:54:48.526007Z job=10006565 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:54:49.593379Z job=10006565 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:55:07.421858Z job=10006565 event=tail-progress note=PROGRESS phase=assembled size=64 order=3 cliques=126 max_basis=8 basis_hist=Dict("2" => 64, "8" => 62) assembly_s=7.2922961711883545
+2026-07-19T14:55:41.933699Z job=10006565 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006565) reason=None category=None
+2026-07-19T14:55:43.064610Z job=10006565 event=tail-progress note=PROGRESS phase=run-complete size=64 order=3 job=10006565
+2026-07-19T14:55:43.065653Z job=10006565 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:55:44.304294Z job=10006565 event=sacct note=10006565|COMPLETED|0:0|1|49|49|2026-07-19T22:54:45|2026-07-19T22:55:34|
+2026-07-19T14:55:48.848023Z job=10006572 event=submitted note=submitted_at=2026-07-19T14:55:45.778742Z
+2026-07-19T14:55:50.428705Z job=10006572 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:55:50.429176Z job=10006572 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:55:51.637516Z job=10006572 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:56:09.393504Z job=10006572 event=tail-progress note=PROGRESS phase=assembled size=128 order=3 cliques=254 max_basis=8 basis_hist=Dict("2" => 128, "8" => 126) assembly_s=7.437403917312622
+2026-07-19T14:56:43.627085Z job=10006572 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006572) reason=None category=None
+2026-07-19T14:56:44.819756Z job=10006572 event=tail-progress note=PROGRESS phase=run-complete size=128 order=3 job=10006572
+2026-07-19T14:56:44.820942Z job=10006572 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:56:46.036909Z job=10006572 event=sacct note=10006572|COMPLETED|0:0|1|49|49|2026-07-19T22:55:47|2026-07-19T22:56:36|
+2026-07-19T14:56:50.547951Z job=10006575 event=submitted note=submitted_at=2026-07-19T14:56:47.474205Z
+2026-07-19T14:56:51.945917Z job=10006575 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:56:51.946246Z job=10006575 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:56:53.052462Z job=10006575 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:57:10.997164Z job=10006575 event=tail-progress note=PROGRESS phase=assembled size=256 order=3 cliques=510 max_basis=8 basis_hist=Dict("2" => 256, "8" => 254) assembly_s=7.4356629848480225
+2026-07-19T14:57:45.245799Z job=10006575 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006575) reason=None category=None
+2026-07-19T14:57:46.369605Z job=10006575 event=tail-progress note=PROGRESS phase=run-complete size=256 order=3 job=10006575
+2026-07-19T14:57:46.370510Z job=10006575 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:57:47.602412Z job=10006575 event=sacct note=10006575|COMPLETED|0:0|1|50|50|2026-07-19T22:56:49|2026-07-19T22:57:39|
+2026-07-19T14:57:52.074818Z job=10006577 event=submitted note=submitted_at=2026-07-19T14:57:49.030209Z
+2026-07-19T14:57:53.482190Z job=10006577 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:57:53.482690Z job=10006577 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:57:54.859400Z job=10006577 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:58:12.422550Z job=10006577 event=tail-progress note=PROGRESS phase=assembled size=512 order=3 cliques=1022 max_basis=8 basis_hist=Dict("2" => 512, "8" => 510) assembly_s=7.858170986175537
+2026-07-19T14:58:46.293831Z job=10006577 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006577) reason=None category=None
+2026-07-19T14:58:47.327943Z job=10006577 event=tail-progress note=PROGRESS phase=run-complete size=512 order=3 job=10006577
+2026-07-19T14:58:47.329077Z job=10006577 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:58:48.535475Z job=10006577 event=sacct note=10006577|COMPLETED|0:0|1|52|52|2026-07-19T22:57:50|2026-07-19T22:58:42|
+2026-07-19T14:58:53.006324Z job=10006580 event=submitted note=submitted_at=2026-07-19T14:58:49.917918Z
+2026-07-19T14:58:54.378706Z job=10006580 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:58:54.379147Z job=10006580 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:58:55.475136Z job=10006580 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T14:59:13.174559Z job=10006580 event=tail-progress note=PROGRESS phase=assembled size=1024 order=3 cliques=2046 max_basis=8 basis_hist=Dict("2" => 1024, "8" => 1022) assembly_s=8.198906898498535
+2026-07-19T14:59:47.210642Z job=10006580 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006580) reason=None category=None
+2026-07-19T14:59:48.452686Z job=10006580 event=tail-progress note=PROGRESS phase=run-complete size=1024 order=3 job=10006580
+2026-07-19T14:59:48.453117Z job=10006580 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-19T14:59:49.842352Z job=10006580 event=sacct note=10006580|COMPLETED|0:0|1|55|55|2026-07-19T22:58:51|2026-07-19T22:59:46|
+2026-07-19T14:59:54.340660Z job=10006582 event=submitted note=submitted_at=2026-07-19T14:59:51.281110Z
+2026-07-19T14:59:55.717400Z job=10006582 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T14:59:55.717831Z job=10006582 event=PD->R note=check=1 first RUNNING state
+2026-07-19T14:59:56.835052Z job=10006582 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T15:00:14.379246Z job=10006582 event=tail-progress note=PROGRESS phase=assembled size=2048 order=3 cliques=4094 max_basis=8 basis_hist=Dict("2" => 2048, "8" => 2046) assembly_s=9.5192289352417
+2026-07-19T15:01:06.012349Z job=10006582 event=queue note=check=5 state=not-in-queue (completed or purged — use: classify <run> 10006582) reason=None category=None
+2026-07-19T15:01:07.111192Z job=10006582 event=tail-progress note=PROGRESS phase=run-complete size=2048 order=3 job=10006582
+2026-07-19T15:01:07.111967Z job=10006582 event=left-queue note=check=5 scheduler entry left squeue
+2026-07-19T15:01:08.273802Z job=10006582 event=sacct note=10006582|COMPLETED|0:0|1|63|63|2026-07-19T22:59:53|2026-07-19T23:00:56|
+2026-07-19T15:01:12.686495Z job=10006604 event=submitted note=submitted_at=2026-07-19T15:01:09.685495Z
+2026-07-19T15:01:14.115562Z job=10006604 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:01:14.116408Z job=10006604 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:01:15.343868Z job=10006604 event=tail-progress note=PROGRESS phase=environment-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T15:01:32.827868Z job=10006604 event=tail-progress note=PROGRESS phase=build size=4096 order=3 J=1.0 h=1.0
+2026-07-19T15:01:50.376120Z job=10006604 event=tail-progress note=PROGRESS phase=assembled size=4096 order=3 cliques=8190 max_basis=8 basis_hist=Dict("2" => 4096, "8" => 4094) assembly_s=15.893473863601685
+2026-07-19T15:02:41.847484Z job=10006604 event=queue note=check=6 state=not-in-queue (completed or purged — use: classify <run> 10006604) reason=None category=None
+2026-07-19T15:02:42.930318Z job=10006604 event=tail-progress note=PROGRESS phase=run-complete size=4096 order=3 job=10006604
+2026-07-19T15:02:42.930874Z job=10006604 event=left-queue note=check=6 scheduler entry left squeue
+2026-07-19T15:02:44.142104Z job=10006604 event=sacct note=10006604|COMPLETED|0:0|1|87|87|2026-07-19T23:01:13|2026-07-19T23:02:40|
+2026-07-19T15:02:48.931750Z job=10006622 event=submitted note=submitted_at=2026-07-19T15:02:45.738467Z
+2026-07-19T15:02:50.328598Z job=10006622 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:02:50.328972Z job=10006622 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:02:51.518795Z job=10006622 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T15:03:09.132420Z job=10006622 event=tail-progress note=PROGRESS phase=build size=8192 order=3 J=1.0 h=1.0
+2026-07-19T15:03:44.606270Z job=10006622 event=tail-progress note=PROGRESS phase=assembled size=8192 order=3 cliques=16382 max_basis=8 basis_hist=Dict("2" => 8192, "8" => 8190) assembly_s=41.25815200805664
+2026-07-19T15:04:38.597369Z job=10006622 event=pulse note=no new output for 3 checks; utilization=10006622.batch|00:01:47|1438192K
+2026-07-19T15:05:13.979976Z job=10006622 event=tail-progress note=PROGRESS phase=refined size=8192 order=3 refinement=1/2 e_lb_per_site=-1.999999997804504
+2026-07-19T15:05:30.595441Z job=10006622 event=queue note=check=10 state=not-in-queue (completed or purged — use: classify <run> 10006622) reason=None category=None
+2026-07-19T15:05:31.730870Z job=10006622 event=tail-progress note=PROGRESS phase=run-complete size=8192 order=3 job=10006622
+2026-07-19T15:05:31.731352Z job=10006622 event=left-queue note=check=10 scheduler entry left squeue
+2026-07-19T15:05:32.886877Z job=10006622 event=sacct note=10006622|COMPLETED|0:0|1|161|161|2026-07-19T23:02:48|2026-07-19T23:05:29|
+2026-07-19T15:05:37.113842Z job=10006630 event=submitted note=submitted_at=2026-07-19T15:05:34.192661Z
+2026-07-19T15:05:38.546563Z job=10006630 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:05:38.547103Z job=10006630 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:05:39.647916Z job=10006630 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T15:06:07.262408Z job=10006630 event=tail-progress note=PROGRESS phase=build size=16384 order=3 J=1.0 h=1.0
+2026-07-19T15:07:31.502162Z job=10006630 event=pulse note=no new output for 3 checks; utilization=10006630.batch|00:01:52|872716K
+2026-07-19T15:08:26.536685Z job=10006630 event=tail-progress note=PROGRESS phase=assembled size=16384 order=3 cliques=32766 max_basis=8 basis_hist=Dict("2" => 16384, "8" => 16382) assembly_s=141.6720690727234
+2026-07-19T15:09:50.386257Z job=10006630 event=pulse note=no new output for 3 checks; utilization=10006630.batch|00:04:11|1417512K
+2026-07-19T15:11:14.704681Z job=10006630 event=pulse note=no new output for 3 checks; utilization=10006630.batch|00:05:35|3269560K
+2026-07-19T15:12:10.580535Z job=10006630 event=tail-progress note=PROGRESS phase=refined size=16384 order=3 refinement=1/2 e_lb_per_site=-1.9999999978050242
+2026-07-19T15:12:37.046595Z job=10006630 event=queue note=check=16 state=not-in-queue (completed or purged — use: classify <run> 10006630) reason=None category=None
+2026-07-19T15:12:38.415411Z job=10006630 event=tail-progress note=PROGRESS phase=run-complete size=16384 order=3 job=10006630
+2026-07-19T15:12:38.416416Z job=10006630 event=left-queue note=check=16 scheduler entry left squeue
+2026-07-19T15:12:39.650170Z job=10006630 event=sacct note=10006630|COMPLETED|0:0|1|418|418|2026-07-19T23:05:36|2026-07-19T23:12:34|
+2026-07-19T15:12:44.966259Z job=10006660 event=submitted note=submitted_at=2026-07-19T15:12:41.619542Z
+2026-07-19T15:12:46.348013Z job=10006660 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:12:46.348567Z job=10006660 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:12:47.485085Z job=10006660 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T15:13:56.494252Z job=10006660 event=tail-progress note=PROGRESS phase=build size=32768 order=3 J=1.0 h=1.0
+2026-07-19T15:17:23.348280Z job=10006660 event=pulse note=no new output for 3 checks; utilization=10006660.batch|00:04:36|884344K
+2026-07-19T15:20:50.281170Z job=10006660 event=pulse note=no new output for 3 checks; utilization=10006660.batch|00:08:03|888408K
+2026-07-19T15:23:07.371520Z job=10006660 event=tail-progress note=PROGRESS phase=assembled size=32768 order=3 cliques=65534 max_basis=8 basis_hist=Dict("2" => 32768, "8" => 32766) assembly_s=534.6310868263245
+2026-07-19T15:26:34.200331Z job=10006660 event=pulse note=no new output for 3 checks; utilization=10006660.batch|00:13:47|1573588K
+2026-07-19T15:30:01.065205Z job=10006660 event=pulse note=no new output for 3 checks; utilization=10006660.batch|00:17:13|1582308K
+2026-07-19T15:33:27.826817Z job=10006660 event=pulse note=no new output for 3 checks; utilization=10006660.batch|00:20:40|6046904K
+2026-07-19T15:34:36.760158Z job=10006660 event=tail-progress note=PROGRESS phase=refined size=32768 order=3 refinement=1/2 e_lb_per_site=-1.999999997805077
+2026-07-19T15:35:44.191032Z job=10006660 event=queue note=check=21 state=not-in-queue (completed or purged — use: classify <run> 10006660) reason=None category=None
+2026-07-19T15:35:45.443645Z job=10006660 event=tail-progress note=PROGRESS phase=run-complete size=32768 order=3 job=10006660
+2026-07-19T15:35:45.444536Z job=10006660 event=left-queue note=check=21 scheduler entry left squeue
+2026-07-19T15:35:46.670028Z job=10006660 event=sacct note=10006660|COMPLETED|0:0|1|1367|1367|2026-07-19T23:12:44|2026-07-19T23:35:31|
+2026-07-19T15:35:51.155718Z job=10006740 event=submitted note=submitted_at=2026-07-19T15:35:48.101949Z
+2026-07-19T15:35:52.599712Z job=10006740 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:35:52.600341Z job=10006740 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:35:53.732609Z job=10006740 event=tail-progress note=PROGRESS phase=environment-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T15:39:30.418637Z job=10006740 event=tail-progress note=PROGRESS phase=build size=65536 order=3 J=1.0 h=1.0
+2026-07-19T15:50:21.148002Z job=10006740 event=pulse note=no new output for 3 checks; utilization=10006740.batch|00:14:25|993136K
+2026-07-19T16:01:12.517674Z job=10006740 event=pulse note=no new output for 3 checks; utilization=10006740.batch|00:25:16|1002224K
+2026-07-19T16:12:03.419727Z job=10006740 event=pulse note=no new output for 3 checks; utilization=10006740.batch|00:36:07|1007332K
+2026-07-19T16:22:53.399440Z job=10006740 event=tail-progress note=PROGRESS phase=assembled size=65536 order=3 cliques=131070 max_basis=8 basis_hist=Dict("2" => 65536, "8" => 65534) assembly_s=2451.0937440395355
+2026-07-19T16:33:44.538478Z job=10006740 event=pulse note=no new output for 3 checks; utilization=10006740.batch|00:57:48|1972116K
+2026-07-19T16:44:35.770125Z job=10006740 event=pulse note=no new output for 3 checks; utilization=10006740.batch|01:08:38|1985672K
+2026-07-19T16:55:26.635822Z job=10006740 event=pulse note=no new output for 3 checks; utilization=10006740.batch|01:19:29|1988836K
+2026-07-19T17:06:16.606342Z job=10006740 event=tail-progress note=PROGRESS phase=refined size=65536 order=3 refinement=1/2 e_lb_per_site=-1.9999999978035357
+2026-07-19T17:09:51.416185Z job=10006740 event=queue note=check=27 state=not-in-queue (completed or purged — use: classify <run> 10006740) reason=None category=None
+2026-07-19T17:09:51.993709Z job=10006740 event=tail-progress note=PROGRESS phase=run-complete size=65536 order=3 job=10006740
+2026-07-19T17:09:51.994470Z job=10006740 event=left-queue note=check=27 scheduler entry left squeue
+2026-07-19T17:09:52.762616Z job=10006740 event=sacct note=10006740|COMPLETED|0:0|1|5555|5555|2026-07-19T23:35:52|2026-07-20T01:08:27|
+2026-07-19T17:09:55.763358Z job=10006935 event=submitted note=submitted_at=2026-07-19T17:09:53.594374Z
+2026-07-19T17:09:56.575633Z job=10006935 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T17:09:56.576097Z job=10006935 event=PD->R note=check=1 first RUNNING state
+2026-07-19T17:09:57.068377Z job=10006935 event=tail-progress note=PROGRESS phase=environment-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-19T17:24:27.508050Z job=10006935 event=tail-progress note=PROGRESS phase=build size=131072 order=3 J=1.0 h=1.0
+2026-07-19T18:08:00.579374Z job=10006935 event=pulse note=no new output for 3 checks; utilization=10006935.batch|00:58:00|1267008K
+2026-07-19T18:51:33.152033Z job=10006935 event=pulse note=no new output for 3 checks; utilization=10006935.batch|01:41:31|1290628K
+2026-07-19T19:35:05.959991Z job=10006935 event=pulse note=no new output for 3 checks; utilization=10006935.batch|02:25:03|1301968K
+2026-07-19T20:18:39.129062Z job=10006935 event=pulse note=no new output for 3 checks; utilization=10006935.batch|03:08:35|1351052K
+2026-07-19T20:33:09.946350Z job=10006935 event=tail-progress note=PROGRESS phase=assembled size=131072 order=3 cliques=262142 max_basis=8 basis_hist=Dict("2" => 131072, "8" => 131070) assembly_s=10467.781518936157
+2026-07-19T21:16:38.104177Z job=10006935 event=pulse note=no new output for 3 checks; utilization=10006935.batch|04:06:32|2685864K
+2026-07-19T22:00:08.209324Z job=10006935 event=pulse note=no new output for 3 checks; utilization=10006935.batch|04:50:01|2719672K
+2026-07-19T22:43:40.900340Z job=10006935 event=pulse note=no new output for 3 checks; utilization=10006935.batch|05:33:32|2721800K
+2026-07-19T23:27:12.895617Z job=10006935 event=tail-progress note=PROGRESS phase=refined size=131072 order=3 refinement=1/2 e_lb_per_site=-1.9999999978035772
+2026-07-19T23:41:42.242293Z job=10006935 event=queue note=check=28 state=not-in-queue (completed or purged — use: classify <run> 10006935) reason=None category=None
+2026-07-19T23:41:43.459129Z job=10006935 event=tail-progress note=PROGRESS phase=run-complete size=131072 order=3 job=10006935
+2026-07-19T23:41:43.461893Z job=10006935 event=left-queue note=check=28 scheduler entry left squeue
+2026-07-19T23:41:44.624265Z job=10006935 event=sacct note=10006935|COMPLETED|0:0|1|22909|22909|2026-07-20T01:09:55|2026-07-20T07:31:44|
+2026-07-19T23:41:48.924350Z job=10007921 event=submitted note=submitted_at=2026-07-19T23:41:46.037257Z
+2026-07-19T23:41:50.245279Z job=10007921 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T23:41:50.245639Z job=10007921 event=PD->R note=check=1 first RUNNING state
+2026-07-19T23:41:51.368169Z job=10007921 event=tail-progress note=PROGRESS phase=environment-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+2026-07-20T00:41:33.985927Z job=10007921 event=tail-progress note=PROGRESS phase=build size=262144 order=3 J=1.0 h=1.0
+2026-07-20T03:40:42.953624Z job=10007921 event=pulse note=no new output for 3 checks; utilization=10007921.batch|03:58:39|1671000K
+2026-07-20T06:39:51.827991Z job=10007921 event=pulse note=no new output for 3 checks; utilization=10007921.batch|06:57:39|1699536K

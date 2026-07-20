@@ -1,0 +1,118 @@
+{
+  "status": "success",
+  "cell_id": "cell-0001",
+  "params": {
+    "size": 24
+  },
+  "settings": {
+    "t": 1.0,
+    "U": 4.0,
+    "alpha": 2,
+    "n_chains": 16,
+    "n_samples": 1024,
+    "final_samples": 4096,
+    "n_iter": 500,
+    "learning_rate": 0.01,
+    "diag_shift": 0.01,
+    "n_discard_per_chain": 16,
+    "progress_every": 25,
+    "seeds": [
+      1234,
+      2345,
+      3456
+    ]
+  },
+  "provenance": {
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+    "method_card": "skills/method-vmc/SKILL.md",
+    "software_card": "skills/using-netket/SKILL.md",
+    "oracle_card": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md",
+    "hamiltonian": "H = -t sum_i,sigma (cdag_i,sigma c_i+1,sigma + h.c.) + U sum_i n_i,up n_i,down",
+    "boundary": "PBC",
+    "sector": "half filling, N_up=N_down=L/2",
+    "t": 1.0,
+    "U": 4.0
+  },
+  "backend": {
+    "python": "3.12.13",
+    "netket": "3.22.3",
+    "jax": "0.11.0",
+    "x64": true,
+    "devices": [
+      "cpu:0"
+    ]
+  },
+  "seed_results": [
+    {
+      "seed": 1234,
+      "energy": -12.797075996758592,
+      "energy_per_site": -0.5332114998649413,
+      "sigma": 0.07001901673970266,
+      "sigma_per_site": 0.002917459030820944,
+      "variance": 3.6340773940201663,
+      "variance_per_site": 0.15141989141750692,
+      "r_hat": 1.1204795150103815,
+      "tau_corr": 2.262916727299384,
+      "acceptance": 0.25902362898284315,
+      "parameter_count": 4752,
+      "wall_s": 1167.8190455436707,
+      "initial_energy_per_site": 0.03588728079836781,
+      "initial_variance_per_site": 1.586473173827752,
+      "last_training_energy_per_site": -0.532621761714211,
+      "tail_drift_per_site": 0.00241509171873433
+    },
+    {
+      "seed": 2345,
+      "energy": -12.876687147168594,
+      "energy_per_site": -0.5365286311320248,
+      "sigma": 0.05676026585911467,
+      "sigma_per_site": 0.002365011077463111,
+      "variance": 2.6999761739019705,
+      "variance_per_site": 0.11249900724591544,
+      "r_hat": 1.1280264125244739,
+      "tau_corr": 1.9437617479854814,
+      "acceptance": 0.2624559589460784,
+      "parameter_count": 4752,
+      "wall_s": 1160.0387752056122,
+      "initial_energy_per_site": 0.03540774140160072,
+      "initial_variance_per_site": 1.556298138344231,
+      "last_training_energy_per_site": -0.5351386765255605,
+      "tail_drift_per_site": 0.0004441873883350711
+    },
+    {
+      "seed": 3456,
+      "energy": -12.93642650168006,
+      "energy_per_site": -0.5390177709033358,
+      "sigma": 0.058117064642114434,
+      "sigma_per_site": 0.0024215443600881016,
+      "variance": 3.4835011463925114,
+      "variance_per_site": 0.14514588109968798,
+      "r_hat": 1.0405808029493437,
+      "tau_corr": 1.4857352095665266,
+      "acceptance": 0.26430855545343135,
+      "parameter_count": 4752,
+      "wall_s": 1124.9683768749237,
+      "initial_energy_per_site": 0.04643177624792035,
+      "initial_variance_per_site": 1.6063251769401579,
+      "last_training_energy_per_site": -0.5445319020455429,
+      "tail_drift_per_site": 0.01980103126776378
+    }
+  ],
+  "aggregate": {
+    "energy_per_site": -0.5362526339667673,
+    "sigma_per_site": 0.0022465949961035644,
+    "seed_sem_per_site": 0.0016817973192636557,
+    "seed_spread_per_site": 0.005806271038394484,
+    "variance_per_site": 0.13635492658770343,
+    "max_tail_drift_per_site": 0.01980103126776378,
+    "max_r_hat": 1.1280264125244739
+  },
+  "convergence": {
+    "variance_decreased_all_seeds": true,
+    "seed_spread_below_0p02": true,
+    "tail_drift_below_0p01": false,
+    "r_hat_below_1p1": false,
+    "passed": false
+  },
+  "wall_s": 3460.2280271053314
+}

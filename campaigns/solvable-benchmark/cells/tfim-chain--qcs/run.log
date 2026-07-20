@@ -1,0 +1,245 @@
+2026-07-19T15:07:54.005441Z job=10006633 event=submitted note=submitted_at=2026-07-19T15:07:20Z
+2026-07-19T15:07:55.442678Z job=10006633 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:07:55.443802Z job=10006633 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:07:56.560177Z job=10006633 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs
+2026-07-19T15:08:09.175815Z job=10006633 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs
+2026-07-19T15:08:21.719799Z job=10006633 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs
+2026-07-19T15:08:46.905355Z job=10006633 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs
+2026-07-19T15:08:59.582946Z job=10006633 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs
+2026-07-19T15:09:12.029675Z job=10006633 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs
+2026-07-19T15:09:24.571012Z job=10006633 event=tail-progress note=PROGRESS stack-smoke [CpuDevice(id=0)] 1.8.0
+2026-07-19T15:09:35.991127Z job=10006633 event=queue-check note=check=9 state=not-in-queue (completed or purged — use: classify <run> 10006633) reason=None category=None
+2026-07-19T15:09:37.199090Z job=10006633 event=tail-progress note=PROGRESS completed L=4 best_depth=2 e_per_site=-1.30656278598941 total_wall_s=5.187023
+2026-07-19T15:09:37.199971Z job=10006633 event=terminal note=check=9 scheduler entry left squeue
+2026-07-19T15:09:38.424784Z job=10006633 event=sacct note=10006633|COMPLETED|0:0|2|116|232|2026-07-19T23:07:35|2026-07-19T23:09:31|
+2026-07-19T15:09:39.885337Z job=10006633 event=fetch note=fetched results/tfim-chain--qcs-L4
+2026-07-19T15:10:36.626691Z job=10006637 event=submitted note=submitted_at=2026-07-19T15:11:05Z
+2026-07-19T15:10:38.009375Z job=10006637 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:10:38.009681Z job=10006637 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:10:39.165688Z job=10006637 event=tail-progress note=PROGRESS completed L=4 best_depth=4 e_per_site=-1.30656278598941 total_wall_s=8.987461
+2026-07-19T15:10:50.649495Z job=10006637 event=queue-check note=check=2 state=not-in-queue (completed or purged — use: classify <run> 10006637) reason=None category=None
+2026-07-19T15:10:51.792710Z job=10006637 event=terminal note=check=2 scheduler entry left squeue
+2026-07-19T15:10:53.153672Z job=10006637 event=sacct note=10006637|COMPLETED|0:0|2|12|24|2026-07-19T23:10:26|2026-07-19T23:10:38|
+2026-07-19T15:10:54.418222Z job=10006637 event=fetch note=fetched results/tfim-chain--qcs-L4-refine
+2026-07-19T15:11:46.717408Z job=10006643 event=submitted note=submitted_at=2026-07-19T15:12:05Z
+2026-07-19T15:11:47.954158Z job=10006643 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:11:47.954377Z job=10006643 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:12:01.819090Z job=10006643 event=tail-progress note=PROGRESS depth-start L=8 depth=8
+2026-07-19T15:12:14.359523Z job=10006643 event=tail-progress note=PROGRESS seed-done L=8 depth=8 seed=47 e_per_site=-1.28145737297117 grad_norm=2.09728e-06 nit=62 success=True
+2026-07-19T15:12:25.595808Z job=10006643 event=queue-check note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006643) reason=None category=None
+2026-07-19T15:12:26.697708Z job=10006643 event=tail-progress note=PROGRESS completed L=8 best_depth=4 e_per_site=-1.28145737297136 total_wall_s=22.545246
+2026-07-19T15:12:26.699058Z job=10006643 event=terminal note=check=4 scheduler entry left squeue
+2026-07-19T15:12:28.113603Z job=10006643 event=sacct note=10006643|COMPLETED|0:0|4|39|156|2026-07-19T23:11:37|2026-07-19T23:12:16|
+2026-07-19T15:12:29.394458Z job=10006643 event=fetch note=fetched results/tfim-chain--qcs-L8
+2026-07-19T15:13:11.378557Z job=10006661 event=submitted note=submitted_at=2026-07-19T15:13:30Z
+2026-07-19T15:13:12.788968Z job=10006661 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:13:12.791656Z job=10006661 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:13:13.922428Z job=10006661 event=tail-progress note=PROGRESS depth-start L=12 depth=3
+2026-07-19T15:13:31.532624Z job=10006661 event=tail-progress note=PROGRESS optimize L=12 depth=6 seed=11 iter=110 e_per_site=-1.26079128128907
+2026-07-19T15:13:49.587576Z job=10006661 event=tail-progress note=PROGRESS depth-start L=12 depth=12
+2026-07-19T15:14:24.784208Z job=10006661 event=tail-progress note=PROGRESS optimize L=12 depth=12 seed=47 iter=140 e_per_site=-1.27686860716895
+2026-07-19T15:14:41.151239Z job=10006661 event=queue-check note=check=6 state=not-in-queue (completed or purged — use: classify <run> 10006661) reason=None category=None
+2026-07-19T15:14:42.273687Z job=10006661 event=tail-progress note=PROGRESS completed L=12 best_depth=12 e_per_site=-1.27688240478433 total_wall_s=73.952238
+2026-07-19T15:14:42.274778Z job=10006661 event=terminal note=check=6 scheduler entry left squeue
+2026-07-19T15:14:43.464968Z job=10006661 event=sacct note=10006661|COMPLETED|0:0|4|83|332|2026-07-19T23:13:03|2026-07-19T23:14:26|
+2026-07-19T15:14:44.784021Z job=10006661 event=fetch note=fetched results/tfim-chain--qcs-L12
+2026-07-19T15:15:23.425375Z job=10006673 event=submitted note=submitted_at=2026-07-19T15:15:30Z
+2026-07-19T15:15:24.814253Z job=10006673 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:15:24.814785Z job=10006673 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:15:26.177959Z job=10006673 event=tail-progress note=PROGRESS depth-start L=12 depth=12
+2026-07-19T15:16:01.411552Z job=10006673 event=tail-progress note=PROGRESS depth-start L=12 depth=18
+2026-07-19T15:16:55.737016Z job=10006673 event=periodic-check note=no new output for 3 checks; utilization=10006673.batch|00:02:04|820388K
+2026-07-19T15:17:48.967432Z job=10006673 event=tail-progress note=PROGRESS optimize L=12 depth=18 seed=11 iter=70 e_per_site=-1.27688240474958
+2026-07-19T15:18:06.526767Z job=10006673 event=tail-progress note=PROGRESS depth-start L=12 depth=24
+2026-07-19T15:19:00.447074Z job=10006673 event=periodic-check note=no new output for 3 checks; utilization=10006673.batch|00:04:25|1218624K
+2026-07-19T15:19:54.537323Z job=10006673 event=periodic-check note=no new output for 3 checks; utilization=10006673.batch|00:05:19|1218624K
+2026-07-19T15:20:48.969829Z job=10006673 event=periodic-check note=no new output for 3 checks; utilization=10006673.batch|00:06:19|1406736K
+2026-07-19T15:21:43.471597Z job=10006673 event=periodic-check note=no new output for 3 checks; utilization=10006673.batch|00:07:14|1467340K
+2026-07-19T15:22:36.330912Z job=10006673 event=tail-progress note=PROGRESS optimize L=12 depth=24 seed=29 iter=170 e_per_site=-1.27687769368844
+2026-07-19T15:22:52.856517Z job=10006673 event=queue-check note=check=26 state=not-in-queue (completed or purged — use: classify <run> 10006673) reason=None category=None
+2026-07-19T15:22:53.958422Z job=10006673 event=tail-progress note=PROGRESS completed L=12 best_depth=18 e_per_site=-1.27688240477716 total_wall_s=451.416744
+2026-07-19T15:22:53.959511Z job=10006673 event=terminal note=check=26 scheduler entry left squeue
+2026-07-19T15:22:55.099272Z job=10006673 event=sacct note=10006673|COMPLETED|0:0|4|456|1824|2026-07-19T23:15:11|2026-07-19T23:22:47|
+2026-07-19T15:22:56.432366Z job=10006673 event=fetch note=fetched results/tfim-chain--qcs-L12-refine
+2026-07-19T15:23:53.714880Z job=10006694 event=submitted note=submitted_at=2026-07-19T15:24:40Z
+2026-07-19T15:23:55.070846Z job=10006694 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:23:55.071514Z job=10006694 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:23:56.313674Z job=10006694 event=tail-progress note=PROGRESS depth-start L=16 depth=8
+2026-07-19T15:24:59.186631Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=8 seed=11 iter=50 e_per_site=-1.25901236611671
+2026-07-19T15:26:01.718103Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=8 seed=11 iter=140 e_per_site=-1.26704252354625
+2026-07-19T15:27:04.605789Z job=10006694 event=tail-progress note=PROGRESS depth-start L=16 depth=16
+2026-07-19T15:29:09.813477Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=16 seed=11 iter=10 e_per_site=-1.26788118278666
+2026-07-19T15:30:12.523357Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=16 seed=11 iter=80 e_per_site=-1.26899188425379
+2026-07-19T15:31:15.106643Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=16 seed=11 iter=140 e_per_site=-1.27230099785176
+2026-07-19T15:32:17.955402Z job=10006694 event=tail-progress note=PROGRESS depth-start L=16 depth=24
+2026-07-19T15:35:26.929063Z job=10006694 event=periodic-check note=no new output for 3 checks; utilization=10006694.batch|00:21:28|1531880K
+2026-07-19T15:38:34.686750Z job=10006694 event=tail-progress note=PROGRESS depth-start L=16 depth=24
+2026-07-19T15:39:37.389483Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=11 iter=30 e_per_site=-1.27508308286134
+2026-07-19T15:40:39.943850Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=11 iter=80 e_per_site=-1.27526751440175
+2026-07-19T15:41:43.096875Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=11 iter=140 e_per_site=-1.27528645487941
+2026-07-19T15:42:45.800664Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=29 iter=20 e_per_site=-1.25204717135768
+2026-07-19T15:43:48.317775Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=29 iter=70 e_per_site=-1.26537383179889
+2026-07-19T15:44:50.830437Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=29 iter=110 e_per_site=-1.26969734029146
+2026-07-19T15:45:53.718153Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=29 iter=160 e_per_site=-1.2751441218595
+2026-07-19T15:46:56.581210Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=47 iter=20 e_per_site=-1.26040048740702
+2026-07-19T15:47:59.213385Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=47 iter=70 e_per_site=-1.26692413836118
+2026-07-19T15:49:01.796919Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=47 iter=120 e_per_site=-1.26960171286592
+2026-07-19T15:50:04.631949Z job=10006694 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=47 iter=170 e_per_site=-1.27481679791986
+2026-07-19T15:51:06.025781Z job=10006694 event=queue-check note=check=27 state=not-in-queue (completed or purged — use: classify <run> 10006694) reason=None category=None
+2026-07-19T15:51:07.130956Z job=10006694 event=tail-progress note=PROGRESS completed L=16 best_depth=24 e_per_site=-1.27528645614077 total_wall_s=1590.960427
+2026-07-19T15:51:07.132040Z job=10006694 event=terminal note=check=27 scheduler entry left squeue
+2026-07-19T15:51:08.570356Z job=10006694 event=sacct note=10006694|COMPLETED|0:0|4|1597|6388|2026-07-19T23:23:41|2026-07-19T23:50:18|
+2026-07-19T15:51:09.859682Z job=10006694 event=fetch note=fetched results/tfim-chain--qcs-L16
+2026-07-19T15:51:49.402085Z job=10006774 event=submitted note=submitted_at=2026-07-19T15:52:20Z
+2026-07-19T15:51:50.754517Z job=10006774 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T15:51:50.754927Z job=10006774 event=PD->R note=check=1 first RUNNING state
+2026-07-19T15:51:51.835399Z job=10006774 event=tail-progress note=PROGRESS depth-start L=16 depth=24
+2026-07-19T15:55:01.008684Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|00:03:11|674192K
+2026-07-19T15:58:08.996411Z job=10006774 event=tail-progress note=PROGRESS depth-start L=16 depth=24
+2026-07-19T15:59:11.661742Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=11 iter=20 e_per_site=-1.26242612142013
+2026-07-19T16:00:14.352548Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=11 iter=70 e_per_site=-1.26848392890593
+2026-07-19T16:01:16.888335Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=11 iter=120 e_per_site=-1.27476260969795
+2026-07-19T16:02:19.471279Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=24 seed=11 iter=180 e_per_site=-1.27528164050906
+2026-07-19T16:03:21.948587Z job=10006774 event=tail-progress note=PROGRESS depth-start L=16 depth=32
+2026-07-19T16:06:31.167293Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|00:21:09|2112336K
+2026-07-19T16:09:41.197174Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|00:24:19|2112336K
+2026-07-19T16:12:49.823956Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|00:27:31|2112336K
+2026-07-19T16:15:59.567431Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|00:30:46|2112336K
+2026-07-19T16:19:07.244262Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=32 seed=11 iter=10 e_per_site=-1.27528080365447
+2026-07-19T16:20:09.762735Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=32 seed=11 iter=60 e_per_site=-1.27528283931807
+2026-07-19T16:21:12.158879Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=32 seed=11 iter=100 e_per_site=-1.27528322092809
+2026-07-19T16:22:14.698627Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=32 seed=11 iter=140 e_per_site=-1.27528493875568
+2026-07-19T16:23:17.342625Z job=10006774 event=tail-progress note=PROGRESS depth-start L=16 depth=40
+2026-07-19T16:26:25.880433Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|00:48:41|2685852K
+2026-07-19T16:29:35.333587Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|00:51:50|2685852K
+2026-07-19T16:32:44.184281Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|00:54:59|2685852K
+2026-07-19T16:35:53.010858Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|00:58:08|2685852K
+2026-07-19T16:39:01.862780Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|01:01:17|2685852K
+2026-07-19T16:42:10.434065Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|01:04:25|2685852K
+2026-07-19T16:45:19.175779Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|01:07:34|2685852K
+2026-07-19T16:48:28.383738Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|01:10:47|2685852K
+2026-07-19T16:51:37.063703Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|01:14:01|2685852K
+2026-07-19T16:54:46.711254Z job=10006774 event=periodic-check note=no new output for 3 checks; utilization=10006774.batch|01:17:11|2685852K
+2026-07-19T16:56:51.787040Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=20 e_per_site=-1.27528535447639
+2026-07-19T16:57:54.359787Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=50 e_per_site=-1.27528545379618
+2026-07-19T16:58:56.957646Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=90 e_per_site=-1.27528552629923
+2026-07-19T16:59:59.675750Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=130 e_per_site=-1.2752855770119
+2026-07-19T17:01:02.475949Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=160 e_per_site=-1.27528577128705
+2026-07-19T17:02:05.035654Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=10 e_per_site=-1.19107665589819
+2026-07-19T17:03:07.529115Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=40 e_per_site=-1.2619240383327
+2026-07-19T17:04:10.321351Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=80 e_per_site=-1.26914656841453
+2026-07-19T17:05:13.130011Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=110 e_per_site=-1.27498860459396
+2026-07-19T17:06:15.736646Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=150 e_per_site=-1.27524166711466
+2026-07-19T17:07:18.225966Z job=10006774 event=tail-progress note=PROGRESS seed-done L=16 depth=40 seed=29 e_per_site=-1.27528438977232 grad_norm=0.00160586 nit=180 success=False
+2026-07-19T17:08:19.526939Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=30 e_per_site=-1.26689952982767
+2026-07-19T17:09:20.875518Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=60 e_per_site=-1.26956258657551
+2026-07-19T17:10:22.256750Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=90 e_per_site=-1.27257514649461
+2026-07-19T17:11:24.844445Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=130 e_per_site=-1.27511472267205
+2026-07-19T17:12:27.413003Z job=10006774 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=160 e_per_site=-1.27525633729063
+2026-07-19T17:13:28.746727Z job=10006774 event=queue-check note=check=79 state=not-in-queue (completed or purged — use: classify <run> 10006774) reason=None category=None
+2026-07-19T17:13:30.064057Z job=10006774 event=tail-progress note=PROGRESS completed L=16 best_depth=40 e_per_site=-1.27528587068392 total_wall_s=4861.261813
+2026-07-19T17:13:30.065336Z job=10006774 event=terminal note=check=79 scheduler entry left squeue
+2026-07-19T17:13:31.893287Z job=10006774 event=sacct note=10006774|COMPLETED|0:0|4|4878|19512|2026-07-19T23:51:35|2026-07-20T01:12:53|
+2026-07-19T17:13:33.214698Z job=10006774 event=fetch note=fetched results/tfim-chain--qcs-L16-refine
+2026-07-19T17:15:01.404853Z job=10006946 event=submitted note=submitted_at=2026-07-19T17:15:00Z
+2026-07-19T17:15:02.692525Z job=10006946 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T17:15:02.692856Z job=10006946 event=PD->R note=check=1 first RUNNING state
+2026-07-19T17:15:03.756809Z job=10006946 event=tail-progress note=PROGRESS optimizer-resume L=16 depth=40 seed=11
+2026-07-19T17:18:12.248587Z job=10006946 event=periodic-check note=no new output for 3 checks; utilization=10006946.batch|00:03:27|1000296K
+2026-07-19T17:21:21.034910Z job=10006946 event=periodic-check note=no new output for 3 checks; utilization=10006946.batch|00:06:36|1000588K
+2026-07-19T17:24:29.756114Z job=10006946 event=periodic-check note=no new output for 3 checks; utilization=10006946.batch|00:09:44|1000588K
+2026-07-19T17:27:38.684178Z job=10006946 event=periodic-check note=no new output for 3 checks; utilization=10006946.batch|00:12:53|1000588K
+2026-07-19T17:30:47.678415Z job=10006946 event=periodic-check note=no new output for 3 checks; utilization=10006946.batch|00:16:02|1001904K
+2026-07-19T17:33:56.880572Z job=10006946 event=periodic-check note=no new output for 3 checks; utilization=10006946.batch|00:19:11|1001904K
+2026-07-19T17:37:05.956908Z job=10006946 event=periodic-check note=no new output for 3 checks; utilization=10006946.batch|00:22:24|1830216K
+2026-07-19T17:38:08.618945Z job=10006946 event=tail-progress note=PROGRESS optimizer-resume L=16 depth=40 seed=11
+2026-07-19T17:41:17.335722Z job=10006946 event=periodic-check note=no new output for 3 checks; utilization=10006946.batch|00:26:40|1992232K
+2026-07-19T17:44:27.709000Z job=10006946 event=periodic-check note=no new output for 3 checks; utilization=10006946.batch|00:29:51|1996928K
+2026-07-19T17:46:33.356600Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=1 e_per_site=-1.27528587137245
+2026-07-19T17:47:35.870277Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=40 e_per_site=-1.27528596582779
+2026-07-19T17:48:38.477324Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=70 e_per_site=-1.27528599028562
+2026-07-19T17:49:41.271124Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=110 e_per_site=-1.27528600902832
+2026-07-19T17:50:43.734598Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=150 e_per_site=-1.27528607172647
+2026-07-19T17:51:46.237162Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=180 e_per_site=-1.27528627148252
+2026-07-19T17:52:48.864859Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=220 e_per_site=-1.27528634656576
+2026-07-19T17:53:51.527033Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=250 e_per_site=-1.27528636920856
+2026-07-19T17:54:54.334417Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=280 e_per_site=-1.27528637878037
+2026-07-19T17:55:56.778634Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=320 e_per_site=-1.2752864081368
+2026-07-19T17:56:59.367998Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=360 e_per_site=-1.27528644607125
+2026-07-19T17:58:02.097146Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=390 e_per_site=-1.27528645100642
+2026-07-19T17:59:04.692297Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=420 e_per_site=-1.27528645378712
+2026-07-19T18:00:07.472522Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=11 iter=460 e_per_site=-1.27528645471714
+2026-07-19T18:01:10.245269Z job=10006946 event=tail-progress note=PROGRESS optimizer-resume L=16 depth=40 seed=29
+2026-07-19T18:02:12.739607Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=30 e_per_site=-1.27528526351739
+2026-07-19T18:03:15.196198Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=60 e_per_site=-1.27528531789347
+2026-07-19T18:04:17.841533Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=90 e_per_site=-1.27528543455522
+2026-07-19T18:05:20.491533Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=130 e_per_site=-1.27528576434634
+2026-07-19T18:06:22.955501Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=160 e_per_site=-1.2752859425774
+2026-07-19T18:07:25.465526Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=200 e_per_site=-1.27528596067938
+2026-07-19T18:08:28.116022Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=240 e_per_site=-1.27528604662028
+2026-07-19T18:09:30.584122Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=270 e_per_site=-1.27528619094738
+2026-07-19T18:10:33.317633Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=310 e_per_site=-1.27528631275771
+2026-07-19T18:11:36.010597Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=340 e_per_site=-1.27528643935123
+2026-07-19T18:12:38.695597Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=29 iter=380 e_per_site=-1.27528645520505
+2026-07-19T18:13:41.396846Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=1 e_per_site=-1.27525823875362
+2026-07-19T18:14:43.937331Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=40 e_per_site=-1.27526064727302
+2026-07-19T18:15:46.586450Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=80 e_per_site=-1.27527124678065
+2026-07-19T18:16:49.010981Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=110 e_per_site=-1.27527274224466
+2026-07-19T18:17:51.660839Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=140 e_per_site=-1.27527340490323
+2026-07-19T18:18:54.476680Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=180 e_per_site=-1.27527416753542
+2026-07-19T18:19:57.425361Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=220 e_per_site=-1.27528143860725
+2026-07-19T18:21:00.106246Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=250 e_per_site=-1.2752862074354
+2026-07-19T18:22:02.699047Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=290 e_per_site=-1.27528637586648
+2026-07-19T18:23:05.131703Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=320 e_per_site=-1.2752863785664
+2026-07-19T18:24:07.704324Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=360 e_per_site=-1.27528638615303
+2026-07-19T18:25:10.326649Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=390 e_per_site=-1.27528640061978
+2026-07-19T18:26:12.890510Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=430 e_per_site=-1.27528644420394
+2026-07-19T18:27:15.418235Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=460 e_per_site=-1.27528645331212
+2026-07-19T18:28:18.062528Z job=10006946 event=tail-progress note=PROGRESS optimize L=16 depth=40 seed=47 iter=500 e_per_site=-1.27528645479118
+2026-07-19T18:29:19.448034Z job=10006946 event=queue-check note=check=72 state=not-in-queue (completed or purged — use: classify <run> 10006946) reason=None category=None
+2026-07-19T18:29:20.608306Z job=10006946 event=tail-progress note=PROGRESS completed L=16 best_depth=40 e_per_site=-1.27528645571784 total_wall_s=4411.612769
+2026-07-19T18:29:20.609498Z job=10006946 event=terminal note=check=72 scheduler entry left squeue
+2026-07-19T18:29:21.820867Z job=10006946 event=sacct note=10006946|COMPLETED|0:0|4|4417|17668|2026-07-20T01:14:42|2026-07-20T02:28:19|
+2026-07-19T18:29:23.165696Z job=10006946 event=fetch note=fetched results/tfim-chain--qcs-L16-optresume
+2026-07-19T18:32:30.290006Z job=10007178 event=submitted note=submitted_at=2026-07-20T02:30:27+08:00
+2026-07-19T18:32:31.737092Z job=10007178 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T18:32:31.737480Z job=10007178 event=PD->R note=check=1 first RUNNING state
+2026-07-19T18:32:32.899234Z job=10007178 event=tail-progress note=PROGRESS depth-start L=20 depth=30
+2026-07-19T18:52:38.507873Z job=10007178 event=tail-progress note=PROGRESS depth-start L=20 depth=30
+2026-07-19T19:02:41.098621Z job=10007178 event=tail-progress note=PROGRESS depth-start L=20 depth=30
+2026-07-19T19:12:43.565988Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=1 e_per_site=-0.462460802576475
+2026-07-19T19:32:48.591874Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=10 e_per_site=-1.26271918834027
+2026-07-19T19:52:53.581037Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=20 e_per_site=-1.26417455710246
+2026-07-19T20:12:58.910821Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=30 e_per_site=-1.2667192937706
+2026-07-19T20:43:04.827821Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=40 e_per_site=-1.26730746720662
+2026-07-19T21:03:07.686908Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=50 e_per_site=-1.26775253477671
+2026-07-19T21:23:10.639295Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=60 e_per_site=-1.26824176406411
+2026-07-19T21:43:13.304400Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=70 e_per_site=-1.26840401225962
+2026-07-19T22:03:17.047420Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=80 e_per_site=-1.2685900270053
+2026-07-19T22:33:24.759697Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=90 e_per_site=-1.26881924742633
+2026-07-19T22:53:29.825669Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=100 e_per_site=-1.26895392324782
+2026-07-19T23:13:34.700042Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=110 e_per_site=-1.26917395888483
+2026-07-19T23:33:39.593708Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=120 e_per_site=-1.26934325624784
+2026-07-20T00:03:47.148652Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=130 e_per_site=-1.2694587328886
+2026-07-20T00:23:52.217552Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=140 e_per_site=-1.2698405132304
+2026-07-20T00:43:56.867113Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=150 e_per_site=-1.26999081908573
+2026-07-20T01:04:02.147434Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=160 e_per_site=-1.27006394531933
+2026-07-20T01:24:07.378750Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=170 e_per_site=-1.27013323473924
+2026-07-20T01:44:12.264231Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=180 e_per_site=-1.27023770805323
+2026-07-20T02:04:17.366413Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=190 e_per_site=-1.27029529985993
+2026-07-20T02:24:22.429746Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=200 e_per_site=-1.27033191968893
+2026-07-20T02:44:27.756371Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=210 e_per_site=-1.27038075683623
+2026-07-20T03:04:33.211678Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=220 e_per_site=-1.27052560635383
+2026-07-20T03:34:41.399450Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=230 e_per_site=-1.27070444506179
+2026-07-20T03:54:46.585633Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=240 e_per_site=-1.27085397906089
+2026-07-20T04:14:48.721228Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=250 e_per_site=-1.27110173052061
+2026-07-20T04:34:55.342634Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=260 e_per_site=-1.27152664785678
+2026-07-20T05:05:02.901162Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=270 e_per_site=-1.27190194615958
+2026-07-20T05:25:08.137356Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=280 e_per_site=-1.27238418313248
+2026-07-20T05:45:13.372416Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=290 e_per_site=-1.27258012176027
+2026-07-20T06:05:18.728388Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=300 e_per_site=-1.27347196507193
+2026-07-20T06:25:29.268775Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=310 e_per_site=-1.2741829970937
+2026-07-20T06:55:37.164064Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=320 e_per_site=-1.27430786711557
+2026-07-20T07:15:42.565057Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=330 e_per_site=-1.27441462759002
+2026-07-20T07:35:48.401046Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=340 e_per_site=-1.27446871613348
+2026-07-20T07:55:55.229203Z job=10007178 event=tail-progress note=PROGRESS optimize L=20 depth=30 seed=11 iter=350 e_per_site=-1.27449156611445

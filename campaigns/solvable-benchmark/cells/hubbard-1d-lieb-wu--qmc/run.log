@@ -1,0 +1,157 @@
+2026-07-20 setup auto-confirmed under R8: H=-t sum_i,sigma(cdag_i c_i+1+h.c.)+U sum_i n_i,up n_i,down; t=1; U=4; half filling; PBC; N_up=N_down=L/2; observable=E0/L.
+2026-07-20 oracle: e0_thermodynamic=-0.5737293678984545; mott_gap=1.286727022012898; e0_ed_per_site_L6=-0.6114510298121615.
+2026-07-20 precheck: hpc2 ssh_ok=true; local checkout dirty with unrelated concurrent campaign-worker files preserved.
+2026-07-20 partition probe: debug up with 5 idle nodes; i64m512u up with 5 idle nodes; selected debug for smoke and i64m512u for serial production.
+2026-07-20T02:16:43.904844Z job=10008464 event=submitted note=submitted_at=2026-07-20T02:16:33Z
+2026-07-20T02:16:45.331108Z job=10008464 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T02:16:45.331406Z job=10008464 event=PD->R note=check=1 first RUNNING state
+2026-07-20T02:16:46.675596Z job=10008464 event=tail-progress note=PROGRESS stage=env_start run=hubbard-1d-lieb-wu--qmc-L6-smoke cell=L6 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env
+2026-07-20T02:17:24.641005Z job=10008464 event=periodic-check note=PROGRESS stage=heartbeat pid=679302 cpu_ticks=0 rss_kb=540
+2026-07-20T02:17:37.627251Z job=10008464 event=periodic-check note=PROGRESS stage=heartbeat pid=679302 cpu_ticks=0 rss_kb=540
+2026-07-20T02:18:01.549280Z job=10008464 event=queue-check note=check=7 state=not-in-queue (completed or purged — use: classify <run> 10008464) reason=None category=None
+2026-07-20T02:18:02.848170Z job=10008464 event=periodic-check note=PROGRESS stage=matlab_failed exit=1
+2026-07-20T02:18:02.848473Z job=10008464 event=terminal note=check=7 scheduler entry left squeue
+2026-07-20T02:19:28.474741Z job=10008471 event=submitted note=submitted_at=2026-07-20T02:19:20Z
+2026-07-20T02:19:29.945996Z job=10008471 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T02:19:29.946307Z job=10008471 event=PD->R note=check=1 first RUNNING state
+2026-07-20T02:19:31.172337Z job=10008471 event=tail-progress note=PROGRESS stage=env_start run=hubbard-1d-lieb-wu--qmc-L6-smoke cell=L6 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env
+2026-07-20T02:19:44.059997Z job=10008471 event=periodic-check note=PROGRESS stage=heartbeat pid=679927 cpu_ticks=unavailable rss_kb=unavailable
+2026-07-20T02:19:56.727028Z job=10008471 event=periodic-check note=PROGRESS stage=heartbeat pid=679927 cpu_ticks=unavailable rss_kb=unavailable
+2026-07-20T02:20:09.501128Z job=10008471 event=periodic-check note=PROGRESS stage=matlab_failed exit=1
+2026-07-20T02:20:20.817828Z job=10008471 event=queue-check note=check=5 state=not-in-queue (completed or purged — use: classify <run> 10008471) reason=None category=None
+2026-07-20T02:20:22.153338Z job=10008471 event=terminal note=check=5 scheduler entry left squeue
+2026-07-20T02:21:14.834062Z job=10008482 event=submitted note=submitted_at=2026-07-20T02:21:07Z
+2026-07-20T02:21:16.179665Z job=10008482 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T02:21:16.179926Z job=10008482 event=PD->R note=check=1 first RUNNING state
+2026-07-20T02:21:17.430078Z job=10008482 event=tail-progress note=PROGRESS stage=env_start run=hubbard-1d-lieb-wu--qmc-L6-smoke cell=L6 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env
+2026-07-20T02:21:30.203168Z job=10008482 event=periodic-check note=PROGRESS stage=heartbeat pid=680681 cpu_ticks=unavailable rss_kb=unavailable
+2026-07-20T02:21:42.991172Z job=10008482 event=periodic-check note=PROGRESS stage=manifest_ready path=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L6-smoke/cells/L6/manifest.json
+2026-07-20T02:21:55.835542Z job=10008482 event=periodic-check note=PROGRESS stage=run_complete manifest=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L6-smoke/cells/L6/manifest.json
+2026-07-20T02:22:07.379304Z job=10008482 event=queue-check note=check=5 state=not-in-queue (completed or purged — use: classify <run> 10008482) reason=None category=None
+2026-07-20T02:22:08.872273Z job=10008482 event=terminal note=check=5 scheduler entry left squeue
+2026-07-20T02:22:55.397377Z job=10008486 event=submitted note=submitted_at=2026-07-20T02:22:44Z
+2026-07-20T02:22:56.790513Z job=10008486 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T02:22:56.790834Z job=10008486 event=PD->R note=check=1 first RUNNING state
+2026-07-20T02:22:58.235574Z job=10008486 event=tail-progress note=PROGRESS stage=env_start run=hubbard-1d-lieb-wu--qmc-L6-production cell=L6 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env
+2026-07-20T02:23:30.943042Z job=10008486 event=periodic-check note=PROGRESS stage=heartbeat pid=2358325 cpu_ticks=unavailable rss_kb=unavailable
+2026-07-20T02:24:03.808404Z job=10008486 event=periodic-check note=E(4)=-3.6707
+2026-07-20T02:24:36.492083Z job=10008486 event=periodic-check note=PROGRESS stage=variant_start index=3/9 L=6 deltau=0.1 N_wlk=400 seed=26072602
+2026-07-20T02:25:09.223278Z job=10008486 event=periodic-check note=E(17)=-3.6561
+2026-07-20T02:25:42.165574Z job=10008486 event=periodic-check note=E(36)=-3.6351
+2026-07-20T02:26:14.792816Z job=10008486 event=periodic-check note=E(2)=-3.6251
+2026-07-20T02:26:47.815423Z job=10008486 event=periodic-check note=PROGRESS stage=variant_start index=6/9 L=6 deltau=0.05 N_wlk=400 seed=26072605
+2026-07-20T02:27:20.940987Z job=10008486 event=periodic-check note=E(15)=-3.6585
+2026-07-20T02:27:53.972358Z job=10008486 event=periodic-check note=E(34)=-3.6613
+2026-07-20T02:28:26.634934Z job=10008486 event=periodic-check note=PROGRESS stage=heartbeat pid=2358320 cpu_ticks=30043 rss_kb=1239356
+2026-07-20T02:28:59.427447Z job=10008486 event=periodic-check note=E(32)=-3.6438
+2026-07-20T02:29:32.235459Z job=10008486 event=periodic-check note=E(5)=-3.6203
+2026-07-20T02:30:05.177227Z job=10008486 event=periodic-check note=E(25)=-3.6719
+2026-07-20T02:30:37.898038Z job=10008486 event=periodic-check note=PROGRESS stage=manifest_ready path=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L6-production/cells/L6/manifest.json
+2026-07-20T02:31:09.241555Z job=10008486 event=queue-check note=check=16 state=not-in-queue (completed or purged — use: classify <run> 10008486) reason=None category=None
+2026-07-20T02:31:10.443562Z job=10008486 event=periodic-check note=PROGRESS stage=run_complete manifest=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L6-production/cells/L6/manifest.json
+2026-07-20T02:31:10.443842Z job=10008486 event=terminal note=check=16 scheduler entry left squeue
+2026-07-20T02:31:46.982012Z job=10008525 event=submitted note=submitted_at=2026-07-20T02:31:39Z
+2026-07-20T02:31:48.314064Z job=10008525 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T02:31:48.314405Z job=10008525 event=PD->R note=check=1 first RUNNING state
+2026-07-20T02:31:49.539093Z job=10008525 event=tail-progress note=PROGRESS stage=env_start run=hubbard-1d-lieb-wu--qmc-L14-production cell=L14 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env
+2026-07-20T02:32:52.333267Z job=10008525 event=periodic-check note=E(25)=-7.9839
+2026-07-20T02:33:55.135369Z job=10008525 event=periodic-check note=E(23)=-7.9216
+2026-07-20T02:34:57.744421Z job=10008525 event=periodic-check note=E(5)=-7.9994
+2026-07-20T02:36:00.514375Z job=10008525 event=periodic-check note=E(23)=-8.0475
+2026-07-20T02:37:03.170015Z job=10008525 event=periodic-check note=PROGRESS stage=variant_start index=4/9 L=14 deltau=0.05 N_wlk=100 seed=26073403
+2026-07-20T02:38:05.905506Z job=10008525 event=periodic-check note=E(8)=-8.0789
+2026-07-20T02:39:08.498883Z job=10008525 event=periodic-check note=PROGRESS stage=variant_start index=6/9 L=14 deltau=0.05 N_wlk=400 seed=26073405
+2026-07-20T02:40:11.518394Z job=10008525 event=periodic-check note=E(13)=-8.1363
+2026-07-20T02:41:14.322510Z job=10008525 event=periodic-check note=E(31)=-8.1154
+2026-07-20T02:42:17.007631Z job=10008525 event=periodic-check note=E(23)=-8.0766
+2026-07-20T02:43:19.899561Z job=10008525 event=periodic-check note=E(16)=-8.0458
+2026-07-20T02:44:22.654143Z job=10008525 event=periodic-check note=PROGRESS stage=heartbeat pid=826969 cpu_ticks=72190 rss_kb=1237348
+2026-07-20T02:45:25.428265Z job=10008525 event=periodic-check note=E(13)=-8.0456
+2026-07-20T02:46:28.147030Z job=10008525 event=periodic-check note=E(30)=-8.1075
+2026-07-20T02:47:29.585900Z job=10008525 event=queue-check note=check=16 state=not-in-queue (completed or purged — use: classify <run> 10008525) reason=None category=None
+2026-07-20T02:47:31.072091Z job=10008525 event=periodic-check note=PROGRESS stage=run_complete manifest=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L14-production/cells/L14/manifest.json
+2026-07-20T02:47:31.072423Z job=10008525 event=terminal note=check=16 scheduler entry left squeue
+2026-07-20T02:48:34.376879Z job=10008596 event=submitted note=submitted_at=2026-07-20T02:48:25Z
+2026-07-20T02:48:35.824649Z job=10008596 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T02:48:35.824964Z job=10008596 event=PD->R note=check=1 first RUNNING state
+2026-07-20T02:48:37.379594Z job=10008596 event=tail-progress note=PROGRESS stage=env_start run=hubbard-1d-lieb-wu--qmc-L14-refine cell=L14 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env
+2026-07-20T02:50:09.991738Z job=10008596 event=periodic-check note=E(35)=-8.0035
+2026-07-20T02:51:42.642349Z job=10008596 event=periodic-check note=E(20)=-8.0186
+2026-07-20T02:53:15.363717Z job=10008596 event=periodic-check note=PROGRESS stage=heartbeat pid=829764 cpu_ticks=27044 rss_kb=1239384
+2026-07-20T02:54:48.155814Z job=10008596 event=periodic-check note=PROGRESS stage=heartbeat pid=829764 cpu_ticks=36077 rss_kb=1239512
+2026-07-20T02:56:20.838386Z job=10008596 event=periodic-check note=E(24)=-8.0224
+2026-07-20T02:57:53.460281Z job=10008596 event=periodic-check note=E(36)=-8.0131
+2026-07-20T02:59:26.546791Z job=10008596 event=periodic-check note=E(33)=-8.0371
+2026-07-20T03:00:59.359879Z job=10008596 event=periodic-check note=E(18)=-8.0704
+2026-07-20T03:02:33.060441Z job=10008596 event=periodic-check note=PROGRESS stage=variant_start index=6/9 L=14 deltau=0.05 N_wlk=400 seed=26083405
+2026-07-20T03:04:05.707638Z job=10008596 event=periodic-check note=E(10)=-8.077
+2026-07-20T03:05:38.717624Z job=10008596 event=periodic-check note=E(23)=-8.0529
+2026-07-20T03:07:11.370715Z job=10008596 event=periodic-check note=E(35)=-8.076
+2026-07-20T03:08:44.225422Z job=10008596 event=periodic-check note=E(25)=-8.0919
+2026-07-20T03:10:16.863835Z job=10008596 event=periodic-check note=E(12)=-8.0651
+2026-07-20T03:11:49.656588Z job=10008596 event=periodic-check note=PROGRESS stage=heartbeat pid=829764 cpu_ticks=138430 rss_kb=1241000
+2026-07-20T03:13:22.433966Z job=10008596 event=periodic-check note=PROGRESS stage=heartbeat pid=829764 cpu_ticks=147465 rss_kb=1241632
+2026-07-20T03:14:55.140861Z job=10008596 event=periodic-check note=PROGRESS stage=heartbeat pid=829764 cpu_ticks=156498 rss_kb=1241632
+2026-07-20T03:16:27.712453Z job=10008596 event=periodic-check note=E(30)=-8.0672
+2026-07-20T03:17:59.016857Z job=10008596 event=queue-check note=check=20 state=not-in-queue (completed or purged — use: classify <run> 10008596) reason=None category=None
+2026-07-20T03:18:00.401077Z job=10008596 event=periodic-check note=PROGRESS stage=run_complete manifest=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L14-refine/cells/L14/manifest.json
+2026-07-20T03:18:00.401516Z job=10008596 event=terminal note=check=20 scheduler entry left squeue
+2026-07-20T03:18:49.275652Z job=10008671 event=submitted note=submitted_at=2026-07-20T03:18:40Z
+2026-07-20T03:18:50.666373Z job=10008671 event=queue-check note=check=1 state=PENDING reason=Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions category=other
+2026-07-20T03:21:53.222115Z job=10008671 event=queue-check note=check=2 state=RUNNING reason=None category=queued
+2026-07-20T03:21:53.222425Z job=10008671 event=PD->R note=check=2 first RUNNING state
+2026-07-20T03:21:54.477446Z job=10008671 event=tail-progress note=PROGRESS stage=variant_start index=1/9 L=30 deltau=0.1 N_wlk=100 seed=26085000
+2026-07-20T03:24:57.271624Z job=10008671 event=periodic-check note=PROGRESS stage=variant_start index=2/9 L=30 deltau=0.1 N_wlk=200 seed=26085001
+2026-07-20T03:27:59.906891Z job=10008671 event=periodic-check note=E(20)=-17.0615
+2026-07-20T03:31:03.100909Z job=10008671 event=periodic-check note=PROGRESS stage=variant_start index=3/9 L=30 deltau=0.1 N_wlk=400 seed=26085002
+2026-07-20T03:34:05.770033Z job=10008671 event=periodic-check note=E(9)=-17.1234
+2026-07-20T03:37:08.458486Z job=10008671 event=periodic-check note=E(20)=-17.1243
+2026-07-20T03:40:11.426356Z job=10008671 event=periodic-check note=E(31)=-17.101
+2026-07-20T03:43:14.370516Z job=10008671 event=periodic-check note=E(7)=-17.2091
+2026-07-20T03:46:17.048047Z job=10008671 event=periodic-check note=E(2)=-17.165
+2026-07-20T03:49:20.274134Z job=10008671 event=periodic-check note=PROGRESS stage=heartbeat pid=836442 cpu_ticks=165542 rss_kb=1239224
+2026-07-20T03:52:22.949458Z job=10008671 event=periodic-check note=PROGRESS stage=heartbeat pid=836442 cpu_ticks=183607 rss_kb=1239656
+2026-07-20T03:55:25.605421Z job=10008671 event=periodic-check note=PROGRESS stage=heartbeat pid=836442 cpu_ticks=201671 rss_kb=1239932
+2026-07-20T03:58:28.342502Z job=10008671 event=periodic-check note=PROGRESS stage=heartbeat pid=836442 cpu_ticks=219739 rss_kb=1239968
+2026-07-20T04:01:29.715571Z job=10008671 event=periodic-check note=PROGRESS stage=heartbeat pid=836442 cpu_ticks=237803 rss_kb=1239968
+2026-07-20T04:04:31.065504Z job=10008671 event=periodic-check note=E(7)=-17.2063
+2026-07-20T04:07:32.401820Z job=10008671 event=periodic-check note=PROGRESS stage=heartbeat pid=836442 cpu_ticks=273938 rss_kb=1240016
+2026-07-20T04:10:34.931055Z job=10008671 event=periodic-check note=E(22)=-17.2427
+2026-07-20T04:13:37.240241Z job=10008671 event=periodic-check note=PROGRESS stage=heartbeat pid=836442 cpu_ticks=310070 rss_kb=1242840
+2026-07-20T04:16:38.669876Z job=10008671 event=periodic-check note=PROGRESS stage=heartbeat pid=836442 cpu_ticks=328136 rss_kb=1242840
+2026-07-20T04:19:40.193108Z job=10008671 event=periodic-check note=E(18)=-17.1581
+2026-07-20T04:22:41.773544Z job=10008671 event=periodic-check note=E(29)=-17.1593
+2026-07-20T04:25:44.561591Z job=10008671 event=periodic-check note=PROGRESS stage=manifest_ready path=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L30-production-longblocks/cells/L30/manifest.json
+2026-07-20T04:28:46.208792Z job=10008671 event=queue-check note=check=24 state=not-in-queue (completed or purged — use: classify <run> 10008671) reason=None category=None
+2026-07-20T04:28:47.617028Z job=10008671 event=periodic-check note=PROGRESS stage=run_complete manifest=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L30-production-longblocks/cells/L30/manifest.json
+2026-07-20T04:28:47.617360Z job=10008671 event=terminal note=check=24 scheduler entry left squeue
+2026-07-20T04:29:38.845693Z job=10008990 event=submitted note=submitted_at=2026-07-20T04:29:13Z
+2026-07-20T04:29:40.218719Z job=10008990 event=queue-check note=check=1 state=PENDING reason=Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions category=other
+2026-07-20T04:30:42.882790Z job=10008990 event=queue-check note=check=2 state=PENDING reason=Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions category=other
+2026-07-20T04:31:45.649523Z job=10008990 event=queue-check note=check=3 state=RUNNING reason=None category=queued
+2026-07-20T04:31:45.649980Z job=10008990 event=PD->R note=check=3 first RUNNING state
+2026-07-20T04:31:47.034924Z job=10008990 event=tail-progress note=PROGRESS stage=heartbeat pid=847639 cpu_ticks=unavailable rss_kb=unavailable
+2026-07-20T04:46:49.998206Z job=10008990 event=periodic-check note=PROGRESS stage=heartbeat pid=847634 cpu_ticks=90242 rss_kb=1254800
+2026-07-20T05:01:53.108022Z job=10008990 event=periodic-check note=PROGRESS stage=heartbeat pid=847634 cpu_ticks=180568 rss_kb=1267196
+2026-07-20T05:16:55.937510Z job=10008990 event=periodic-check note=E(26)=-35.2928
+2026-07-20T05:31:58.789973Z job=10008990 event=periodic-check note=E(23)=-35.5324
+2026-07-20T05:47:01.248469Z job=10008990 event=periodic-check note=E(28)=-35.3957
+2026-07-20T06:02:02.818136Z job=10008990 event=periodic-check note=E(11)=-35.6343
+2026-07-20T06:17:05.670983Z job=10008990 event=periodic-check note=PROGRESS stage=heartbeat pid=847634 cpu_ticks=629208 rss_kb=1268604
+2026-07-20T06:32:08.558480Z job=10008990 event=periodic-check note=PROGRESS stage=variant_start index=8/9 L=62 deltau=0.025 N_wlk=200 seed=26088207
+2026-07-20T06:47:11.314256Z job=10008990 event=periodic-check note=E(36)=-35.4657
+2026-07-20T07:02:14.465755Z job=10008990 event=periodic-check note=E(13)=-35.6056
+2026-07-20T07:17:17.276886Z job=10008990 event=periodic-check note=PROGRESS stage=heartbeat pid=847634 cpu_ticks=990528 rss_kb=1268652
+2026-07-20T07:32:18.104241Z job=10008990 event=queue-check note=check=15 state=not-in-queue (completed or purged — use: classify <run> 10008990) reason=None category=None
+2026-07-20T07:32:18.882149Z job=10008990 event=periodic-check note=PROGRESS stage=run_complete manifest=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L62-production-longblocks/cells/L62/manifest.json
+2026-07-20T07:32:18.882382Z job=10008990 event=terminal note=check=15 scheduler entry left squeue
+2026-07-20T07:33:09.210252Z job=10014990 event=submitted note=submitted_at=2026-07-20T07:32:59Z
+2026-07-20T07:33:10.450700Z job=10014990 event=queue-check note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T07:34:12.281837Z job=10014990 event=queue-check note=check=2 state=PENDING reason=Priority category=queued
+2026-07-20T07:35:14.462555Z job=10014990 event=queue-check note=check=3 state=PENDING reason=Priority category=queued
+2026-07-20T07:36:17.563160Z job=10014990 event=queue-check note=check=4 state=PENDING reason=Priority category=queued
+2026-07-20T07:37:20.389057Z job=10014990 event=queue-check note=check=5 state=RUNNING reason=None category=queued
+2026-07-20T07:37:20.389402Z job=10014990 event=PD->R note=check=5 first RUNNING state
+2026-07-20T07:37:21.642246Z job=10014990 event=tail-progress note=PROGRESS stage=heartbeat pid=2387082 cpu_ticks=2947 rss_kb=1238044
+2026-07-20T07:47:24.259504Z job=10014990 event=periodic-check note=PROGRESS stage=heartbeat pid=2387082 cpu_ticks=63158 rss_kb=1245692
+2026-07-20T07:57:27.239700Z job=10014990 event=periodic-check note=PROGRESS stage=heartbeat pid=2387082 cpu_ticks=123375 rss_kb=1255392

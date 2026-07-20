@@ -1,0 +1,5 @@
+2026-07-20 GPU smoke submission, debug partition, 16 CPUs, 1 GPU
+sbatch: error: CPU 超限: 每 GPU 对应 CPU 不能超过 8 核
+sbatch: error: 申请核数：16 ；申请卡数: 1 (每卡 16 核)
+sbatch: error: Batch job submission failed: Unspecified error
+No job ID was created and no compute ran. Retried once with 8 CPUs and 1 GPU.

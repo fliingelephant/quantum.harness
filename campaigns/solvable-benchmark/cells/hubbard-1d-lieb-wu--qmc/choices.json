@@ -1,0 +1,140 @@
+[
+  {
+    "decision": "Hamiltonian and convention",
+    "choice": "H = -sum_i,sigma(cdag_i,sigma c_i+1,sigma+h.c.) + U sum_i n_i,up n_i,down with t=1, U=4, half filling, PBC, N_up=N_down=L/2",
+    "why": "This exactly matches the Lieb-Wu oracle convention; no scale or sign translation is required.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:7"
+  },
+  {
+    "decision": "QMC algorithm route",
+    "choice": "Ground-state constrained-path auxiliary-field QMC (CPMC)",
+    "why": "The target is an interacting repulsive fermion ground state, and the harness CPMC route directly supports the single-band Hubbard Hamiltonian.",
+    "card_ref": "skills/method-qmc/SKILL.md:31"
+  },
+  {
+    "decision": "Software",
+    "choice": "Official CPMC-Lab 2.0 MATLAB package",
+    "why": "This is the method card's only in-harness AFQMC tool for the single-band repulsive Hubbard ground state.",
+    "card_ref": "skills/method-qmc/SKILL.md:56"
+  },
+  {
+    "decision": "Estimator and trial state",
+    "choice": "Package-fixed mixed energy estimator with the package-built free-electron RHF determinant trial",
+    "why": "Energy is the headline observable and the package fixes both choices; the resulting CP energy is non-variational and carries constraint bias.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:24"
+  },
+  {
+    "decision": "Finite-size ladder",
+    "choice": "PBC sizes L=6,14,30,62,126, then project L=254 from measured scaling",
+    "why": "A near-doubling size series supports the card-prescribed thermodynamic extrapolation in 1/L^2.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:65"
+  },
+  {
+    "decision": "Closed-shell size subsequence",
+    "choice": "Use L=4n+2 at half filling",
+    "why": "The oracle identifies the L=6 member of this subsequence as a closed-shell PBC ring; retaining the same parity avoids a degenerate free-electron trial at every ladder rung.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:49"
+  },
+  {
+    "decision": "Twist components",
+    "choice": "kx=ky=kz=0 for every rung",
+    "why": "The oracle fixes periodic boundaries; zero twist is the package's PBC representation.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:67"
+  },
+  {
+    "decision": "Collapsed-axis hopping slots",
+    "choice": "Lx=L with Ly=Lz=1 and tx=ty=tz=1; the package ignores hopping on collapsed axes",
+    "why": "This expresses the one-dimensional t=1 chain through the package's 3D positional signature without changing its Hamiltonian.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:69"
+  },
+  {
+    "decision": "Imaginary-time steps",
+    "choice": "Production grid deltau in {0.1,0.05,0.025}, fitted linearly in deltau^2 to deltau=0",
+    "why": "The second-order split has error proportional to deltau^2, and the card explicitly recommends this three-value example grid.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:75"
+  },
+  {
+    "decision": "Walker populations",
+    "choice": "Production grid N_wlk in {100,200,400}, jointly fitted in 1/N_wlk",
+    "why": "Increasing walker populations diagnoses and reduces population-control bias while staying below the per-run campaign budget.",
+    "card_ref": "skills/using-cpmc-lab/references/cpmc-lab-api.md:278"
+  },
+  {
+    "decision": "Initial block length",
+    "choice": "80 random-walk steps per saved block",
+    "why": "This doubles the tutorial block length to reduce saved-block autocorrelation while retaining 40 independent error-bar samples.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:77"
+  },
+  {
+    "decision": "Block-decorrelation remedy",
+    "choice": "From the L=14 refinement onward, 160 steps per saved block; after L=62 variant 8 reached tau_int=1.466 blocks, refine L=62 at 320 steps per saved block",
+    "why": "Each observed saved-block autocorrelation above one triggers the card's documented doubling remedy; the affected rung is diagnostic evidence until the refined grid passes.",
+    "card_ref": "skills/using-cpmc-lab/references/cpmc-lab-api.md:286"
+  },
+  {
+    "decision": "Equilibration",
+    "choice": "Choose N_eqblk per deltau to keep burn-in projection time tau_eq approximately 20-24",
+    "why": "Holding physical burn-in time approximately fixed across the time-step grid gives each run comparable ground-state projection depth.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:78"
+  },
+  {
+    "decision": "Measurement blocks",
+    "choice": "40 measurement blocks per production grid point",
+    "why": "The measurement block count sets the stochastic standard error; keeping it fixed makes walker and time-step comparisons direct.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:79"
+  },
+  {
+    "decision": "Stabilization interval",
+    "choice": "Modified Gram-Schmidt every 5 random-walk steps",
+    "why": "This is within the documented 1-5 range and prioritizes numerical fidelity.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:80"
+  },
+  {
+    "decision": "Population-control interval",
+    "choice": "Simple-combing population control every 10 random-walk steps",
+    "why": "This lies within the documented package range and prevents walker-weight blow-up while the walker grid diagnoses its bias.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:81"
+  },
+  {
+    "decision": "Energy-measurement interval",
+    "choice": "Mixed energy measured every 10 random-walk steps",
+    "why": "The card says energy measurement is cheap and recommends a small interval for better statistics.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:82"
+  },
+  {
+    "decision": "Smoke size",
+    "choice": "L=6 PBC at half filling",
+    "why": "L=6 is the smallest size for which the oracle script emits an exact finite-ring ED cross-check.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:39"
+  },
+  {
+    "decision": "Smoke sampling parameters",
+    "choice": "deltau=0.01, N_wlk=100, 40 steps/block, 2 equilibration blocks, 20 measurement blocks, modsvd=5, population control=10, energy interval=20",
+    "why": "This is the package's shipped functional-smoke parameter scale, applied to the oracle-checkable L=6 ring.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:92"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug, 1 CPU, 00:30:00 (0.5 requested core-hours)",
+    "why": "Bootstrap confirms the free debug partition exists and the active profile gives it a 30-minute limit for debugging.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:68"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u with 1 CPU; walltime adapted from measured prior-rung runtime without exceeding 100 requested core-hours",
+    "why": "CPMC-Lab is single-core, and the queue probe found five idle nodes in the plain-u default CPU pool.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  },
+  {
+    "decision": "Rung walltime requests through L=62",
+    "choice": "L=6: 02:00:00; L=14 initial/refine: 04:00:00 each; L=30: 08:00:00; L=62: 16:00:00, always one CPU",
+    "why": "Each request was doubled from the preceding measured rung envelope while following the documented cubic size-cost scaling; every request remains below R2's 100 core-hour cap.",
+    "card_ref": "skills/using-cpmc-lab/SKILL.md:105"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "Cell-private CPMC-Lab tarball, extracted package, environment.json, and run state under /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc",
+    "why": "The official package is installed with the tool card's URL and mechanics while honoring the campaign's one-cell/one-environment rule.",
+    "card_ref": "skills/using-cpmc-lab/stack.toml:28"
+  }
+]

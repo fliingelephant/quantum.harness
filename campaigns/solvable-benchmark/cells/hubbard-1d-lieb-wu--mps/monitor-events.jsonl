@@ -1,0 +1,65 @@
+{"size":4,"t":"2026-07-20T00:11:52Z","event":"submitted","note":"job 10007972; debug; 4 CPUs; 00:30:00; request 2.0 core-hours"}
+{"size":4,"t":"2026-07-20T00:12:03Z","event":"PD->R","note":"immediate status check found RUNNING; reason None; no pending interval"}
+{"size":4,"t":"2026-07-20T00:12:17Z","event":"tail-progress","note":"first flushed line: stage=bootstrap"}
+{"size":4,"t":"2026-07-20T00:13:35Z","event":"tail-progress","note":"isolated environment registry/package installation advancing"}
+{"size":4,"t":"2026-07-20T00:14:17Z","event":"tail-progress","note":"isolated environment precompile advancing"}
+{"size":4,"t":"2026-07-20T00:15:33Z","event":"tail-progress","note":"precompile complete; VUMPS construct line visible"}
+{"size":4,"t":"2026-07-20T00:17:49Z","event":"tail-progress","note":"job left queue; fetched iter 1, iter 10, and converged RESULT; job ended 00:17:22Z"}
+{"size":8,"t":"2026-07-20T00:18:31Z","event":"submitted","note":"job 10007984; i64m512u; 4 CPUs; 00:15:00; request 1.0 core-hour"}
+{"size":8,"t":"2026-07-20T00:18:36Z","event":"PD->R","note":"immediate status check found RUNNING; reason None; no pending interval"}
+{"size":8,"t":"2026-07-20T00:18:54Z","event":"tail-progress","note":"first flushed bootstrap and construct lines fetched"}
+{"size":8,"t":"2026-07-20T00:19:34Z","event":"tail-progress","note":"RUNNING; no new output during first compiled iteration"}
+{"size":8,"t":"2026-07-20T00:20:13Z","event":"tail-progress","note":"RUNNING; first compiled iteration still in progress"}
+{"size":8,"t":"2026-07-20T00:20:57Z","event":"tail-progress","note":"job left queue; fetched iterations 1 through 60 and converged RESULT; job ended 00:20:57Z"}
+{"size":16,"t":"2026-07-20T00:21:27Z","event":"submitted","note":"job 10007989; i64m512u; 4 CPUs; 00:15:00; request 1.0 core-hour"}
+{"size":16,"t":"2026-07-20T00:21:33Z","event":"PD->R","note":"immediate status check found RUNNING; reason None; no pending interval"}
+{"size":16,"t":"2026-07-20T00:21:46Z","event":"tail-progress","note":"first flushed bootstrap and construct lines fetched"}
+{"size":16,"t":"2026-07-20T00:22:33Z","event":"tail-progress","note":"RUNNING; first compiled iteration in progress"}
+{"size":16,"t":"2026-07-20T00:23:14Z","event":"tail-progress","note":"RUNNING; no new line across the check interval"}
+{"size":16,"t":"2026-07-20T00:23:51Z","event":"tail-progress","note":"RUNNING; iterations 1 through 300 fetched, gradient decaying toward tolerance"}
+{"size":16,"t":"2026-07-20T00:24:00Z","event":"tail-progress","note":"job left queue; converged RESULT verified; job ended 00:23:53Z"}
+{"size":32,"t":"2026-07-20T00:24:30Z","event":"submitted","note":"job 10007993; i64m512u; 4 CPUs; 00:15:00; request 1.0 core-hour"}
+{"size":32,"t":"2026-07-20T00:24:36Z","event":"PD->R","note":"immediate status check found RUNNING; reason None; no pending interval"}
+{"size":32,"t":"2026-07-20T00:24:49Z","event":"tail-progress","note":"first flushed bootstrap and construct lines fetched"}
+{"size":32,"t":"2026-07-20T00:25:25Z","event":"tail-progress","note":"RUNNING; first compiled iteration in progress"}
+{"size":32,"t":"2026-07-20T00:26:02Z","event":"tail-progress","note":"RUNNING; no new line across the check interval"}
+{"size":32,"t":"2026-07-20T00:26:42Z","event":"tail-progress","note":"RUNNING; no new line across the check interval"}
+{"size":32,"t":"2026-07-20T00:27:53Z","event":"tail-progress","note":"job left queue; iterations 1 through 80 and converged RESULT fetched; job ended 00:26:54Z"}
+{"size":64,"t":"2026-07-20T00:28:23Z","event":"submitted","note":"job 10007998; i64m512u; 4 CPUs; 00:30:00; request 2.0 core-hours"}
+{"size":64,"t":"2026-07-20T00:28:31Z","event":"PD->R","note":"immediate status check found RUNNING; reason None; no pending interval"}
+{"size":64,"t":"2026-07-20T00:28:44Z","event":"tail-progress","note":"first flushed bootstrap and construct lines fetched"}
+{"size":64,"t":"2026-07-20T00:29:38Z","event":"tail-progress","note":"RUNNING; first compiled iteration in progress"}
+{"size":64,"t":"2026-07-20T00:30:30Z","event":"tail-progress","note":"RUNNING; no new line across the check interval"}
+{"size":64,"t":"2026-07-20T00:31:26Z","event":"tail-progress","note":"iterations 1 through 160 fetched; bnorm reached 2.05e-9"}
+{"size":64,"t":"2026-07-20T00:32:20Z","event":"tail-progress","note":"job left queue; converged RESULT fetched; job ended 00:31:52Z"}
+{"size":128,"t":"2026-07-20T00:32:51Z","event":"submitted","note":"job 10008070; i64m512u; 4 CPUs; 01:00:00; request 4.0 core-hours"}
+{"size":128,"t":"2026-07-20T00:32:57Z","event":"PD->R","note":"immediate status check found RUNNING; reason None; no pending interval"}
+{"size":128,"t":"2026-07-20T00:33:17Z","event":"tail-progress","note":"first flushed bootstrap and construct lines fetched"}
+{"size":128,"t":"2026-07-20T00:34:14Z","event":"tail-progress","note":"RUNNING; first compiled iteration in progress"}
+{"size":128,"t":"2026-07-20T00:35:14Z","event":"tail-progress","note":"first VUMPS estimate fetched: bnorm 3.06e-1"}
+{"size":128,"t":"2026-07-20T00:36:19Z","event":"tail-progress","note":"iteration 50 fetched; bnorm 1.46e-4"}
+{"size":128,"t":"2026-07-20T00:37:17Z","event":"tail-progress","note":"iteration 100 fetched; bnorm 4.29e-6"}
+{"size":128,"t":"2026-07-20T00:38:15Z","event":"tail-progress","note":"iteration 170 fetched; bnorm 1.87e-7"}
+{"size":128,"t":"2026-07-20T00:39:13Z","event":"tail-progress","note":"iteration 240 fetched; bnorm 8.80e-9"}
+{"size":128,"t":"2026-07-20T00:40:11Z","event":"tail-progress","note":"iteration 280 fetched; bnorm 1.83e-9; environment residual warnings about 1e-14"}
+{"size":128,"t":"2026-07-20T00:41:12Z","event":"tail-progress","note":"iteration 300 fetched; bnorm 9.18e-10"}
+{"size":128,"t":"2026-07-20T00:42:13Z","event":"tail-progress","note":"iteration 310 fetched; bnorm 6.65e-10"}
+{"size":128,"t":"2026-07-20T00:43:13Z","event":"tail-progress","note":"iteration 330 fetched; bnorm 3.63e-10"}
+{"size":128,"t":"2026-07-20T00:44:15Z","event":"tail-progress","note":"iteration 350 fetched; bnorm 2.05e-10"}
+{"size":128,"t":"2026-07-20T00:45:18Z","event":"tail-progress","note":"iteration 370 fetched; bnorm 1.18e-10"}
+{"size":128,"t":"2026-07-20T00:46:02Z","event":"tail-progress","note":"job left queue; converged RESULT fetched; job ended 00:45:32Z"}
+{"size":256,"attempt":1,"t":"2026-07-20T00:47:34Z","event":"submitted","note":"job 10008221; i64m512u; 4 CPUs; 06:00:00; request 24.0 core-hours"}
+{"size":256,"attempt":1,"t":"2026-07-20T00:47:40Z","event":"PD->R","note":"immediate status check found RUNNING; reason None; no pending interval"}
+{"size":256,"attempt":1,"t":"2026-07-20T00:48:01Z","event":"tail-progress","note":"first flushed bootstrap and construct lines fetched"}
+{"size":256,"attempt":1,"t":"2026-07-20T00:49:57Z","event":"tail-progress","note":"first VUMPS estimate fetched: bnorm 2.62e-1"}
+{"size":256,"attempt":1,"t":"2026-07-20T00:53:44Z","event":"tail-progress","note":"iteration 30 fetched; bnorm 1.99e-4"}
+{"size":256,"attempt":1,"t":"2026-07-20T01:00:46Z","event":"tail-progress","note":"iteration 80 fetched; transient bnorm 2.14e-4"}
+{"size":256,"attempt":1,"t":"2026-07-20T01:11:18Z","event":"tail-progress","note":"iteration 150 fetched; bnorm 3.80e-5"}
+{"size":256,"attempt":1,"t":"2026-07-20T01:20:06Z","event":"tail-progress","note":"iteration 220 fetched; bnorm 1.72e-6"}
+{"size":256,"attempt":1,"t":"2026-07-20T01:31:31Z","event":"tail-progress","note":"iteration 300 fetched; bnorm 9.52e-8"}
+{"size":256,"attempt":1,"t":"2026-07-20T01:45:35Z","event":"tail-progress","note":"iteration 400 fetched; bnorm 1.37e-8"}
+{"size":256,"attempt":1,"t":"2026-07-20T02:05:49Z","event":"tail-progress","note":"job left queue; maxiter=500 RESULT fetched with bnorm 4.37e-9; job ended 02:05:44Z exit 3"}
+{"size":256,"attempt":2,"t":"2026-07-20T02:07:00Z","event":"submitted","note":"job 10008425; i64m512u; 4 CPUs; 06:00:00; request 24.0 core-hours; card-prescribed maxiter remedy to 1000"}
+{"size":256,"attempt":2,"t":"2026-07-20T02:07:07Z","event":"PD->R","note":"immediate status check found RUNNING; reason None; no pending interval"}
+{"size":256,"attempt":2,"t":"2026-07-20T02:07:31Z","event":"tail-progress","note":"first flushed bootstrap and construct lines fetched; maxiter=1000 confirmed"}
+{"size":256,"attempt":2,"t":"2026-07-20T02:10:33Z","event":"tail-progress","note":"first VUMPS estimate fetched: bnorm 2.62e-1"}

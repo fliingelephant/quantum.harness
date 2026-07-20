@@ -1,0 +1,10 @@
+{
+  "cpus": 1,
+  "immediate_status": "state:    PENDING\nreason:   Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions\ncategory: other\ntasks:    1",
+  "job_id": 10008671,
+  "partition": "i64m512u",
+  "role": "production-longblocks",
+  "size": 30,
+  "submitted": "2026-07-20T03:18:40Z",
+  "walltime": "08:00:00"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "run_id": "hubbard-ltrg-smoke",
+    "kind": "smoke",
+    "size": 4,
+    "beta": 0.2,
+    "slurm_job": 10009159,
+    "partition": "debug",
+    "core_h_request": 0.5
+  },
+  {
+    "run_id": "hubbard-ltrg-L4",
+    "kind": "production",
+    "size": 4,
+    "beta": 2.0,
+    "slurm_job": 10009399,
+    "partition": "i64m512u",
+    "core_h_request": 16.0
+  }
+]

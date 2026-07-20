@@ -1,0 +1,9 @@
+[
+  {
+    "cell": "tfim-chain--ltrg",
+    "rule": "R7",
+    "what": "The first debug smoke submission (Slurm 10006401) used a named Julia application project, which Julia attempted to precompile as a package without src/TFIMChainLTRG.jl; its L argument was also mistyped as L4. The job failed before physics and was retried once with an unnamed application environment and numeric L=4.",
+    "why": "This was a worker packaging/invocation error, not a method failure. The retry reused only the cell-local dependency cache, preserved the same baseline LTRG algorithm, and remained within the R2 fuse.",
+    "evidence": "campaigns/solvable-benchmark/cells/tfim-chain--ltrg/run.log:29"
+  }
+]

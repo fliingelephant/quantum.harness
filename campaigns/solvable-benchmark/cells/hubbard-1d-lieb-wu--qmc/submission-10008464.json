@@ -1,0 +1,10 @@
+{
+  "cpus": 1,
+  "immediate_status": "state:    RUNNING\nreason:   None\ncategory: queued\ntasks:    1",
+  "job_id": 10008464,
+  "partition": "debug",
+  "role": "smoke",
+  "size": 6,
+  "submitted": "2026-07-20T02:16:33Z",
+  "walltime": "00:30:00"
+}

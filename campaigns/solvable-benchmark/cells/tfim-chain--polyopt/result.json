@@ -1,0 +1,2111 @@
+{
+  "cell": "tfim-chain--polyopt",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "worker_model": "gpt-5.6-sol",
+  "method_route": "moment-SOHS dual with Pauli algebra, correlative sparsity, and term-sparsity refinement",
+  "software": "NCTSSoS.jl main with Clarabel 0.11.1 on Julia 1.12.6",
+  "status_runtime": "COMPLETED",
+  "failure": null,
+  "unsuitable": null,
+  "runs": [
+    {
+      "size": 4,
+      "order": 2,
+      "refinements": 0,
+      "run_name": "tfim-chain--polyopt-smoke-L4-d2",
+      "run_status": "FAILED",
+      "slurm_job": 10006394,
+      "partition": "debug",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.17222222222222222,
+      "wall_s": 310,
+      "timeline": {
+        "submitted": "2026-07-19T14:19:25.491990Z",
+        "started": "2026-07-19T22:19:00+08:00",
+        "ended": "2026-07-19T22:24:10+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:19:20Z",
+          "t": "2026-07-19T14:19:25.491990Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:19:26.214054Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:19:26.214495Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006394.batch|00:00:37|1382072K",
+          "t": "2026-07-19T14:19:59.890773Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006394.batch|00:01:46|2329044K",
+          "t": "2026-07-19T14:20:49.134257Z"
+        },
+        {
+          "event": "monitor-resume",
+          "note": "resumed after correcting literal SLURM_JOB_ID log path",
+          "t": "2026-07-19T14:21:54.747246Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:21:55.445805Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:21:55.446062Z"
+        },
+        {
+          "bytes": 103,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-install project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006394.out",
+          "t": "2026-07-19T14:21:55.891747Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006394.batch|00:03:12|2329044K",
+          "t": "2026-07-19T14:22:45.343904Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006394.batch|00:04:02|3093904K",
+          "t": "2026-07-19T14:23:34.886493Z"
+        },
+        {
+          "bytes": 4449,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006394.out",
+          "t": "2026-07-19T14:24:08.093161Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=10 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006394) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006394)",
+          "t": "2026-07-19T14:24:23.892698Z"
+        },
+        {
+          "bytes": 4556,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=4 order=2 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006394.out",
+          "t": "2026-07-19T14:24:24.424266Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=10 scheduler entry left squeue",
+          "t": "2026-07-19T14:24:24.424947Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006394|FAILED|1:0|2|310|620|2026-07-19T22:19:00|2026-07-19T22:24:10|",
+          "t": "2026-07-19T14:24:24.988949Z"
+        }
+      ],
+      "obs": [],
+      "failure": {
+        "stage": "software_api_resolution",
+        "evidence": "runs/10006394/job.out"
+      }
+    },
+    {
+      "size": 4,
+      "order": 2,
+      "refinements": 0,
+      "run_name": "tfim-chain--polyopt-smoke-retry-L4-d2",
+      "run_status": "FAILED",
+      "slurm_job": 10006424,
+      "partition": "debug",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.008888888888888889,
+      "wall_s": 16,
+      "timeline": {
+        "submitted": "2026-07-19T14:27:22.923071Z",
+        "started": "2026-07-19T22:27:12+08:00",
+        "ended": "2026-07-19T22:27:28+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:27:00Z",
+          "t": "2026-07-19T14:27:22.923071Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:27:24.295388Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:27:24.295635Z"
+        },
+        {
+          "bytes": 111,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006424.out",
+          "t": "2026-07-19T14:27:25.471893Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=2 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006424) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006424)",
+          "t": "2026-07-19T14:27:41.896433Z"
+        },
+        {
+          "bytes": 3679,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006424.out",
+          "t": "2026-07-19T14:27:43.075607Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=2 scheduler entry left squeue",
+          "t": "2026-07-19T14:27:43.075981Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006424|FAILED|1:0|2|16|32|2026-07-19T22:27:12|2026-07-19T22:27:28|",
+          "t": "2026-07-19T14:27:44.250017Z"
+        }
+      ],
+      "obs": [],
+      "failure": {
+        "stage": "julia_runtime_resolution",
+        "evidence": "runs/10006424/job.out"
+      }
+    },
+    {
+      "size": 4,
+      "order": 2,
+      "refinements": 0,
+      "run_name": "tfim-chain--polyopt-smoke-retry2-L4-d2",
+      "run_status": "FAILED",
+      "slurm_job": 10006453,
+      "partition": "debug",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.26666666666666666,
+      "wall_s": 480,
+      "timeline": {
+        "submitted": "2026-07-19T14:34:12.118025Z",
+        "started": "2026-07-19T22:34:01+08:00",
+        "ended": "2026-07-19T22:42:01+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:35:00Z",
+          "t": "2026-07-19T14:34:12.118025Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:34:13.576725Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:34:13.577208Z"
+        },
+        {
+          "bytes": 111,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006453.out",
+          "t": "2026-07-19T14:34:14.676128Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006453.batch|00:00:20|1081864K",
+          "t": "2026-07-19T14:35:09.039016Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006453.batch|00:01:40|2390912K",
+          "t": "2026-07-19T14:36:03.505880Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006453.batch|00:01:59|2390912K",
+          "t": "2026-07-19T14:36:58.216101Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006453.batch|00:03:00|2535784K",
+          "t": "2026-07-19T14:37:52.217408Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006453.batch|00:03:44|2535784K",
+          "t": "2026-07-19T14:38:46.205658Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006453.batch|00:04:35|2535784K",
+          "t": "2026-07-19T14:39:40.448126Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006453.batch|00:05:25|2857088K",
+          "t": "2026-07-19T14:40:34.567370Z"
+        },
+        {
+          "bytes": 4825,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=4 order=2 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006453.out",
+          "t": "2026-07-19T14:41:26.966234Z"
+        },
+        {
+          "bytes": 4904,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.18845009803772",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006453.out",
+          "t": "2026-07-19T14:41:44.611526Z"
+        },
+        {
+          "bytes": 5311,
+          "event": "tail-progress",
+          "note": "Terminated with status = solved",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006453.out",
+          "t": "2026-07-19T14:42:02.138413Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=28 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006453) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006453)",
+          "t": "2026-07-19T14:42:18.547739Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=28 scheduler entry left squeue",
+          "t": "2026-07-19T14:42:19.730432Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006453|FAILED|1:0|2|480|960|2026-07-19T22:34:01|2026-07-19T22:42:01|",
+          "t": "2026-07-19T14:42:21.269032Z"
+        }
+      ],
+      "obs": [],
+      "failure": {
+        "stage": "solver_status_postprocessing",
+        "evidence": "runs/10006453/job.out"
+      }
+    },
+    {
+      "size": 4,
+      "order": 2,
+      "refinements": 0,
+      "run_name": "tfim-chain--polyopt-smoke-retry3-L4-d2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006490,
+      "partition": "debug",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.027777777777777776,
+      "wall_s": 50,
+      "timeline": {
+        "submitted": "2026-07-19T14:43:14.685258Z",
+        "started": "2026-07-19T22:43:00+08:00",
+        "ended": "2026-07-19T22:43:50+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:44:00Z",
+          "t": "2026-07-19T14:43:14.685258Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:43:16.125423Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:43:16.125660Z"
+        },
+        {
+          "bytes": 256,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=4 order=2 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006490.out",
+          "t": "2026-07-19T14:43:17.219412Z"
+        },
+        {
+          "bytes": 366,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.203110933303833",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006490.out",
+          "t": "2026-07-19T14:43:30.025287Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006490) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006490)",
+          "t": "2026-07-19T14:43:54.560926Z"
+        },
+        {
+          "bytes": 2679,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=4 order=2 job=10006490",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006490.out",
+          "t": "2026-07-19T14:43:55.799620Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:43:55.800258Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006490|COMPLETED|0:0|2|50|100|2026-07-19T22:43:00|2026-07-19T22:43:50|",
+          "t": "2026-07-19T14:43:57.036644Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.999999976630995,
+          "oracle": -1.3065629648763768,
+          "rel_err": 0.5307337115744967,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 7.203110933303833,
+      "solve_wall_s": 29.100754976272583,
+      "solver_time_s": 1.645832157,
+      "moment_matrix_block_count": null,
+      "moment_matrix_max_block": null,
+      "objective_history": null
+    },
+    {
+      "size": 4,
+      "order": 2,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-smoke-L4-d2-r2",
+      "run_status": "FAILED",
+      "slurm_job": 10006497,
+      "partition": "debug",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.027777777777777776,
+      "wall_s": 50,
+      "timeline": {
+        "submitted": "2026-07-19T14:45:18.333164Z",
+        "started": "2026-07-19T22:45:04+08:00",
+        "ended": "2026-07-19T22:45:54+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:46:00Z",
+          "t": "2026-07-19T14:45:18.333164Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:45:19.708115Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:45:19.708523Z"
+        },
+        {
+          "bytes": 256,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=4 order=2 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006497.out",
+          "t": "2026-07-19T14:45:20.795601Z"
+        },
+        {
+          "bytes": 366,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.355749845504761",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006497.out",
+          "t": "2026-07-19T14:45:33.615869Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006497) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006497)",
+          "t": "2026-07-19T14:45:57.976819Z"
+        },
+        {
+          "bytes": 3214,
+          "event": "tail-progress",
+          "note": "Terminated with status = solved",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006497.out",
+          "t": "2026-07-19T14:45:59.067339Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:45:59.067601Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006497|FAILED|1:0|2|50|100|2026-07-19T22:45:04|2026-07-19T22:45:54|",
+          "t": "2026-07-19T14:46:00.245305Z"
+        }
+      ],
+      "obs": [],
+      "failure": {
+        "stage": "refinement_scope_postprocessing",
+        "evidence": "runs/10006497/job.out"
+      }
+    },
+    {
+      "size": 4,
+      "order": 2,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-smoke-retry-L4-d2-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006513,
+      "partition": "debug",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.02722222222222222,
+      "wall_s": 49,
+      "timeline": {
+        "submitted": "2026-07-19T14:46:44.147248Z",
+        "started": "2026-07-19T22:46:32+08:00",
+        "ended": "2026-07-19T22:47:21+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:48:00Z",
+          "t": "2026-07-19T14:46:44.147248Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:46:45.507008Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:46:45.507421Z"
+        },
+        {
+          "bytes": 256,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=4 order=2 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006513.out",
+          "t": "2026-07-19T14:46:46.735768Z"
+        },
+        {
+          "bytes": 366,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.513830184936523",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006513.out",
+          "t": "2026-07-19T14:46:59.187245Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006513) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006513)",
+          "t": "2026-07-19T14:47:23.265589Z"
+        },
+        {
+          "bytes": 6321,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=4 order=2 job=10006513",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006513.out",
+          "t": "2026-07-19T14:47:24.525214Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:47:24.526280Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006513|COMPLETED|0:0|2|49|98|2026-07-19T22:46:32|2026-07-19T22:47:21|",
+          "t": "2026-07-19T14:47:25.658460Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.999999976630995,
+          "oracle": -1.3065629648763768,
+          "rel_err": 0.5307337115744967,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 7.513830184936523,
+      "solve_wall_s": 29.712591886520386,
+      "solver_time_s": 0.003070208,
+      "moment_matrix_block_count": null,
+      "moment_matrix_max_block": null,
+      "objective_history": [
+        -7.99999990652398,
+        -7.99999990652398,
+        -7.99999990652398
+      ]
+    },
+    {
+      "size": 4,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-smoke-L4-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006516,
+      "partition": "debug",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.02722222222222222,
+      "wall_s": 49,
+      "timeline": {
+        "submitted": "2026-07-19T14:47:54.794088Z",
+        "started": "2026-07-19T22:47:44+08:00",
+        "ended": "2026-07-19T22:48:33+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:48:00Z",
+          "t": "2026-07-19T14:47:54.794088Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:47:56.197736Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:47:56.198091Z"
+        },
+        {
+          "bytes": 256,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=4 order=3 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006516.out",
+          "t": "2026-07-19T14:47:57.379094Z"
+        },
+        {
+          "bytes": 366,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=4 order=3 cliques=6 basis_sizes=[8, 8, 2, 2, 2, 2] assembly_s=7.225593090057373",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006516.out",
+          "t": "2026-07-19T14:48:09.895198Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006516) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006516)",
+          "t": "2026-07-19T14:48:34.229969Z"
+        },
+        {
+          "bytes": 6469,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=4 order=3 job=10006516",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006516.out",
+          "t": "2026-07-19T14:48:35.435775Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:48:35.436207Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006516|COMPLETED|0:0|2|49|98|2026-07-19T22:47:44|2026-07-19T22:48:33|",
+          "t": "2026-07-19T14:48:36.639624Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.9999999977368057,
+          "oracle": -1.3065629648763768,
+          "rel_err": 0.5307337277281848,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 7.225593090057373,
+      "solve_wall_s": 30.233613967895508,
+      "solver_time_s": 0.004246004,
+      "moment_matrix_block_count": null,
+      "moment_matrix_max_block": null,
+      "objective_history": [
+        -7.999999990947223,
+        -7.999999990947223,
+        -7.999999990947223
+      ]
+    },
+    {
+      "size": 8,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L8-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006550,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.017777777777777778,
+      "wall_s": 64,
+      "timeline": {
+        "submitted": "2026-07-19T14:49:58.108314Z",
+        "started": "2026-07-19T22:49:42+08:00",
+        "ended": "2026-07-19T22:50:46+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:49:00Z",
+          "t": "2026-07-19T14:49:58.108314Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:49:59.554521Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:49:59.554813Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006550.out",
+          "t": "2026-07-19T14:50:00.612286Z"
+        },
+        {
+          "bytes": 256,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=8 order=3 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006550.out",
+          "t": "2026-07-19T14:50:13.127397Z"
+        },
+        {
+          "bytes": 390,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=8 order=3 cliques=14 basis_sizes=[8, 8, 8, 8, 8, 8, 2, 2, 2, 2, 2, 2, 2, 2] assembly_s=7.29967999458313",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006550.out",
+          "t": "2026-07-19T14:50:25.729573Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=5 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006550) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006550)",
+          "t": "2026-07-19T14:50:49.957795Z"
+        },
+        {
+          "bytes": 6462,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=8 order=3 job=10006550",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006550.out",
+          "t": "2026-07-19T14:50:51.242067Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=5 scheduler entry left squeue",
+          "t": "2026-07-19T14:50:51.243094Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006550|COMPLETED|0:0|1|64|64|2026-07-19T22:49:42|2026-07-19T22:50:46|",
+          "t": "2026-07-19T14:50:52.559698Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.9999999977417076,
+          "oracle": -1.2814577238707532,
+          "rel_err": 0.560722574366742,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 7.29967999458313,
+      "solve_wall_s": 30.01943612098694,
+      "solver_time_s": 0.008746781,
+      "moment_matrix_block_count": null,
+      "moment_matrix_max_block": null,
+      "objective_history": [
+        -15.99999998193366,
+        -15.99999998193366,
+        -15.99999998193366
+      ]
+    },
+    {
+      "size": 16,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L16-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006560,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.01361111111111111,
+      "wall_s": 49,
+      "timeline": {
+        "submitted": "2026-07-19T14:52:45.265685Z",
+        "started": "2026-07-19T22:52:44+08:00",
+        "ended": "2026-07-19T22:53:33+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:52:42.142989Z",
+          "t": "2026-07-19T14:52:45.265685Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:52:46.614552Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:52:46.615077Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006560.out",
+          "t": "2026-07-19T14:52:47.765751Z"
+        },
+        {
+          "bytes": 389,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=16 order=3 cliques=30 max_basis=8 basis_hist=Dict(\"2\" => 16, \"8\" => 14) assembly_s=7.2714550495147705",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006560.out",
+          "t": "2026-07-19T14:53:05.274091Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006560) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006560)",
+          "t": "2026-07-19T14:53:39.013681Z"
+        },
+        {
+          "bytes": 6470,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=16 order=3 job=10006560",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006560.out",
+          "t": "2026-07-19T14:53:40.108877Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:53:40.109597Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006560|COMPLETED|0:0|1|49|49|2026-07-19T22:52:44|2026-07-19T22:53:33|",
+          "t": "2026-07-19T14:53:41.253535Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.9999999977887215,
+          "oracle": -1.275287154672291,
+          "rel_err": 0.568274243539024,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 7.2714550495147705,
+      "solve_wall_s": 29.96385097503662,
+      "solver_time_s": 0.150743541,
+      "moment_matrix_block_count": 84,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -31.999999964619544,
+        -31.999999964619544,
+        -31.999999964619544
+      ]
+    },
+    {
+      "size": 32,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L32-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006562,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.013333333333333334,
+      "wall_s": 48,
+      "timeline": {
+        "submitted": "2026-07-19T14:53:45.698499Z",
+        "started": "2026-07-19T22:53:44+08:00",
+        "ended": "2026-07-19T22:54:32+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:53:42.546434Z",
+          "t": "2026-07-19T14:53:45.698499Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:53:47.135505Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:53:47.135960Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006562.out",
+          "t": "2026-07-19T14:53:48.292076Z"
+        },
+        {
+          "bytes": 387,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=32 order=3 cliques=62 max_basis=8 basis_hist=Dict(\"2\" => 32, \"8\" => 30) assembly_s=7.27156400680542",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006562.out",
+          "t": "2026-07-19T14:54:06.020759Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006562) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006562)",
+          "t": "2026-07-19T14:54:39.957843Z"
+        },
+        {
+          "bytes": 6483,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=32 order=3 job=10006562",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006562.out",
+          "t": "2026-07-19T14:54:41.365891Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:54:41.367089Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006562|COMPLETED|0:0|1|48|48|2026-07-19T22:53:44|2026-07-19T22:54:32|",
+          "t": "2026-07-19T14:54:42.642496Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.999999997797391,
+          "oracle": -1.2737510154435072,
+          "rel_err": 0.5701655767481459,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 7.27156400680542,
+      "solve_wall_s": 30.091984033584595,
+      "solver_time_s": 0.033351169,
+      "moment_matrix_block_count": 180,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -63.99999992951651,
+        -63.99999992951651,
+        -63.99999992951651
+      ]
+    },
+    {
+      "size": 64,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L64-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006565,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.01361111111111111,
+      "wall_s": 49,
+      "timeline": {
+        "submitted": "2026-07-19T14:54:47.054282Z",
+        "started": "2026-07-19T22:54:45+08:00",
+        "ended": "2026-07-19T22:55:34+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:54:43.982630Z",
+          "t": "2026-07-19T14:54:47.054282Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:54:48.525330Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:54:48.526007Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006565.out",
+          "t": "2026-07-19T14:54:49.593379Z"
+        },
+        {
+          "bytes": 390,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=64 order=3 cliques=126 max_basis=8 basis_hist=Dict(\"2\" => 64, \"8\" => 62) assembly_s=7.2922961711883545",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006565.out",
+          "t": "2026-07-19T14:55:07.421858Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006565) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006565)",
+          "t": "2026-07-19T14:55:41.933699Z"
+        },
+        {
+          "bytes": 6486,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=64 order=3 job=10006565",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006565.out",
+          "t": "2026-07-19T14:55:43.064610Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:55:43.065653Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006565|COMPLETED|0:0|1|49|49|2026-07-19T22:54:45|2026-07-19T22:55:34|",
+          "t": "2026-07-19T14:55:44.304294Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.9999999977943124,
+          "oracle": -1.2733673854519645,
+          "rel_err": 0.5706386237342175,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 7.2922961711883545,
+      "solve_wall_s": 30.203752040863037,
+      "solver_time_s": 0.065729405,
+      "moment_matrix_block_count": 380,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -127.99999985883599,
+        -127.99999985883599,
+        -127.99999985883599
+      ]
+    },
+    {
+      "size": 128,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L128-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006572,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.01361111111111111,
+      "wall_s": 49,
+      "timeline": {
+        "submitted": "2026-07-19T14:55:48.848023Z",
+        "started": "2026-07-19T22:55:47+08:00",
+        "ended": "2026-07-19T22:56:36+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:55:45.778742Z",
+          "t": "2026-07-19T14:55:48.848023Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:55:50.428705Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:55:50.429176Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006572.out",
+          "t": "2026-07-19T14:55:51.637516Z"
+        },
+        {
+          "bytes": 393,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=128 order=3 cliques=254 max_basis=8 basis_hist=Dict(\"2\" => 128, \"8\" => 126) assembly_s=7.437403917312622",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006572.out",
+          "t": "2026-07-19T14:56:09.393504Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006572) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006572)",
+          "t": "2026-07-19T14:56:43.627085Z"
+        },
+        {
+          "bytes": 6485,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=128 order=3 job=10006572",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006572.out",
+          "t": "2026-07-19T14:56:44.819756Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:56:44.820942Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006572|COMPLETED|0:0|1|49|49|2026-07-19T22:55:47|2026-07-19T22:56:36|",
+          "t": "2026-07-19T14:56:46.036909Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.99999999779648,
+          "oracle": -1.2732715032297468,
+          "rel_err": 0.5707568988415533,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 7.437403917312622,
+      "solve_wall_s": 30.477962970733643,
+      "solver_time_s": 0.133365163,
+      "moment_matrix_block_count": 772,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -255.99999971794944,
+        -255.99999971794944,
+        -255.99999971794944
+      ]
+    },
+    {
+      "size": 256,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L256-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006575,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.013888888888888888,
+      "wall_s": 50,
+      "timeline": {
+        "submitted": "2026-07-19T14:56:50.547951Z",
+        "started": "2026-07-19T22:56:49+08:00",
+        "ended": "2026-07-19T22:57:39+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:56:47.474205Z",
+          "t": "2026-07-19T14:56:50.547951Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:56:51.945917Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:56:51.946246Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006575.out",
+          "t": "2026-07-19T14:56:53.052462Z"
+        },
+        {
+          "bytes": 394,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=256 order=3 cliques=510 max_basis=8 basis_hist=Dict(\"2\" => 256, \"8\" => 254) assembly_s=7.4356629848480225",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006575.out",
+          "t": "2026-07-19T14:57:10.997164Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006575) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006575)",
+          "t": "2026-07-19T14:57:45.245799Z"
+        },
+        {
+          "bytes": 6506,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=256 order=3 job=10006575",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006575.out",
+          "t": "2026-07-19T14:57:46.369605Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:57:46.370510Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006575|COMPLETED|0:0|1|50|50|2026-07-19T22:56:49|2026-07-19T22:57:39|",
+          "t": "2026-07-19T14:57:47.602412Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.999999997799414,
+          "oracle": -1.2732475342535265,
+          "rel_err": 0.5707864684552203,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 7.4356629848480225,
+      "solve_wall_s": 30.813413858413696,
+      "solver_time_s": 0.381211597,
+      "moment_matrix_block_count": 1548,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -511.99999943665,
+        -511.99999943665,
+        -511.99999943665
+      ]
+    },
+    {
+      "size": 512,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L512-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006577,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.014444444444444444,
+      "wall_s": 52,
+      "timeline": {
+        "submitted": "2026-07-19T14:57:52.074818Z",
+        "started": "2026-07-19T22:57:50+08:00",
+        "ended": "2026-07-19T22:58:42+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:57:49.030209Z",
+          "t": "2026-07-19T14:57:52.074818Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:57:53.482190Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:57:53.482690Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006577.out",
+          "t": "2026-07-19T14:57:54.859400Z"
+        },
+        {
+          "bytes": 394,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=512 order=3 cliques=1022 max_basis=8 basis_hist=Dict(\"2\" => 512, \"8\" => 510) assembly_s=7.858170986175537",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006577.out",
+          "t": "2026-07-19T14:58:12.422550Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006577) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006577)",
+          "t": "2026-07-19T14:58:46.293831Z"
+        },
+        {
+          "bytes": 6505,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=512 order=3 job=10006577",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006577.out",
+          "t": "2026-07-19T14:58:47.327943Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:58:47.329077Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006577|COMPLETED|0:0|1|52|52|2026-07-19T22:57:50|2026-07-19T22:58:42|",
+          "t": "2026-07-19T14:58:48.535475Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.999999997804132,
+          "oracle": -1.2732415421081735,
+          "rel_err": 0.570793860913952,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 7.858170986175537,
+      "solve_wall_s": 32.21323013305664,
+      "solver_time_s": 0.664322246,
+      "moment_matrix_block_count": 3072,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -1023.9999988757156,
+        -1023.9999988757156,
+        -1023.9999988757156
+      ]
+    },
+    {
+      "size": 1024,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L1024-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006580,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.015277777777777777,
+      "wall_s": 55,
+      "timeline": {
+        "submitted": "2026-07-19T14:58:53.006324Z",
+        "started": "2026-07-19T22:58:51+08:00",
+        "ended": "2026-07-19T22:59:46+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:58:49.917918Z",
+          "t": "2026-07-19T14:58:53.006324Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:58:54.378706Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:58:54.379147Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006580.out",
+          "t": "2026-07-19T14:58:55.475136Z"
+        },
+        {
+          "bytes": 398,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=1024 order=3 cliques=2046 max_basis=8 basis_hist=Dict(\"2\" => 1024, \"8\" => 1022) assembly_s=8.198906898498535",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006580.out",
+          "t": "2026-07-19T14:59:13.174559Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=4 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006580) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006580)",
+          "t": "2026-07-19T14:59:47.210642Z"
+        },
+        {
+          "bytes": 6514,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=1024 order=3 job=10006580",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006580.out",
+          "t": "2026-07-19T14:59:48.452686Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=4 scheduler entry left squeue",
+          "t": "2026-07-19T14:59:48.453117Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006580|COMPLETED|0:0|1|55|55|2026-07-19T22:58:51|2026-07-19T22:59:46|",
+          "t": "2026-07-19T14:59:49.842352Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.9999999978029996,
+          "oracle": -1.2732400440780043,
+          "rel_err": 0.5707957090300805,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 8.198906898498535,
+      "solve_wall_s": 35.074146032333374,
+      "solver_time_s": 1.1621707810000002,
+      "moment_matrix_block_count": 6180,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -2047.9999977502716,
+        -2047.9999977502716,
+        -2047.9999977502716
+      ]
+    },
+    {
+      "size": 2048,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L2048-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006582,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.0175,
+      "wall_s": 63,
+      "timeline": {
+        "submitted": "2026-07-19T14:59:54.340660Z",
+        "started": "2026-07-19T22:59:53+08:00",
+        "ended": "2026-07-19T23:00:56+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T14:59:51.281110Z",
+          "t": "2026-07-19T14:59:54.340660Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:59:55.717400Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T14:59:55.717831Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006582.out",
+          "t": "2026-07-19T14:59:56.835052Z"
+        },
+        {
+          "bytes": 396,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=2048 order=3 cliques=4094 max_basis=8 basis_hist=Dict(\"2\" => 2048, \"8\" => 2046) assembly_s=9.5192289352417",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006582.out",
+          "t": "2026-07-19T15:00:14.379246Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=5 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006582) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006582)",
+          "t": "2026-07-19T15:01:06.012349Z"
+        },
+        {
+          "bytes": 6529,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=2048 order=3 job=10006582",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006582.out",
+          "t": "2026-07-19T15:01:07.111192Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=5 scheduler entry left squeue",
+          "t": "2026-07-19T15:01:07.111967Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006582|COMPLETED|0:0|1|63|63|2026-07-19T22:59:53|2026-07-19T23:00:56|",
+          "t": "2026-07-19T15:01:08.273802Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.9999999978040905,
+          "oracle": -1.2732396695708474,
+          "rel_err": 0.5707961710603957,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 9.5192289352417,
+      "solve_wall_s": 42.043384075164795,
+      "solver_time_s": 2.3761899300000002,
+      "moment_matrix_block_count": 12340,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -4095.9999955027774,
+        -4095.9999955027774,
+        -4095.9999955027774
+      ]
+    },
+    {
+      "size": 4096,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L4096-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006604,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.024166666666666666,
+      "wall_s": 87,
+      "timeline": {
+        "submitted": "2026-07-19T15:01:12.686495Z",
+        "started": "2026-07-19T23:01:13+08:00",
+        "ended": "2026-07-19T23:02:40+08:00"
+      },
+      "pending_reason": "Priority",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T15:01:09.685495Z",
+          "t": "2026-07-19T15:01:12.686495Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T15:01:14.115562Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T15:01:14.116408Z"
+        },
+        {
+          "bytes": 107,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006604.out",
+          "t": "2026-07-19T15:01:15.343868Z"
+        },
+        {
+          "bytes": 259,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=4096 order=3 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006604.out",
+          "t": "2026-07-19T15:01:32.827868Z"
+        },
+        {
+          "bytes": 399,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=4096 order=3 cliques=8190 max_basis=8 basis_hist=Dict(\"2\" => 4096, \"8\" => 4094) assembly_s=15.893473863601685",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006604.out",
+          "t": "2026-07-19T15:01:50.376120Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=6 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006604) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006604)",
+          "t": "2026-07-19T15:02:41.847484Z"
+        },
+        {
+          "bytes": 6531,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=4096 order=3 job=10006604",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006604.out",
+          "t": "2026-07-19T15:02:42.930318Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=6 scheduler entry left squeue",
+          "t": "2026-07-19T15:02:42.930874Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006604|COMPLETED|0:0|1|87|87|2026-07-19T23:01:13|2026-07-19T23:02:40|",
+          "t": "2026-07-19T15:02:44.142104Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.9999999978045033,
+          "oracle": -1.2732395759440824,
+          "rel_err": 0.5707962865680971,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 15.893473863601685,
+      "solve_wall_s": 58.03732991218567,
+      "solver_time_s": 4.815638332000001,
+      "moment_matrix_block_count": 24668,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -8191.999991007246,
+        -8191.999991007246,
+        -8191.999991007246
+      ]
+    },
+    {
+      "size": 8192,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L8192-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006622,
+      "partition": "i64m512u",
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.04472222222222222,
+      "wall_s": 161,
+      "timeline": {
+        "submitted": "2026-07-19T15:02:48.931750Z",
+        "started": "2026-07-19T23:02:48+08:00",
+        "ended": "2026-07-19T23:05:29+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T15:02:45.738467Z",
+          "t": "2026-07-19T15:02:48.931750Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T15:02:50.328598Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T15:02:50.328972Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006622.out",
+          "t": "2026-07-19T15:02:51.518795Z"
+        },
+        {
+          "bytes": 259,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=8192 order=3 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006622.out",
+          "t": "2026-07-19T15:03:09.132420Z"
+        },
+        {
+          "bytes": 399,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=8192 order=3 cliques=16382 max_basis=8 basis_hist=Dict(\"2\" => 8192, \"8\" => 8190) assembly_s=41.25815200805664",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006622.out",
+          "t": "2026-07-19T15:03:44.606270Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006622.batch|00:01:47|1438192K",
+          "t": "2026-07-19T15:04:38.597369Z"
+        },
+        {
+          "bytes": 4668,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=refined size=8192 order=3 refinement=1/2 e_lb_per_site=-1.999999997804504",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006622.out",
+          "t": "2026-07-19T15:05:13.979976Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=10 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006622) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006622)",
+          "t": "2026-07-19T15:05:30.595441Z"
+        },
+        {
+          "bytes": 6529,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=8192 order=3 job=10006622",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006622.out",
+          "t": "2026-07-19T15:05:31.730870Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=10 scheduler entry left squeue",
+          "t": "2026-07-19T15:05:31.731352Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006622|COMPLETED|0:0|1|161|161|2026-07-19T23:02:48|2026-07-19T23:05:29|",
+          "t": "2026-07-19T15:05:32.886877Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.999999997804504,
+          "oracle": -1.2732395525373925,
+          "rel_err": 0.5707963154449429,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 41.25815200805664,
+      "solve_wall_s": 104.68621397018433,
+      "solver_time_s": 10.751152582000001,
+      "moment_matrix_block_count": 49348,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -16383.999982014497,
+        -16383.999982014497,
+        -16383.999982014497
+      ]
+    },
+    {
+      "size": 16384,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L16384-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006630,
+      "partition": "i64m512u",
+      "core_h_request": 0.2833333333333333,
+      "core_h_sacct": 0.11611111111111111,
+      "wall_s": 418,
+      "timeline": {
+        "submitted": "2026-07-19T15:05:37.113842Z",
+        "started": "2026-07-19T23:05:36+08:00",
+        "ended": "2026-07-19T23:12:34+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T15:05:34.192661Z",
+          "t": "2026-07-19T15:05:37.113842Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T15:05:38.546563Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T15:05:38.547103Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006630.out",
+          "t": "2026-07-19T15:05:39.647916Z"
+        },
+        {
+          "bytes": 260,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=16384 order=3 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006630.out",
+          "t": "2026-07-19T15:06:07.262408Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006630.batch|00:01:52|872716K",
+          "t": "2026-07-19T15:07:31.502162Z"
+        },
+        {
+          "bytes": 403,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=16384 order=3 cliques=32766 max_basis=8 basis_hist=Dict(\"2\" => 16384, \"8\" => 16382) assembly_s=141.6720690727234",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006630.out",
+          "t": "2026-07-19T15:08:26.536685Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006630.batch|00:04:11|1417512K",
+          "t": "2026-07-19T15:09:50.386257Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006630.batch|00:05:35|3269560K",
+          "t": "2026-07-19T15:11:14.704681Z"
+        },
+        {
+          "bytes": 4678,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=refined size=16384 order=3 refinement=1/2 e_lb_per_site=-1.9999999978050242",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006630.out",
+          "t": "2026-07-19T15:12:10.580535Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=16 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006630) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006630)",
+          "t": "2026-07-19T15:12:37.046595Z"
+        },
+        {
+          "bytes": 6543,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=16384 order=3 job=10006630",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006630.out",
+          "t": "2026-07-19T15:12:38.415411Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=16 scheduler entry left squeue",
+          "t": "2026-07-19T15:12:38.416416Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006630|COMPLETED|0:0|1|418|418|2026-07-19T23:05:36|2026-07-19T23:12:34|",
+          "t": "2026-07-19T15:12:39.650170Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.9999999978050242,
+          "oracle": -1.27323954668572,
+          "rel_err": 0.570796322664563,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 141.6720690727234,
+      "solve_wall_s": 249.49245405197144,
+      "solver_time_s": 22.40104188,
+      "moment_matrix_block_count": 98588,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -32767.999964037517,
+        -32767.999964037517,
+        -32767.999964037517
+      ]
+    },
+    {
+      "size": 32768,
+      "order": 3,
+      "refinements": 2,
+      "run_name": "tfim-chain--polyopt-L32768-d3-r2",
+      "run_status": "COMPLETED",
+      "slurm_job": 10006660,
+      "partition": "i64m512u",
+      "core_h_request": 0.7333333333333333,
+      "core_h_sacct": 0.37972222222222224,
+      "wall_s": 1367,
+      "timeline": {
+        "submitted": "2026-07-19T15:12:44.966259Z",
+        "started": "2026-07-19T23:12:44+08:00",
+        "ended": "2026-07-19T23:35:31+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T15:12:41.619542Z",
+          "t": "2026-07-19T15:12:44.966259Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued",
+          "pending_reason": "None",
+          "state": "RUNNING",
+          "t": "2026-07-19T15:12:46.348013Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state",
+          "state": "RUNNING",
+          "t": "2026-07-19T15:12:46.348567Z"
+        },
+        {
+          "bytes": 208,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006660.out",
+          "t": "2026-07-19T15:12:47.485085Z"
+        },
+        {
+          "bytes": 260,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=build size=32768 order=3 J=1.0 h=1.0",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006660.out",
+          "t": "2026-07-19T15:13:56.494252Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006660.batch|00:04:36|884344K",
+          "t": "2026-07-19T15:17:23.348280Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006660.batch|00:08:03|888408K",
+          "t": "2026-07-19T15:20:50.281170Z"
+        },
+        {
+          "bytes": 403,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=assembled size=32768 order=3 cliques=65534 max_basis=8 basis_hist=Dict(\"2\" => 32768, \"8\" => 32766) assembly_s=534.6310868263245",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006660.out",
+          "t": "2026-07-19T15:23:07.371520Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006660.batch|00:13:47|1573588K",
+          "t": "2026-07-19T15:26:34.200331Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006660.batch|00:17:13|1582308K",
+          "t": "2026-07-19T15:30:01.065205Z"
+        },
+        {
+          "event": "pulse",
+          "note": "no new output for 3 checks; utilization=10006660.batch|00:20:40|6046904K",
+          "t": "2026-07-19T15:33:27.826817Z"
+        },
+        {
+          "bytes": 4685,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=refined size=32768 order=3 refinement=1/2 e_lb_per_site=-1.999999997805077",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006660.out",
+          "t": "2026-07-19T15:34:36.760158Z"
+        },
+        {
+          "event": "queue",
+          "note": "check=21 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006660) reason=None category=None",
+          "pending_reason": null,
+          "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006660)",
+          "t": "2026-07-19T15:35:44.191032Z"
+        },
+        {
+          "bytes": 6551,
+          "event": "tail-progress",
+          "note": "PROGRESS phase=run-complete size=32768 order=3 job=10006660",
+          "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-10006660.out",
+          "t": "2026-07-19T15:35:45.443645Z"
+        },
+        {
+          "event": "left-queue",
+          "note": "check=21 scheduler entry left squeue",
+          "t": "2026-07-19T15:35:45.444536Z"
+        },
+        {
+          "event": "sacct",
+          "note": "10006660|COMPLETED|0:0|1|1367|1367|2026-07-19T23:12:44|2026-07-19T23:35:31|",
+          "t": "2026-07-19T15:35:46.670028Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_lower_bound_per_site",
+          "value": -1.999999997805077,
+          "oracle": -1.2732395452228022,
+          "rel_err": 0.570796324469407,
+          "sigma": null
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "raw_solver_status": "SOLVED",
+      "assembly_s": 534.6310868263245,
+      "solve_wall_s": 757.9626519680023,
+      "solver_time_s": 44.060497419,
+      "moment_matrix_block_count": 197444,
+      "moment_matrix_max_block": 3,
+      "objective_history": [
+        -65535.999928076766,
+        -65535.999928076766,
+        -65535.999928076766
+      ]
+    }
+  ],
+  "core_hours_total": 1.2555555555555555,
+  "largest_single_run_core_h": 0.37972222222222224,
+  "fuse_tripped": false,
+  "deviations": [
+    {
+      "cell": "tfim-chain--polyopt",
+      "rule": "R4",
+      "what": "Pinned NCTSSoS.jl to its official main branch after registered v0.1.0 proved incompatible with the method/tool card code shape",
+      "why": "v0.1.0 lacks create_pauli_variables and compute_sparsity; the checked-in API reference explicitly documents NCTSSoS#main and the campaign requires the card's Pauli constructor plus pre-solve block probe",
+      "evidence": "cells/tfim-chain--polyopt/run.log; job 10006394"
+    },
+    {
+      "cell": "tfim-chain--polyopt",
+      "rule": "R15",
+      "what": "Installed Julia 1.12.6 into a cell-local JULIAUP_DEPOT_PATH and invoked it as julia +1.12",
+      "why": "NCTSSoS main requires Julia 1.12; the setup-julia helper incorrectly short-circuits when any older Julia is on PATH, and the global juliaup config was locked by an unrelated long-running updater",
+      "evidence": "cells/tfim-chain--polyopt/run.log; job 10006424"
+    },
+    {
+      "cell": "tfim-chain--polyopt",
+      "rule": "R11",
+      "what": "Used direct read-only SSH for mandatory job-log tails, sstat activity pulses, and exact sacct CPUTimeRaw accounting while all submission, queue-state checks, and fetches remained routed through harness_slurm.sh",
+      "why": "harness_slurm.sh exposes submission, squeue state, and fetch but has no log-tail, sstat, or detailed sacct operation; R14 requires those observations for every submission",
+      "evidence": "campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor_job.py:68"
+    },
+    {
+      "cell": "tfim-chain--polyopt",
+      "rule": "R14",
+      "what": "Resumed monitoring the first smoke job after its output path was initially emitted with a literal SLURM_JOB_ID token",
+      "why": "The submission wrapper quoted the output path before expansion; the job continued accumulating CPU, and the monitor resumed against the resolved job path without cancelling or changing the physics run",
+      "evidence": "campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor-events.jsonl:6"
+    }
+  ],
+  "artifacts": [
+    "choices.json",
+    "result.json",
+    "worker-report.md",
+    "Project.toml",
+    "env/Project.toml",
+    "env/Manifest.toml",
+    "runs/",
+    "tfim_polyopt.jl",
+    "tfim-chain--polyopt-run.sh",
+    "submit_cell_job.sh",
+    "monitor_job.py",
+    "run_ladder.py",
+    "build_result.py",
+    "plot_ladder.py",
+    "run.log",
+    "monitor-events.jsonl",
+    "ladder.png",
+    "ladder.pdf"
+  ]
+}

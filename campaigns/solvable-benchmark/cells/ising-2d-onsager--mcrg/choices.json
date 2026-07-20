@@ -1,0 +1,116 @@
+[
+  {
+    "decision": "Campaign setup auto-confirmation",
+    "choice": "H = -K sum_<ij> s_i s_j with s_i in {-1,+1}, J = k_B = 1, square L x L torus; evaluate the critical fixed point and exponents",
+    "why": "This is the oracle convention, and the cell brief pre-authorizes the normally interactive setup confirmation.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7"
+  },
+  {
+    "decision": "MCRG variant",
+    "choice": "Variational bias-potential MCRG",
+    "why": "The assigned method card focuses on this variant for large critical lattices because its uniform-target bias removes critical slowing down and makes truncation visible.",
+    "card_ref": "skills/method-mcrg/SKILL.md:76"
+  },
+  {
+    "decision": "Software",
+    "choice": "From-scratch Python 3.11 + JAX 0.4.38 implementation",
+    "why": "No maintained MCRG package exists; the card explicitly routes the custom multi-walker sampler and stochastic optimizer to JAX vmap and jit.",
+    "card_ref": "skills/method-mcrg/SKILL.md:85"
+  },
+  {
+    "decision": "JAX backend",
+    "choice": "CPU for debug and a two-core production route; retain the already-submitted CUDA 12 single-GPU rung under monitoring; float64 enabled, all walkers vectorized together, complete Metropolis sweeps and optimization chunks jitted",
+    "why": "The initial 16-core CPU geometry exceeded 100 core-hours, but a measured two-core probe preserved throughput and projected the same L=45 paper workload below the cap. The JAX card permits CPU or single-GPU execution, while double precision protects covariance solves and whole-compute JIT minimizes dispatch overhead.",
+    "card_ref": "skills/using-jax/SKILL.md:27"
+  },
+  {
+    "decision": "Operator basis and truncation",
+    "choice": "Paper basis of 13 even operators (7 two-spin + 6 four-spin) and 5 odd operators; report Jacobian eigenvalues for nested 5/9/13 even and 3/5 odd bases",
+    "why": "The full paper basis is the dominant accuracy lever; nested covariance subspaces test whether the leading eigenvalues stop moving without changing the sampled ensemble.",
+    "card_ref": "skills/method-mcrg/SKILL.md:110"
+  },
+  {
+    "decision": "Block transformation",
+    "choice": "3 x 3 majority rule, b = 3, periodic square lattice",
+    "why": "This is the validated 2D-Ising transformation; majority respects spin-flip symmetry while decimation proliferates couplings.",
+    "card_ref": "skills/method-mcrg/SKILL.md:109"
+  },
+  {
+    "decision": "Target distribution",
+    "choice": "Uniform independent block spins",
+    "why": "Uniform target averages are analytic and the resulting bias removes critical slowing down.",
+    "card_ref": "skills/method-mcrg/SKILL.md:111"
+  },
+  {
+    "decision": "Fixed-point coupling",
+    "choice": "K_c = 0.436 in the oracle convention H = -K sum s_i s_j",
+    "why": "This is the b=3 variational-MCRG approximate fixed point selected by the card; successive K^(1) and K^(2) vectors test residual flow.",
+    "card_ref": "skills/method-mcrg/SKILL.md:184"
+  },
+  {
+    "decision": "RG depth",
+    "choice": "Two successive variational RG iterations on the same L x L lattice, using K^(1) as the fine Hamiltonian for the K^(1) -> K^(2) Jacobian",
+    "why": "At a known fixed point the card permits one small-b map for the Jacobian; the first iteration constructs K^(1), and the second supplies K^(2) plus the fine/coarse correlations.",
+    "card_ref": "skills/method-mcrg/SKILL.md:184"
+  },
+  {
+    "decision": "Optimizer",
+    "choice": "Bach-Moulines averaged SGD with the bias built from the running mean, full sampled Hessian, and running-mean resets at 10% and 20%",
+    "why": "This is the card's variational optimization equation and convergence route.",
+    "card_ref": "skills/method-mcrg/SKILL.md:174"
+  },
+  {
+    "decision": "Sampling budget",
+    "choice": "16 walkers; 20 Metropolis sweeps per variational step; L <= 90 uses 3000 steps, mu = 5e-5, and 1000000 aggregate fixed-bias measurement sweeps",
+    "why": "These are the published L=45/90 settings and statistics used for the leading-eigenvalue benchmark.",
+    "card_ref": "skills/method-mcrg/SKILL.md:113"
+  },
+  {
+    "decision": "Spin update",
+    "choice": "Sequential single-spin Metropolis on fine spins under exp[-H(sigma)-V(tau(sigma))]",
+    "why": "The method relies on the variational bias, rather than a cluster update, to decorrelate the critical ensemble.",
+    "card_ref": "skills/method-mcrg/SKILL.md:116"
+  },
+  {
+    "decision": "Coupling sign conversion",
+    "choice": "Store physical ferromagnetic K' = +J_min because the oracle uses H = -K S; the card's K' = -J_min statement uses H = +K S",
+    "why": "Reconciling the Hamiltonian sign keeps the bias V = +J S equal to -H' and makes the measured RG Jacobian positive.",
+    "card_ref": "skills/method-mcrg/SKILL.md:176"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "L=18 compile/smoke, then paper rungs L=45, 90, 150, 210, 300; project each next rung from measured flips per second and stop only above 100 requested core-hours or at an evidenced hard wall",
+    "why": "The worked example defines the validated scale ladder and the card says one JIT timing probe settles the dominant throughput uncertainty.",
+    "card_ref": "skills/method-mcrg/SKILL.md:55"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug, 16 CPUs, 00:30:00 (8 requested core-hours)",
+    "why": "Bootstrap confirms the free debug partition exists and the active profile reserves its 30-minute limit for code debugging.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:68"
+  },
+  {
+    "decision": "GPU in-allocation smoke resources",
+    "choice": "debug, one A40 GPU, 8 CPUs, 00:30:00 (4 requested core-hours)",
+    "why": "The scheduler rejected 16 CPUs per GPU and reported its 8-CPU limit; this is the single permitted infrastructure retry and still uses the profile's debug GPU pool.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:68"
+  },
+  {
+    "decision": "Production partition and request ceiling",
+    "choice": "Use plain-u i64m512u with 2 CPUs and 24:00:00 for the measured CPU L=45 rung (48 requested core-hours); retain the earlier plain-u A40 request under monitoring",
+    "why": "The two-core diagnostic measured 71642 proposals/s, projecting L=45 inside the cap while the A40 queue's earliest declared release was about 41 hours away. Both requests remain individually below R2.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:30"
+  },
+  {
+    "decision": "Two-core throughput probe",
+    "choice": "Repeat the L=45 ten-step timing probe with 2 CPU cores before requesting the full CPU rung",
+    "why": "The method card makes updater throughput the dominant unknown and directs one JIT timing probe to settle it; reducing allocated cores tests the R2 core-hour geometry directly.",
+    "card_ref": "skills/method-mcrg/SKILL.md:133"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "Cell-private pyproject.toml, uv.lock, .venv, code copy, and run state under /hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg",
+    "why": "JAX is the selected Python stack; the private uv project pins its runtime while only the uv download cache is shared.",
+    "card_ref": "skills/using-jax/stack.toml:2"
+  }
+]

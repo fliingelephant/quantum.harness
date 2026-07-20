@@ -1,0 +1,10 @@
+{
+  "cpus": 1,
+  "immediate_status": "state:    PENDING\nreason:   Priority\ncategory: queued\ntasks:    1",
+  "job_id": 10014990,
+  "partition": "i64m512u",
+  "role": "refine-320",
+  "size": 62,
+  "submitted": "2026-07-20T07:32:59Z",
+  "walltime": "10:00:00"
+}
