@@ -1,0 +1,20 @@
+[
+  {
+    "decision": "Hamiltonian and boundary convention",
+    "choice": "Periodic one-dimensional Hubbard chain with H = -t Σ(c†c + h.c.) + U Σ n_up n_down",
+    "why": "This is the oracle Hamiltonian and boundary convention used to assess whether the PEPS method card applies.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:7"
+  },
+  {
+    "decision": "Thermodynamic setup",
+    "choice": "t = 1, U > 0, half filling, N_up = N_down = N/2, nearest-neighbour bonds counted once, and N tending to infinity",
+    "why": "These are the oracle normalization, sector, and size conventions; no convention translation is needed.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:9"
+  },
+  {
+    "decision": "Method applicability",
+    "choice": "UNSUITABLE; stop before selecting software or submitting a size ladder",
+    "why": "The requested target is a one-dimensional quantum lattice problem, while the PEPS card defines this method family for two-dimensional quantum and classical lattice problems.",
+    "card_ref": "skills/method-peps/SKILL.md:32"
+  }
+]

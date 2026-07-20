@@ -1,0 +1,5 @@
+2026-07-20 event=cell_start cell=hubbard-1d-lieb-wu--peps
+2026-07-20 event=setup target="1D periodic Hubbard chain; t=1; U>0; half filling; N_up=N_down=N/2; thermodynamic-limit energy per site"
+2026-07-20 event=scope_gate card_ref=skills/method-peps/SKILL.md:32 outcome=domain_excluded note="PEPS card specifies two-dimensional quantum and classical lattice problems"
+2026-07-20 event=runtime_status status=UNSUITABLE
+2026-07-20 event=cell_end slurm_submissions=0 runs=0 core_hours_total=0.0 deviations=0
