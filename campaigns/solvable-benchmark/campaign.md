@@ -103,25 +103,25 @@ ordering or skipping.
   compiles only.
 - **R12 cleanup** — after fetch+verify of each cell's outputs, delete its
   remote run dir (storage is billed). `bootstrap.json` records the remote root.
-- **R13 audit** — before accepting a cell: every `choices.json` entry cites a
-  resolvable card file:line; scripts match the card's code shape; deviations
-  complete; `result.json` parses and cross-checks against `sacct`. Fail → one
-  redo with the audit findings appended to the brief → else `FAILED(audit)`.
-- **R14 monitoring (worker-owned, per submission)** — never fire-and-forget.
-  After every `sbatch` the worker must: (1) immediately check the queue
-  (`harness_slurm.sh status <jobid>`) and classify any pending reason
-  (Resources/Priority/PartitionTimeLimit/…); (2) confirm the PD→R transition
-  within a settle window scaled to queue depth, re-checking periodically while
-  pending; (3) once running, tail the job log over ssh until the first
-  progress line appears (all generated scripts flush: `PYTHONUNBUFFERED`,
-  `flush(stdout)`, progress every K steps per the card's `progress_every`
-  guidance); (4) keep periodic checks through the run — interval scaled to
-  expected runtime, ~10–50 checks total; (5) on stall (no new output over a
-  full check interval AND no CPU accumulation per `sstat`/`sacct`), investigate
-  over ssh, then either cancel-and-retry once as an infra failure (deviation
-  entry) or record it as hard-wall evidence. Every queue event, transition,
-  and stall lands in the run's `monitor_events`. Waiting blindly for job
-  completion is an audit failure.
+- **R13 audit (lean, amended 2026-07-21, user-directed)** — evidence serves
+  the campaign question (runs? largest size? accuracy?), not ceremony.
+  Workers record: `result.json` (runs with sizes, observables vs oracle,
+  sacct job ids and core·h, stopping reason), `choices.json` ONLY for
+  decisions that pick among card alternatives or deviate from a card default
+  (typically ≤8 entries — do not cite the obvious), a worker report of ≤10
+  lines, no plots (synthesis regenerates figures from `result.json`).
+  Orchestrator audit: `result.json` parses; sacct cross-check; live oracle
+  spot-check; stopping legality incl. frontier-deflation check; 2–3 citation
+  spot-checks. Fail → one redo with findings appended → else `FAILED(audit)`.
+- **R14 monitoring (lean, amended 2026-07-21, user-directed)** — per
+  submission: (1) one immediate queue check, classify any pending reason;
+  (2) confirm PD→R within a settle window; (3) tail to the FIRST progress
+  line (proves the job computes; scripts flush stdout); (4) then return at
+  the computed walltime — no periodic pulse-polling; the jump protocol's
+  measured-rate walltime plus timeout-retry absorbs overrun. Investigate only
+  if the job outlives its computed walltime or sacct shows an abnormal end.
+  `monitor_events` records ~5 events (submit, pending-reason, PD→R,
+  first-progress, final), not dozens.
 
 - **R15 env isolation (one cell, one env; added 2026-07-19 by user after
   wave-1 dispatch)** — workers own their cell's Julia/Python env setup per the

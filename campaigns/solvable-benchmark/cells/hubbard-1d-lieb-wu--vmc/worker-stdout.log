@@ -13258,3 +13258,2620 @@ index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112
 +  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
 +}
 
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+ succeeded in 498799ms:
+{"event": "queue", "job_id": 10015178, "note": "check=1 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:27:33.428422Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=2 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:27:50.933337Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=3 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:28:08.491796Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=4 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:28:26.131409Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=5 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:28:44.136924Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=6 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:29:01.766812Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=7 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:29:19.522244Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=8 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:29:37.105298Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=9 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:29:54.792796Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=10 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:30:12.517627Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=11 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:30:30.245655Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=12 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:30:47.979097Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=13 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:31:05.583617Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=14 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "PENDING", "t": "2026-07-20T08:31:23.140946Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=15 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "RUNNING", "t": "2026-07-20T08:31:40.743686Z"}
+{"event": "PD->R", "job_id": 10015178, "note": "check=15 first RUNNING state", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "RUNNING", "t": "2026-07-20T08:31:40.744202Z"}
+{"bytes": 515, "event": "tail-progress", "job_id": 10015178, "note": "ENV_READY 3.22.3 [CpuDevice(id=0)]", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:31:41.982866Z"}
+{"bytes": 3468, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=1/100 e0_per_site=-0.0661358594077 sigma_per_site=0.00948478 variance_per_site=1.55997", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:31:59.589934Z"}
+{"bytes": 3466, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=1/100 e0_per_site=-0.0661358594077 sigma_per_site=0.00948478 variance_per_site=1.55997", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:32:17.182667Z"}
+{"bytes": 3584, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=11/100 e0_per_site=-0.0741176894523 sigma_per_site=0.0111201 variance_per_site=1.55058", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:32:34.922822Z"}
+{"bytes": 3693, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=21/100 e0_per_site=-0.113467766189 sigma_per_site=0.00961573 variance_per_site=1.51978", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:32:52.644497Z"}
+{"bytes": 3783, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=31/100 e0_per_site=-0.213738729148 sigma_per_site=0.00636673 variance_per_site=1.0597", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:33:10.964834Z"}
+{"bytes": 3902, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=41/100 e0_per_site=-0.296810045131 sigma_per_site=0.00735998 variance_per_site=0.688669", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:33:28.622747Z"}
+{"bytes": 3928, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=51/100 e0_per_site=-0.386567780221 sigma_per_site=0.00633355 variance_per_site=0.467119", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:33:46.262350Z"}
+{"bytes": 4043, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=61/100 e0_per_site=-0.41657841794 sigma_per_site=0.00552946 variance_per_site=0.344458", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:34:21.658254Z"}
+{"bytes": 4162, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=71/100 e0_per_site=-0.442155040877 sigma_per_site=0.00393269 variance_per_site=0.268898", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:34:39.245181Z"}
+{"bytes": 4190, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=81/100 e0_per_site=-0.470919961211 sigma_per_site=0.00422092 variance_per_site=0.217703", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:34:56.763026Z"}
+{"bytes": 4262, "event": "tail-progress", "job_id": 10015178, "note": "PROGRESS size=18 seed=1234 iter=91/100 e0_per_site=-0.479291747728 sigma_per_site=0.00542346 variance_per_site=0.209567", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:35:31.895668Z"}
+{"event": "queue", "job_id": 10015178, "note": "check=29 state=not-in-queue (completed or purged \u2014 use: classify <run> 10015178) reason=None category=None", "pending_reason": null, "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10015178)", "t": "2026-07-20T08:35:48.336064Z"}
+{"bytes": 6585, "event": "tail-progress", "job_id": 10015178, "note": "ite\": -0.49446913664271946, \"initial_energy_per_site\": -0.06613585940773171, \"initial_variance_per_site\": 1.5599665855742473, \"last_training_energy_per_site\": -0.48995673137278456, \"parameter_count\": 2700, \"r_hat\": 1.0229332635175987, \"seed\": 1234, \"sigma\": 0.06012411884166409, \"sigma_per_site\": 0.003340228824536894, \"tail_drift_per_site\": 0.010664983645115256, \"tau_corr\": 0.08044117333232592, \"variance\": 3.1886672315394744, \"variance_per_site\": 0.1771481795299708, \"wall_s\": 225.108904838562}], \"settings\": {\"U\": 4.0, \"alpha\": 2, \"diag_shift\": 0.1, \"final_samples\": 1024, \"learning_rate\": 0.01, \"n_chains\": 32, \"n_discard_per_chain\": 32, \"n_iter\": 100, \"n_samples\": 1024, \"progress_every\": 10, \"seeds\": [1234], \"sweep_multiplier\": 4, \"t\": 1.0}, \"status\": \"success\", \"wall_s\": 233.70817136764526}", "remote_log": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-10015178.out", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:35:49.463153Z"}
+{"event": "left-queue", "job_id": 10015178, "note": "check=29 scheduler entry left squeue", "run": "hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry", "t": "2026-07-20T08:35:49.463635Z"}
+hostfile_replace_entries: mkstemp: Operation not permitted
+update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_hosts: Operation not permitted
+Transfer starting: 10 files
+./
+run_spec.json
+cells/
+cells/cell-0001/
+cells/cell-0001/manifest.json
+cells/cell-0001/manifest.partial.json
+environment/
+environment/pyproject.toml
+environment/requirements.txt
+environment/uv.lock
+
+sent 178 bytes  received 52284 bytes  524620000 bytes/sec
+total size is 164010  speedup is 3.13
+fetched -> results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+exec
+/bin/zsh -lc './submit_rung.sh hubbard-1d-lieb-wu--vmc-L18-scale-c16 i64m512u 00:30:00 16' in /Users/zhou/workflow/quantum.harness--solvable-campaign/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+ succeeded in 1565ms:
+hostfile_replace_entries: mkstemp: Operation not permitted
+update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_hosts: Operation not permitted
+job_id:    10015194
+partition: i64m512u
+walltime:  00:30:00
+n_cells:   1
+script:    --wrap=mkdir\ -p\ \'/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc\'\ \'/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16\'\;\ exec\ \>\"/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/job-\$\{SLURM_JOB_ID\}.out\"\ 2\>\&1\;\ echo\ \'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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==\'\ \|\ base64\ -d\ \|\ tar\ -xzf\ -\ -C\ \'/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc\'\;\ echo\ \'ewogICJydW5fZGlyIjogIi9ocGMyaGRkL2hvbWUvaHpob3UzNjEvcXVhbnR1bS5oYXJuZXNzL3Jlc3VsdHMvaHViYmFyZC0xZC1saWViLXd1LS12bWMtTDE4LXNjYWxlLWMxNiIsCiAgInNldHRpbmdzIjogewogICAgInQiOiAxLjAsCiAgICAiVSI6IDQuMCwKICAgICJhbHBoYSI6IDIsCiAgICAibl9jaGFpbnMiOiAzMiwKICAgICJuX3NhbXBsZXMiOiAxMDI0LAogICAgImZpbmFsX3NhbXBsZXMiOiAxMDI0LAogICAgIm5faXRlciI6IDEwMCwKICAgICJsZWFybmluZ19yYXRlIjogMC4wMSwKICAgICJkaWFnX3NoaWZ0IjogMC4xLAogICAgIm5fZGlzY2FyZF9wZXJfY2hhaW4iOiAzMiwKICAgICJzd2VlcF9tdWx0aXBsaWVyIjogNCwKICAgICJwcm9ncmVzc19ldmVyeSI6IDEwLAogICAgInNlZWRzIjogWzEyMzRdCiAgfSwKICAicHJvdmVuYW5jZSI6IHsKICAgICJiYXNlX2NvbW1pdCI6ICJlOWZlYTFjMTNhM2VhMWZjODQxYjIwNjkxZjUwMDNmYmVjZmVjN2VhIiwKICAgICJwdXJwb3NlIjogIkw9MTggY2hhaW4tcGFyYWxsZWwgc2NhbGluZyBwcm9iZSIsCiAgICAicmVxdWVzdGVkX2NwdXMiOiAxNgogIH0sCiAgImNlbGxzIjogW3siY2VsbF9pZCI6ICJjZWxsLTAwMDEiLCAicGFyYW1zIjogeyJzaXplIjogMTh9fV0KfQo=\'\ \|\ base64\ -d\ \>\ \'/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json\'\;\ export\ HARNESS_RUN_SPEC=\'/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json\'\;\ exec\ bash\ \'/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/hubbard-1d-lieb-wu--vmc-run.sh\'
+
+exec
+/bin/zsh -lc 'scripts/harness_slurm.sh status 10015194' in /Users/zhou/workflow/quantum.harness--solvable-campaign
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+ succeeded in 1306ms:
+hostfile_replace_entries: mkstemp: Operation not permitted
+update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_hosts: Operation not permitted
+state:    PENDING
+reason:   Priority
+category: queued
+tasks:    1
+
+exec
+/bin/zsh -lc 'python3 monitor_job.py hubbard-1d-lieb-wu--vmc-L18-scale-c16 10015194 --submitted 2026-07-20T08:36:05Z --interval 15 --max-checks 160' in /Users/zhou/workflow/quantum.harness--solvable-campaign/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+index 3fcfc6af18d9a74434953665f1075d9414b715bf..2f9612756bb03043220a6dad50b2a0ac6201e7c4
+--- a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/hubbard_vmc.py
+@@ -223,7 +223,11 @@
+ 
+     energies = np.asarray([result["energy_per_site"] for result in seed_results])
+     sigmas = np.asarray([result["sigma_per_site"] for result in seed_results])
+-    seed_sem = float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++    seed_sem = (
++        float(np.std(energies, ddof=1) / np.sqrt(len(energies)))
++        if len(energies) > 1
++        else 0.0
++    )
+     combined_sigma = float(np.sqrt(seed_sem**2 + np.sum(sigmas**2) / len(sigmas) ** 2))
+     r_hats = [result["r_hat"] for result in seed_results if result["r_hat"] is not None]
+     aggregate = {
+diff --git a/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..620779e6bb50933d38be4a7c295bed2c2aa08d75
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/settings-scaling.json
+@@ -0,0 +1,15 @@
++{
++  "t": 1.0,
++  "U": 4.0,
++  "alpha": 2,
++  "n_chains": 32,
++  "n_samples": 1024,
++  "final_samples": 1024,
++  "n_iter": 100,
++  "learning_rate": 0.01,
++  "diag_shift": 0.1,
++  "n_discard_per_chain": 32,
++  "sweep_multiplier": 4,
++  "progress_every": 10,
++  "seeds": [1234]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb706d8a100e3aa263bf879daece354cc48ee2ba
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c16",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 16
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7405dd14fbc190a83599e1035caa14dca8b6155
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c32",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 32
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..19b5bf0423c12e4af8f2d5e2d2e29100296704df
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+diff --git a/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0107560e237b6182b5fdb974300f6112d46ea0ae
+--- /dev/null
++++ b/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8/run_spec.json
+@@ -0,0 +1,24 @@
++{
++  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-scale-c8",
++  "settings": {
++    "t": 1.0,
++    "U": 4.0,
++    "alpha": 2,
++    "n_chains": 32,
++    "n_samples": 1024,
++    "final_samples": 1024,
++    "n_iter": 100,
++    "learning_rate": 0.01,
++    "diag_shift": 0.1,
++    "n_discard_per_chain": 32,
++    "sweep_multiplier": 4,
++    "progress_every": 10,
++    "seeds": [1234]
++  },
++  "provenance": {
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "purpose": "L=18 chain-parallel scaling probe",
++    "requested_cpus": 8
++  },
++  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
++}
+

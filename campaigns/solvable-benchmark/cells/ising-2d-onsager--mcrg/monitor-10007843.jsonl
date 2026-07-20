@@ -115,3 +115,5 @@
 {"cpu_time_raw": 67656, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T08:16:49.146141Z"}
 {"event": "tail-progress", "note": "PROGRESS {\"acceptance\": 0.33338895061728396, \"elapsed_s\": 1371.0732264621183, \"phase\": \"jacobian-measurement\", \"sweeps_per_walker\": 5000}", "state": "RUNNING", "t": "2026-07-20T08:26:51.691558Z", "visible_progress_lines": 38}
 {"cpu_time_raw": 68862, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T08:26:52.889399Z"}
+{"event": "tail-progress", "note": "PROGRESS {\"acceptance\": 0.3334200452674897, \"elapsed_s\": 2055.5988158946857, \"phase\": \"jacobian-measurement\", \"sweeps_per_walker\": 7500}", "state": "RUNNING", "t": "2026-07-20T08:36:55.834569Z", "visible_progress_lines": 38}
+{"cpu_time_raw": 70072, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T08:36:57.022367Z"}

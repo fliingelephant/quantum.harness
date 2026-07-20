@@ -38,6 +38,13 @@ maxiter = int(cfg.get("maxiter", 180))
 progress_every = int(cfg.get("progress_every", 10))
 benchmark_only = bool(cfg.get("benchmark_only", False))
 gradient_mode = cfg.get("gradient_mode", "reverse-ad")
+optimizer_name = cfg.get("optimizer", "L-BFGS-B" if gradient_mode == "reverse-ad" else "Powell")
+warm_records = {}
+if cfg.get("warm_manifest"):
+    warm_manifest = json.loads(pathlib.Path(cfg["warm_manifest"]).read_text())
+    for item in warm_manifest["records"]:
+        key = (int(item["chi"]), int(item["depth"]), int(item["seed"]))
+        warm_records[key] = np.asarray(item["angles"])
 
 K = tc.set_backend("jax")
 tc.set_dtype("complex128")
@@ -109,6 +116,7 @@ emit("PROGRESS setup " + json.dumps({
     "seeds": seeds,
     "benchmark_only": benchmark_only,
     "gradient_mode": gradient_mode,
+    "optimizer": optimizer_name,
 }, sort_keys=True))
 
 started = time.perf_counter()
@@ -126,7 +134,11 @@ for chi in chis:
         run_seeds = [seeds[0]] if benchmark_only or depth_index < len(depths) - 1 else seeds
         depth_runs = []
         for seed in run_seeds:
-            x0 = initial_angles(depth, seed, continuation)
+            warm = warm_records.get((chi, depth, seed))
+            if warm is None:
+                candidates = [angles for (warm_chi, warm_depth, warm_seed), angles in warm_records.items() if warm_depth == depth and warm_seed == seed]
+                warm = candidates[0] if candidates else continuation
+            x0 = initial_angles(depth, seed, warm)
             t0 = time.perf_counter()
             if vg is None:
                 compile_value = energy_jit(jnp.asarray(x0))
@@ -200,13 +212,22 @@ for chi in chis:
                         jax.block_until_ready(value)
                         return float(value)
 
-                    result = optimize.minimize(
-                        scipy_value,
-                        x0.ravel(),
-                        method="Powell",
-                        callback=callback,
-                        options={"maxiter": maxiter, "ftol": 1.0e-10, "xtol": 1.0e-8},
-                    )
+                    if optimizer_name == "Nelder-Mead":
+                        result = optimize.minimize(
+                            scipy_value,
+                            x0.ravel(),
+                            method="Nelder-Mead",
+                            callback=callback,
+                            options={"maxiter": maxiter, "fatol": 1.0e-10, "xatol": 1.0e-8},
+                        )
+                    else:
+                        result = optimize.minimize(
+                            scipy_value,
+                            x0.ravel(),
+                            method="Powell",
+                            callback=callback,
+                            options={"maxiter": maxiter, "ftol": 1.0e-10, "xtol": 1.0e-8},
+                        )
                 else:
                     def scipy_value_grad(flat):
                         value, grad = vg(jnp.asarray(flat.reshape(depth, 2)))
@@ -282,7 +303,7 @@ manifest = {
     "observable": "Pauli-sum energy per site",
     "gradient": "reverse-mode automatic differentiation" if gradient_mode == "reverse-ad" else "Powell gradient-free after failed MPS AD check",
     "jit_boundary": "full value-and-gradient objective",
-    "optimizer": "L-BFGS-B" if gradient_mode == "reverse-ad" else "Powell",
+    "optimizer": optimizer_name,
     "versions": {"python": platform.python_version(), "jax": jax.__version__, "tensorcircuit": getattr(tc, "__version__", "unknown"), "numpy": np.__version__},
     "devices": [str(x) for x in jax.devices()],
     "cpu_affinity": sorted(os.sched_getaffinity(0)),

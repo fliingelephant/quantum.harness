@@ -40,11 +40,13 @@ authorization that overrides any interaction gate a skill card mandates).
 
 ## Deliverables — write into `campaigns/solvable-benchmark/cells/{model}--{method}/`
 
-`brief.md` is already there (this file). You produce: `choices.json`,
-`result.json`, `worker-report.md`, `run.log`, all scripts, and a ladder plot.
-Do NOT `git commit` — the orchestrator audits then commits. Schemas below are
-binding; every number machine-parsable; `result.json.runs[]` must carry
-timeline / pending_reason / monitor_events per R14.
+`brief.md` is already there (this file). You produce: `result.json`,
+`choices.json` (lean per R13: only choices among card alternatives or off a
+card default, ≤8 entries), `worker-report.md` (≤10 lines), `run.log`, all
+scripts. No plots — synthesis regenerates figures from `result.json`. Do NOT
+`git commit` — the orchestrator audits then commits. Schemas below are
+binding; every number machine-parsable; `result.json.runs[]` carries the ~5
+monitor events per lean R14.
 
 ## Procedure
 
@@ -60,14 +62,18 @@ timeline / pending_reason / monitor_events per R14.
    run (R4 forbids switching methods regardless), so on such advice the
    attempt is mandatory.
 2. Select software per the method card's own selection rules; read that
-   `skills/using-*/SKILL.md` from the repo; record every discretionary choice
+   `skills/using-*/SKILL.md` from the repo; record only non-obvious choices
    in `choices.json` with a card citation (file:line).
-3. Implement the runnable script(s) following the card's code shape. Smoke-test
-   the smallest instance first. Compare against `oracle.py` output — run it
-   locally (`cd .knowledge/solvable && uv run python {model}/oracle.py --help`).
-4. Size ladder per R3: climb; each single run ≤ 100 core·h (R2); monitor per
-   R14; stop only on budget geometry or evidenced hard wall; then write
-   deliverables and stop.
+3. Implement the runnable script(s) following the card's code shape. Validate
+   the smallest instance against `oracle.py` (run locally:
+   `cd .knowledge/solvable && uv run python {model}/oracle.py --help`) — this
+   one small run is the bug gate AND the rate measurement.
+4. Frontier per amended R3: from the measured rate + card cost model + node
+   memory, compute the largest size affordable ≤ 100 core·h (R2 wide-short),
+   submit it directly, bisect down on failure. Use every card-legal size
+   lever (symmetry blocks, fusion, width). Monitor per lean R14. Stop only on
+   budget geometry or evidenced hard wall; write deliverables and stop.
+   Do not spend budget below the frontier.
 
 ## Campaign rules (binding, verbatim)
 

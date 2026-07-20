@@ -1,0 +1,4 @@
+{"event": "submitted", "job_id": 10015199, "note": "submitted_at=2026-07-20T16:40:00Z", "run": "tfim-chain--qcs-mps-L32-refine", "t": "2026-07-20T08:37:43.776744Z"}
+{"event": "queue-check", "job_id": 10015199, "note": "check=1 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "tfim-chain--qcs-mps-L32-refine", "state": "PENDING", "t": "2026-07-20T08:37:45.108478Z"}
+{"event": "queue-check", "job_id": 10015199, "note": "check=2 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "tfim-chain--qcs-mps-L32-refine", "state": "PENDING", "t": "2026-07-20T08:38:02.589370Z"}
+{"event": "queue-check", "job_id": 10015199, "note": "check=3 state=PENDING reason=Priority category=queued", "pending_reason": "Priority", "run": "tfim-chain--qcs-mps-L32-refine", "state": "PENDING", "t": "2026-07-20T08:38:20.119275Z"}

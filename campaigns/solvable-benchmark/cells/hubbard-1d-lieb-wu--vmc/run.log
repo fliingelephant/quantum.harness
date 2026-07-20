@@ -223,3 +223,19 @@
 2026-07-20T08:33:10.964834Z job=10015178 event=tail-progress note=PROGRESS size=18 seed=1234 iter=31/100 e0_per_site=-0.213738729148 sigma_per_site=0.00636673 variance_per_site=1.0597
 2026-07-20T08:33:28.622747Z job=10015178 event=tail-progress note=PROGRESS size=18 seed=1234 iter=41/100 e0_per_site=-0.296810045131 sigma_per_site=0.00735998 variance_per_site=0.688669
 2026-07-20T08:33:46.262350Z job=10015178 event=tail-progress note=PROGRESS size=18 seed=1234 iter=51/100 e0_per_site=-0.386567780221 sigma_per_site=0.00633355 variance_per_site=0.467119
+2026-07-20T08:34:21.658254Z job=10015178 event=tail-progress note=PROGRESS size=18 seed=1234 iter=61/100 e0_per_site=-0.41657841794 sigma_per_site=0.00552946 variance_per_site=0.344458
+2026-07-20T08:34:39.245181Z job=10015178 event=tail-progress note=PROGRESS size=18 seed=1234 iter=71/100 e0_per_site=-0.442155040877 sigma_per_site=0.00393269 variance_per_site=0.268898
+2026-07-20T08:34:56.763026Z job=10015178 event=tail-progress note=PROGRESS size=18 seed=1234 iter=81/100 e0_per_site=-0.470919961211 sigma_per_site=0.00422092 variance_per_site=0.217703
+2026-07-20T08:35:31.895668Z job=10015178 event=tail-progress note=PROGRESS size=18 seed=1234 iter=91/100 e0_per_site=-0.479291747728 sigma_per_site=0.00542346 variance_per_site=0.209567
+2026-07-20T08:35:48.336064Z job=10015178 event=queue note=check=29 state=not-in-queue (completed or purged — use: classify <run> 10015178) reason=None category=None
+2026-07-20T08:35:49.463153Z job=10015178 event=tail-progress note=ite": -0.49446913664271946, "initial_energy_per_site": -0.06613585940773171, "initial_variance_per_site": 1.5599665855742473, "last_training_energy_per_site": -0.48995673137278456, "parameter_count": 2700, "r_hat": 1.0229332635175987, "seed": 1234, "sigma": 0.06012411884166409, "sigma_per_site": 0.003340228824536894, "tail_drift_per_site": 0.010664983645115256, "tau_corr": 0.08044117333232592, "variance": 3.1886672315394744, "variance_per_site": 0.1771481795299708, "wall_s": 225.108904838562}], "settings": {"U": 4.0, "alpha": 2, "diag_shift": 0.1, "final_samples": 1024, "learning_rate": 0.01, "n_chains": 32, "n_discard_per_chain": 32, "n_iter": 100, "n_samples": 1024, "progress_every": 10, "seeds": [1234], "sweep_multiplier": 4, "t": 1.0}, "status": "success", "wall_s": 233.70817136764526}
+2026-07-20T08:35:49.463635Z job=10015178 event=left-queue note=check=29 scheduler entry left squeue
+2026-07-20T08:36:13.309571Z job=10015194 event=submitted note=submitted_at=2026-07-20T08:36:05Z
+2026-07-20T08:36:14.744700Z job=10015194 event=queue note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T08:36:32.198041Z job=10015194 event=queue note=check=2 state=PENDING reason=Priority category=queued
+2026-07-20T08:36:49.819304Z job=10015194 event=queue note=check=3 state=PENDING reason=Priority category=queued
+2026-07-20T08:37:07.445622Z job=10015194 event=queue note=check=4 state=PENDING reason=Priority category=queued
+2026-07-20T08:37:24.944872Z job=10015194 event=queue note=check=5 state=PENDING reason=Priority category=queued
+2026-07-20T08:37:42.466245Z job=10015194 event=queue note=check=6 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:00.309424Z job=10015194 event=queue note=check=7 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:17.894827Z job=10015194 event=queue note=check=8 state=PENDING reason=Priority category=queued

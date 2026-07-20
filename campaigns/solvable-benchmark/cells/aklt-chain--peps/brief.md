@@ -23,11 +23,13 @@ authorization that overrides any interaction gate a skill card mandates).
 
 ## Deliverables — write into `campaigns/solvable-benchmark/cells/aklt-chain--peps/`
 
-`brief.md` is already there (this file). You produce: `choices.json`,
-`result.json`, `worker-report.md`, `run.log`, all scripts, and a ladder plot.
-Do NOT `git commit` — the orchestrator audits then commits. Schemas below are
-binding; every number machine-parsable; `result.json.runs[]` must carry
-timeline / pending_reason / monitor_events per R14.
+`brief.md` is already there (this file). You produce: `result.json`,
+`choices.json` (lean per R13: only choices among card alternatives or off a
+card default, ≤8 entries), `worker-report.md` (≤10 lines), `run.log`, all
+scripts. No plots — synthesis regenerates figures from `result.json`. Do NOT
+`git commit` — the orchestrator audits then commits. Schemas below are
+binding; every number machine-parsable; `result.json.runs[]` carries the ~5
+monitor events per lean R14.
 
 ## Procedure
 
@@ -43,14 +45,18 @@ timeline / pending_reason / monitor_events per R14.
    run (R4 forbids switching methods regardless), so on such advice the
    attempt is mandatory.
 2. Select software per the method card's own selection rules; read that
-   `skills/using-*/SKILL.md` from the repo; record every discretionary choice
+   `skills/using-*/SKILL.md` from the repo; record only non-obvious choices
    in `choices.json` with a card citation (file:line).
-3. Implement the runnable script(s) following the card's code shape. Smoke-test
-   the smallest instance first. Compare against `oracle.py` output — run it
-   locally (`cd .knowledge/solvable && uv run python aklt-chain/oracle.py --help`).
-4. Size ladder per R3: climb; each single run ≤ 100 core·h (R2); monitor per
-   R14; stop only on budget geometry or evidenced hard wall; then write
-   deliverables and stop.
+3. Implement the runnable script(s) following the card's code shape. Validate
+   the smallest instance against `oracle.py` (run locally:
+   `cd .knowledge/solvable && uv run python aklt-chain/oracle.py --help`) — this
+   one small run is the bug gate AND the rate measurement.
+4. Frontier per amended R3: from the measured rate + card cost model + node
+   memory, compute the largest size affordable ≤ 100 core·h (R2 wide-short),
+   submit it directly, bisect down on failure. Use every card-legal size
+   lever (symmetry blocks, fusion, width). Monitor per lean R14. Stop only on
+   budget geometry or evidenced hard wall; write deliverables and stop.
+   Do not spend budget below the frontier.
 
 ## Campaign rules (binding, verbatim)
 
@@ -134,25 +140,25 @@ timeline / pending_reason / monitor_events per R14.
   compiles only.
 - **R12 cleanup** — after fetch+verify of each cell's outputs, delete its
   remote run dir (storage is billed). `bootstrap.json` records the remote root.
-- **R13 audit** — before accepting a cell: every `choices.json` entry cites a
-  resolvable card file:line; scripts match the card's code shape; deviations
-  complete; `result.json` parses and cross-checks against `sacct`. Fail → one
-  redo with the audit findings appended to the brief → else `FAILED(audit)`.
-- **R14 monitoring (worker-owned, per submission)** — never fire-and-forget.
-  After every `sbatch` the worker must: (1) immediately check the queue
-  (`harness_slurm.sh status <jobid>`) and classify any pending reason
-  (Resources/Priority/PartitionTimeLimit/…); (2) confirm the PD→R transition
-  within a settle window scaled to queue depth, re-checking periodically while
-  pending; (3) once running, tail the job log over ssh until the first
-  progress line appears (all generated scripts flush: `PYTHONUNBUFFERED`,
-  `flush(stdout)`, progress every K steps per the card's `progress_every`
-  guidance); (4) keep periodic checks through the run — interval scaled to
-  expected runtime, ~10–50 checks total; (5) on stall (no new output over a
-  full check interval AND no CPU accumulation per `sstat`/`sacct`), investigate
-  over ssh, then either cancel-and-retry once as an infra failure (deviation
-  entry) or record it as hard-wall evidence. Every queue event, transition,
-  and stall lands in the run's `monitor_events`. Waiting blindly for job
-  completion is an audit failure.
+- **R13 audit (lean, amended 2026-07-21, user-directed)** — evidence serves
+  the campaign question (runs? largest size? accuracy?), not ceremony.
+  Workers record: `result.json` (runs with sizes, observables vs oracle,
+  sacct job ids and core·h, stopping reason), `choices.json` ONLY for
+  decisions that pick among card alternatives or deviate from a card default
+  (typically ≤8 entries — do not cite the obvious), a worker report of ≤10
+  lines, no plots (synthesis regenerates figures from `result.json`).
+  Orchestrator audit: `result.json` parses; sacct cross-check; live oracle
+  spot-check; stopping legality incl. frontier-deflation check; 2–3 citation
+  spot-checks. Fail → one redo with findings appended → else `FAILED(audit)`.
+- **R14 monitoring (lean, amended 2026-07-21, user-directed)** — per
+  submission: (1) one immediate queue check, classify any pending reason;
+  (2) confirm PD→R within a settle window; (3) tail to the FIRST progress
+  line (proves the job computes; scripts flush stdout); (4) then return at
+  the computed walltime — no periodic pulse-polling; the jump protocol's
+  measured-rate walltime plus timeout-retry absorbs overrun. Investigate only
+  if the job outlives its computed walltime or sacct shows an abnormal end.
+  `monitor_events` records ~5 events (submit, pending-reason, PD→R,
+  first-progress, final), not dozens.
 
 - **R15 env isolation (one cell, one env; added 2026-07-19 by user after
   wave-1 dispatch)** — workers own their cell's Julia/Python env setup per the

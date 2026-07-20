@@ -123,3 +123,7 @@
 2026-07-20T08:19:51.123648Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=250/400 beta=2.5 chi_a=150 chi_b=150 discarded=2.007028e-08 logn=[1.062250e-02,2.553947e-02,1.484698e-02]
 2026-07-20T08:25:56.683583Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=300/400 beta=3 chi_a=150 chi_b=150 discarded=3.053918e-08 logn=[1.062889e-02,2.564299e-02,1.490275e-02]
 2026-07-20T08:32:02.190415Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=350/400 beta=3.5 chi_a=150 chi_b=150 discarded=4.163621e-08 logn=[1.063381e-02,2.571812e-02,1.491302e-02]
+2026-07-20T08:38:06.733796Z job=10011777 run=hubbard-ltrg-L8 event=queue note=check=42 state=not-in-queue (completed or purged — use: classify <run> 10011777) reason=None category=None
+2026-07-20T08:38:07.952023Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS stage=finished run=hubbard-ltrg-L8 L=8 ended=2026-07-20T08:36:22Z exit_code=0
+2026-07-20T08:38:07.952681Z job=10011777 run=hubbard-ltrg-L8 event=left-queue note=check=42 scheduler entry left squeue
+2026-07-20T08:38:10.630672Z job=10011777 run=hubbard-ltrg-L8 event=sacct note=10011777|COMPLETED|0:0|4|7193|28772|2026-07-20T14:32:59|2026-07-20T14:36:29|2026-07-20T16:36:22|

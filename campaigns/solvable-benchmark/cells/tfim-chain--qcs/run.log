@@ -97,3 +97,27 @@ update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_h
 2026-07-20T08:31:59.301944Z job=10015167 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=1 e_per_site=-1.24329814366464
 2026-07-20T08:32:53.480091Z job=10015167 event=periodic-check note=no new output for 3 checks; utilization=10015167.batch|00:06:00|867032K
 2026-07-20T08:33:28.562923Z job=10015167 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=10 e_per_site=-1.24406952945967
+2026-07-20T08:34:22.692418Z job=10015167 event=periodic-check note=no new output for 3 checks; utilization=10015167.batch|00:07:29|867516K
+2026-07-20T08:34:57.809159Z job=10015167 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=20 e_per_site=-1.2464321201357
+2026-07-20T08:35:52.214397Z job=10015167 event=periodic-check note=no new output for 3 checks; utilization=10015167.batch|00:08:59|867516K
+2026-07-20T08:36:26.241970Z job=10015167 event=queue-check note=check=48 state=not-in-queue (completed or purged — use: classify <run> 10015167) reason=None category=None
+2026-07-20T08:36:27.368196Z job=10015167 event=tail-progress note=PROGRESS completed L=32 representation=mps best_chi=16 best_depth=4 e_per_site=-1.25008996017646 total_wall_s=570.360245
+2026-07-20T08:36:27.369300Z job=10015167 event=terminal note=check=48 scheduler entry left squeue
+2026-07-20T08:36:28.623753Z job=10015167 event=sacct note=10015167|COMPLETED|0:0|1|589|589|2026-07-20T16:26:36|2026-07-20T16:36:25|
+2026-07-20T08:36:29.955088Z job=10015167 event=fetch note=Transfer starting: 6 files
+./
+manifest.json
+pyproject.toml.remote
+requirements.lock.txt
+run_spec.json
+uv.lock
+
+sent 132 bytes  received 16432 bytes  165640000 bytes/sec
+total size is 52242  speedup is 3.15
+fetched -> results/tfim-chain--qcs-mps-L32/
+hostfile_replace_entries: mkstemp: Operation not permitted
+update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_hosts: Operation not permitted
+2026-07-20T08:37:43.776744Z job=10015199 event=submitted note=submitted_at=2026-07-20T16:40:00Z
+2026-07-20T08:37:45.108478Z job=10015199 event=queue-check note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:02.589370Z job=10015199 event=queue-check note=check=2 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:20.119275Z job=10015199 event=queue-check note=check=3 state=PENDING reason=Priority category=queued
