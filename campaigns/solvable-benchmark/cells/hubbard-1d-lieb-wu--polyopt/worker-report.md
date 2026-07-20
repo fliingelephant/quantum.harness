@@ -1,0 +1,7 @@
+# hubbard-1d-lieb-wu × polyopt — worker report
+
+- **Route:** moment-SOHS (NPA) hierarchy via NCTSSoS.jl main (v0.1.0)+Clarabel, Julia 1.12.6; Fermionic (CAR) algebra, particle-hole-symmetric Hubbard (half filling guaranteed by Lieb, no sparsity-breaking number constraint), correlative(MF)+term(MMD) sparsity, order 2; e0 = objective/L + U/4.
+- **Result (U=4):** certified lower bound e0 ≥ −2.0000000 per site — the trivial kinetic bound −2t; rel_err 2.486 vs thermodynamic Lieb–Wu e0(U=4) = −0.573729. Bug gate passed: bound ≤ L=6 ED (−0.6115). Bound is order-independent (order 3 → identical −2.0) and L-independent (L=6, 256, 16384 all −2.0).
+- **Largest size:** L=16384 sites (32768 fermionic modes; 32764 cliques, post-TS max block 6, pre-TS basis 56), OPTIMAL in 2.30 h on 8 cores (assembly 3118 s + solve 5135 s, 31.7 GB). L=32768 TIMEOUT at the 3 h wall — serial assembly ~L^1.36 + solve ~L^1.12 extrapolate to ~5.3 h, and wide cores don't help serial phases. (Fixed an O(L²) Hamiltonian-build stall in the driver via pairwise summation, 34 min → 26 s at L=32768, before the frontier runs.)
+- **Verdict:** low-order moment-SOHS certifies only e0 ≥ −2t for the correlated 1D Hubbard chain (Mott/spin-charge correlations invisible to a Hamiltonian-local order-2/3 basis) — the same loose-bound regime as the tfim-chain×polyopt precedent; suitable and ran, but the certified bound sits far from the true energy at every reachable order.
+- **Total: 49.62 core·h** (7 jobs; scripts, manifests, run.log in this dir).
