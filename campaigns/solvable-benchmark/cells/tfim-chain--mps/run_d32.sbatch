@@ -1,7 +1,6 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #SBATCH --job-name=tfim-mps-d32
-#SBATCH --output=slurm-%j.out
+#SBATCH --output=results/tfim-chain--mps/d32-%j.slurm.log
+#SBATCH --error=results/tfim-chain--mps/d32-%j.slurm.log
 set -euo pipefail
-cd "$SLURM_SUBMIT_DIR"
-exec bash scripts/tfim-chain--mps-run_rung.sh 32
-
+exec scripts/tfim-chain--mps-run-rung.sh 32

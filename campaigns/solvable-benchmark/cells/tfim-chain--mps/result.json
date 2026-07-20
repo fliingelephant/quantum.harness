@@ -1,0 +1,722 @@
+{
+  "cell": "tfim-chain--mps",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "worker_model": "gpt-5.6-sol",
+  "method_route": "VUMPS infinite uniform MPS",
+  "software": "MPSKit.jl 0.13.13; MPSKitModels.jl 0.4.7; TensorKit.jl 0.17.1",
+  "status_runtime": "COMPLETED",
+  "failure": null,
+  "unsuitable": null,
+  "runs": [
+    {
+      "size": 4,
+      "attempt": 1,
+      "attempt_status": "COMPLETED",
+      "slurm_job": 10006164,
+      "partition": "debug",
+      "core_h_request": 2.0,
+      "core_h_sacct": 0.39444444444444443,
+      "wall_s": 355,
+      "timeline": {
+        "submitted": "2026-07-19T21:27:58+08:00",
+        "started": "2026-07-19T21:27:59+08:00",
+        "ended": "2026-07-19T21:33:54+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:27:59Z",
+          "event": "PD->R",
+          "note": "First status already RUNNING on debug."
+        },
+        {
+          "t": "2026-07-19T13:28:00Z",
+          "event": "tail-progress",
+          "note": "Observed flushed bootstrap and first VUMPS progress."
+        },
+        {
+          "t": "2026-07-19T13:33:54Z",
+          "event": "tail-progress",
+          "note": "Observed converged D=4 result and zero exit."
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2731927062998056,
+          "oracle": -1.2732395447351628,
+          "rel_err": 3.6786821105902147e-05,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "slurm_state": "COMPLETED",
+        "exit_code": "0:0",
+        "bnorm": 7.731118026758596e-11,
+        "reported_error": 7.731118026758596e-11,
+        "converged": true,
+        "iterations": 65,
+        "wall_s_physics": 88.8130271,
+        "julia_threads": 1,
+        "blas_threads": 4
+      }
+    },
+    {
+      "size": 8,
+      "attempt": 1,
+      "attempt_status": "FAILED",
+      "slurm_job": 10006185,
+      "partition": "i64m512u",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.20444444444444446,
+      "wall_s": 184,
+      "timeline": {
+        "submitted": "2026-07-19T21:36:20+08:00",
+        "started": "2026-07-19T21:36:21+08:00",
+        "ended": "2026-07-19T21:39:25+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:36:21Z",
+          "event": "PD->R",
+          "note": "First status already RUNNING on i64m512u."
+        },
+        {
+          "t": "2026-07-19T13:36:22Z",
+          "event": "tail-progress",
+          "note": "Observed flushed D=8 VUMPS progress."
+        },
+        {
+          "t": "2026-07-19T13:39:25Z",
+          "event": "cancel-retry",
+          "note": "Physics converged, but a post-physics git metadata probe failed; preserved attempt and corrected the runner."
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2732369270177242,
+          "oracle": -1.2732395447351628,
+          "rel_err": 2.0559504685629e-06,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "slurm_state": "FAILED",
+        "exit_code": "0:0",
+        "bnorm": 9.876610611311889e-11,
+        "reported_error": 9.876610611311889e-11,
+        "converged": true,
+        "iterations": 54,
+        "wall_s_physics": 91.502243,
+        "julia_threads": 1,
+        "blas_threads": 4
+      }
+    },
+    {
+      "size": 8,
+      "attempt": 2,
+      "attempt_status": "COMPLETED",
+      "slurm_job": 10006260,
+      "partition": "i64m512u",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.19777777777777777,
+      "wall_s": 178,
+      "timeline": {
+        "submitted": "2026-07-19T21:40:18+08:00",
+        "started": "2026-07-19T21:40:18+08:00",
+        "ended": "2026-07-19T21:43:16+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:40:18Z",
+          "event": "PD->R",
+          "note": "Corrected retry first observed RUNNING."
+        },
+        {
+          "t": "2026-07-19T13:40:19Z",
+          "event": "tail-progress",
+          "note": "Observed first D=8 retry progress."
+        },
+        {
+          "t": "2026-07-19T13:43:16Z",
+          "event": "tail-progress",
+          "note": "Observed converged D=8 result and zero exit."
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2732369270177242,
+          "oracle": -1.2732395447351628,
+          "rel_err": 2.0559504685629e-06,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "slurm_state": "COMPLETED",
+        "exit_code": "0:0",
+        "bnorm": 9.876610611311889e-11,
+        "reported_error": 9.876610611311889e-11,
+        "converged": true,
+        "iterations": 54,
+        "wall_s_physics": 92.2020969,
+        "julia_threads": 1,
+        "blas_threads": 4
+      }
+    },
+    {
+      "size": 16,
+      "attempt": 1,
+      "attempt_status": "COMPLETED",
+      "slurm_job": 10006269,
+      "partition": "i64m512u",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.2,
+      "wall_s": 180,
+      "timeline": {
+        "submitted": "2026-07-19T21:43:56+08:00",
+        "started": "2026-07-19T21:43:56+08:00",
+        "ended": "2026-07-19T21:46:56+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:43:56Z",
+          "event": "PD->R",
+          "note": "First status already RUNNING."
+        },
+        {
+          "t": "2026-07-19T13:43:57Z",
+          "event": "tail-progress",
+          "note": "Observed first D=16 progress."
+        },
+        {
+          "t": "2026-07-19T13:46:56Z",
+          "event": "tail-progress",
+          "note": "Observed converged D=16 result."
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.273239387339865,
+          "oracle": -1.2732395447351628,
+          "rel_err": 1.236179777284901e-07,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "slurm_state": "COMPLETED",
+        "exit_code": "0:0",
+        "bnorm": 9.385494784449267e-11,
+        "reported_error": 9.385494784449267e-11,
+        "converged": true,
+        "iterations": 84,
+        "wall_s_physics": 95.0084519,
+        "julia_threads": 1,
+        "blas_threads": 4
+      }
+    },
+    {
+      "size": 32,
+      "attempt": 1,
+      "attempt_status": "COMPLETED",
+      "slurm_job": 10006281,
+      "partition": "i64m512u",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.21333333333333335,
+      "wall_s": 192,
+      "timeline": {
+        "submitted": "2026-07-19T21:47:23+08:00",
+        "started": "2026-07-19T21:47:25+08:00",
+        "ended": "2026-07-19T21:50:37+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:47:25Z",
+          "event": "PD->R",
+          "note": "First status already RUNNING."
+        },
+        {
+          "t": "2026-07-19T13:47:26Z",
+          "event": "tail-progress",
+          "note": "Observed first D=32 progress."
+        },
+        {
+          "t": "2026-07-19T13:50:37Z",
+          "event": "tail-progress",
+          "note": "Observed converged D=32 result."
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2732395349825552,
+          "oracle": -1.2732395447351628,
+          "rel_err": 7.659680105528772e-09,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "slurm_state": "COMPLETED",
+        "exit_code": "0:0",
+        "bnorm": 8.601745623873275e-11,
+        "reported_error": 8.601745623873275e-11,
+        "converged": true,
+        "iterations": 86,
+        "wall_s_physics": 106.976907,
+        "julia_threads": 1,
+        "blas_threads": 4
+      }
+    },
+    {
+      "size": 64,
+      "attempt": 1,
+      "attempt_status": "COMPLETED",
+      "slurm_job": 10006297,
+      "partition": "i64m512u",
+      "core_h_request": 1.3333333333333333,
+      "core_h_sacct": 0.30777777777777776,
+      "wall_s": 277,
+      "timeline": {
+        "submitted": "2026-07-19T21:50:52+08:00",
+        "started": "2026-07-19T21:50:53+08:00",
+        "ended": "2026-07-19T21:55:30+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:50:53Z",
+          "event": "PD->R",
+          "note": "First status already RUNNING."
+        },
+        {
+          "t": "2026-07-19T13:50:54Z",
+          "event": "tail-progress",
+          "note": "Observed first D=64 progress."
+        },
+        {
+          "t": "2026-07-19T13:55:30Z",
+          "event": "tail-progress",
+          "note": "Observed converged D=64 result."
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.273239543996268,
+          "oracle": -1.2732395447351628,
+          "rel_err": 5.803265585332176e-10,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "slurm_state": "COMPLETED",
+        "exit_code": "0:0",
+        "bnorm": 8.594308323454036e-11,
+        "reported_error": 8.594308323454036e-11,
+        "converged": true,
+        "iterations": 93,
+        "wall_s_physics": 192.252771,
+        "julia_threads": 1,
+        "blas_threads": 4
+      }
+    },
+    {
+      "size": 128,
+      "attempt": 1,
+      "attempt_status": "COMPLETED",
+      "slurm_job": 10006317,
+      "partition": "i64m512u",
+      "core_h_request": 4.0,
+      "core_h_sacct": 1.4177777777777778,
+      "wall_s": 1276,
+      "timeline": {
+        "submitted": "2026-07-19T21:56:02+08:00",
+        "started": "2026-07-19T21:56:02+08:00",
+        "ended": "2026-07-19T22:17:18+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T13:56:02Z",
+          "event": "PD->R",
+          "note": "First status already RUNNING."
+        },
+        {
+          "t": "2026-07-19T13:56:03Z",
+          "event": "tail-progress",
+          "note": "Observed first D=128 progress."
+        },
+        {
+          "t": "2026-07-19T14:07:00Z",
+          "event": "tail-progress",
+          "note": "Periodic log check showed continued VUMPS iterations."
+        },
+        {
+          "t": "2026-07-19T14:17:18Z",
+          "event": "tail-progress",
+          "note": "Observed converged D=128 result."
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.273239544675658,
+          "oracle": -1.2732395447351628,
+          "rel_err": 4.673499636536706e-11,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "slurm_state": "COMPLETED",
+        "exit_code": "0:0",
+        "bnorm": 9.589139884469098e-11,
+        "reported_error": 9.589139884469098e-11,
+        "converged": true,
+        "iterations": 188,
+        "wall_s_physics": 1188.33351,
+        "julia_threads": 1,
+        "blas_threads": 4
+      }
+    },
+    {
+      "size": 256,
+      "attempt": 1,
+      "attempt_status": "TIMEOUT",
+      "slurm_job": 10006387,
+      "partition": "i64m512u",
+      "core_h_request": 20.0,
+      "core_h_sacct": 20.00888888888889,
+      "wall_s": 18008,
+      "timeline": {
+        "submitted": "2026-07-19T22:18:01+08:00",
+        "started": "2026-07-19T22:18:02+08:00",
+        "ended": "2026-07-20T03:18:10+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T14:18:02Z",
+          "event": "PD->R",
+          "note": "First status already RUNNING."
+        },
+        {
+          "t": "2026-07-19T14:21:00Z",
+          "event": "tail-progress",
+          "note": "Observed first D=256 progress."
+        },
+        {
+          "t": "2026-07-19T15:08:00Z",
+          "event": "tail-progress",
+          "note": "Iteration 50; bnorm=1.062429e-7."
+        },
+        {
+          "t": "2026-07-19T15:24:00Z",
+          "event": "tail-progress",
+          "note": "Iteration 52; bnorm=8.527361e-8."
+        },
+        {
+          "t": "2026-07-19T15:55:00Z",
+          "event": "tail-progress",
+          "note": "Iteration 56; bnorm=5.842642e-8."
+        },
+        {
+          "t": "2026-07-19T16:25:57Z",
+          "event": "tail-progress",
+          "note": "Iteration 58; bnorm=5.006412e-8."
+        },
+        {
+          "t": "2026-07-19T16:56:00Z",
+          "event": "tail-progress",
+          "note": "Iteration 68; bnorm=6.473600e-8."
+        },
+        {
+          "t": "2026-07-19T17:26:03Z",
+          "event": "tail-progress",
+          "note": "Iteration 80; bnorm=2.209331e-8."
+        },
+        {
+          "t": "2026-07-19T17:56:06Z",
+          "event": "tail-progress",
+          "note": "Iteration 88; bnorm=2.589990e-8."
+        },
+        {
+          "t": "2026-07-19T18:26:09Z",
+          "event": "tail-progress",
+          "note": "Iteration 92; bnorm=2.942952e-8."
+        },
+        {
+          "t": "2026-07-19T18:56:12Z",
+          "event": "tail-progress",
+          "note": "Iteration 96; bnorm=2.925971e-8."
+        },
+        {
+          "t": "2026-07-19T19:20:17Z",
+          "event": "cancel-retry",
+          "note": "sacct recorded TIMEOUT after 18008 seconds; preserved partial log and applied the card's new-seed remedy."
+        }
+      ],
+      "obs": [],
+      "diagnostics": {
+        "slurm_state": "TIMEOUT",
+        "exit_code": "0:0"
+      }
+    },
+    {
+      "size": 256,
+      "attempt": 2,
+      "attempt_status": "FAILED",
+      "slurm_job": 10007331,
+      "partition": "i64m512u",
+      "core_h_request": 96.0,
+      "core_h_sacct": 0.0,
+      "wall_s": 0,
+      "timeline": {
+        "submitted": "2026-07-20T03:21:09+08:00",
+        "started": "2026-07-20T03:21:10+08:00",
+        "ended": "2026-07-20T03:21:10+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T19:21:17Z",
+          "event": "cancel-retry",
+          "note": "Immediate queue check found the job already gone; diagnostic accounting showed FAILED with 0 CPU seconds."
+        },
+        {
+          "t": "2026-07-19T19:27:50Z",
+          "event": "cancel-retry",
+          "note": "Fetched Slurm log identified the missing shipped run_rung.sh; shipped it and resubmitted unchanged physics."
+        }
+      ],
+      "obs": [],
+      "diagnostics": {
+        "slurm_state": "FAILED",
+        "exit_code": "127:0"
+      }
+    },
+    {
+      "size": 256,
+      "attempt": 3,
+      "attempt_status": "COMPLETED",
+      "slurm_job": 10007401,
+      "partition": "i64m512u",
+      "core_h_request": 96.0,
+      "core_h_sacct": 34.39333333333333,
+      "wall_s": 30954,
+      "timeline": {
+        "submitted": "2026-07-20T03:28:31+08:00",
+        "started": "2026-07-20T03:28:31+08:00",
+        "ended": "2026-07-20T12:04:25+08:00"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T19:28:41Z",
+          "event": "PD->R",
+          "note": "First status already RUNNING."
+        },
+        {
+          "t": "2026-07-19T19:32:13Z",
+          "event": "tail-progress",
+          "note": "First trajectory confirmed; iteration 6 bnorm=6.346270e-5."
+        },
+        {
+          "t": "2026-07-19T20:02:31Z",
+          "event": "tail-progress",
+          "note": "Iteration 48; bnorm=1.247860e-7."
+        },
+        {
+          "t": "2026-07-19T20:32:34Z",
+          "event": "tail-progress",
+          "note": "Iteration 52; bnorm=8.607992e-8."
+        },
+        {
+          "t": "2026-07-19T21:02:36Z",
+          "event": "tail-progress",
+          "note": "Iteration 56; bnorm=6.088544e-8."
+        },
+        {
+          "t": "2026-07-19T21:32:38Z",
+          "event": "tail-progress",
+          "note": "Iteration 60; bnorm=5.544246e-8."
+        },
+        {
+          "t": "2026-07-19T22:02:39Z",
+          "event": "tail-progress",
+          "note": "Iteration 68; bnorm=5.003327e-8."
+        },
+        {
+          "t": "2026-07-19T22:32:42Z",
+          "event": "tail-progress",
+          "note": "Iteration 80; bnorm=3.738069e-8."
+        },
+        {
+          "t": "2026-07-19T23:02:45Z",
+          "event": "tail-progress",
+          "note": "Iteration 84; bnorm=6.397700e-8."
+        },
+        {
+          "t": "2026-07-19T23:32:48Z",
+          "event": "tail-progress",
+          "note": "Iteration 92; bnorm=1.816056e-8."
+        },
+        {
+          "t": "2026-07-20T00:02:50Z",
+          "event": "tail-progress",
+          "note": "Iteration 96; bnorm=7.452186e-9."
+        },
+        {
+          "t": "2026-07-20T00:32:53Z",
+          "event": "tail-progress",
+          "note": "Iteration 100; bnorm=3.951011e-9."
+        },
+        {
+          "t": "2026-07-20T01:02:56Z",
+          "event": "tail-progress",
+          "note": "Iteration 104; bnorm=2.315333e-9."
+        },
+        {
+          "t": "2026-07-20T01:32:59Z",
+          "event": "tail-progress",
+          "note": "Inner-solver residuals continued; no outer checkpoint yet, so computation was active rather than stalled."
+        },
+        {
+          "t": "2026-07-20T02:03:01Z",
+          "event": "tail-progress",
+          "note": "Inner-solver residuals continued to decrease."
+        },
+        {
+          "t": "2026-07-20T02:33:05Z",
+          "event": "tail-progress",
+          "note": "Iteration 114; bnorm=6.723055e-10."
+        },
+        {
+          "t": "2026-07-20T03:03:07Z",
+          "event": "tail-progress",
+          "note": "Iteration 118; bnorm=4.233439e-10."
+        },
+        {
+          "t": "2026-07-20T03:33:10Z",
+          "event": "tail-progress",
+          "note": "Iteration 122; bnorm=2.713328e-10."
+        },
+        {
+          "t": "2026-07-20T04:03:13Z",
+          "event": "tail-progress",
+          "note": "Iteration 130; bnorm=1.097643e-10."
+        },
+        {
+          "t": "2026-07-20T04:11:45Z",
+          "event": "tail-progress",
+          "note": "Fetched final result: iteration 131, bnorm=9.789624e-11, converged=true."
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "value": -1.2732395447304239,
+          "oracle": -1.2732395447351628,
+          "rel_err": 3.721904474225011e-12,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "slurm_state": "COMPLETED",
+        "exit_code": "0:0",
+        "bnorm": 9.789623971068625e-11,
+        "reported_error": 9.789623971068625e-11,
+        "converged": true,
+        "iterations": 131,
+        "wall_s_physics": 30851.5568,
+        "julia_threads": 1,
+        "blas_threads": 4
+      }
+    }
+  ],
+  "ladder_termination": {
+    "reason": "next_rung_projection_exceeds_single_run_budget",
+    "largest_completed_size": 256,
+    "next_size": 512,
+    "projected_core_h": 275.14666666666665,
+    "projection_basis": "8 * largest completed rung CPUTimeRaw (D-cubed scaling)"
+  },
+  "core_hours_total": 57.337777777777774,
+  "largest_single_run_core_h": 34.39333333333333,
+  "fuse_tripped": false,
+  "deviations": [
+    {
+      "cell": "tfim-chain--mps",
+      "rule": "R14",
+      "what": "D=8 attempt 1 completed the physics but failed in a nonessential post-physics git metadata probe and was repeated once.",
+      "why": "The rsynced remote checkout intentionally has no .git directory; removing the probe preserved the pinned physics input and made metadata collection filesystem-independent.",
+      "evidence": "raw/d8-attempt1/progress.log:32"
+    },
+    {
+      "cell": "tfim-chain--mps",
+      "rule": "R14",
+      "what": "Periodic running-job inspection used wrapper status plus repeated wrapper fetches of flushed progress.log; the wrapper exposes neither tail nor sstat.",
+      "why": "R11 prohibited direct cluster access outside scripts/harness_slurm.sh, so CPU-accumulation checks during silent inner iterations were unavailable; fresh inner-residual output distinguished active work from stalls.",
+      "evidence": "scripts/harness_slurm.sh:20"
+    },
+    {
+      "cell": "tfim-chain--mps",
+      "rule": "R14",
+      "what": "D=256 retry submission 10007331 failed before physics with exit 127 because run_rung.sh was absent from the remote ship set; it was shipped and the unchanged retry was resubmitted.",
+      "why": "The failed allocation accumulated 0 CPU seconds and its Slurm log gave a single unambiguous missing-file cause.",
+      "evidence": "raw/slurm-logs/slurm-10007331.out:1"
+    },
+    {
+      "cell": "tfim-chain--mps",
+      "rule": "R15",
+      "what": "Early plain-script submissions inherited Slurm's default stdout path in the remote checkout root.",
+      "why": "The wrapper did not inject an output path; all discovered logs were moved into results/tfim-chain--mps/slurm-logs during cleanup, and later scripts set explicit results paths.",
+      "evidence": "cleanup_remote.sbatch:10"
+    },
+    {
+      "cell": "tfim-chain--mps",
+      "rule": "R8",
+      "what": "Context7 returned no MPSKit corpus; used the selected tool card's checked-in API reference and the pinned installed package source.",
+      "why": "The zero-interaction campaign could not pause for a documentation-source choice, while the selected using-mpskit skill explicitly designates that local API reference for exact constructors.",
+      "evidence": "run.log:10"
+    }
+  ],
+  "artifacts": [
+    "choices.json",
+    "result.json",
+    "worker-report.md",
+    "run.log",
+    "tfim_mps.jl",
+    "run_rung.sh",
+    "run_d4.sbatch",
+    "run_d8.sbatch",
+    "run_d16.sbatch",
+    "run_d32.sbatch",
+    "run_d64.sbatch",
+    "run_d128.sbatch",
+    "run_d256.sbatch",
+    "run_d256_retry.sbatch",
+    "run_d512.sbatch",
+    "run_d1024.sbatch",
+    "collect_accounting.sbatch",
+    "diagnose_retry.sbatch",
+    "cleanup_remote.sbatch",
+    "assemble_result.py",
+    "audit_cell.py",
+    "plot_ladder.py",
+    "run-specs.json",
+    "jobids.txt",
+    "Project.toml",
+    "Manifest.toml",
+    "ladder.png",
+    "ladder.pdf",
+    "raw",
+    "raw/sacct.tsv",
+    "raw/cleanup.json"
+  ]
+}

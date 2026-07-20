@@ -1,0 +1,93 @@
+tfim-chain--mps raw run log
+base_commit=e9fea1c13a3ea1fc841b20691f5003fbecfec7ea
+hamiltonian=H=-J sum sigma_z(i)sigma_z(i+1)-h sum sigma_x(i); J=1; h=1; Pauli; infinite chain
+oracle_command=cd .knowledge/solvable && uv run python tfim-chain/oracle.py --L 16 --h 1.0
+oracle_L16_e0_per_site=-1.275287154672291
+oracle_e0_thermodynamic=-1.2732395447351628
+oracle_gap_single_fermion=0.0
+oracle_mx=0.636619772331759
+precheck=hpc2 SSH OK; debug and i64m512u available
+docs=MPSKit had no Context7 corpus; used the selected using-mpskit card's checked-in API reference and the pinned installed package source
+support job=10007335 purpose=intermediate-accounting partition=debug pending_reason=QOSMaxCpuPerUserLimit terminal=completed
+support job=10007399 purpose=retry-diagnostic partition=i64m512u first_status=not-in-queue terminal=completed
+support job=10008925 purpose=final-accounting partition=i64m512u pending_reason=Nodes-required-DOWN-DRAINED-or-reserved terminal=completed
+support job=10008952 purpose=final-accounting-copy partition=debug first_status=not-in-queue terminal=completed
+support job=10008955 purpose=remote-cleanup partition=debug first_status=not-in-queue terminal=completed
+support job=10008985 purpose=remote-cleanup-confirmation partition=debug first_status=not-in-queue terminal=completed
+run D=4 attempt=1 job=10006164 state=COMPLETED elapsed_s=355 cpu_time_raw_s=1420 e0=-1.2731927062998056 oracle=-1.2732395447351628 rel_err=3.6786821105902147e-05
+monitor job=10006164 t=2026-07-19T13:27:59Z event=PD->R note=First status already RUNNING on debug.
+monitor job=10006164 t=2026-07-19T13:28:00Z event=tail-progress note=Observed flushed bootstrap and first VUMPS progress.
+monitor job=10006164 t=2026-07-19T13:33:54Z event=tail-progress note=Observed converged D=4 result and zero exit.
+run D=8 attempt=1 job=10006185 state=FAILED elapsed_s=184 cpu_time_raw_s=736 e0=-1.2732369270177242 oracle=-1.2732395447351628 rel_err=2.0559504685629e-06
+monitor job=10006185 t=2026-07-19T13:36:21Z event=PD->R note=First status already RUNNING on i64m512u.
+monitor job=10006185 t=2026-07-19T13:36:22Z event=tail-progress note=Observed flushed D=8 VUMPS progress.
+monitor job=10006185 t=2026-07-19T13:39:25Z event=cancel-retry note=Physics converged, but a post-physics git metadata probe failed; preserved attempt and corrected the runner.
+run D=8 attempt=2 job=10006260 state=COMPLETED elapsed_s=178 cpu_time_raw_s=712 e0=-1.2732369270177242 oracle=-1.2732395447351628 rel_err=2.0559504685629e-06
+monitor job=10006260 t=2026-07-19T13:40:18Z event=PD->R note=Corrected retry first observed RUNNING.
+monitor job=10006260 t=2026-07-19T13:40:19Z event=tail-progress note=Observed first D=8 retry progress.
+monitor job=10006260 t=2026-07-19T13:43:16Z event=tail-progress note=Observed converged D=8 result and zero exit.
+run D=16 attempt=1 job=10006269 state=COMPLETED elapsed_s=180 cpu_time_raw_s=720 e0=-1.273239387339865 oracle=-1.2732395447351628 rel_err=1.236179777284901e-07
+monitor job=10006269 t=2026-07-19T13:43:56Z event=PD->R note=First status already RUNNING.
+monitor job=10006269 t=2026-07-19T13:43:57Z event=tail-progress note=Observed first D=16 progress.
+monitor job=10006269 t=2026-07-19T13:46:56Z event=tail-progress note=Observed converged D=16 result.
+run D=32 attempt=1 job=10006281 state=COMPLETED elapsed_s=192 cpu_time_raw_s=768 e0=-1.2732395349825552 oracle=-1.2732395447351628 rel_err=7.659680105528772e-09
+monitor job=10006281 t=2026-07-19T13:47:25Z event=PD->R note=First status already RUNNING.
+monitor job=10006281 t=2026-07-19T13:47:26Z event=tail-progress note=Observed first D=32 progress.
+monitor job=10006281 t=2026-07-19T13:50:37Z event=tail-progress note=Observed converged D=32 result.
+run D=64 attempt=1 job=10006297 state=COMPLETED elapsed_s=277 cpu_time_raw_s=1108 e0=-1.273239543996268 oracle=-1.2732395447351628 rel_err=5.803265585332176e-10
+monitor job=10006297 t=2026-07-19T13:50:53Z event=PD->R note=First status already RUNNING.
+monitor job=10006297 t=2026-07-19T13:50:54Z event=tail-progress note=Observed first D=64 progress.
+monitor job=10006297 t=2026-07-19T13:55:30Z event=tail-progress note=Observed converged D=64 result.
+run D=128 attempt=1 job=10006317 state=COMPLETED elapsed_s=1276 cpu_time_raw_s=5104 e0=-1.273239544675658 oracle=-1.2732395447351628 rel_err=4.673499636536706e-11
+monitor job=10006317 t=2026-07-19T13:56:02Z event=PD->R note=First status already RUNNING.
+monitor job=10006317 t=2026-07-19T13:56:03Z event=tail-progress note=Observed first D=128 progress.
+monitor job=10006317 t=2026-07-19T14:07:00Z event=tail-progress note=Periodic log check showed continued VUMPS iterations.
+monitor job=10006317 t=2026-07-19T14:17:18Z event=tail-progress note=Observed converged D=128 result.
+run D=256 attempt=1 job=10006387 state=TIMEOUT elapsed_s=18008 cpu_time_raw_s=72032 e0=null oracle=null rel_err=null
+monitor job=10006387 t=2026-07-19T14:18:02Z event=PD->R note=First status already RUNNING.
+monitor job=10006387 t=2026-07-19T14:21:00Z event=tail-progress note=Observed first D=256 progress.
+monitor job=10006387 t=2026-07-19T15:08:00Z event=tail-progress note=Iteration 50; bnorm=1.062429e-7.
+monitor job=10006387 t=2026-07-19T15:24:00Z event=tail-progress note=Iteration 52; bnorm=8.527361e-8.
+monitor job=10006387 t=2026-07-19T15:55:00Z event=tail-progress note=Iteration 56; bnorm=5.842642e-8.
+monitor job=10006387 t=2026-07-19T16:25:57Z event=tail-progress note=Iteration 58; bnorm=5.006412e-8.
+monitor job=10006387 t=2026-07-19T16:56:00Z event=tail-progress note=Iteration 68; bnorm=6.473600e-8.
+monitor job=10006387 t=2026-07-19T17:26:03Z event=tail-progress note=Iteration 80; bnorm=2.209331e-8.
+monitor job=10006387 t=2026-07-19T17:56:06Z event=tail-progress note=Iteration 88; bnorm=2.589990e-8.
+monitor job=10006387 t=2026-07-19T18:26:09Z event=tail-progress note=Iteration 92; bnorm=2.942952e-8.
+monitor job=10006387 t=2026-07-19T18:56:12Z event=tail-progress note=Iteration 96; bnorm=2.925971e-8.
+monitor job=10006387 t=2026-07-19T19:20:17Z event=cancel-retry note=sacct recorded TIMEOUT after 18008 seconds; preserved partial log and applied the card's new-seed remedy.
+run D=256 attempt=2 job=10007331 state=FAILED elapsed_s=0 cpu_time_raw_s=0 e0=null oracle=null rel_err=null
+monitor job=10007331 t=2026-07-19T19:21:17Z event=cancel-retry note=Immediate queue check found the job already gone; diagnostic accounting showed FAILED with 0 CPU seconds.
+monitor job=10007331 t=2026-07-19T19:27:50Z event=cancel-retry note=Fetched Slurm log identified the missing shipped run_rung.sh; shipped it and resubmitted unchanged physics.
+run D=256 attempt=3 job=10007401 state=COMPLETED elapsed_s=30954 cpu_time_raw_s=123816 e0=-1.2732395447304239 oracle=-1.2732395447351628 rel_err=3.721904474225011e-12
+monitor job=10007401 t=2026-07-19T19:28:41Z event=PD->R note=First status already RUNNING.
+monitor job=10007401 t=2026-07-19T19:32:13Z event=tail-progress note=First trajectory confirmed; iteration 6 bnorm=6.346270e-5.
+monitor job=10007401 t=2026-07-19T20:02:31Z event=tail-progress note=Iteration 48; bnorm=1.247860e-7.
+monitor job=10007401 t=2026-07-19T20:32:34Z event=tail-progress note=Iteration 52; bnorm=8.607992e-8.
+monitor job=10007401 t=2026-07-19T21:02:36Z event=tail-progress note=Iteration 56; bnorm=6.088544e-8.
+monitor job=10007401 t=2026-07-19T21:32:38Z event=tail-progress note=Iteration 60; bnorm=5.544246e-8.
+monitor job=10007401 t=2026-07-19T22:02:39Z event=tail-progress note=Iteration 68; bnorm=5.003327e-8.
+monitor job=10007401 t=2026-07-19T22:32:42Z event=tail-progress note=Iteration 80; bnorm=3.738069e-8.
+monitor job=10007401 t=2026-07-19T23:02:45Z event=tail-progress note=Iteration 84; bnorm=6.397700e-8.
+monitor job=10007401 t=2026-07-19T23:32:48Z event=tail-progress note=Iteration 92; bnorm=1.816056e-8.
+monitor job=10007401 t=2026-07-20T00:02:50Z event=tail-progress note=Iteration 96; bnorm=7.452186e-9.
+monitor job=10007401 t=2026-07-20T00:32:53Z event=tail-progress note=Iteration 100; bnorm=3.951011e-9.
+monitor job=10007401 t=2026-07-20T01:02:56Z event=tail-progress note=Iteration 104; bnorm=2.315333e-9.
+monitor job=10007401 t=2026-07-20T01:32:59Z event=tail-progress note=Inner-solver residuals continued; no outer checkpoint yet, so computation was active rather than stalled.
+monitor job=10007401 t=2026-07-20T02:03:01Z event=tail-progress note=Inner-solver residuals continued to decrease.
+monitor job=10007401 t=2026-07-20T02:33:05Z event=tail-progress note=Iteration 114; bnorm=6.723055e-10.
+monitor job=10007401 t=2026-07-20T03:03:07Z event=tail-progress note=Iteration 118; bnorm=4.233439e-10.
+monitor job=10007401 t=2026-07-20T03:33:10Z event=tail-progress note=Iteration 122; bnorm=2.713328e-10.
+monitor job=10007401 t=2026-07-20T04:03:13Z event=tail-progress note=Iteration 130; bnorm=1.097643e-10.
+monitor job=10007401 t=2026-07-20T04:11:45Z event=tail-progress note=Fetched final result: iteration 131, bnorm=9.789624e-11, converged=true.
+core_hours_total=57.337777777777774
+largest_single_run_core_h=34.39333333333333
+next_D=512
+next_projected_core_h=275.14666666666665
+status_runtime=COMPLETED
+remote_cleanup=raw/cleanup.json
+deviation rule=R14 what=D=8 attempt 1 completed the physics but failed in a nonessential post-physics git metadata probe and was repeated once. evidence=raw/d8-attempt1/progress.log:32
+deviation rule=R14 what=Periodic running-job inspection used wrapper status plus repeated wrapper fetches of flushed progress.log; the wrapper exposes neither tail nor sstat. evidence=scripts/harness_slurm.sh:20
+deviation rule=R14 what=D=256 retry submission 10007331 failed before physics with exit 127 because run_rung.sh was absent from the remote ship set; it was shipped and the unchanged retry was resubmitted. evidence=raw/slurm-logs/slurm-10007331.out:1
+deviation rule=R15 what=Early plain-script submissions inherited Slurm's default stdout path in the remote checkout root. evidence=cleanup_remote.sbatch:10
+deviation rule=R8 what=Context7 returned no MPSKit corpus; used the selected tool card's checked-in API reference and the pinned installed package source. evidence=run.log:10

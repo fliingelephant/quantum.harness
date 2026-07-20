@@ -14,7 +14,8 @@ tol = 1.0e-10
 maxiter = 500
 
 BLAS.set_num_threads(parse(Int, get(ENV, "SLURM_CPUS_PER_TASK", "1")))
-Random.seed!(0x5446494d + D)
+seed = 0x5446494d + D + parse(Int, get(ENV, "TFIM_SEED_OFFSET", "0"))
+Random.seed!(seed)
 
 println("PROGRESS stage=construct D=$D L_cell=$L_cell tol=$tol maxiter=$maxiter blas_threads=$(BLAS.get_num_threads())")
 flush(stdout)
@@ -61,6 +62,7 @@ open(output_path, "w") do io
     @printf(io, "  \"unit_cell\": %d,\n", L_cell)
     @printf(io, "  \"tol\": %.17g,\n", tol)
     @printf(io, "  \"maxiter\": %d,\n", maxiter)
+    @printf(io, "  \"seed\": %d,\n", seed)
     @printf(io, "  \"iterations\": %d,\n", iteration_count[])
     @printf(io, "  \"e0_per_site\": %.17g,\n", e_site)
     @printf(io, "  \"oracle\": %.17g,\n", oracle)

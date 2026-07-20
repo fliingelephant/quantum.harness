@@ -75,13 +75,54 @@
     "decision": "Smoke partition",
     "choice": "debug, 4 CPUs, 00:30:00",
     "why": "bootstrap.json proves debug exists and the campaign requires smoke tests there when available; the request is 2 core-hours.",
-    "card_ref": "skills/using-slurm/profiles/active.toml:55"
+    "card_ref": "skills/using-slurm/profiles/active.toml:69"
   },
   {
     "decision": "Production partition",
     "choice": "i64m512u with per-rung walltime set from the measured D-cubed rate",
     "why": "It is the active profile's default plain-u CPU partition and had idle nodes at the pre-run probe.",
-    "card_ref": "skills/using-slurm/profiles/active.toml:24"
+    "card_ref": "skills/using-slurm/profiles/active.toml:30"
+  },
+  {
+    "decision": "D=8,16,32 walltime",
+    "choice": "4 CPUs for 00:15:00 per rung (1.0 core-hour request each)",
+    "why": "The D=4 timing probe showed a roughly 90-second VUMPS phase plus startup, so fifteen minutes left a conservative margin.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "D=64 walltime",
+    "choice": "4 CPUs for 00:20:00 (1.3333333333333333 core-hours requested)",
+    "why": "The measured lower-rung rate and D-cubed scaling kept D=64 well inside twenty minutes.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "D=128 walltime",
+    "choice": "4 CPUs for 01:00:00 (4.0 core-hours requested)",
+    "why": "The D=64 physics time was 192.253 seconds; an eightfold D-cubed projection plus startup fit inside one hour.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "D=256 walltime",
+    "choice": "4 CPUs for 05:00:00 (20.0 core-hours requested)",
+    "why": "The D=128 physics time was 1188.334 seconds; its eightfold D-cubed projection was 9506.672 seconds, so five hours preserved margin while remaining below 100 core-hours.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "D=256 convergence remedy",
+    "choice": "Retry from a new deterministic random seed after the first seed hit the five-hour wall above tolerance",
+    "why": "The method card explicitly prescribes restarting with a new seed when a random initialization stalls in a local minimum.",
+    "card_ref": "skills/method-mps/SKILL.md:137"
+  },
+  {
+    "decision": "D=256 retry walltime",
+    "choice": "4 CPUs for 24:00:00 (96.0 core-hours requested)",
+    "why": "Keeping the measured four-thread throughput fixed and extending the work cap gave the card-prescribed hundreds of VUMPS iterations room to reach the gradient tolerance while staying below 100 core-hours.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "Ladder termination",
+    "choice": "Do not submit D=512; projected request 275.14666666666665 core-hours",
+    "why": "The completed D=256 allocation used 34.39333333333333 core-hours by CPUTimeRaw, and the card's D-cubed scaling projects a doubling of D to eight times that cost.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
   }
 ]
-
