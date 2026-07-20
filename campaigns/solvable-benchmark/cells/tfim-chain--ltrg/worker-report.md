@@ -1,0 +1,7 @@
+# tfim-chain × ltrg — worker report (round 2; caps ≤3 h wall AND ≤100 core·h/run)
+
+- **Frontier (job 10016107, a128m512u, 20 cores, 1h53m):** thermodynamic limit L=2²⁰ (squaring-depth precision ceiling, ladder-verified: 2e−10 at depth 19, broken at 2⁴⁰), **β=512** (T/J=0.00195, 4× below the LTRG card's flagship β=120), **Dc=150** (card ceiling), 3-τ τ→0. Task-parallel (τ,Dc) points (BLAS saturates ~1.2× by 8 threads).
+- **Native observable (free energy): f = −1.273239780848 vs exact JW f(β=512) = −1.273240044078 → rel_err 2.07e−7** (fit rms 7e−8; analytic quadrature anchor, CFT-checked).
+- **Energy (impurity estimator): u = −1.273282554098 vs exact u(β=512) → rel_err 3.42e−5** (vs e0=−4/π: 3.38e−5). τ-slope has vanished and the Dc=200 spot-check moves 1.66e−5 toward exact → **truncation-limited at low T** (the card's documented failure mode; remedy is XTRG-class cooling, not more Dc≤200 LTRG).
+- **Validation:** L=16 gate PASSED (single-τ 3.5e−5, Trotter envelope); β=32 thermodynamic 3-τ vs exact u(β=32): 4.75e−6 (3-τ vs 4-τ agree to 3.6e−6). Stop: next rung β=1024 needs ~230 min critical point > 3 h wall cap.
+- **Compute: 43.5 core·h allocated this round** (18.7 CPU-actual; validation jobs on free debug partition; frontier 37.8). ITensors.jl 0.9.30, Julia 1.11.6, hpc2. Evidence: harness-runs-r2/ (job-side combined_grid.csv byte-identical to local reconstruction); remote dirs deleted after final fetch.

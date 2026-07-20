@@ -1,0 +1,16 @@
+{
+  "L": 1048576,
+  "beta": 512,
+  "J": 1,
+  "h": 1,
+  "cutoff": 9.9999999999999998e-13,
+  "route": "baseline single-layer linear-cooling LTRG with symmetric Trotter split",
+  "energy_per_site": -1.2732826348157429,
+  "dc_convergence_delta": NaN,
+  "tau_extrapolations": [
+    {"Dc": 100, "energy_tau0": -1.2732826348157429, "slope_tau2": -0.0001273282634815743, "fit_rms": 0}
+  ],
+  "points": [
+    {"tau": 0.01, "Dc": 100, "steps": 51200, "beta_used": 512, "energy_per_site": -1.2732826475485692, "free_energy_per_site": -1.2732432568005572, "chi_a": 100, "chi_b": 100, "max_discarded": 7.1572442775312723e-11, "final_discarded": 7.1572442775312723e-11, "normalization_log_min": 0.00017494018550744234, "normalization_log_max": 0.69317218029953331}
+  ]
+}
