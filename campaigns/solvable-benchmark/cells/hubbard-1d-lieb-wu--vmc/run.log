@@ -484,3 +484,17 @@
 2026-07-20T10:08:07.843733Z job=10015474 event=queue note=check=53 state=not-in-queue (completed or purged — use: classify <run> 10015474) reason=None category=None
 2026-07-20T10:08:08.332343Z job=10015474 event=tail-progress note=0.543300619085198, "initial_energy_per_site": 0.04887134630665826, "initial_variance_per_site": 1.5416346087541817, "last_training_energy_per_site": -0.5469589839101318, "parameter_count": 3320, "r_hat": 1.039388569525879, "seed": 3456, "sigma": 0.05582643153081518, "sigma_per_site": 0.002791321576540759, "tail_drift_per_site": 0.005455731499939498, "tau_corr": 2.2686835633490086, "variance": 2.305347328738165, "variance_per_site": 0.11526736643690824, "wall_s": 515.8629171848297}], "settings": {"U": 4.0, "alpha": 2, "diag_shift": 0.1, "final_samples": 4096, "learning_rate": 0.01, "n_chains": 32, "n_discard_per_chain": 32, "n_iter": 500, "n_samples": 1024, "progress_every": 25, "seeds": [1234, 2345, 3456], "sweep_multiplier": 4, "t": 1.0}, "status": "success", "wall_s": 1557.2980058193207}
 2026-07-20T10:08:08.333648Z job=10015474 event=left-queue note=check=53 scheduler entry left squeue
+2026-07-20T10:40:00Z event=extension-verify note=banked_L18_manifest_job_10015355_passed_all_four_gates_spread=0.00605_drift=0.00623_r_hat=1.0455_e_per_site=-0.5455176
+2026-07-20T10:40:30Z event=extension-verify note=banked_L20_manifest_job_10015474_failed_spread=0.03475_and_r_hat=1.1029_both_driven_solely_by_stuck_seed_1234_tau=9.94_other_two_seeds_clean
+2026-07-20T10:41:00Z event=decision note=single_seed_fragile_L20_failure_is_weak_frontier_evidence_run_one_independent_three_seed_confirmation_seeds_4567_5678_6789_before_pinning_bracket
+2026-07-20T10:53:20Z job=10015822 event=submitted note=run=hubbard-1d-lieb-wu--vmc-L20-confirm_a128m512u_8cpus_1h_request_8.0_core_h
+2026-07-20T10:53:21Z job=10015822 event=PD->R note=started_immediately_per_sacct_no_pending_phase
+2026-07-20T10:56:20Z job=10015822 event=queue note=check=1_state=RUNNING_elapsed_2:59
+2026-07-20T10:57:30Z job=10015822 event=tail-progress note=SETUP_verified_U=4_t=1_PBC_N_up=N_down=10_complex_RBM_alpha=2_NetKet_3.22.3_JAX_0.11.0_x64_seeds_4567_5678_6789
+2026-07-20T11:04:52Z job=10015822 event=tail-progress note=seed_4567_e_per_site=-0.553941_r_hat=1.02128_tail_drift=0.01759_already_exceeds_0.01_gate
+2026-07-20T11:07:49Z job=10015822 event=tail-progress note=seed_5678_e_per_site=-0.538879_seed_6789_training
+2026-07-20T11:21:26Z job=10015822 event=left-queue note=COMPLETED_0:0_elapsed_28:05_CPUTimeRAW=13480_MaxRSS=787788K
+2026-07-20T11:25:00Z job=10015822 event=accounting-fallback note=harness_slurm_classify_joins_only_array_cells_direct_sacct_used_again_for_non_array_wrap_job
+2026-07-20T11:26:00Z job=10015822 event=verdict note=confirmation_FAILED_tail_drift_gate_0.017588_gt_0.01_while_spread_0.018301_and_r_hat_1.034_passed_this_draw_second_independent_L20_failure_via_different_gate
+2026-07-20T11:27:00Z event=bracket-final note=largest_passing_L=18_smallest_failing_above=20_width_2_no_L22_attempt_L20_already_fails_twice
+2026-07-20T11:30:00Z event=remote-cleanup note=verified_local_copies_then_deleted_cell_root_1.6G_and_eight_vmc_results_dirs_postcheck_absent_shared_uv_cache_untouched

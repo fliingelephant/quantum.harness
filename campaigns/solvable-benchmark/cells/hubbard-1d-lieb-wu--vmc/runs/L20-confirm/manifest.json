@@ -1,0 +1,113 @@
+{
+  "status": "success",
+  "cell_id": "cell-0001",
+  "params": {
+    "size": 20
+  },
+  "settings": {
+    "t": 1.0,
+    "U": 4.0,
+    "alpha": 2,
+    "n_chains": 32,
+    "n_samples": 1024,
+    "final_samples": 4096,
+    "n_iter": 500,
+    "learning_rate": 0.01,
+    "diag_shift": 0.1,
+    "n_discard_per_chain": 32,
+    "sweep_multiplier": 4,
+    "progress_every": 25,
+    "seeds": [
+      4567,
+      5678,
+      6789
+    ]
+  },
+  "provenance": {
+    "base_commit": "94c86774f88bb196eabb128690fe30a3b18a143a",
+    "purpose": "L=20 confirmation with 3 independent seeds \u2014 test whether the banked L=20 gate failure (both seed-spread and R_hat driven entirely by one stuck seed 1234) recurs under a fresh seed draw",
+    "resource_basis": "identical remedied config to L18/L20 extension runs; a128m512u 8 cores (widest productive per L18 probes); L20 physics wall 1557s +50% margin"
+  },
+  "backend": {
+    "python": "3.12.13",
+    "netket": "3.22.3",
+    "jax": "0.11.0",
+    "x64": true,
+    "devices": [
+      "cpu:0"
+    ]
+  },
+  "seed_results": [
+    {
+      "seed": 4567,
+      "energy": -11.078817535442559,
+      "energy_per_site": -0.5539408767721279,
+      "sigma": 0.04058058407072532,
+      "sigma_per_site": 0.002029029203536266,
+      "variance": 2.3879301957453487,
+      "variance_per_site": 0.11939650978726743,
+      "r_hat": 1.0212796129151636,
+      "tau_corr": 0.9123583828457469,
+      "acceptance": 0.28140625,
+      "parameter_count": 3320,
+      "wall_s": 559.6313230991364,
+      "initial_energy_per_site": 0.05230577023916544,
+      "initial_variance_per_site": 1.5605728831147203,
+      "last_training_energy_per_site": -0.5366272549864614,
+      "tail_drift_per_site": 0.017587954173259313
+    },
+    {
+      "seed": 5678,
+      "energy": -10.777580552272518,
+      "energy_per_site": -0.5388790276136259,
+      "sigma": 0.04848267322060422,
+      "sigma_per_site": 0.002424133661030211,
+      "variance": 1.8784112095205836,
+      "variance_per_site": 0.09392056047602917,
+      "r_hat": 1.0265063744060459,
+      "tau_corr": 2.062786317371898,
+      "acceptance": 0.26862060546875,
+      "parameter_count": 3320,
+      "wall_s": 554.2022864818573,
+      "initial_energy_per_site": 0.04709201324899305,
+      "initial_variance_per_site": 1.565320089704322,
+      "last_training_energy_per_site": -0.5333244466289042,
+      "tail_drift_per_site": 0.006546810295668282
+    },
+    {
+      "seed": 6789,
+      "energy": -10.712789530315707,
+      "energy_per_site": -0.5356394765157854,
+      "sigma": 0.050439501626149984,
+      "sigma_per_site": 0.002521975081307499,
+      "variance": 2.2447726710636795,
+      "variance_per_site": 0.11223863355318398,
+      "r_hat": 1.0340568128213372,
+      "tau_corr": 1.8211283687296351,
+      "acceptance": 0.26536376953125,
+      "parameter_count": 3320,
+      "wall_s": 553.7920083999634,
+      "initial_energy_per_site": 0.05294993460544238,
+      "initial_variance_per_site": 1.4912163435157573,
+      "last_training_energy_per_site": -0.536819484953011,
+      "tail_drift_per_site": 0.0022319320671881915
+    }
+  ],
+  "aggregate": {
+    "energy_per_site": -0.5428197936338464,
+    "sigma_per_site": 0.005797522106632174,
+    "seed_sem_per_site": 0.005638632826472114,
+    "seed_spread_per_site": 0.018301400256342526,
+    "variance_per_site": 0.10851856793882686,
+    "max_tail_drift_per_site": 0.017587954173259313,
+    "max_r_hat": 1.0340568128213372
+  },
+  "convergence": {
+    "variance_decreased_all_seeds": true,
+    "seed_spread_below_0p02": true,
+    "tail_drift_below_0p01": false,
+    "r_hat_below_1p1": true,
+    "passed": false
+  },
+  "wall_s": 1675.8557858467102
+}

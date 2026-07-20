@@ -148,5 +148,35 @@
     "choice": "i64m512u, 8 CPUs, 03:00:00 (24.0 requested core-hours)",
     "why": "The baseline completed in 7.704444444444444 core-hours; doubling the sweep size projects about 15.41 core-hours, and the 24-core-hour request leaves scheduler margin below R2.",
     "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/brief.md:57"
+  },
+  {
+    "decision": "Verify banked extension rungs before new compute",
+    "choice": "accept salvage-results manifests for jobs 10015355 (L=18) and 10015474 (L=20) as ladder evidence",
+    "why": "Both manifests are complete with status success and full convergence blocks: L=18 passed all four gates (spread 0.00605, drift 0.00623, R-hat 1.0455); L=20 failed spread 0.03475 and R-hat 1.1029; identical remedied settings and pinned environment as the accepted attempt-1 runs.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/extension-directive.md:14"
+  },
+  {
+    "decision": "L=20 verdict robustness",
+    "choice": "one independent three-seed confirmation (seeds 4567/5678/6789) of the exact remedied protocol before pinning the frontier",
+    "why": "The banked L=20 failure was driven entirely by one stuck seed (1234: R-hat 1.103, tau 9.9); pinning the largest-passing size on a single seed-fragile draw is weak evidence, and one 8-core confirmation costs under 4 core-hours against the 100 per-run cap.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/runs/L20-extension/manifest.json:49"
+  },
+  {
+    "decision": "Confirmation resources",
+    "choice": "a128m512u, 8 CPUs, 1:00:00 (8.0 requested core-hours)",
+    "why": "The L=18 core-scaling probes measured 8 cores as the widest productive width (c8=96.1s vs c16=107.8s vs c32=105.1s single-seed), and the banked L=20 physics wall was 1557 s, so one hour covers env sync plus physics with about 2x margin.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/runs/L18-extension/manifest.json:29"
+  },
+  {
+    "decision": "No L=22 attempt",
+    "choice": "stop with the bracket [18 passing, 20 failing], width 2",
+    "why": "L=20 failed the fixed gates in two independent seed draws through different gates (spread+R-hat, then tail-drift), so the wall at 20 is robust and L=22 lies beyond a failing size; the directive's stop condition (largest passing L bracketed to within 2 sites) is met without further spend.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/extension-directive.md:18"
+  },
+  {
+    "decision": "Scaling probes in the assembled record",
+    "choice": "keep probe jobs as bare audit rows (run_kind=scaling_probe) without observables",
+    "why": "The single-seed 250-iteration probes carry unconverged energies that would plot as spurious L=18 rungs; the run_kind tag the extension round wrote into accounting.json now drives the assembler filter, so ladder observables come only from full three-seed rungs.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/assemble_result.py:55"
   }
 ]

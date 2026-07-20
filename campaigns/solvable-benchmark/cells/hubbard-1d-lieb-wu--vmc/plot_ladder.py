@@ -32,7 +32,7 @@ blue = "#0072B2"
 orange = "#E69F00"
 red = "#D55E00"
 
-axes[0].plot(sizes, oracles, "--", color="black", linewidth=1.2, label="Lieb-Wu L→∞")
+axes[0].axhline(oracles[0], linestyle="--", color="black", linewidth=1.2, label="Lieb-Wu L→∞")
 axes[0].errorbar(
     sizes[passed],
     energies[passed],
@@ -55,8 +55,9 @@ axes[0].errorbar(
     markersize=6,
     label="Failed convergence gate",
 )
-axes[0].set_xscale("log", base=2)
-axes[0].set_xticks([6, 12, 24], labels=["6", "12", "24"])
+tick_sizes = sorted({int(s) for s in sizes})
+tick_labels = [str(s) for s in tick_sizes]
+axes[0].set_xticks(tick_sizes, labels=tick_labels)
 axes[0].set_xlabel("Chain length L")
 axes[0].set_ylabel("Energy per site")
 axes[0].legend(frameon=False, fontsize=7)
@@ -70,8 +71,7 @@ axes[1].plot(
     linewidth=1.2,
 )
 axes[1].plot(sizes[~passed], errors[~passed], "x", color=red, markersize=6)
-axes[1].set_xscale("log", base=2)
-axes[1].set_xticks([6, 12, 24], labels=["6", "12", "24"])
+axes[1].set_xticks(tick_sizes, labels=tick_labels)
 axes[1].set_yscale("log")
 axes[1].set_xlabel("Chain length L")
 axes[1].set_ylabel("Relative error vs L→∞ oracle")

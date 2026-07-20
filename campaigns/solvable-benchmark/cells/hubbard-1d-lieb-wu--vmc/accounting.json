@@ -10,7 +10,7 @@
     "largest_passing": 18,
     "smallest_failing_above": 20,
     "width_sites": 2,
-    "reason": "L=18 passed all fixed gates; L=20 failed seed-spread and R_hat gates"
+    "reason": "L=18 passed all fixed gates; L=20 failed the fixed gates in two independent three-seed draws through different gates (extension draw: seed-spread 0.0347 and R_hat 1.103; confirmation draw with fresh seeds 4567/5678/6789: tail-drift 0.0176), so the wall is robust, not seed luck"
   },
   "next_rung_projection": null,
   "jobs": [
@@ -120,9 +120,16 @@
       "cpu_time_raw": 2224,
       "wall_s": 278,
       "max_rss_kib": 690656,
-      "timeline": {"submitted": "2026-07-20T16:21:19+08:00", "started": "2026-07-20T16:21:36+08:00", "ended": "2026-07-20T16:26:14+08:00"},
+      "timeline": {
+        "submitted": "2026-07-20T16:21:19+08:00",
+        "started": "2026-07-20T16:21:36+08:00",
+        "ended": "2026-07-20T16:26:14+08:00"
+      },
       "accepted": false,
-      "failure": {"stage": "single-seed scaling-probe aggregation serialization", "evidence": "runs/L18-scale-i64-c8-failed/manifest.json:56"}
+      "failure": {
+        "stage": "single-seed scaling-probe aggregation serialization",
+        "evidence": "runs/L18-scale-i64-c8-failed/manifest.json:56"
+      }
     },
     {
       "size": 18,
@@ -135,7 +142,11 @@
       "cpu_time_raw": 1936,
       "wall_s": 242,
       "max_rss_kib": 722992,
-      "timeline": {"submitted": "2026-07-20T16:27:16+08:00", "started": "2026-07-20T16:31:36+08:00", "ended": "2026-07-20T16:35:38+08:00"},
+      "timeline": {
+        "submitted": "2026-07-20T16:27:16+08:00",
+        "started": "2026-07-20T16:31:36+08:00",
+        "ended": "2026-07-20T16:35:38+08:00"
+      },
       "accepted": true,
       "manifest": "runs/L18-scale-i64-c8/manifest.json"
     },
@@ -150,10 +161,17 @@
       "cpu_time_raw": 0,
       "wall_s": 0,
       "max_rss_kib": null,
-      "timeline": {"submitted": "2026-07-20T16:36:02+08:00", "started": null, "ended": "2026-07-20T17:06:06+08:00"},
+      "timeline": {
+        "submitted": "2026-07-20T16:36:02+08:00",
+        "started": null,
+        "ended": "2026-07-20T17:06:06+08:00"
+      },
       "pending_reason": "Priority",
       "accepted": false,
-      "failure": {"stage": "partition switch after 30-minute Priority settle window", "evidence": "run.log:200"}
+      "failure": {
+        "stage": "partition switch after 30-minute Priority settle window",
+        "evidence": "run.log:200"
+      }
     },
     {
       "size": 18,
@@ -166,7 +184,11 @@
       "cpu_time_raw": 1192,
       "wall_s": 149,
       "max_rss_kib": 662396,
-      "timeline": {"submitted": "2026-07-20T17:07:11+08:00", "started": "2026-07-20T17:07:11+08:00", "ended": "2026-07-20T17:09:40+08:00"},
+      "timeline": {
+        "submitted": "2026-07-20T17:07:11+08:00",
+        "started": "2026-07-20T17:07:11+08:00",
+        "ended": "2026-07-20T17:09:40+08:00"
+      },
       "accepted": true,
       "manifest": "runs/L18-scale-a128-c8/manifest.json"
     },
@@ -181,7 +203,11 @@
       "cpu_time_raw": 2448,
       "wall_s": 153,
       "max_rss_kib": 701636,
-      "timeline": {"submitted": "2026-07-20T17:10:00+08:00", "started": "2026-07-20T17:10:01+08:00", "ended": "2026-07-20T17:12:34+08:00"},
+      "timeline": {
+        "submitted": "2026-07-20T17:10:00+08:00",
+        "started": "2026-07-20T17:10:01+08:00",
+        "ended": "2026-07-20T17:12:34+08:00"
+      },
       "accepted": true,
       "manifest": "runs/L18-scale-a128-c16/manifest.json"
     },
@@ -196,7 +222,11 @@
       "cpu_time_raw": 3616,
       "wall_s": 113,
       "max_rss_kib": 775152,
-      "timeline": {"submitted": "2026-07-20T17:12:46+08:00", "started": "2026-07-20T17:12:47+08:00", "ended": "2026-07-20T17:14:40+08:00"},
+      "timeline": {
+        "submitted": "2026-07-20T17:12:46+08:00",
+        "started": "2026-07-20T17:12:47+08:00",
+        "ended": "2026-07-20T17:14:40+08:00"
+      },
       "accepted": true,
       "manifest": "runs/L18-scale-a128-c32/manifest.json"
     },
@@ -210,7 +240,11 @@
       "cpu_time_raw": 11392,
       "wall_s": 1424,
       "max_rss_kib": 762976,
-      "timeline": {"submitted": "2026-07-20T17:15:20+08:00", "started": "2026-07-20T17:15:20+08:00", "ended": "2026-07-20T17:39:04+08:00"},
+      "timeline": {
+        "submitted": "2026-07-20T17:15:20+08:00",
+        "started": "2026-07-20T17:15:20+08:00",
+        "ended": "2026-07-20T17:39:04+08:00"
+      },
       "accepted": true,
       "manifest": "runs/L18-extension/manifest.json"
     },
@@ -224,10 +258,39 @@
       "cpu_time_raw": 12528,
       "wall_s": 1566,
       "max_rss_kib": 812684,
-      "timeline": {"submitted": "2026-07-20T17:40:11+08:00", "started": "2026-07-20T17:41:39+08:00", "ended": "2026-07-20T18:07:45+08:00"},
+      "timeline": {
+        "submitted": "2026-07-20T17:40:11+08:00",
+        "started": "2026-07-20T17:41:39+08:00",
+        "ended": "2026-07-20T18:07:45+08:00"
+      },
       "accepted": false,
       "manifest": "runs/L20-extension/manifest.json",
-      "failure": {"stage": "fixed-gate VMC convergence at L=20", "evidence": "runs/L20-extension/manifest.json:100"}
+      "failure": {
+        "stage": "fixed-gate VMC convergence at L=20",
+        "evidence": "runs/L20-extension/manifest.json:100"
+      }
+    },
+    {
+      "size": 20,
+      "run_kind": "ladder",
+      "slurm_job": 10015822,
+      "partition": "a128m512u",
+      "state": "COMPLETED",
+      "core_h_request": 8.0,
+      "cpu_time_raw": 13480,
+      "wall_s": 1685,
+      "max_rss_kib": 787788,
+      "timeline": {
+        "submitted": "2026-07-20T18:53:20+08:00",
+        "started": "2026-07-20T18:53:21+08:00",
+        "ended": "2026-07-20T19:21:26+08:00"
+      },
+      "accepted": false,
+      "manifest": "runs/L20-confirm/manifest.json",
+      "failure": {
+        "stage": "independent-seed confirmation of the fixed-gate VMC convergence failure at L=20 (tail-drift gate)",
+        "evidence": "runs/L20-confirm/manifest.json:110"
+      }
     }
   ]
 }
