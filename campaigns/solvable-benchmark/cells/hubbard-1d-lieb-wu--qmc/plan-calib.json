@@ -1,0 +1,9 @@
+{
+  "run_id": "hubbard-1d-lieb-wu--qmc-calib-r3",
+  "role": "calibration-r3",
+  "cells": [
+    {"L": 126, "deltau": 0.05, "N_wlk": 100, "N_blksteps": 50, "N_eqblk": 8, "N_blk": 16, "seed": 27212601},
+    {"L": 190, "deltau": 0.05, "N_wlk": 100, "N_blksteps": 50, "N_eqblk": 8, "N_blk": 16, "seed": 27219001},
+    {"L": 254, "deltau": 0.05, "N_wlk": 100, "N_blksteps": 50, "N_eqblk": 8, "N_blk": 16, "seed": 27225401}
+  ]
+}

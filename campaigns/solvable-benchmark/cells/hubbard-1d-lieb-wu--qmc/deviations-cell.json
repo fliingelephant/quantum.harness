@@ -5,5 +5,19 @@
     "what": "A second smoke retry (job 10008482) followed jobs 10008464 and 10008471 failing before physics because the shipped MATLAB driver basename contained hyphens; the remote basename was corrected to a valid MATLAB identifier.",
     "why": "The first retry added extended MATLAB stack reporting but repeated the same pre-physics parse error; the invalid shipped basename became clear only after comparing it with the valid local source basename. Physics parameters were unchanged.",
     "evidence": "raw/slurm-logs/slurm-10008471_1.out:4"
+  },
+  {
+    "cell": "hubbard-1d-lieb-wu--qmc",
+    "rule": "R3-round",
+    "what": "Round 3 generalized submit_wide.sh into plan_run.py/run_plan.sh (explicit per-chain plans) because the frontier needs an unbalanced L-shaped deltau/N_wlk grid with per-point beta_meas, which the fixed probe/frontier modes cannot express. Cap guard logic (wall<=3h, tasks*wall<=100 core-h) copied verbatim.",
+    "why": "Tooling extension, not a workflow change: same driver, runner, sbatch wrapper, partition, and one-chain-per-1-core-task geometry as the reset prescribes.",
+    "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--qmc/run_plan.sh"
+  },
+  {
+    "cell": "hubbard-1d-lieb-wu--qmc",
+    "rule": "R3-round",
+    "what": "skills/using-slurm/profiles/active.toml was absent in this fresh worktree; recreated as the standard symlink to hpc2.toml before precheck.",
+    "why": "The symlink is untracked (gitignored) and simply restores the pre-configured profile the directive references.",
+    "evidence": "run.log round-3 header"
   }
 ]

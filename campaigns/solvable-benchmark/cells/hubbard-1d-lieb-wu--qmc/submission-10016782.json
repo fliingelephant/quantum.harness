@@ -1,0 +1,10 @@
+{
+  "cpus_per_task": 1,
+  "job_id": 10016782,
+  "partition": "i64m512u",
+  "requested_core_h": 90.66666666666667,
+  "run": "hubbard-1d-lieb-wu--qmc-L254-walkerline-r4",
+  "submitted": "2026-07-20T14:22:06Z",
+  "tasks": 32,
+  "walltime": "02:50:00"
+}

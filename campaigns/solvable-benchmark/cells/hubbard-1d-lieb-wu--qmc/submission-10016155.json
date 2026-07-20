@@ -1,0 +1,10 @@
+{
+  "cpus_per_task": 1,
+  "job_id": 10016155,
+  "partition": "a128m512u",
+  "requested_core_h": 0.3333333333333333,
+  "run": "hubbard-1d-lieb-wu--qmc-a128-probe",
+  "submitted": "2026-07-20T11:45:46Z",
+  "tasks": 1,
+  "walltime": "00:20:00"
+}
