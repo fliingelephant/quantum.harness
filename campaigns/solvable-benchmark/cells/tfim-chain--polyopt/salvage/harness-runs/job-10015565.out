@@ -1,0 +1,48 @@
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+PROGRESS phase=build route=translation size=4 order=2 julia_threads=1 blas_threads=1
+PROGRESS phase=assembled route=translation size=4 order=2 basis=49 orbit_basis=13 blocks=3 max_block=26 assembly_s=7.50721287727356
+-------------------------------------------------------------
+           Clarabel.jl v0.11.1  -  Clever Acronym              
+
+                   (c) Paul Goulart                          
+                University of Oxford, 2022                   
+-------------------------------------------------------------
+
+problem:
+  variables     = 951
+  constraints   = 1020
+  nnz(P)        = 0
+  nnz(A)        = 2631
+  cones (total) = 4
+    : Zero        = 1,  numel = 69
+    : PSDTriangle = 3,  numel = (351,300,300)
+
+settings:
+  linear algebra: direct / qdldl, precision: 64 bit (1 thread)
+  max iter = 500, time limit = Inf,  max step = 0.990
+  tol_feas = 1.0e-08, tol_gap_abs = 1.0e-08, tol_gap_rel = 1.0e-08,
+  static reg : on, ϵ1 = 1.0e-08, ϵ2 = 4.9e-32
+  dynamic reg: on, ϵ = 1.0e-13, δ = 2.0e-07
+  iter refine: on, reltol = 1.0e-13, abstol = 1.0e-12, 
+               max iter = 10, stop ratio = 5.0
+  equilibrate: on, min_scale = 1.0e-04, max_scale = 1.0e+04
+               max iter = 10
+
+iter    pcost        dcost       gap       pres      dres      k/t        μ       step      
+---------------------------------------------------------------------------------------------
+  0  -3.8021e-02  -3.8021e-02  1.73e-16  6.84e-01  3.95e-01  1.00e+00  1.69e+00   ------   
+  1   4.5670e-01   5.1282e-01  5.61e-02  1.45e-01  4.85e-02  1.38e-01  2.17e-01  9.30e-01  
+  2   3.4939e+00   3.5358e+00  1.20e-02  8.74e-02  2.04e-02  9.42e-02  1.16e-01  6.39e-01  
+  3   4.8681e+00   4.8717e+00  7.39e-04  1.04e-02  2.03e-03  9.80e-03  1.45e-02  8.94e-01  
+  4   5.1644e+00   5.1650e+00  1.09e-04  1.94e-03  3.42e-04  1.74e-03  2.78e-03  8.62e-01  
+  5   5.2206e+00   5.2206e+00  9.28e-06  1.74e-04  3.04e-05  1.56e-04  2.54e-04  9.17e-01  
+  6   5.2261e+00   5.2261e+00  2.84e-07  5.95e-06  1.04e-06  5.17e-06  8.72e-06  9.72e-01  
+  7   5.2262e+00   5.2262e+00  1.44e-08  3.21e-07  5.62e-08  2.74e-07  4.71e-07  9.52e-01  
+  8   5.2263e+00   5.2263e+00  1.28e-09  2.89e-08  5.07e-09  2.46e-08  4.25e-08  9.14e-01  
+  9   5.2263e+00   5.2263e+00  1.96e-10  4.46e-09  7.85e-10  3.80e-09  6.57e-09  8.47e-01  
+---------------------------------------------------------------------------------------------
+Terminated with status = solved
+solve time =  3.22s
+PROGRESS phase=solved route=translation size=4 order=2 status=OPTIMAL e_lb_per_site=-1.306562933826965 solve_wall_s=21.69959020614624
+PROGRESS phase=manifest path=/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--polyopt-reset-validate-L4-d2-t1/manifest.json status=ok
+PROGRESS phase=run-complete size=4 order=2 job=10015565

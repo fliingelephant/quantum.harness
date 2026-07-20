@@ -1,0 +1,67 @@
+2026-07-20 06:50:15.427699: E external/xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 917, in backends
+    backend = _init_backend(platform)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1003, in _init_backend
+    backend = registration.factory()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 695, in factory
+    return xla_client.make_c_api_client(plugin_name, updated_options, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jaxlib/xla_client.py", line 205, in make_c_api_client
+    return _xla.get_c_api_client(plugin_name, options, distributed_client)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: FAILED_PRECONDITION: No visible GPU devices.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/ising-2d-onsager--mcrg-L45/vmcrg.py", line 103, in <module>
+    EVEN_INCIDENCE = incidence_table(EVEN_ORBITS)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/ising-2d-onsager--mcrg-L45/vmcrg.py", line 100, in incidence_table
+    return jnp.asarray(offsets), jnp.asarray(other_mask), jnp.asarray(incidence_mask)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/numpy/lax_numpy.py", line 5821, in asarray
+    return array(a, dtype=dtype, copy=bool(copy), order=order, device=device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/numpy/lax_numpy.py", line 5573, in array
+    return jax.device_put(object)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/api.py", line 2294, in device_put
+    out_flat = dispatch.device_put_p.bind(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/core.py", line 463, in bind
+    return self.bind_with_trace(prev_trace, args, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/core.py", line 468, in bind_with_trace
+    return trace.process_primitive(self, args, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/core.py", line 941, in process_primitive
+    return primitive.impl(*args, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/dispatch.py", line 497, in _batched_device_put_impl
+    y = _device_put_impl(x, device=device, src=src, copy=cp)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/dispatch.py", line 485, in _device_put_impl
+    return _device_put_sharding_impl(x, aval, device, copy)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/dispatch.py", line 444, in _device_put_sharding_impl
+    sh = SingleDeviceSharding(pxla.get_default_device()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/interpreters/pxla.py", line 1717, in get_default_device
+    return config.default_device.value or xb.local_devices()[0]
+                                          ^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1173, in local_devices
+    process_index = get_backend(backend).process_index()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1049, in get_backend
+    return _get_backend_uncached(platform)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1028, in _get_backend_uncached
+    bs = backends()
+         ^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 933, in backends
+    raise RuntimeError(err_msg)
+RuntimeError: Unable to initialize backend 'cuda': FAILED_PRECONDITION: No visible GPU devices. (set JAX_PLATFORMS='' to automatically choose an available backend)

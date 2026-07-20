@@ -1,0 +1,238 @@
+{
+  "cells": [
+    {
+      "cell_id": "L62-chain01",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain01.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain02",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain02.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain03",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain03.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain04",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain04.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain05",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain05.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain06",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain06.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain07",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain07.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain08",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain08.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain09",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain09.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain10",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain10.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain11",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain11.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain12",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain12.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain13",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain13.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain14",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain14.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain15",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain15.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain16",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain16.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain17",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain17.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain18",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain18.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain19",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain19.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain20",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain20.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain21",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain21.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain22",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain22.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain23",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain23.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain24",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain24.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain25",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain25.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain26",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain26.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain27",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain27.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain28",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain28.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain29",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain29.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain30",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain30.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain31",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain31.json"
+      }
+    },
+    {
+      "cell_id": "L62-chain32",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe/configs/L62-chain32.json"
+      }
+    }
+  ],
+  "provenance": {
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea"
+  },
+  "run_dir": "results/hubbard-1d-lieb-wu--qmc-L62-width-probe",
+  "run_id": "hubbard-1d-lieb-wu--qmc-L62-width-probe",
+  "settings": {
+    "method": "CPMC/AFQMC",
+    "parallelism": "one independent CPMC chain per one-core Slurm array task",
+    "software": "CPMC-Lab 2.0"
+  }
+}

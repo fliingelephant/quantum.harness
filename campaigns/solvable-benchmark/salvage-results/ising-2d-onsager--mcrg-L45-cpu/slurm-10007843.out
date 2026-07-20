@@ -1,0 +1,78 @@
+Resolved 22 packages in 5ms
+Checked 6 packages in 7ms
+SELF_TEST ok operator_delta=exact block_map=exact
+RUNTIME {"devices": ["TFRT_CPU_0"], "jax_version": "0.4.38", "platform": "Linux-5.4.0-155-generic-x86_64-with-glibc2.31", "python": "3.11.15", "x64": true}
+CONFIG {"kc": 0.436, "measure_progress_every": 2500, "measurement_sweeps": 62500, "mu": 5e-05, "output": "/hpc2hdd/home/hzhou361/quantum.harness/results/ising-2d-onsager--mcrg-L45-cpu/manifest.json", "progress_every": 100, "seed": 20260725, "self_test_only": false, "size": 45, "steps": 3000, "sweeps_per_step": 20, "walkers": 16}
+PROGRESS {"acceptance": 0.32131018518518517, "elapsed_s": 544.5596869941801, "gradient_per_block_site": 0.3054080452019463, "phase": "vrg-level-1", "running_mean_rel_change": 1.0, "step": 100}
+PROGRESS {"acceptance": 0.3320972222222222, "elapsed_s": 1088.058442749083, "gradient_per_block_site": 0.16653698658626725, "phase": "vrg-level-1", "running_mean_rel_change": 0.3000355037463279, "step": 200}
+PROGRESS {"acceptance": 0.334929012345679, "elapsed_s": 1631.878811577335, "gradient_per_block_site": 0.1647444710475612, "phase": "vrg-level-1", "running_mean_rel_change": 0.3106640660366293, "step": 300}
+PROGRESS {"acceptance": 0.338983024691358, "elapsed_s": 2175.061751898378, "gradient_per_block_site": 0.10805234214016514, "phase": "vrg-level-1", "running_mean_rel_change": 0.04388944652735966, "step": 400}
+PROGRESS {"acceptance": 0.3377746913580247, "elapsed_s": 2718.4860851373523, "gradient_per_block_site": 0.08413686674507799, "phase": "vrg-level-1", "running_mean_rel_change": 0.012797013993452426, "step": 500}
+PROGRESS {"acceptance": 0.3416496913580247, "elapsed_s": 3261.5333806942217, "gradient_per_block_site": 0.10517475169954874, "phase": "vrg-level-1", "running_mean_rel_change": 0.016094310320860047, "step": 600}
+PROGRESS {"acceptance": 0.3381141975308642, "elapsed_s": 3805.0068025002256, "gradient_per_block_site": 0.08472176684759222, "phase": "vrg-level-1", "running_mean_rel_change": 0.011559533591542636, "step": 700}
+PROGRESS {"acceptance": 0.33840432098765433, "elapsed_s": 4348.112472806126, "gradient_per_block_site": 0.0679233409581241, "phase": "vrg-level-1", "running_mean_rel_change": 0.0031999442353403585, "step": 800}
+PROGRESS {"acceptance": 0.33824845679012344, "elapsed_s": 4891.449646809138, "gradient_per_block_site": 0.09716347431386314, "phase": "vrg-level-1", "running_mean_rel_change": 0.0021347499888147315, "step": 900}
+PROGRESS {"acceptance": 0.34041203703703704, "elapsed_s": 5435.160242991056, "gradient_per_block_site": 0.10026508075971956, "phase": "vrg-level-1", "running_mean_rel_change": 0.0015546193365518074, "step": 1000}
+PROGRESS {"acceptance": 0.3398703703703703, "elapsed_s": 5978.64408687409, "gradient_per_block_site": 0.08847124105508614, "phase": "vrg-level-1", "running_mean_rel_change": 0.001567862400147801, "step": 1100}
+PROGRESS {"acceptance": 0.33939197530864196, "elapsed_s": 6521.995172901079, "gradient_per_block_site": 0.09813067629253162, "phase": "vrg-level-1", "running_mean_rel_change": 0.001794207632797713, "step": 1200}
+PROGRESS {"acceptance": 0.34080555555555553, "elapsed_s": 7065.403742962051, "gradient_per_block_site": 0.07371952184621498, "phase": "vrg-level-1", "running_mean_rel_change": 0.0011665853320548866, "step": 1300}
+PROGRESS {"acceptance": 0.34325617283950616, "elapsed_s": 7608.52983167721, "gradient_per_block_site": 0.12499382700807052, "phase": "vrg-level-1", "running_mean_rel_change": 0.00089489380222275, "step": 1400}
+PROGRESS {"acceptance": 0.3381435185185185, "elapsed_s": 8152.090551272035, "gradient_per_block_site": 0.10808661364564401, "phase": "vrg-level-1", "running_mean_rel_change": 0.0012154548851317148, "step": 1500}
+PROGRESS {"acceptance": 0.34225925925925926, "elapsed_s": 8695.101684044115, "gradient_per_block_site": 0.13717610561106217, "phase": "vrg-level-1", "running_mean_rel_change": 0.0007595229586684088, "step": 1600}
+PROGRESS {"acceptance": 0.3406651234567901, "elapsed_s": 9238.715470622294, "gradient_per_block_site": 0.08258927081843614, "phase": "vrg-level-1", "running_mean_rel_change": 0.0008779347999783563, "step": 1700}
+PROGRESS {"acceptance": 0.34120987654320983, "elapsed_s": 9781.701502636075, "gradient_per_block_site": 0.11053740777907957, "phase": "vrg-level-1", "running_mean_rel_change": 0.00046214252861545183, "step": 1800}
+PROGRESS {"acceptance": 0.3358734567901234, "elapsed_s": 10325.261674917303, "gradient_per_block_site": 0.07102425250887506, "phase": "vrg-level-1", "running_mean_rel_change": 0.0005539987729901023, "step": 1900}
+PROGRESS {"acceptance": 0.339070987654321, "elapsed_s": 10868.48679944221, "gradient_per_block_site": 0.09187350401906276, "phase": "vrg-level-1", "running_mean_rel_change": 0.00031730800098996747, "step": 2000}
+PROGRESS {"acceptance": 0.34132098765432095, "elapsed_s": 11411.742328043096, "gradient_per_block_site": 0.07870871443744373, "phase": "vrg-level-1", "running_mean_rel_change": 0.0006281890589798281, "step": 2100}
+PROGRESS {"acceptance": 0.3393472222222222, "elapsed_s": 11955.174092656001, "gradient_per_block_site": 0.07705217087815915, "phase": "vrg-level-1", "running_mean_rel_change": 0.0004898332945085982, "step": 2200}
+PROGRESS {"acceptance": 0.3422222222222222, "elapsed_s": 12498.934219780378, "gradient_per_block_site": 0.07777777777777778, "phase": "vrg-level-1", "running_mean_rel_change": 0.0005293867979716973, "step": 2300}
+PROGRESS {"acceptance": 0.3419583333333333, "elapsed_s": 13042.273807784077, "gradient_per_block_site": 0.08354787198714426, "phase": "vrg-level-1", "running_mean_rel_change": 0.00047350230189325567, "step": 2400}
+PROGRESS {"acceptance": 0.3389212962962963, "elapsed_s": 13586.40161630325, "gradient_per_block_site": 0.12205038425296455, "phase": "vrg-level-1", "running_mean_rel_change": 0.0004221970173201441, "step": 2500}
+PROGRESS {"acceptance": 0.33954475308641974, "elapsed_s": 14129.546083927155, "gradient_per_block_site": 0.10052332202829818, "phase": "vrg-level-1", "running_mean_rel_change": 0.0003880827150436981, "step": 2600}
+PROGRESS {"acceptance": 0.337608024691358, "elapsed_s": 14672.92018429609, "gradient_per_block_site": 0.08713548411865622, "phase": "vrg-level-1", "running_mean_rel_change": 0.0003970728826861113, "step": 2700}
+PROGRESS {"acceptance": 0.3384058641975308, "elapsed_s": 15216.545626113191, "gradient_per_block_site": 0.09721428539032016, "phase": "vrg-level-1", "running_mean_rel_change": 0.0003367464011573276, "step": 2800}
+PROGRESS {"acceptance": 0.3371759259259259, "elapsed_s": 15759.952276541386, "gradient_per_block_site": 0.066332495807108, "phase": "vrg-level-1", "running_mean_rel_change": 0.0002735014747449386, "step": 2900}
+PROGRESS {"acceptance": 0.33816666666666667, "elapsed_s": 16302.923402037937, "gradient_per_block_site": 0.07308037178846821, "phase": "vrg-level-1", "running_mean_rel_change": 0.0004122356769114893, "step": 3000}
+COUPLINGS {"level": 1, "physical_k": [0.3794244001306441, 0.0674389786739724, -0.025735164910145714, -0.01081340372005841, -0.0017445928515133035, 0.002524863292820317, 0.001307562866139759, -0.013461049903221292, -0.0017898539620215745, 0.009039590150305244, 0.0017937168371341076, 0.003172247077558338, 0.0023006872448873583]}
+PROGRESS {"acceptance": 0.31775925925925924, "elapsed_s": 543.0960702048615, "gradient_per_block_site": 0.27276816004769044, "phase": "vrg-level-2", "running_mean_rel_change": 1.0, "step": 100}
+PROGRESS {"acceptance": 0.3247978395061728, "elapsed_s": 1085.7691040686332, "gradient_per_block_site": 0.18858472242168559, "phase": "vrg-level-2", "running_mean_rel_change": 0.29137217488955636, "step": 200}
+PROGRESS {"acceptance": 0.32790586419753087, "elapsed_s": 1628.5609913975932, "gradient_per_block_site": 0.14547919965020498, "phase": "vrg-level-2", "running_mean_rel_change": 0.31286509695605186, "step": 300}
+PROGRESS {"acceptance": 0.3350061728395062, "elapsed_s": 2171.0924060000107, "gradient_per_block_site": 0.13259983427358693, "phase": "vrg-level-2", "running_mean_rel_change": 0.037142183958667564, "step": 400}
+PROGRESS {"acceptance": 0.3326095679012345, "elapsed_s": 2713.846938975621, "gradient_per_block_site": 0.07925579777834225, "phase": "vrg-level-2", "running_mean_rel_change": 0.011055509290960878, "step": 500}
+PROGRESS {"acceptance": 0.33472067901234565, "elapsed_s": 3256.331094831694, "gradient_per_block_site": 0.13405821473625407, "phase": "vrg-level-2", "running_mean_rel_change": 0.021871182443581036, "step": 600}
+PROGRESS {"acceptance": 0.33211574074074074, "elapsed_s": 3798.5723217078485, "gradient_per_block_site": 0.08156645400992424, "phase": "vrg-level-2", "running_mean_rel_change": 0.009934481503862213, "step": 700}
+PROGRESS {"acceptance": 0.3325895061728395, "elapsed_s": 4341.273991971742, "gradient_per_block_site": 0.08574294053653544, "phase": "vrg-level-2", "running_mean_rel_change": 0.004578028780950558, "step": 800}
+PROGRESS {"acceptance": 0.3322114197530864, "elapsed_s": 4883.479176920839, "gradient_per_block_site": 0.11471381459640882, "phase": "vrg-level-2", "running_mean_rel_change": 0.0020531769162015177, "step": 900}
+PROGRESS {"acceptance": 0.33181635802469134, "elapsed_s": 5426.751828389708, "gradient_per_block_site": 0.10136719707072553, "phase": "vrg-level-2", "running_mean_rel_change": 0.0026336243240715337, "step": 1000}
+PROGRESS {"acceptance": 0.3353626543209876, "elapsed_s": 5968.563320627902, "gradient_per_block_site": 0.08404878066256641, "phase": "vrg-level-2", "running_mean_rel_change": 0.0010975836605249302, "step": 1100}
+PROGRESS {"acceptance": 0.3348302469135802, "elapsed_s": 6511.865588504821, "gradient_per_block_site": 0.08393118874676114, "phase": "vrg-level-2", "running_mean_rel_change": 0.0014803257380360834, "step": 1200}
+PROGRESS {"acceptance": 0.33489197530864195, "elapsed_s": 7054.1490920279175, "gradient_per_block_site": 0.09230919593583832, "phase": "vrg-level-2", "running_mean_rel_change": 0.0014415710060249715, "step": 1300}
+PROGRESS {"acceptance": 0.3348657407407407, "elapsed_s": 7596.641703367699, "gradient_per_block_site": 0.13086606101631518, "phase": "vrg-level-2", "running_mean_rel_change": 0.001066049587910704, "step": 1400}
+PROGRESS {"acceptance": 0.3333225308641975, "elapsed_s": 8138.804232260678, "gradient_per_block_site": 0.09699179041242309, "phase": "vrg-level-2", "running_mean_rel_change": 0.0007517697937713589, "step": 1500}
+PROGRESS {"acceptance": 0.3335756172839506, "elapsed_s": 8681.336804919876, "gradient_per_block_site": 0.07905303736131448, "phase": "vrg-level-2", "running_mean_rel_change": 0.0008634816205032678, "step": 1600}
+PROGRESS {"acceptance": 0.33159876543209876, "elapsed_s": 9224.343123134691, "gradient_per_block_site": 0.10718623460542351, "phase": "vrg-level-2", "running_mean_rel_change": 0.000755883016674214, "step": 1700}
+PROGRESS {"acceptance": 0.3310586419753086, "elapsed_s": 9766.863919203635, "gradient_per_block_site": 0.10122703976827, "phase": "vrg-level-2", "running_mean_rel_change": 0.000549132811437001, "step": 1800}
+PROGRESS {"acceptance": 0.33378858024691355, "elapsed_s": 10309.390362524893, "gradient_per_block_site": 0.12968147111525719, "phase": "vrg-level-2", "running_mean_rel_change": 0.0010315830655503065, "step": 1900}
+PROGRESS {"acceptance": 0.33149537037037036, "elapsed_s": 10851.819223192986, "gradient_per_block_site": 0.12381786703675227, "phase": "vrg-level-2", "running_mean_rel_change": 0.0008840548158453322, "step": 2000}
+PROGRESS {"acceptance": 0.3335570987654321, "elapsed_s": 11394.08276256593, "gradient_per_block_site": 0.07584096420702899, "phase": "vrg-level-2", "running_mean_rel_change": 0.0005718073965272093, "step": 2100}
+PROGRESS {"acceptance": 0.33341203703703703, "elapsed_s": 11937.272439879831, "gradient_per_block_site": 0.10752547788808813, "phase": "vrg-level-2", "running_mean_rel_change": 0.0005115170274350403, "step": 2200}
+PROGRESS {"acceptance": 0.33178858024691354, "elapsed_s": 12479.464305006899, "gradient_per_block_site": 0.09293566073922882, "phase": "vrg-level-2", "running_mean_rel_change": 0.0004592323264212838, "step": 2300}
+PROGRESS {"acceptance": 0.33316049382716045, "elapsed_s": 13022.034431949724, "gradient_per_block_site": 0.10734736508235056, "phase": "vrg-level-2", "running_mean_rel_change": 0.00041861036636646194, "step": 2400}
+PROGRESS {"acceptance": 0.3322052469135802, "elapsed_s": 13564.67347645061, "gradient_per_block_site": 0.10528034297666373, "phase": "vrg-level-2", "running_mean_rel_change": 0.00039234566150260757, "step": 2500}
+PROGRESS {"acceptance": 0.33500308641975307, "elapsed_s": 14107.286867262796, "gradient_per_block_site": 0.09070369614203799, "phase": "vrg-level-2", "running_mean_rel_change": 0.00037882101455957316, "step": 2600}
+PROGRESS {"acceptance": 0.33407098765432097, "elapsed_s": 14649.583985727746, "gradient_per_block_site": 0.0911178859269818, "phase": "vrg-level-2", "running_mean_rel_change": 0.00043948500788133603, "step": 2700}
+PROGRESS {"acceptance": 0.3345185185185185, "elapsed_s": 15192.269645703956, "gradient_per_block_site": 0.12021072033704239, "phase": "vrg-level-2", "running_mean_rel_change": 0.0004832405891553709, "step": 2800}
+PROGRESS {"acceptance": 0.33251697530864194, "elapsed_s": 15734.841217092704, "gradient_per_block_site": 0.11118330987635568, "phase": "vrg-level-2", "running_mean_rel_change": 0.00029800276531509874, "step": 2900}
+PROGRESS {"acceptance": 0.33266049382716045, "elapsed_s": 16277.415117094759, "gradient_per_block_site": 0.10817224490552664, "phase": "vrg-level-2", "running_mean_rel_change": 0.0003943953758684228, "step": 3000}
+COUPLINGS {"level": 2, "physical_k": [0.3738096159315484, 0.07591364713921364, -0.026455408492050924, -0.011804974034681224, -0.00224838022359423, 0.002264505317410081, 0.0012347020530129318, -0.014659744132929767, -0.0015979954349485779, 0.00963411863686972, 0.0020391862083526447, 0.0037754806394852407, 0.0019549104060775126]}
+PROGRESS {"acceptance": 0.3333405802469136, "elapsed_s": 686.6849271939136, "phase": "jacobian-measurement", "sweeps_per_walker": 2500}
+PROGRESS {"acceptance": 0.33338895061728396, "elapsed_s": 1371.0732264621183, "phase": "jacobian-measurement", "sweeps_per_walker": 5000}
+PROGRESS {"acceptance": 0.3334200452674897, "elapsed_s": 2055.5988158946857, "phase": "jacobian-measurement", "sweeps_per_walker": 7500}
+PROGRESS {"acceptance": 0.33341479938271606, "elapsed_s": 2740.053231612779, "phase": "jacobian-measurement", "sweeps_per_walker": 10000}
+PROGRESS {"acceptance": 0.33344004938271604, "elapsed_s": 3424.485285394825, "phase": "jacobian-measurement", "sweeps_per_walker": 12500}
+PROGRESS {"acceptance": 0.33346216666666667, "elapsed_s": 4109.223898512777, "phase": "jacobian-measurement", "sweeps_per_walker": 15000}
+PROGRESS {"acceptance": 0.3334659417989418, "elapsed_s": 4793.693343071733, "phase": "jacobian-measurement", "sweeps_per_walker": 17500}
+PROGRESS {"acceptance": 0.3334571311728395, "elapsed_s": 5478.485506559722, "phase": "jacobian-measurement", "sweeps_per_walker": 20000}
+PROGRESS {"acceptance": 0.3334528573388203, "elapsed_s": 6163.073683546856, "phase": "jacobian-measurement", "sweeps_per_walker": 22500}
+PROGRESS {"acceptance": 0.33344146172839506, "elapsed_s": 6847.759143707808, "phase": "jacobian-measurement", "sweeps_per_walker": 25000}
+slurmstepd: error: *** JOB 10007843 ON cpu1-22 CANCELLED AT 2026-07-20T17:50:53 ***

@@ -186,9 +186,10 @@ def make_optimization_chunk(size, sweeps_per_step):
                 do_sweep, (spins, block_sums, coarse), sweep_keys
             )
             coarse_ops = operator_sums(coarse, EVEN_ORBITS)
-            means = jnp.mean(coarse_ops, axis=0)
-            centered = coarse_ops - means
-            hessian = centered.T @ centered / coarse_ops.shape[0]
+            local_mean = jnp.mean(coarse_ops, axis=0)
+            means = jax.lax.pmean(local_mean, "devices")
+            local_second = coarse_ops.T @ coarse_ops / coarse_ops.shape[0]
+            hessian = jax.lax.pmean(local_second, "devices") - jnp.outer(means, means)
             gradient = -means
             next_j = instant_j - mu * (gradient + hessian @ (instant_j - bias_j))
             should_reset = (step + 1 == reset_one) | (step + 1 == reset_two)
@@ -203,14 +204,19 @@ def make_optimization_chunk(size, sweeps_per_step):
 
         return jax.lax.scan(variational_step, state, (keys, steps))
 
-    return jax.jit(chunk)
+    return jax.pmap(
+        chunk,
+        axis_name="devices",
+        in_axes=(0, None, None, 0, None, None, None),
+    )
 
 
 def optimize_level(spins, fine_k, steps, sweeps_per_step, walkers, mu, seed, progress_every, label, trace):
     size = spins.shape[-1]
-    block_sums, coarse = block_state(spins)
-    zeros = jnp.zeros(len(EVEN_ORBITS), dtype=jnp.float64)
-    state = (spins, block_sums, coarse, zeros, zeros, jnp.asarray(1.0))
+    devices = spins.shape[0]
+    block_sums, coarse = jax.vmap(block_state)(spins)
+    zeros = jnp.zeros((devices, len(EVEN_ORBITS)), dtype=jnp.float64)
+    state = (spins, block_sums, coarse, zeros, zeros, jnp.ones(devices, dtype=jnp.float64))
     run_chunk = make_optimization_chunk(size, sweeps_per_step)
     started = time.monotonic()
     compiled_s = None
@@ -221,7 +227,7 @@ def optimize_level(spins, fine_k, steps, sweeps_per_step, walkers, mu, seed, pro
     for begin in range(0, steps, progress_every):
         count = min(progress_every, steps - begin)
         root_key, chunk_key = jax.random.split(root_key)
-        keys = jax.random.split(chunk_key, count)
+        keys = jax.random.split(chunk_key, devices * count).reshape(devices, count, 2)
         indices = jnp.arange(begin, begin + count, dtype=jnp.int32)
         call_started = time.monotonic()
         state, diagnostics = run_chunk(state, jnp.asarray(fine_k), mu, keys, indices, reset_one, reset_two)
@@ -229,9 +235,9 @@ def optimize_level(spins, fine_k, steps, sweeps_per_step, walkers, mu, seed, pro
         call_s = time.monotonic() - call_started
         if compiled_s is None:
             compiled_s = call_s
-        gradient = float(diagnostics[0][-1])
-        acceptance = float(diagnostics[1][-1])
-        current_j = np.asarray(diagnostics[2][-1])
+        gradient = float(diagnostics[0][0, -1])
+        acceptance = float(jnp.mean(diagnostics[1][:, -1]))
+        current_j = np.asarray(diagnostics[2][0, -1])
         plateau_delta = float(np.linalg.norm(current_j - previous_j) / max(np.linalg.norm(current_j), 1e-12))
         previous_j = current_j
         now = time.monotonic()
@@ -247,7 +253,7 @@ def optimize_level(spins, fine_k, steps, sweeps_per_step, walkers, mu, seed, pro
         print("PROGRESS " + json.dumps(event, sort_keys=True), flush=True)
         last_progress = now
     total_s = time.monotonic() - started
-    bias_j = np.asarray(state[4] / state[5])
+    bias_j = np.asarray(state[4][0] / state[5][0])
     return state[0], bias_j, total_s, float(compiled_s or 0.0), last_progress
 
 
@@ -281,23 +287,24 @@ def make_measurement_chunk(size):
 
         return jax.lax.scan(measurement_step, state, keys)
 
-    return jax.jit(chunk)
+    return jax.pmap(chunk, in_axes=(0, None, None, 0))
 
 
 def measure_jacobian(spins, fine_k, bias_j, sweeps, seed, progress_every, label, trace):
-    walkers, size, _ = spins.shape
-    block_sums, coarse = block_state(spins)
+    devices, walkers_per_device, size, _ = spins.shape
+    walkers = devices * walkers_per_device
+    block_sums, coarse = jax.vmap(block_state)(spins)
     n_even, n_odd = len(EVEN_ORBITS), len(ODD_ORBITS)
-    z_we = jnp.zeros((walkers, n_even), dtype=jnp.float64)
-    z_wo = jnp.zeros((walkers, n_odd), dtype=jnp.float64)
+    z_we = jnp.zeros((devices, walkers_per_device, n_even), dtype=jnp.float64)
+    z_wo = jnp.zeros((devices, walkers_per_device, n_odd), dtype=jnp.float64)
     state = (
-        spins, block_sums, coarse, jnp.asarray(0.0),
+        spins, block_sums, coarse, jnp.zeros(devices, dtype=jnp.float64),
         z_we, z_we, z_wo, z_wo,
-        jnp.zeros((walkers, n_even, n_even), dtype=jnp.float64),
-        jnp.zeros((walkers, n_even, n_even), dtype=jnp.float64),
-        jnp.zeros((walkers, n_odd, n_odd), dtype=jnp.float64),
-        jnp.zeros((walkers, n_odd, n_odd), dtype=jnp.float64),
-        jnp.zeros(walkers, dtype=jnp.int64),
+        jnp.zeros((devices, walkers_per_device, n_even, n_even), dtype=jnp.float64),
+        jnp.zeros((devices, walkers_per_device, n_even, n_even), dtype=jnp.float64),
+        jnp.zeros((devices, walkers_per_device, n_odd, n_odd), dtype=jnp.float64),
+        jnp.zeros((devices, walkers_per_device, n_odd, n_odd), dtype=jnp.float64),
+        jnp.zeros((devices, walkers_per_device), dtype=jnp.int64),
     )
     run_chunk = make_measurement_chunk(size)
     started = time.monotonic()
@@ -305,7 +312,7 @@ def measure_jacobian(spins, fine_k, bias_j, sweeps, seed, progress_every, label,
     for begin in range(0, sweeps, progress_every):
         count = min(progress_every, sweeps - begin)
         root_key, chunk_key = jax.random.split(root_key)
-        keys = jax.random.split(chunk_key, count)
+        keys = jax.random.split(chunk_key, devices * count).reshape(devices, count, 2)
         state, _ = run_chunk(state, jnp.asarray(fine_k), jnp.asarray(bias_j), keys)
         jax.block_until_ready(state[0])
         event = {
@@ -319,10 +326,20 @@ def measure_jacobian(spins, fine_k, bias_j, sweeps, seed, progress_every, label,
 
     arrays = [np.asarray(value) for value in state]
     (
-        spins, _, coarse, count,
+        spins, _, coarse, counts,
         sum_fe, sum_ce, sum_fo, sum_co,
         sum_ace, sum_bce, sum_aco, sum_bco, accepted,
     ) = arrays
+    count = counts[0]
+    sum_fe = sum_fe.reshape(walkers, n_even)
+    sum_ce = sum_ce.reshape(walkers, n_even)
+    sum_fo = sum_fo.reshape(walkers, n_odd)
+    sum_co = sum_co.reshape(walkers, n_odd)
+    sum_ace = sum_ace.reshape(walkers, n_even, n_even)
+    sum_bce = sum_bce.reshape(walkers, n_even, n_even)
+    sum_aco = sum_aco.reshape(walkers, n_odd, n_odd)
+    sum_bco = sum_bco.reshape(walkers, n_odd, n_odd)
+    accepted = accepted.reshape(walkers)
     mean_fe, mean_ce = sum_fe / count, sum_ce / count
     mean_fo, mean_co = sum_fo / count, sum_co / count
     a_even = sum_ace / count - np.einsum("wi,wj->wij", mean_fe, mean_ce)
@@ -419,8 +436,15 @@ def main():
     config = vars(args).copy()
     config["output"] = str(config["output"])
     print("CONFIG " + json.dumps(config, sort_keys=True), flush=True)
+    device_count = jax.local_device_count()
+    if args.walkers % device_count:
+        raise ValueError("walkers must be divisible by the JAX device count")
     key = jax.random.PRNGKey(args.seed)
-    spins = jax.random.choice(key, jnp.asarray([-1, 1], dtype=jnp.int8), shape=(args.walkers, args.size, args.size))
+    spins = jax.random.choice(
+        key,
+        jnp.asarray([-1, 1], dtype=jnp.int8),
+        shape=(device_count, args.walkers // device_count, args.size, args.size),
+    )
     trace = []
     bare_k = np.zeros(len(EVEN_ORBITS), dtype=np.float64)
     bare_k[0] = args.kc
@@ -484,4 +508,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

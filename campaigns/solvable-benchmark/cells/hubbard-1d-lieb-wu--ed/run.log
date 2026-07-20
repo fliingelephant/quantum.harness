@@ -114,3 +114,14 @@
 2026-07-20T09:46:32.193441Z job=10015182 event=queue note=check=21 state=PENDING reason=Priority category=queued
 2026-07-20T09:48:35.062512Z job=10015182 event=queue note=check=22 state=PENDING reason=Priority category=queued
 2026-07-20T09:50:37.599365Z job=10015182 event=queue note=check=23 state=PENDING reason=Priority category=queued
+2026-07-20T09:52:40.140712Z job=10015182 event=queue note=check=24 state=PENDING reason=Priority category=queued
+2026-07-20T09:54:42.797635Z job=10015182 event=queue note=check=25 state=PENDING reason=Priority category=queued
+2026-07-20T09:56:44.574898Z job=10015182 event=queue note=check=26 state=PENDING reason=Priority category=queued
+2026-07-20T09:58:45.678893Z job=10015182 event=queue note=check=27 state=PENDING reason=Priority category=queued
+2026-07-20T10:00:46.888223Z job=10015182 event=queue note=check=28 state=PENDING reason=Priority category=queued
+2026-07-20T10:02:48.193385Z job=10015182 event=queue note=check=29 state=PENDING reason=Priority category=queued
+2026-07-20T10:04:49.437812Z job=10015182 event=queue note=check=30 state=PENDING reason=Priority category=queued
+2026-07-20T10:06:49.994987Z job=10015182 event=monitor-timeout note=still queued after 30 checks
+2026-07-20T10:06:56.827664Z job=10015182 event=submitted note=submitted_at=2026-07-20T08:29:16Z
+2026-07-20T10:06:57.669572Z job=10015182 event=queue note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T10:11:59.060069Z job=10015182 event=queue note=check=2 state=PENDING reason=Priority category=queued

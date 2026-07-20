@@ -1,0 +1,187 @@
+PROGRESS stage=env_start L=8 mode=solve env=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ed/env
+  Installing known registries into `~/harness-runs/tfim-chain--ed/depot`
+       Added `General` registry to ~/harness-runs/tfim-chain--ed/depot/registries
+    Updating registry at `~/harness-runs/tfim-chain--ed/depot/registries/General.toml`
+   Installed libcxxwrap_julia_jll ─ v0.14.10+1
+   Installed LLVMOpenMP_jll ─────── v22.1.7+0
+   Installed MacroTools ─────────── v0.5.16
+   Installed XDiag_jll ──────────── v0.5.0+0
+   Installed CxxWrap ────────────── v0.17.5
+   Installed JLLWrappers ────────── v1.8.0
+   Installed Preferences ────────── v1.5.2
+   Installed XDiag ──────────────── v0.5.0
+    Updating `~/harness-runs/tfim-chain--ed/env/Project.toml`
+  [3edaab83] + XDiag v0.5.0
+    Updating `~/harness-runs/tfim-chain--ed/env/Manifest.toml`
+  [1f15a43c] + CxxWrap v0.17.5
+  [692b3bcd] + JLLWrappers v1.8.0
+  [1914dd2f] + MacroTools v0.5.16
+  [21216c6a] + Preferences v1.5.2
+  [3edaab83] + XDiag v0.5.0
+  [1d63c593] + LLVMOpenMP_jll v22.1.7+0
+  [05e47fe5] + XDiag_jll v0.5.0+0
+  [3eaa8342] + libcxxwrap_julia_jll v0.14.10+1
+  [56f22d72] + Artifacts v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.11.0
+  [de0858da] + Printf v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.1.1+0
+  [4536629a] + OpenBLAS_jll v0.3.27+1
+  [8e850b90] + libblastrampoline_jll v5.11.0+0
+Precompiling project...
+    824.3 ms  ✓ Unicode
+    879.3 ms  ✓ CompilerSupportLibraries_jll
+    700.0 ms  ✓ Preferences
+    918.0 ms  ✓ JLLWrappers
+   2605.1 ms  ✓ MacroTools
+    537.3 ms  ✓ LLVMOpenMP_jll
+    557.4 ms  ✓ libcxxwrap_julia_jll
+    705.1 ms  ✓ XDiag_jll
+  53768.8 ms  ✓ CxxWrap
+   8020.3 ms  ✓ XDiag
+  10 dependencies successfully precompiled in 65 seconds. 3 already precompiled.
+PROGRESS stage=env_ready julia=julia version 1.11.6 threads=2
+PROGRESS t=2026-07-20T08:24:15Z stage=setup L=8 J=1.0 h=1.0 boundary=PBC sector=k0_reflection_even internal_z2=unresolved mode=solve
+PROGRESS t=2026-07-20T08:24:16Z stage=dimension group_order=16 block_dim=30 expected_dim=30
+PROGRESS t=2026-07-20T08:24:16Z stage=operator term_count=16 isreal=true vector_bytes=240 solver_memory_estimate_bytes=720
+PROGRESS t=2026-07-20T08:24:17Z stage=matvec probe=1 repeats=2 matvec_s=0.0097556090000000002
+PROGRESS t=2026-07-20T08:24:17Z stage=matvec probe=2 repeats=2 matvec_s=0.0096144709999999994
+PROGRESS t=2026-07-20T08:24:18Z stage=hermiticity matvec_median_s=0.0096850399999999989 hermiticity_error=1.1102230246251565e-16
+PROGRESS t=2026-07-20T08:24:18Z stage=lanczos_start precision=1.0e-12 max_iterations=1000 random_seed=42
+PROGRESS t=2026-07-20T08:24:19Z stage=lanczos_done e0=-10.251661790965933 e0_per_site=-1.2814577238707416 solve_wall_s=0.020902295000000001
+PROGRESS t=2026-07-20T08:24:20Z stage=complete output=results/tfim-chain--ed-reset-L8/cells/L8/observables.tsv
+Lanczos iteration 1
+MVM: 0.00028 secs
+alpha: -0.6920171577628051
+beta: 4.8396380550978160
+eigs: -0.6920171577628051 
+Lanczos iteration 2
+MVM: 0.00021 secs
+alpha: 0.8670688965705831
+beta: 6.5032843213310185
+eigs: -4.8144924736416765 4.9895442124494531 
+Lanczos iteration 3
+MVM: 0.00021 secs
+alpha: -2.0940065483974344
+beta: 4.0811192288261253
+eigs: -8.5980358343408305 -1.1778638697561810 7.8569448945073548 
+convergence -> n_eigenvalue: 1, residue: 4.40e-01, precision: 1.00e-12
+Lanczos iteration 4
+MVM: 0.00020 secs
+alpha: -0.4401997006849888
+beta: 5.2977006666013979
+eigs: -9.4622681109899318 -2.8757670377023383 1.6014890637597456 
+convergence -> n_eigenvalue: 1, residue: 9.13e-02, precision: 1.00e-12
+Lanczos iteration 5
+MVM: 0.00020 secs
+alpha: -0.8202430522296251
+beta: 4.5664420551266112
+eigs: -9.8796789837281729 -5.5805319902302148 -1.1180073493515319 
+convergence -> n_eigenvalue: 1, residue: 4.22e-02, precision: 1.00e-12
+Lanczos iteration 6
+MVM: 0.00020 secs
+alpha: -0.9751333299567086
+beta: 4.9609394654820544
+eigs: -10.0744246805901394 -7.0619169507262436 -2.3588436383777567 
+convergence -> n_eigenvalue: 1, residue: 1.93e-02, precision: 1.00e-12
+Lanczos iteration 7
+MVM: 0.00020 secs
+alpha: 1.1617338424920227
+beta: 5.9583060585285690
+eigs: -10.1650473777759771 -7.7995563954586409 -3.7628901632067993 
+convergence -> n_eigenvalue: 1, residue: 8.92e-03, precision: 1.00e-12
+Lanczos iteration 8
+MVM: 0.00020 secs
+alpha: 2.2873851971517096
+beta: 4.8077603937508746
+eigs: -10.2138107589035876 -8.2676106649315848 -5.0624952678396529 
+convergence -> n_eigenvalue: 1, residue: 4.77e-03, precision: 1.00e-12
+Lanczos iteration 9
+MVM: 0.00020 secs
+alpha: -1.2102905390943544
+beta: 3.5082580772331649
+eigs: -10.2354124124966841 -8.5544076409734355 -6.1157532059468833 
+convergence -> n_eigenvalue: 1, residue: 2.11e-03, precision: 1.00e-12
+Lanczos iteration 10
+MVM: 0.00020 secs
+alpha: -1.7973370876552757
+beta: 2.9947828768230469
+eigs: -10.2418744422924828 -8.6934508579963410 -6.7702855025152724 
+convergence -> n_eigenvalue: 1, residue: 6.31e-04, precision: 1.00e-12
+Lanczos iteration 11
+MVM: 0.00020 secs
+alpha: -1.7704166017454868
+beta: 4.2624834936507421
+eigs: -10.2431264210591415 -8.7402196837810777 -7.0775480001890179 
+convergence -> n_eigenvalue: 1, residue: 1.22e-04, precision: 1.00e-12
+Lanczos iteration 12
+MVM: 0.00021 secs
+alpha: -5.0268025608886440
+beta: 3.7478569836693270
+eigs: -10.2443305660366732 -8.9501381246842211 -8.3636061777836250 
+convergence -> n_eigenvalue: 1, residue: 1.18e-04, precision: 1.00e-12
+Lanczos iteration 13
+MVM: 0.00020 secs
+alpha: -2.4360281057857347
+beta: 3.5148215280382216
+eigs: -10.2468274154416648 -9.7608169944971923 -8.6625131505480546 
+convergence -> n_eigenvalue: 1, residue: 2.44e-04, precision: 1.00e-12
+Lanczos iteration 14
+MVM: 0.00019 secs
+alpha: -1.9944464320988673
+beta: 3.2676263050035641
+eigs: -10.2503135181872640 -10.0134813551460962 -8.6860614171173740 
+convergence -> n_eigenvalue: 1, residue: 3.40e-04, precision: 1.00e-12
+Lanczos iteration 15
+MVM: 0.00019 secs
+alpha: 1.1847671469983487
+beta: 2.2032215488575120
+eigs: -10.2515803527323435 -10.0525110145669956 -8.6905738748342429 
+convergence -> n_eigenvalue: 1, residue: 1.24e-04, precision: 1.00e-12
+Lanczos iteration 16
+MVM: 0.00019 secs
+alpha: 0.3820394188406385
+beta: 3.5436130899554370
+eigs: -10.2516529372051668 -10.0544364289471719 -8.6908843488941816 
+convergence -> n_eigenvalue: 1, residue: 7.08e-06, precision: 1.00e-12
+Lanczos iteration 17
+MVM: 0.00020 secs
+alpha: 1.5763024623113708
+beta: 1.8263216795129491
+eigs: -10.2516615026065949 -10.0546707434709877 -8.6909366033797344 
+convergence -> n_eigenvalue: 1, residue: 8.36e-07, precision: 1.00e-12
+Lanczos iteration 18
+MVM: 0.00020 secs
+alpha: 0.2066980694598081
+beta: 2.8224412119564377
+eigs: -10.2516617688416911 -10.0546783260328496 -8.6909389316413961 
+convergence -> n_eigenvalue: 1, residue: 2.60e-08, precision: 1.00e-12
+Lanczos iteration 19
+MVM: 0.00019 secs
+alpha: 0.2156049037449589
+beta: 1.4896611560875093
+eigs: -10.2516617904382557 -10.0546789678247261 -8.6909392047951428 
+convergence -> n_eigenvalue: 1, residue: 2.11e-09, precision: 1.00e-12
+Lanczos iteration 20
+MVM: 0.00019 secs
+alpha: 0.2685334982498714
+beta: 2.9458867631577004
+eigs: -10.2516617909192558 -10.0546789827331153 -8.6909392135545769 
+convergence -> n_eigenvalue: 1, residue: 4.69e-11, precision: 1.00e-12
+Lanczos iteration 21
+MVM: 0.00020 secs
+alpha: -0.0062146058311965
+beta: 2.8152683370534271
+eigs: -10.2516617909623911 -10.0546789841288007 -8.6909392146940032 
+convergence -> n_eigenvalue: 1, residue: 4.21e-12, precision: 1.00e-12
+Lanczos iteration 22
+MVM: 0.00019 secs
+alpha: 0.8842045578761717
+beta: 1.7012157420047804
+eigs: -10.2516617909659331 -10.0546789842482749 -8.6909392148315465 
+convergence -> n_eigenvalue: 1, residue: 3.46e-13, precision: 1.00e-12
+convergence -> n_eigenvalue: 1, residue: 3.46e-13, precision: 1.00e-12
+PROGRESS stage=manifest_ready path=results/tfim-chain--ed-reset-L8/cells/L8/manifest.json

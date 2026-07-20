@@ -18,6 +18,9 @@ export JAX_PLATFORMS="${JAX_PLATFORM}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export OPENBLAS_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+if [[ "${JAX_PLATFORM}" == "cpu" ]]; then
+    export XLA_FLAGS="--xla_force_host_platform_device_count=${SLURM_CPUS_PER_TASK:-1}"
+fi
 if [[ "${UV_EXTRA}" == "none" ]]; then
     SYNC_EXTRA=()
 else

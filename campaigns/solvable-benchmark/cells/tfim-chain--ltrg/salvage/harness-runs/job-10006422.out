@@ -1,0 +1,13 @@
+PROGRESS stage=bootstrap run=tfim-chain--ltrg-smoke-retry L=4 beta=1.0 started=2026-07-19T14:26:28Z
+PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/env
+ENV_READY ITensors=0.9.30
+PROGRESS stage=start model=tfim-chain method=ltrg L=4 beta=1 taus=0.1 dcs=4 cutoff=1.000e-12
+PROGRESS tau=0.1 Dc=4 step=1/10 beta=0.1 chi_a=4 chi_b=4 discarded=2.684400e-13 logn=[6.956446e-01,1.738046e-02,1.942537e-02]
+PROGRESS tau=0.1 Dc=4 step=2/10 beta=0.2 chi_a=4 chi_b=4 discarded=9.957035e-11 logn=[1.692992e-02,5.369067e-02,3.934186e-02]
+PROGRESS tau=0.1 Dc=4 step=4/10 beta=0.4 chi_a=4 chi_b=4 discarded=1.045755e-08 logn=[3.788277e-02,9.855559e-02,5.969988e-02]
+PROGRESS tau=0.1 Dc=4 step=6/10 beta=0.6 chi_a=4 chi_b=4 discarded=1.828626e-07 logn=[4.823573e-02,1.155673e-01,6.541197e-02]
+PROGRESS tau=0.1 Dc=4 step=8/10 beta=0.8 chi_a=4 chi_b=4 discarded=9.508805e-07 logn=[5.301971e-02,1.218102e-01,6.678850e-02]
+PROGRESS tau=0.1 Dc=4 step=10/10 beta=1 chi_a=4 chi_b=4 discarded=2.693519e-06 logn=[5.536716e-02,1.244350e-01,6.709511e-02]
+PROGRESS stage=point-complete tau=0.1 Dc=4 energy=-1.1885510779 free_energy=-1.45784518534 max_discarded=2.693519e-06
+FINAL L=4 beta=1 energy_tau0_Dc4=-1.18843223468125 dc_delta=NaN output=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/runs/tfim-chain--ltrg-smoke-retry/rung.json
+PROGRESS stage=finished run=tfim-chain--ltrg-smoke-retry L=4 ended=2026-07-19T14:27:05Z exit_code=0

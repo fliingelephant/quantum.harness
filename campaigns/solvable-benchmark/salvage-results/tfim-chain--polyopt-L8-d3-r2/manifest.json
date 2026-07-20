@@ -1,0 +1,192 @@
+{
+  "J": 1.0,
+  "algorithm": "moment-SOHS dual with correlative and term sparsity",
+  "assembly_s": 7.29967999458313,
+  "boundary": "PBC",
+  "cell": "tfim-chain--polyopt",
+  "clarabel_tolerances": {
+    "max_iter": 500,
+    "tol_feas": 1.0e-8,
+    "tol_gap_abs": 1.0e-8,
+    "tol_gap_rel": 1.0e-8
+  },
+  "clarabel_version": "0.11.1",
+  "clique_count": 14,
+  "cliques": [
+    [
+      9,
+      12,
+      15
+    ],
+    [
+      3,
+      21,
+      24
+    ],
+    [
+      15,
+      18,
+      21
+    ],
+    [
+      3,
+      15,
+      21
+    ],
+    [
+      3,
+      9,
+      15
+    ],
+    [
+      3,
+      6,
+      9
+    ],
+    [
+      10
+    ],
+    [
+      19
+    ],
+    [
+      4
+    ],
+    [
+      16
+    ],
+    [
+      7
+    ],
+    [
+      22
+    ],
+    [
+      13
+    ],
+    [
+      1
+    ]
+  ],
+  "cpus": 1,
+  "cs_algo": "MF",
+  "dual_status": "FEASIBLE_POINT",
+  "dualized": true,
+  "ended": "2026-07-19T14:50:44.343Z",
+  "energy_lower_bound": -15.99999998193366,
+  "energy_lower_bound_per_site": -1.9999999977417076,
+  "h": 1.0,
+  "julia_version": "1.12.6",
+  "moment_basis_sizes": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "moment_matrix_sizes": [
+    [
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ]
+  ],
+  "n_unique_moment_matrix_elements": 21,
+  "nctssos_version": "0.1.0",
+  "node": "cpu1-107",
+  "objective_bound": null,
+  "objective_history": [
+    -15.99999998193366,
+    -15.99999998193366,
+    -15.99999998193366
+  ],
+  "operator_convention": "Pauli",
+  "order": 3,
+  "partition": "i64m512u",
+  "primal_status": "FEASIBLE_POINT",
+  "raw_status": "SOLVED",
+  "refinements": 2,
+  "relative_gap": null,
+  "size": 8,
+  "slurm_job": 10006550,
+  "solve_wall_s": 30.01943612098694,
+  "solver": "Clarabel",
+  "solver_time_s": 0.008746781,
+  "started": "2026-07-19T14:50:03.866Z",
+  "status": "ok",
+  "symmetry_reduction": false,
+  "termination_status": "OPTIMAL",
+  "ts_algo": "MMD"
+}

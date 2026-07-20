@@ -1,0 +1,129 @@
+PROGRESS phase=environment-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+PROGRESS phase=build size=64 order=3 J=1.0 h=1.0
+PROGRESS phase=assembled size=64 order=3 cliques=126 max_basis=8 basis_hist=Dict("2" => 64, "8" => 62) assembly_s=7.2922961711883545
+-------------------------------------------------------------
+           Clarabel.jl v0.11.1  -  Clever Acronym              
+
+                   (c) Paul Goulart                          
+                University of Oxford, 2022                   
+-------------------------------------------------------------
+
+problem:
+  variables     = 3684
+  constraints   = 3979
+  nnz(P)        = 0
+  nnz(A)        = 4476
+  cones (total) = 381
+    : Zero        = 1,  numel = 295
+    : PSDTriangle = 380,  numel = (21,21,21,21,...,10)
+
+settings:
+  linear algebra: direct / qdldl, precision: 64 bit (1 thread)
+  max iter = 500, time limit = Inf,  max step = 0.990
+  tol_feas = 1.0e-08, tol_gap_abs = 1.0e-08, tol_gap_rel = 1.0e-08,
+  static reg : on, ϵ1 = 1.0e-08, ϵ2 = 4.9e-32
+  dynamic reg: on, ϵ = 1.0e-13, δ = 2.0e-07
+  iter refine: on, reltol = 1.0e-13, abstol = 1.0e-12, 
+               max iter = 10, stop ratio = 5.0
+  equilibrate: on, min_scale = 1.0e-04, max_scale = 1.0e+04
+               max iter = 10
+
+iter    pcost        dcost       gap       pres      dres      k/t        μ       step      
+---------------------------------------------------------------------------------------------
+  0   0.0000e+00  -0.0000e+00  0.00e+00  9.19e-01  1.22e-16  1.00e+00  1.32e+00   ------   
+  1   2.3738e+01   2.3740e+01  4.66e-05  5.26e-01  5.30e-17  1.43e-01  1.87e-01  8.62e-01  
+  2   9.4379e+01   9.4381e+01  1.83e-05  1.07e-01  1.30e-16  2.89e-02  3.58e-02  8.42e-01  
+  3   1.2669e+02   1.2669e+02  3.22e-06  7.55e-03  1.07e-16  2.40e-03  2.62e-03  9.68e-01  
+  4   1.2796e+02   1.2796e+02  8.65e-08  1.74e-04  7.72e-17  5.70e-05  6.05e-05  9.84e-01  
+  5   1.2800e+02   1.2800e+02  9.37e-10  1.89e-06  6.85e-17  6.17e-07  6.55e-07  9.89e-01  
+  6   1.2800e+02   1.2800e+02  1.75e-11  3.52e-08  1.11e-16  1.15e-08  1.22e-08  9.81e-01  
+  7   1.2800e+02   1.2800e+02  3.38e-13  6.79e-10  2.32e-14  2.22e-10  2.36e-10  9.81e-01  
+---------------------------------------------------------------------------------------------
+Terminated with status = solved
+solve time =  1.66s
+-------------------------------------------------------------
+           Clarabel.jl v0.11.1  -  Clever Acronym              
+
+                   (c) Paul Goulart                          
+                University of Oxford, 2022                   
+-------------------------------------------------------------
+
+problem:
+  variables     = 3684
+  constraints   = 3979
+  nnz(P)        = 0
+  nnz(A)        = 4476
+  cones (total) = 381
+    : Zero        = 1,  numel = 295
+    : PSDTriangle = 380,  numel = (21,21,21,21,...,10)
+
+settings:
+  linear algebra: direct / qdldl, precision: 64 bit (1 thread)
+  max iter = 500, time limit = Inf,  max step = 0.990
+  tol_feas = 1.0e-08, tol_gap_abs = 1.0e-08, tol_gap_rel = 1.0e-08,
+  static reg : on, ϵ1 = 1.0e-08, ϵ2 = 4.9e-32
+  dynamic reg: on, ϵ = 1.0e-13, δ = 2.0e-07
+  iter refine: on, reltol = 1.0e-13, abstol = 1.0e-12, 
+               max iter = 10, stop ratio = 5.0
+  equilibrate: on, min_scale = 1.0e-04, max_scale = 1.0e+04
+               max iter = 10
+
+iter    pcost        dcost       gap       pres      dres      k/t        μ       step      
+---------------------------------------------------------------------------------------------
+  0   0.0000e+00  -0.0000e+00  0.00e+00  9.19e-01  1.22e-16  1.00e+00  1.32e+00   ------   
+  1   2.3738e+01   2.3740e+01  4.66e-05  5.26e-01  5.30e-17  1.43e-01  1.87e-01  8.62e-01  
+  2   9.4379e+01   9.4381e+01  1.83e-05  1.07e-01  1.30e-16  2.89e-02  3.58e-02  8.42e-01  
+  3   1.2669e+02   1.2669e+02  3.22e-06  7.55e-03  1.07e-16  2.40e-03  2.62e-03  9.68e-01  
+  4   1.2796e+02   1.2796e+02  8.65e-08  1.74e-04  7.72e-17  5.70e-05  6.05e-05  9.84e-01  
+  5   1.2800e+02   1.2800e+02  9.37e-10  1.89e-06  6.85e-17  6.17e-07  6.55e-07  9.89e-01  
+  6   1.2800e+02   1.2800e+02  1.75e-11  3.52e-08  1.11e-16  1.15e-08  1.22e-08  9.81e-01  
+  7   1.2800e+02   1.2800e+02  3.38e-13  6.79e-10  2.32e-14  2.22e-10  2.36e-10  9.81e-01  
+---------------------------------------------------------------------------------------------
+Terminated with status = solved
+solve time = 65.3ms
+PROGRESS phase=refined size=64 order=3 refinement=1/2 e_lb_per_site=-1.9999999977943124
+-------------------------------------------------------------
+           Clarabel.jl v0.11.1  -  Clever Acronym              
+
+                   (c) Paul Goulart                          
+                University of Oxford, 2022                   
+-------------------------------------------------------------
+
+problem:
+  variables     = 3684
+  constraints   = 3979
+  nnz(P)        = 0
+  nnz(A)        = 4476
+  cones (total) = 381
+    : Zero        = 1,  numel = 295
+    : PSDTriangle = 380,  numel = (21,21,21,21,...,10)
+
+settings:
+  linear algebra: direct / qdldl, precision: 64 bit (1 thread)
+  max iter = 500, time limit = Inf,  max step = 0.990
+  tol_feas = 1.0e-08, tol_gap_abs = 1.0e-08, tol_gap_rel = 1.0e-08,
+  static reg : on, ϵ1 = 1.0e-08, ϵ2 = 4.9e-32
+  dynamic reg: on, ϵ = 1.0e-13, δ = 2.0e-07
+  iter refine: on, reltol = 1.0e-13, abstol = 1.0e-12, 
+               max iter = 10, stop ratio = 5.0
+  equilibrate: on, min_scale = 1.0e-04, max_scale = 1.0e+04
+               max iter = 10
+
+iter    pcost        dcost       gap       pres      dres      k/t        μ       step      
+---------------------------------------------------------------------------------------------
+  0   0.0000e+00  -0.0000e+00  0.00e+00  9.19e-01  1.22e-16  1.00e+00  1.32e+00   ------   
+  1   2.3738e+01   2.3740e+01  4.66e-05  5.26e-01  5.30e-17  1.43e-01  1.87e-01  8.62e-01  
+  2   9.4379e+01   9.4381e+01  1.83e-05  1.07e-01  1.30e-16  2.89e-02  3.58e-02  8.42e-01  
+  3   1.2669e+02   1.2669e+02  3.22e-06  7.55e-03  1.07e-16  2.40e-03  2.62e-03  9.68e-01  
+  4   1.2796e+02   1.2796e+02  8.65e-08  1.74e-04  7.72e-17  5.70e-05  6.05e-05  9.84e-01  
+  5   1.2800e+02   1.2800e+02  9.37e-10  1.89e-06  6.85e-17  6.17e-07  6.55e-07  9.89e-01  
+  6   1.2800e+02   1.2800e+02  1.75e-11  3.52e-08  1.11e-16  1.15e-08  1.22e-08  9.81e-01  
+  7   1.2800e+02   1.2800e+02  3.38e-13  6.79e-10  2.32e-14  2.22e-10  2.36e-10  9.81e-01  
+---------------------------------------------------------------------------------------------
+Terminated with status = solved
+solve time = 65.7ms
+PROGRESS phase=refined size=64 order=3 refinement=2/2 e_lb_per_site=-1.9999999977943124
+PROGRESS phase=solved size=64 order=3 status=OPTIMAL e_lb_per_site=-1.9999999977943124 relative_gap=nothing solve_wall_s=30.203752040863037
+PROGRESS phase=manifest path=/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--polyopt-L64-d3-r2/manifest.json status=ok
+PROGRESS phase=run-complete size=64 order=3 job=10006565

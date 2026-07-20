@@ -1,0 +1,1 @@
+{"run_id":"tfim-chain--ed-reset-probe8","run_dir":"results/tfim-chain--ed-reset-probe8","cells":[{"cell_id":"L28-t8","params":{"L":28,"mode":"probe","probe_repeats":3}}],"provenance":{"base_commit":"e9fea1c13a3ea1fc841b20691f5003fbecfec7ea","cell":"tfim-chain--ed"}}

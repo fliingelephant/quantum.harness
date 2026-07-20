@@ -1,0 +1,214 @@
+PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+Precompiling packages...
+ 128287.5 ms  ✓ Pkg (serial)
+  1 dependency successfully precompiled in 128 seconds
+    Updating git-repo `https://github.com/QuantumSOS/NCTSSoS.jl`
+    Updating registry at `~/harness-runs/tfim-chain--polyopt/depot/registries/General.toml`
+   Resolving package versions...
+   Installed LRUCache ──────────────────── v1.6.2
+   Installed TableTraits ───────────────── v1.0.1
+   Installed Crayons ───────────────────── v4.2.0
+   Installed DataAPI ───────────────────── v1.16.0
+   Installed IntegerMathUtils ──────────── v0.1.3
+   Installed Tables ────────────────────── v1.13.0
+   Installed SymbolicWedderburn ────────── v0.4.4
+   Installed DataValueInterfaces ───────── v1.0.0
+   Installed IteratorInterfaceExtensions ─ v1.0.0
+   Installed LaTeXStrings ──────────────── v1.4.0
+   Installed Reexport ──────────────────── v1.2.2
+   Installed Primes ────────────────────── v0.5.7
+   Installed Cyclotomics ───────────────── v0.3.2
+   Installed PermutationGroups ─────────── v0.6.4
+   Installed StarAlgebras ──────────────── v0.2.1
+   Installed Memoize ───────────────────── v0.4.4
+   Installed AbstractPermutations ──────── v0.3.3
+   Installed StringManipulation ────────── v0.4.5
+   Installed GroupsCore ────────────────── v0.5.2
+   Installed PrettyTables ──────────────── v3.4.2
+    Updating `~/harness-runs/tfim-chain--polyopt/env/Project.toml`
+  [bfd54a76] ~ NCTSSoS v0.1.0 ⇒ v0.1.0 `https://github.com/QuantumSOS/NCTSSoS.jl#main`
+    Updating `~/harness-runs/tfim-chain--polyopt/env/Manifest.toml`
+  [36d08e8a] + AbstractPermutations v0.3.3
+  [a8cc5b0e] + Crayons v4.2.0
+  [da8f5974] + Cyclotomics v0.3.2
+  [9a962f9c] + DataAPI v1.16.0
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [d5909c97] + GroupsCore v0.5.2
+  [18e54dd8] + IntegerMathUtils v0.1.3
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [8ac3fa9e] + LRUCache v1.6.2
+  [b964fa9f] + LaTeXStrings v1.4.0
+  [d8e11817] - MLStyle v0.4.17
+  [c03570c3] + Memoize v0.4.4
+  [bfd54a76] ~ NCTSSoS v0.1.0 ⇒ v0.1.0 `https://github.com/QuantumSOS/NCTSSoS.jl#main`
+  [8bc5a954] + PermutationGroups v0.6.4
+  [08abe8d2] + PrettyTables v3.4.2
+  [27ebfcd6] + Primes v0.5.7
+  [189a3867] + Reexport v1.2.2
+⌅ [0c0c59c1] + StarAlgebras v0.2.1
+  [892a3eda] + StringManipulation v0.4.5
+⌃ [858aa9a9] + SymbolicWedderburn v0.4.4
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.13.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [37e2e46d] ↑ LinearAlgebra v1.11.0 ⇒ v1.12.0
+  [3fa0cd96] + REPL v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] ↑ SparseArrays v1.11.0 ⇒ v1.12.0
+  [f489334b] + StyledStrings v1.11.0
+  [e66e0078] ↑ CompilerSupportLibraries_jll v1.1.1+0 ⇒ v1.3.0+1
+  [4536629a] ↑ OpenBLAS_jll v0.3.27+1 ⇒ v0.3.29+0
+  [05823500] ↑ OpenLibm_jll v0.8.5+0 ⇒ v0.8.7+0
+  [bea87d4a] ↑ SuiteSparse_jll v7.7.0+0 ⇒ v7.8.3+2
+  [83775a58] ↑ Zlib_jll v1.2.13+1 ⇒ v1.3.1+2
+  [8e850b90] ↑ libblastrampoline_jll v5.11.0+0 ⇒ v5.15.0+0
+        Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`
+Precompiling packages...
+    660.0 ms  ✓ Unicode
+    694.0 ms  ✓ GroupsCore
+   1286.7 ms  ✓ FillArrays
+    476.2 ms  ✓ IntegerMathUtils
+   1813.7 ms  ✓ OrderedCollections
+    397.8 ms  ✓ DataValueInterfaces
+    771.1 ms  ✓ Serialization
+    462.5 ms  ✓ LaTeXStrings
+    455.9 ms  ✓ OpenLibm_jll
+    571.8 ms  ✓ LRUCache
+    440.0 ms  ✓ Reexport
+    525.0 ms  ✓ Inflate
+    753.1 ms  ✓ DocStringExtensions
+    804.3 ms  ✓ AbstractTrees
+    482.9 ms  ✓ ExprTools
+    659.8 ms  ✓ Statistics
+    454.8 ms  ✓ IteratorInterfaceExtensions
+   2562.0 ms  ✓ IrrationalConstants
+   1745.2 ms  ✓ Collects
+    493.5 ms  ✓ DataAPI
+    507.5 ms  ✓ CompilerSupportLibraries_jll
+    547.9 ms  ✓ SuiteSparse_jll
+   2360.2 ms  ✓ Crayons
+    515.8 ms  ✓ StaticArraysCore
+    808.2 ms  ✓ TranscodingStreams
+   3716.9 ms  ✓ MacroTools
+    995.3 ms  ✓ GenericLinearAlgebra
+   2974.6 ms  ✓ InteractiveUtils
+   1862.0 ms  ✓ StructUtils
+    724.9 ms  ✓ Preferences
+    548.9 ms  ✓ AbstractPermutations
+    653.0 ms  ✓ Primes
+   1562.8 ms  ✓ NaNMath
+    451.8 ms  ✓ LRUCache → SerializationExt
+   2521.8 ms  ✓ DataStructures
+    492.5 ms  ✓ FillArrays → FillArraysStatisticsExt
+    418.0 ms  ✓ TableTraits
+    712.1 ms  ✓ LogExpFunctions
+   3954.9 ms  ✓ TimerOutputs
+   2551.3 ms  ✓ FixedSizeArrays
+    508.3 ms  ✓ DiffResults
+    561.5 ms  ✓ CodecZlib
+    567.1 ms  ✓ CommonSubexpressions
+    467.0 ms  ✓ Memoize
+   6409.6 ms  ✓ SparseArrays
+   5605.8 ms  ✓ Test
+    841.2 ms  ✓ SimpleTraits
+    443.8 ms  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+    491.8 ms  ✓ SnoopPrecompile
+    512.1 ms  ✓ PrecompileTools
+    611.9 ms  ✓ JLLWrappers
+   2020.3 ms  ✓ Tables
+    407.5 ms  ✓ FixedSizeArrays → FixedSizeArraysRandomExt
+    860.1 ms  ✓ AMD
+   1939.4 ms  ✓ StarAlgebras
+    695.0 ms  ✓ FillArrays → FillArraysSparseArraysExt
+    580.1 ms  ✓ SuiteSparse
+    644.7 ms  ✓ Statistics → SparseArraysExt
+   6612.9 ms  ✓ MutableArithmetics
+   2295.5 ms  ✓ Cyclotomics
+  58106.3 ms  ✓ REPL
+  31549.0 ms  ✓ StaticArrays
+   3406.7 ms  ✓ StringManipulation
+   2470.3 ms  ✓ PermutationGroups
+    748.9 ms  ✓ Bzip2_jll
+    763.5 ms  ✓ OpenSpecFun_jll
+    467.7 ms  ✓ StructUtils → StructUtilsTablesExt
+    687.9 ms  ✓ QDLDL
+   1994.6 ms  ✓ StaticArrays → StaticArraysStatisticsExt
+   9633.4 ms  ✓ Parsers
+    674.9 ms  ✓ FillArrays → FillArraysStaticArraysExt
+   2789.6 ms  ✓ ArnoldiMethod
+    548.0 ms  ✓ CodecBzip2
+   3186.8 ms  ✓ SpecialFunctions
+   5451.1 ms  ✓ JSON
+   7138.5 ms  ✓ Graphs
+   9795.0 ms  ✓ DiffRules
+   3003.0 ms  ✓ ChordalGraph
+  30983.3 ms  ✓ PrettyTables
+   5008.6 ms  ✓ ForwardDiff
+   8156.8 ms  ✓ CliqueTrees
+    772.1 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+  30738.0 ms  ✓ SymbolicWedderburn
+   1642.3 ms  ✓ CliqueTrees → AMDExt
+  62442.4 ms  ✓ MathOptInterface
+   2453.1 ms  ✓ MathOptInterface → MathOptInterfaceCliqueTreesExt
+  24875.6 ms  ✓ JuMP
+  85012.7 ms  ✓ Clarabel
+  10950.4 ms  ✓ NCTSSoS
+  89 dependencies successfully precompiled in 296 seconds. 10 already precompiled.
+   Resolving package versions...
+     Project No packages added to or removed from `~/harness-runs/tfim-chain--polyopt/env/Project.toml`
+    Manifest No packages added to or removed from `~/harness-runs/tfim-chain--polyopt/env/Manifest.toml`
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
+PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.18845009803772
+ERROR: LoadError: UndefVarError: `raw_status` not defined in `Main`
+Suggestion: add an appropriate import or assignment. This global was declared but not assigned.
+Hint: a global variable of this name also exists in JuMP.
+Stacktrace:
+ [1] top-level scope
+   @ ~/harness-runs/tfim-chain--polyopt/tfim_polyopt.jl:54
+ [2] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [3] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [4] _start()
+   @ Base ./client.jl:550
+in expression starting at /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/tfim_polyopt.jl:54
+-------------------------------------------------------------
+           Clarabel.jl v0.11.1  -  Clever Acronym              
+
+                   (c) Paul Goulart                          
+                University of Oxford, 2022                   
+-------------------------------------------------------------
+
+problem:
+  variables     = 164
+  constraints   = 183
+  nnz(P)        = 0
+  nnz(A)        = 204
+  cones (total) = 13
+    : Zero        = 1,  numel = 19
+    : PSDTriangle = 12,  numel = (21,21,10,10,...,10)
+
+settings:
+  linear algebra: direct / qdldl, precision: 64 bit (1 thread)
+  max iter = 500, time limit = Inf,  max step = 0.990
+  tol_feas = 1.0e-08, tol_gap_abs = 1.0e-08, tol_gap_rel = 1.0e-08,
+  static reg : on, ϵ1 = 1.0e-08, ϵ2 = 4.9e-32
+  dynamic reg: on, ϵ = 1.0e-13, δ = 2.0e-07
+  iter refine: on, reltol = 1.0e-13, abstol = 1.0e-12, 
+               max iter = 10, stop ratio = 5.0
+  equilibrate: on, min_scale = 1.0e-04, max_scale = 1.0e+04
+               max iter = 10
+
+iter    pcost        dcost       gap       pres      dres      k/t        μ       step      
+---------------------------------------------------------------------------------------------
+  0   0.0000e+00  -0.0000e+00  0.00e+00  8.40e-01  1.17e-16  1.00e+00  1.32e+00   ------   
+  1   1.5825e+00   1.5836e+00  6.96e-04  3.62e-01  5.31e-17  1.43e-01  1.86e-01  8.62e-01  
+  2   7.0256e+00   7.0281e+00  3.58e-04  4.00e-02  2.80e-16  1.89e-02  2.16e-02  9.39e-01  
+  3   7.9627e+00   7.9629e+00  1.96e-05  1.91e-03  8.71e-17  9.51e-04  1.05e-03  9.64e-01  
+  4   7.9991e+00   7.9991e+00  5.18e-07  4.41e-05  7.19e-17  2.25e-05  2.42e-05  9.83e-01  
+  5   8.0000e+00   8.0000e+00  5.24e-09  4.46e-07  1.15e-16  2.28e-07  2.44e-07  9.90e-01  
+  6   8.0000e+00   8.0000e+00  5.32e-11  4.54e-09  1.23e-16  2.31e-09  2.48e-09  9.90e-01  
+---------------------------------------------------------------------------------------------
+Terminated with status = solved
+solve time =  1.65s

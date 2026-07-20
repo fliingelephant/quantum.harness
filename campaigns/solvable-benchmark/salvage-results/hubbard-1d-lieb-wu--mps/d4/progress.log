@@ -1,0 +1,222 @@
+PROGRESS stage=bootstrap D=4 started=2026-07-20T00:11:54Z
+  Installing known registries into `~/harness-runs/hubbard-1d-lieb-wu--mps/depot`
+       Added `General` registry to ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/registries
+    Updating registry at `~/harness-runs/hubbard-1d-lieb-wu--mps/depot/registries/General.toml`
+   Installed TaskLocalValues ──────── v0.1.3
+   Installed Preferences ──────────── v1.5.2
+   Installed Accessors ────────────── v0.1.45
+   Installed IntegerMathUtils ─────── v0.1.3
+   Installed OhMyThreads ──────────── v0.8.6
+   Installed Adapt ────────────────── v4.7.0
+   Installed PtrArrays ────────────── v1.4.0
+   Installed LRUCache ─────────────── v1.6.2
+   Installed LoggingExtras ────────── v1.0.3
+   Installed BlockTensorKit ───────── v0.3.14
+   Installed OptimKit ─────────────── v0.4.3
+   Installed HashArrayMappedTries ─── v0.2.0
+   Installed WignerSymbols ────────── v2.0.0
+   Installed Dictionaries ─────────── v0.4.6
+   Installed TimerOutputs ─────────── v0.5.29
+   Installed ChunkSplitters ───────── v3.2.0
+   Installed Primes ───────────────── v0.5.7
+   Installed TensorKit ────────────── v0.17.1
+   Installed RecipesBase ──────────── v1.3.4
+   Installed BlockArrays ──────────── v1.9.5
+   Installed PrecompileTools ──────── v1.2.1
+   Installed StaticArraysCore ─────── v1.4.4
+   Installed ConstructionBase ─────── v1.6.0
+   Installed RationalRoots ────────── v0.2.1
+   Installed StableTasks ──────────── v0.1.7
+   Installed StaticArrays ─────────── v1.9.18
+   Installed ScopedValues ─────────── v1.6.2
+   Installed TensorKitSectors ─────── v0.3.9
+   Installed InitialValues ────────── v0.3.1
+   Installed Indexing ─────────────── v1.1.1
+   Installed VectorInterface ──────── v0.6.0
+   Installed MPSKitModels ─────────── v0.4.7
+   Installed HalfIntegers ─────────── v1.6.0
+   Installed StridedViews ─────────── v0.5.2
+   Installed FillArrays ───────────── v1.16.0
+   Installed BangBang ─────────────── v0.4.9
+   Installed MatrixAlgebraKit ─────── v0.6.9
+   Installed MPSKit ───────────────── v0.13.13
+   Installed PackageExtensionCompat ─ v1.0.2
+   Installed Strided ──────────────── v2.6.3
+   Installed TensorKitManifolds ───── v0.8.1
+   Installed Compat ───────────────── v4.18.1
+   Installed MacroTools ───────────── v0.5.16
+   Installed InverseFunctions ─────── v0.1.17
+   Installed CompositionsBase ─────── v0.1.2
+   Installed ExprTools ────────────── v0.1.10
+   Installed TupleTools ───────────── v1.6.0
+   Installed ArrayLayouts ─────────── v1.12.2
+   Installed TensorOperations ─────── v5.6.2
+   Installed KrylovKit ────────────── v0.10.4
+   Installed DocStringExtensions ──── v0.9.5
+    Updating `~/harness-runs/hubbard-1d-lieb-wu--mps/env/Project.toml`
+  [bb1c41ca] + MPSKit v0.13.13
+  [ca635005] + MPSKitModels v0.4.7
+  [07d1fe3e] + TensorKit v0.17.1
+    Updating `~/harness-runs/hubbard-1d-lieb-wu--mps/env/Manifest.toml`
+  [7d9f7c33] + Accessors v0.1.45
+  [79e6a3ab] + Adapt v4.7.0
+  [4c555306] + ArrayLayouts v1.12.2
+  [198e06fe] + BangBang v0.4.9
+  [8e7c35d0] + BlockArrays v1.9.5
+  [5f87ffc2] + BlockTensorKit v0.3.14
+  [ae650224] + ChunkSplitters v3.2.0
+  [34da2185] + Compat v4.18.1
+  [a33af91c] + CompositionsBase v0.1.2
+  [187b0558] + ConstructionBase v1.6.0
+  [85a47980] + Dictionaries v0.4.6
+  [ffbed154] + DocStringExtensions v0.9.5
+  [e2ba6199] + ExprTools v0.1.10
+  [1a297f60] + FillArrays v1.16.0
+  [f0d1745a] + HalfIntegers v1.6.0
+  [076d061b] + HashArrayMappedTries v0.2.0
+  [313cdc1a] + Indexing v1.1.1
+  [22cec73e] + InitialValues v0.3.1
+  [18e54dd8] + IntegerMathUtils v0.1.3
+  [3587e190] + InverseFunctions v0.1.17
+  [0b1a1467] + KrylovKit v0.10.4
+  [8ac3fa9e] + LRUCache v1.6.2
+⌅ [e6f89c97] + LoggingExtras v1.0.3
+  [bb1c41ca] + MPSKit v0.13.13
+  [ca635005] + MPSKitModels v0.4.7
+  [1914dd2f] + MacroTools v0.5.16
+  [6c742aac] + MatrixAlgebraKit v0.6.9
+  [67456a42] + OhMyThreads v0.8.6
+⌅ [77e91f04] + OptimKit v0.4.3
+  [65ce6f38] + PackageExtensionCompat v1.0.2
+⌅ [aea7be01] + PrecompileTools v1.2.1
+  [21216c6a] + Preferences v1.5.2
+  [27ebfcd6] + Primes v0.5.7
+  [43287f4e] + PtrArrays v1.4.0
+  [308eb6b3] + RationalRoots v0.2.1
+  [3cdcf5f2] + RecipesBase v1.3.4
+  [7e506255] + ScopedValues v1.6.2
+  [91464d47] + StableTasks v0.1.7
+  [90137ffa] + StaticArrays v1.9.18
+  [1e83bf80] + StaticArraysCore v1.4.4
+  [5e0ebb24] + Strided v2.6.3
+  [4db3bf67] + StridedViews v0.5.2
+  [ed4db957] + TaskLocalValues v0.1.3
+  [07d1fe3e] + TensorKit v0.17.1
+  [11fa318c] + TensorKitManifolds v0.8.1
+  [13a9c161] + TensorKitSectors v0.3.9
+  [6aa20fa7] + TensorOperations v5.6.2
+  [a759f4b9] + TimerOutputs v0.5.29
+  [9d95972d] + TupleTools v1.6.0
+  [409d34a3] + VectorInterface v0.6.0
+  [9f57e263] + WignerSymbols v2.0.0
+  [56f22d72] + Artifacts v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.11.0
+  [56ddb016] + Logging v1.11.0
+  [de0858da] + Printf v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.1.1+0
+  [4536629a] + OpenBLAS_jll v0.3.27+1
+  [8e850b90] + libblastrampoline_jll v5.11.0+0
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+Precompiling project...
+   1125.9 ms  ✓ TaskLocalValues
+   1136.6 ms  ✓ PackageExtensionCompat
+   1430.8 ms  ✓ CompilerSupportLibraries_jll
+   1572.7 ms  ✓ IntegerMathUtils
+   1612.7 ms  ✓ DocStringExtensions
+   1719.4 ms  ✓ HalfIntegers
+   1899.2 ms  ✓ Unicode
+   1884.7 ms  ✓ ConstructionBase
+   1904.3 ms  ✓ LRUCache
+   1932.4 ms  ✓ Adapt
+   1947.1 ms  ✓ VectorInterface
+   2055.0 ms  ✓ ExprTools
+   1091.1 ms  ✓ CompositionsBase
+   2242.1 ms  ✓ InverseFunctions
+   2307.5 ms  ✓ StableTasks
+   2992.9 ms  ✓ Serialization
+   1682.8 ms  ✓ Indexing
+   1308.1 ms  ✓ HashArrayMappedTries
+   1361.8 ms  ✓ TupleTools
+   1632.4 ms  ✓ PtrArrays
+   1414.2 ms  ✓ RationalRoots
+   2127.8 ms  ✓ ChunkSplitters
+   3615.9 ms  ✓ FillArrays
+   1807.8 ms  ✓ StaticArraysCore
+   1617.5 ms  ✓ LoggingExtras
+   1936.5 ms  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+   2307.8 ms  ✓ Primes
+   2154.5 ms  ✓ Compat
+   1256.0 ms  ✓ InverseFunctions → InverseFunctionsDatesExt
+   1274.1 ms  ✓ CompositionsBase → CompositionsBaseInverseFunctionsExt
+   2438.6 ms  ✓ Preferences
+   1132.0 ms  ✓ ScopedValues
+   3144.1 ms  ✓ InitialValues
+   1444.0 ms  ✓ LRUCache → SerializationExt
+    710.5 ms  ✓ Compat → CompatLinearAlgebraExt
+    682.5 ms  ✓ PrecompileTools
+   2598.9 ms  ✓ Dictionaries
+   6076.0 ms  ✓ MacroTools
+   4321.4 ms  ✓ KrylovKit
+   5002.4 ms  ✓ TimerOutputs
+   3796.2 ms  ✓ OptimKit
+   4514.3 ms  ✓ RecipesBase
+   5731.6 ms  ✓ WignerSymbols
+   3570.9 ms  ✓ Accessors
+    549.2 ms  ✓ Accessors → LinearAlgebraExt
+    925.2 ms  ✓ BangBang
+   8155.0 ms  ✓ StridedViews
+   1770.8 ms  ✓ OhMyThreads
+    779.1 ms  ✓ StridedViews → StridedViewsPtrArraysExt
+    876.0 ms  ✓ StridedViews → StridedViewsAdaptExt
+  10672.3 ms  ✓ StaticArrays
+   1254.8 ms  ✓ Adapt → AdaptStaticArraysExt
+   1284.8 ms  ✓ FillArrays → FillArraysStaticArraysExt
+   1437.8 ms  ✓ Accessors → StaticArraysExt
+   1490.0 ms  ✓ VectorInterface → VectorInterfaceStaticArraysExt
+   1556.3 ms  ✓ ConstructionBase → ConstructionBaseStaticArraysExt
+   1519.7 ms  ✓ BangBang → BangBangStaticArraysExt
+  15308.3 ms  ✓ ArrayLayouts
+   2713.1 ms  ✓ BlockArrays
+   1093.5 ms  ✓ BlockArrays → BlockArraysAdaptExt
+  24580.9 ms  ✓ Strided
+   2352.9 ms  ✓ TensorOperations
+   8702.4 ms  ✓ TensorKitSectors
+  47902.0 ms  ✓ MatrixAlgebraKit
+   6926.7 ms  ✓ TensorKit
+   1445.2 ms  ✓ TensorKitManifolds
+   2621.2 ms  ✓ BlockTensorKit
+   1834.1 ms  ✓ BlockTensorKit → BlockTensorKitAdaptExt
+  13890.3 ms  ✓ MPSKit
+   1959.8 ms  ✓ MPSKit → MPSKitAdaptExt
+  10568.8 ms  ✓ MPSKitModels
+  71 dependencies successfully precompiled in 91 seconds. 5 already precompiled.
+  2 dependencies had output during precompilation:
+┌ TensorOperations
+│  ┌ Info: TensorOperations can optionally be instructed to precompile several functions, which can be used to reduce the time to first execution (TTFX).
+│  │ This is disabled by default as this can take a while on some machines, and is only relevant for contraction-heavy workloads.
+│  │ 
+│  │ To enable or disable precompilation, you can use the following script:
+│  │ 
+│  │ ```julia
+│  │ using TensorOperations, Preferences
+│  │ set_preferences!(TensorOperations, "precompile_workload" => true; force=true)
+│  │ ```
+│  │ 
+│  └ This will create a `LocalPreferences.toml` file next to your current `Project.toml` file to store this setting in a persistent way.
+└  
+┌ MPSKit
+│  WARNING: using RecipesBase.AbstractBackend in module MPSKit conflicts with an existing identifier.
+└  
+PROGRESS stage=construct D=4 L_cell=2 tol=1.0e-10 maxiter=500 blas_threads=4
+PROGRESS iter=1 D=4 e0=-2.7831269578487916e-02 density=1.010572114119e+00 bnorm=3.280282e-01
+PROGRESS iter=10 D=4 e0=-5.5259498553642272e-01 density=1.000000000000e+00 bnorm=2.662982e-06
+RESULT D=4 e0=-5.5259498561652332e-01 oracle=-5.7372936789845452e-01 rel_err=3.683685e-02 density=1.000000000000e+00 bnorm=9.131695e-11 converged=true wall_s=54.531
+PROGRESS stage=finished D=4 ended=2026-07-20T00:17:22Z exit_code=0

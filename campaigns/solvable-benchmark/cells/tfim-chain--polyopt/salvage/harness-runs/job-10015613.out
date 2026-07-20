@@ -1,0 +1,2 @@
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+PROGRESS phase=build route=translation size=1024 order=2 julia_threads=8 blas_threads=8

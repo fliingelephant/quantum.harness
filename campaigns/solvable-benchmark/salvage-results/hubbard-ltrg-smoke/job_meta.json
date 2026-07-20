@@ -1,0 +1,11 @@
+{
+  "run": "hubbard-ltrg-smoke",
+  "L": 4,
+  "beta": 0.2,
+  "taus": "0.1",
+  "Dcs": "8",
+  "slurm_job": 10009159,
+  "started": "2026-07-20T05:24:48Z",
+  "ended": "2026-07-20T05:30:27Z",
+  "exit_code": 0
+}

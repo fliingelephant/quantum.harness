@@ -1,0 +1,30 @@
+{
+  "run_id": "tfim-chain--qcs-mps-L32",
+  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--qcs-mps-L32",
+  "cells": [
+    {
+      "cell_id": "L32",
+      "params": {
+        "L": 32,
+        "J": 1.0,
+        "h": 1.0,
+        "representation": "mps",
+        "depths": [
+          2,
+          4
+        ],
+        "chis": [
+          8,
+          16
+        ],
+        "seeds": [
+          11
+        ],
+        "maxiter": 30,
+        "progress_every": 10,
+        "benchmark_only": false,
+        "gradient_mode": "gradient-free"
+      }
+    }
+  ]
+}

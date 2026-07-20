@@ -1,0 +1,5 @@
+{
+  "status_runtime": "COMPLETED",
+  "failure": null,
+  "reason": "L=36 projected 147.4 core-hours at the measured 32-core L=34 rates (8620 s symmetry construction plus 7964 s for 101 Lanczos matvecs), exceeding R2's 100 core-hour single-run cap."
+}

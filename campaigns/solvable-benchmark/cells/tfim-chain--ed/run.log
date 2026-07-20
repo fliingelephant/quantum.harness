@@ -205,3 +205,12 @@
 2026-07-20T09:36:45.801381Z job=10015299 event=tail-progress note=PROGRESS t=2026-07-20T09:36:39Z stage=operator term_count=68 isreal=true vector_bytes=2021962944 solver_memory_estimate_bytes=6065888832
 2026-07-20T09:37:48.403391Z job=10015299 event=tail-progress note=PROGRESS t=2026-07-20T09:37:33Z stage=lanczos_start precision=1.0e-12 max_iterations=1000 random_seed=42
 2026-07-20T09:50:20.865925Z job=10015299 event=tail-progress note=Lanczos iteration 36
+2026-07-20T10:01:39.952953Z job=10015299 event=tail-progress note=Lanczos iteration 
+2026-07-20T10:03:41.244107Z job=10015299 event=monitor-window-ended note=job remains in queue after 60 checks; continue monitoring in a new window
+2026-07-20T10:03:48.451042Z job=10015299 event=monitoring-resumed note=submitted_at=2026-07-20T09:00:38Z
+2026-07-20T10:03:49.120302Z job=10015299 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T10:03:49.120725Z job=10015299 event=PD->R note=check=1 first RUNNING state
+2026-07-20T10:03:49.654088Z job=10015299 event=tail-progress note=Lanczos iteration 
+2026-07-20T10:10:58.811998Z job=10015299 event=queue note=check=8 state=not-in-queue (completed or purged — use: classify <run> 10015299) reason=None category=None
+2026-07-20T10:10:59.425704Z job=10015299 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-reset-L34/cells/L34/manifest.json
+2026-07-20T10:10:59.426008Z job=10015299 event=left-queue note=check=8 scheduler entry left squeue

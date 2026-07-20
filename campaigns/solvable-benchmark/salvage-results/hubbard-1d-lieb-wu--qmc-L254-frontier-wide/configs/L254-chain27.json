@@ -1,0 +1,17 @@
+{
+  "L": 254,
+  "role": "frontier-wide",
+  "variants": [
+    {
+      "N_blk": 40,
+      "N_blksteps": 160,
+      "N_eqblk": 5,
+      "N_wlk": 400,
+      "deltau": 0.025,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 27326027
+    }
+  ]
+}

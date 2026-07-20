@@ -1,0 +1,277 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+PROGRESS phase=env_sync project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc
+Checked 53 packages in 22ms
+Using Python 3.12.13 environment at: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv
+ENV_READY 3.22.3 [CpuDevice(id=0)]
+SETUP {"U": 4.0, "alpha": 2, "ansatz": "complex RBM", "boundary": "PBC", "hamiltonian": "-t sum_i,sigma (cdag_i,sigma c_i+1,sigma + h.c.) + U sum_i n_i,up n_i,down", "optimizer": "SGD+SR", "sampler": "MetropolisFermionHop", "sector": {"N_down": 10, "N_up": 10}, "seeds": [1234, 2345, 3456], "size": 20, "t": 1.0}
+BACKEND {"devices": ["cpu:0"], "jax": "0.11.0", "netket": "3.22.3", "python": "3.12.13", "x64": true}
+PROGRESS size=20 seed=1234 phase=compile seed_index=1/3
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/netket/utils/struct/pytree.py:62: InsufficientSamplesForSRWarning: 
+The number of samples (1024) is less than or equal to the number of parameters (3320).
+
+In this regime, the standard QGT-based SR formulation is inefficient and potentially unstable.
+You should switch to the kernel/minSR formulation by using:
+
+    nk.driver.VMC_SR(hamiltonian, optimizer, diag_shift=0.01, variational_state=your_state)
+
+instead of:
+
+    nk.driver.VMC(hamiltonian, optimizer, preconditioner=nk.optimizer.SR())
+
+VMC_SR automatically chooses the optimal implementation and is always recommended when using SR.
+This provides the same mathematical result but with much better performance and numerical stability.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.InsufficientSamplesForSRWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  obj.__init__(*args, **kwargs)
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/netket/optimizer/qgt/qgt_onthefly.py:139: HolomorphicUndeclaredWarning: 
+Defaulting to `holomorphic=False`, but this might lead to increased
+computational cost or disabled features. Check if your variational
+function is holomorphic, and if so specify `holomorphic=True`as an extra
+keyword argument.
+
+To silence this warning, specify the `holomorphic=False/True` keyword
+argument.
+
+To numerically check whether your variational function is or not holomorphic
+you can use the following snippet:
+
+```python
+   vs = nk.vqs.MCState(...)
+
+   nk.utils.is_probably_holomorphic(vs._apply_fun, vs.parameters, vs.samples, vs.model_state)
+```
+
+if `nk.utils.is_probably_holomorphic` returns False, then your function is not holomorphic.
+If it returns True, it is probably holomorphic.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.HolomorphicUndeclaredWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  warnings.warn(HolomorphicUndeclaredWarning(), UserWarning)
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/jax/_src/interpreters/partial_eval.py:2290: HolomorphicUndeclaredWarning: 
+Defaulting to `holomorphic=False`, but this might lead to increased
+computational cost or disabled features. Check if your variational
+function is holomorphic, and if so specify `holomorphic=True`as an extra
+keyword argument.
+
+To silence this warning, specify the `holomorphic=False/True` keyword
+argument.
+
+To numerically check whether your variational function is or not holomorphic
+you can use the following snippet:
+
+```python
+   vs = nk.vqs.MCState(...)
+
+   nk.utils.is_probably_holomorphic(vs._apply_fun, vs.parameters, vs.samples, vs.model_state)
+```
+
+if `nk.utils.is_probably_holomorphic` returns False, then your function is not holomorphic.
+If it returns True, it is probably holomorphic.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.HolomorphicUndeclaredWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  ans_pytree = fun(*args, **kwargs)
+PROGRESS size=20 seed=1234 iter=1/500 e0_per_site=0.06237528367 sigma_per_site=0.00854312 variance_per_site=1.58074
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/netket/optimizer/qgt/qgt_onthefly.py:139: HolomorphicUndeclaredWarning: 
+Defaulting to `holomorphic=False`, but this might lead to increased
+computational cost or disabled features. Check if your variational
+function is holomorphic, and if so specify `holomorphic=True`as an extra
+keyword argument.
+
+To silence this warning, specify the `holomorphic=False/True` keyword
+argument.
+
+To numerically check whether your variational function is or not holomorphic
+you can use the following snippet:
+
+```python
+   vs = nk.vqs.MCState(...)
+
+   nk.utils.is_probably_holomorphic(vs._apply_fun, vs.parameters, vs.samples, vs.model_state)
+```
+
+if `nk.utils.is_probably_holomorphic` returns False, then your function is not holomorphic.
+If it returns True, it is probably holomorphic.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.HolomorphicUndeclaredWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  warnings.warn(HolomorphicUndeclaredWarning(), UserWarning)
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/netket/optimizer/qgt/qgt_onthefly.py:139: HolomorphicUndeclaredWarning: 
+Defaulting to `holomorphic=False`, but this might lead to increased
+computational cost or disabled features. Check if your variational
+function is holomorphic, and if so specify `holomorphic=True`as an extra
+keyword argument.
+
+To silence this warning, specify the `holomorphic=False/True` keyword
+argument.
+
+To numerically check whether your variational function is or not holomorphic
+you can use the following snippet:
+
+```python
+   vs = nk.vqs.MCState(...)
+
+   nk.utils.is_probably_holomorphic(vs._apply_fun, vs.parameters, vs.samples, vs.model_state)
+```
+
+if `nk.utils.is_probably_holomorphic` returns False, then your function is not holomorphic.
+If it returns True, it is probably holomorphic.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.HolomorphicUndeclaredWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  warnings.warn(HolomorphicUndeclaredWarning(), UserWarning)
+PROGRESS size=20 seed=1234 iter=26/500 e0_per_site=-0.025560114534 sigma_per_site=0.00901805 variance_per_site=1.32691
+PROGRESS size=20 seed=1234 iter=51/500 e0_per_site=-0.278923388388 sigma_per_site=0.00729409 variance_per_site=0.571594
+PROGRESS size=20 seed=1234 iter=76/500 e0_per_site=-0.399607017447 sigma_per_site=0.00586231 variance_per_site=0.31685
+PROGRESS size=20 seed=1234 iter=101/500 e0_per_site=-0.444744403089 sigma_per_site=0.00420616 variance_per_site=0.252036
+PROGRESS size=20 seed=1234 iter=126/500 e0_per_site=-0.46048542361 sigma_per_site=0.00455925 variance_per_site=0.248241
+PROGRESS size=20 seed=1234 iter=151/500 e0_per_site=-0.474470023683 sigma_per_site=0.00379911 variance_per_site=0.222125
+PROGRESS size=20 seed=1234 iter=176/500 e0_per_site=-0.477441150068 sigma_per_site=0.00672041 variance_per_site=0.246059
+PROGRESS size=20 seed=1234 iter=201/500 e0_per_site=-0.499009499229 sigma_per_site=0.00445151 variance_per_site=0.187499
+PROGRESS size=20 seed=1234 iter=226/500 e0_per_site=-0.499051612579 sigma_per_site=0.0123347 variance_per_site=0.266141
+PROGRESS size=20 seed=1234 iter=251/500 e0_per_site=-0.51347128276 sigma_per_site=0.00554775 variance_per_site=0.220133
+PROGRESS size=20 seed=1234 iter=276/500 e0_per_site=-0.500477473876 sigma_per_site=0.0118035 variance_per_site=0.265041
+PROGRESS size=20 seed=1234 iter=301/500 e0_per_site=-0.50970601838 sigma_per_site=0.00910634 variance_per_site=0.226371
+PROGRESS size=20 seed=1234 iter=326/500 e0_per_site=-0.520252577322 sigma_per_site=0.00604759 variance_per_site=0.149039
+PROGRESS size=20 seed=1234 iter=351/500 e0_per_site=-0.516166548204 sigma_per_site=0.00817053 variance_per_site=0.201639
+PROGRESS size=20 seed=1234 iter=376/500 e0_per_site=-0.514495438347 sigma_per_site=0.00741773 variance_per_site=0.190257
+PROGRESS size=20 seed=1234 iter=401/500 e0_per_site=-0.536295140706 sigma_per_site=0.00307904 variance_per_site=0.0946974
+PROGRESS size=20 seed=1234 iter=426/500 e0_per_site=-0.540012305892 sigma_per_site=0.00319609 variance_per_site=0.0845047
+PROGRESS size=20 seed=1234 iter=451/500 e0_per_site=-0.533198610245 sigma_per_site=0.00564375 variance_per_site=0.109761
+PROGRESS size=20 seed=1234 iter=476/500 e0_per_site=-0.533805567671 sigma_per_site=0.00507865 variance_per_site=0.143054
+PROGRESS size=20 seed=1234 iter=500/500 e0_per_site=-0.537521268355 sigma_per_site=0.00353655 variance_per_site=0.0787884
+SEED_RESULT {"acceptance": 0.2741455078125, "energy": -10.441664517412143, "energy_per_site": -0.5220832258706072, "initial_energy_per_site": 0.06237528367002916, "initial_variance_per_site": 1.5807364724723751, "last_training_energy_per_site": -0.5375212683552, "parameter_count": 3320, "r_hat": 1.1028869576054297, "seed": 1234, "sigma": 0.15437852003479485, "sigma_per_site": 0.007718926001739743, "tail_drift_per_site": 0.003715700684172596, "tau_corr": 9.939394692779985, "variance": 4.675503441548649, "variance_per_site": 0.23377517207743245, "wall_s": 521.3132469654083}
+PROGRESS size=20 seed=2345 phase=compile seed_index=2/3
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/netket/utils/struct/pytree.py:62: InsufficientSamplesForSRWarning: 
+The number of samples (1024) is less than or equal to the number of parameters (3320).
+
+In this regime, the standard QGT-based SR formulation is inefficient and potentially unstable.
+You should switch to the kernel/minSR formulation by using:
+
+    nk.driver.VMC_SR(hamiltonian, optimizer, diag_shift=0.01, variational_state=your_state)
+
+instead of:
+
+    nk.driver.VMC(hamiltonian, optimizer, preconditioner=nk.optimizer.SR())
+
+VMC_SR automatically chooses the optimal implementation and is always recommended when using SR.
+This provides the same mathematical result but with much better performance and numerical stability.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.InsufficientSamplesForSRWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  obj.__init__(*args, **kwargs)
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/netket/optimizer/qgt/qgt_onthefly.py:139: HolomorphicUndeclaredWarning: 
+Defaulting to `holomorphic=False`, but this might lead to increased
+computational cost or disabled features. Check if your variational
+function is holomorphic, and if so specify `holomorphic=True`as an extra
+keyword argument.
+
+To silence this warning, specify the `holomorphic=False/True` keyword
+argument.
+
+To numerically check whether your variational function is or not holomorphic
+you can use the following snippet:
+
+```python
+   vs = nk.vqs.MCState(...)
+
+   nk.utils.is_probably_holomorphic(vs._apply_fun, vs.parameters, vs.samples, vs.model_state)
+```
+
+if `nk.utils.is_probably_holomorphic` returns False, then your function is not holomorphic.
+If it returns True, it is probably holomorphic.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.HolomorphicUndeclaredWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  warnings.warn(HolomorphicUndeclaredWarning(), UserWarning)
+PROGRESS size=20 seed=2345 iter=1/500 e0_per_site=0.0600825215136 sigma_per_site=0.0117481 variance_per_site=1.53195
+PROGRESS size=20 seed=2345 iter=26/500 e0_per_site=-0.0379556852209 sigma_per_site=0.00881614 variance_per_site=1.34235
+PROGRESS size=20 seed=2345 iter=51/500 e0_per_site=-0.297709823221 sigma_per_site=0.00535336 variance_per_site=0.529097
+PROGRESS size=20 seed=2345 iter=76/500 e0_per_site=-0.403113981956 sigma_per_site=0.00444384 variance_per_site=0.313262
+PROGRESS size=20 seed=2345 iter=101/500 e0_per_site=-0.438022989769 sigma_per_site=0.00403055 variance_per_site=0.211232
+PROGRESS size=20 seed=2345 iter=126/500 e0_per_site=-0.467658958746 sigma_per_site=0.00388685 variance_per_site=0.207598
+PROGRESS size=20 seed=2345 iter=151/500 e0_per_site=-0.484843398555 sigma_per_site=0.003844 variance_per_site=0.193821
+PROGRESS size=20 seed=2345 iter=176/500 e0_per_site=-0.50543107128 sigma_per_site=0.00423089 variance_per_site=0.178594
+PROGRESS size=20 seed=2345 iter=201/500 e0_per_site=-0.50883648914 sigma_per_site=0.00387051 variance_per_site=0.217709
+PROGRESS size=20 seed=2345 iter=226/500 e0_per_site=-0.511559784441 sigma_per_site=0.00564298 variance_per_site=0.213767
+PROGRESS size=20 seed=2345 iter=251/500 e0_per_site=-0.525066085907 sigma_per_site=0.00797435 variance_per_site=0.194548
+PROGRESS size=20 seed=2345 iter=276/500 e0_per_site=-0.532845273381 sigma_per_site=0.00452464 variance_per_site=0.15656
+PROGRESS size=20 seed=2345 iter=301/500 e0_per_site=-0.540908998446 sigma_per_site=0.00300471 variance_per_site=0.156541
+PROGRESS size=20 seed=2345 iter=326/500 e0_per_site=-0.536621271124 sigma_per_site=0.00687797 variance_per_site=0.189192
+PROGRESS size=20 seed=2345 iter=351/500 e0_per_site=-0.53043927968 sigma_per_site=0.0106256 variance_per_site=0.267034
+PROGRESS size=20 seed=2345 iter=376/500 e0_per_site=-0.545997367552 sigma_per_site=0.00356097 variance_per_site=0.112047
+PROGRESS size=20 seed=2345 iter=401/500 e0_per_site=-0.54873169901 sigma_per_site=0.00421701 variance_per_site=0.135603
+PROGRESS size=20 seed=2345 iter=426/500 e0_per_site=-0.55723022531 sigma_per_site=0.00255286 variance_per_site=0.0853101
+PROGRESS size=20 seed=2345 iter=451/500 e0_per_site=-0.551887513427 sigma_per_site=0.00404723 variance_per_site=0.138442
+PROGRESS size=20 seed=2345 iter=476/500 e0_per_site=-0.551845349765 sigma_per_site=0.00433988 variance_per_site=0.141331
+PROGRESS size=20 seed=2345 iter=500/500 e0_per_site=-0.549401745256 sigma_per_site=0.00511882 variance_per_site=0.134907
+SEED_RESULT {"acceptance": 0.2820166015625, "energy": -11.136572129133334, "energy_per_site": -0.5568286064566668, "initial_energy_per_site": 0.06008252151356998, "initial_variance_per_site": 1.5319532410804517, "last_training_energy_per_site": -0.5494017452561922, "parameter_count": 3320, "r_hat": 1.0186567272467089, "seed": 2345, "sigma": 0.038196211682508474, "sigma_per_site": 0.0019098105841254237, "tail_drift_per_site": 0.0024436045090794334, "tau_corr": 0.9939048300821036, "variance": 2.000081090705584, "variance_per_site": 0.1000040545352792, "wall_s": 512.3861017227173}
+PROGRESS size=20 seed=3456 phase=compile seed_index=3/3
+PROGRESS size=20 seed=3456 iter=1/500 e0_per_site=0.0488713463067 sigma_per_site=0.0101234 variance_per_site=1.54163
+PROGRESS size=20 seed=3456 iter=26/500 e0_per_site=-0.0503752135426 sigma_per_site=0.00955679 variance_per_site=1.27068
+PROGRESS size=20 seed=3456 iter=51/500 e0_per_site=-0.299770152648 sigma_per_site=0.00569186 variance_per_site=0.540612
+PROGRESS size=20 seed=3456 iter=76/500 e0_per_site=-0.391621716457 sigma_per_site=0.00465054 variance_per_site=0.32774
+PROGRESS size=20 seed=3456 iter=101/500 e0_per_site=-0.435601223831 sigma_per_site=0.00550896 variance_per_site=0.255253
+PROGRESS size=20 seed=3456 iter=126/500 e0_per_site=-0.45380049217 sigma_per_site=0.00357007 variance_per_site=0.213948
+PROGRESS size=20 seed=3456 iter=151/500 e0_per_site=-0.484469085825 sigma_per_site=0.00502479 variance_per_site=0.331231
+PROGRESS size=20 seed=3456 iter=176/500 e0_per_site=-0.497422465815 sigma_per_site=0.00312092 variance_per_site=0.170461
+PROGRESS size=20 seed=3456 iter=201/500 e0_per_site=-0.503332421166 sigma_per_site=0.00382674 variance_per_site=0.202203
+PROGRESS size=20 seed=3456 iter=226/500 e0_per_site=-0.509251844176 sigma_per_site=0.00549961 variance_per_site=0.317166
+PROGRESS size=20 seed=3456 iter=251/500 e0_per_site=-0.506287409594 sigma_per_site=0.0158071 variance_per_site=0.444125
+PROGRESS size=20 seed=3456 iter=276/500 e0_per_site=-0.531459416875 sigma_per_site=0.00353564 variance_per_site=0.163592
+PROGRESS size=20 seed=3456 iter=301/500 e0_per_site=-0.522132909998 sigma_per_site=0.0132266 variance_per_site=0.25711
+PROGRESS size=20 seed=3456 iter=326/500 e0_per_site=-0.514155427957 sigma_per_site=0.0142033 variance_per_site=2.15939
+PROGRESS size=20 seed=3456 iter=351/500 e0_per_site=-0.539229577267 sigma_per_site=0.0037357 variance_per_site=0.154364
+PROGRESS size=20 seed=3456 iter=376/500 e0_per_site=-0.539208567854 sigma_per_site=0.00329035 variance_per_site=0.135593
+PROGRESS size=20 seed=3456 iter=401/500 e0_per_site=-0.541842641615 sigma_per_site=0.00419491 variance_per_site=0.161255
+PROGRESS size=20 seed=3456 iter=426/500 e0_per_site=-0.530089279012 sigma_per_site=0.00669212 variance_per_site=0.201841
+PROGRESS size=20 seed=3456 iter=451/500 e0_per_site=-0.540029833933 sigma_per_site=0.0044276 variance_per_site=0.139454
+PROGRESS size=20 seed=3456 iter=476/500 e0_per_site=-0.54150325241 sigma_per_site=0.0046089 variance_per_site=0.150252
+PROGRESS size=20 seed=3456 iter=500/500 e0_per_site=-0.54695898391 sigma_per_site=0.00357616 variance_per_site=0.178776
+SEED_RESULT {"acceptance": 0.27380126953125, "energy": -10.86601238170396, "energy_per_site": -0.543300619085198, "initial_energy_per_site": 0.04887134630665826, "initial_variance_per_site": 1.5416346087541817, "last_training_energy_per_site": -0.5469589839101318, "parameter_count": 3320, "r_hat": 1.039388569525879, "seed": 3456, "sigma": 0.05582643153081518, "sigma_per_site": 0.002791321576540759, "tail_drift_per_site": 0.005455731499939498, "tau_corr": 2.2686835633490086, "variance": 2.305347328738165, "variance_per_site": 0.11526736643690824, "wall_s": 515.8629171848297}
+FINAL {"aggregate": {"energy_per_site": -0.5407374838041573, "max_r_hat": 1.1028869576054297, "max_tail_drift_per_site": 0.005455731499939498, "seed_sem_per_site": 0.01011167007091671, "seed_spread_per_site": 0.03474538058605958, "sigma_per_site": 0.010494620398824914, "variance_per_site": 0.14968219768320665}, "backend": {"devices": ["cpu:0"], "jax": "0.11.0", "netket": "3.22.3", "python": "3.12.13", "x64": true}, "cell_id": "cell-0001", "convergence": {"passed": false, "r_hat_below_1p1": false, "seed_spread_below_0p02": false, "tail_drift_below_0p01": true, "variance_decreased_all_seeds": true}, "params": {"size": 20}, "provenance": {"base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea", "purpose": "size-first extension rung L=20 after L=18 passed", "resource_basis": "L18 physics wall 1380.7245s; parameter-count projection (20/18)^2 plus 50% margin"}, "seed_results": [{"acceptance": 0.2741455078125, "energy": -10.441664517412143, "energy_per_site": -0.5220832258706072, "initial_energy_per_site": 0.06237528367002916, "initial_variance_per_site": 1.5807364724723751, "last_training_energy_per_site": -0.5375212683552, "parameter_count": 3320, "r_hat": 1.1028869576054297, "seed": 1234, "sigma": 0.15437852003479485, "sigma_per_site": 0.007718926001739743, "tail_drift_per_site": 0.003715700684172596, "tau_corr": 9.939394692779985, "variance": 4.675503441548649, "variance_per_site": 0.23377517207743245, "wall_s": 521.3132469654083}, {"acceptance": 0.2820166015625, "energy": -11.136572129133334, "energy_per_site": -0.5568286064566668, "initial_energy_per_site": 0.06008252151356998, "initial_variance_per_site": 1.5319532410804517, "last_training_energy_per_site": -0.5494017452561922, "parameter_count": 3320, "r_hat": 1.0186567272467089, "seed": 2345, "sigma": 0.038196211682508474, "sigma_per_site": 0.0019098105841254237, "tail_drift_per_site": 0.0024436045090794334, "tau_corr": 0.9939048300821036, "variance": 2.000081090705584, "variance_per_site": 0.1000040545352792, "wall_s": 512.3861017227173}, {"acceptance": 0.27380126953125, "energy": -10.86601238170396, "energy_per_site": -0.543300619085198, "initial_energy_per_site": 0.04887134630665826, "initial_variance_per_site": 1.5416346087541817, "last_training_energy_per_site": -0.5469589839101318, "parameter_count": 3320, "r_hat": 1.039388569525879, "seed": 3456, "sigma": 0.05582643153081518, "sigma_per_site": 0.002791321576540759, "tail_drift_per_site": 0.005455731499939498, "tau_corr": 2.2686835633490086, "variance": 2.305347328738165, "variance_per_site": 0.11526736643690824, "wall_s": 515.8629171848297}], "settings": {"U": 4.0, "alpha": 2, "diag_shift": 0.1, "final_samples": 4096, "learning_rate": 0.01, "n_chains": 32, "n_discard_per_chain": 32, "n_iter": 500, "n_samples": 1024, "progress_every": 25, "seeds": [1234, 2345, 3456], "sweep_multiplier": 4, "t": 1.0}, "status": "success", "wall_s": 1557.2980058193207}

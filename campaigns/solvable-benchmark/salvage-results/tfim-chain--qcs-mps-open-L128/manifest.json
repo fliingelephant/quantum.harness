@@ -1,0 +1,190 @@
+{
+  "status": "ok",
+  "cell": "tfim-chain--qcs",
+  "run_id": "tfim-chain--qcs-mps-open-L128",
+  "L": 128,
+  "J": 1.0,
+  "h": 1.0,
+  "boundary": "PBC",
+  "operator_convention": "Pauli",
+  "method_route": "VQE with mps forward simulation",
+  "ansatz": "translation-invariant Hamiltonian variational circuit with open entangler layer",
+  "representation": "mps",
+  "backend": "jax-cpu",
+  "dtype": "complex128",
+  "contractor": "greedy",
+  "observable": "Pauli-sum energy per site",
+  "gradient": "Powell gradient-free after failed MPS AD check",
+  "jit_boundary": "full value-and-gradient objective",
+  "optimizer": "Nelder-Mead",
+  "versions": {
+    "python": "3.11.15",
+    "jax": "0.10.2",
+    "tensorcircuit": "1.8.0",
+    "numpy": "2.4.6"
+  },
+  "devices": [
+    "cpu:0"
+  ],
+  "cpu_affinity": [
+    1
+  ],
+  "records": [
+    {
+      "chi": 8,
+      "depth": 2,
+      "seed": 11,
+      "energy_per_site": -1.2421032665667846,
+      "grad_norm": null,
+      "optimizer_success": true,
+      "optimizer_status": 0,
+      "optimizer_message": "Optimization terminated successfully.",
+      "iterations": 574,
+      "function_evals": 990,
+      "compile_s": 48.81609498569742,
+      "warm_value_grad_s": 0.012502169236540794,
+      "optimizer_loop_s": 14.008852038998157,
+      "angles": [
+        [
+          -0.20029916539533968,
+          -1.2912468805113384
+        ],
+        [
+          -0.35855210566139417,
+          -0.6178198619375266
+        ]
+      ]
+    },
+    {
+      "chi": 8,
+      "depth": 4,
+      "seed": 11,
+      "energy_per_site": -1.2603613621960965,
+      "grad_norm": null,
+      "optimizer_success": true,
+      "optimizer_status": 0,
+      "optimizer_message": "Optimization terminated successfully.",
+      "iterations": 441,
+      "function_evals": 726,
+      "compile_s": 130.06965105514973,
+      "warm_value_grad_s": 0.037883474957197905,
+      "optimizer_loop_s": 27.9351949528791,
+      "angles": [
+        [
+          -0.1793450221535,
+          -1.4401717886721426
+        ],
+        [
+          -0.4101988511570074,
+          -1.3286522157447633
+        ],
+        [
+          -0.4834892707536105,
+          -1.150580260575465
+        ],
+        [
+          -0.409221452067954,
+          -0.48435376379161127
+        ]
+      ]
+    },
+    {
+      "chi": 16,
+      "depth": 2,
+      "seed": 11,
+      "energy_per_site": -1.2421032665667846,
+      "grad_norm": null,
+      "optimizer_success": true,
+      "optimizer_status": 0,
+      "optimizer_message": "Optimization terminated successfully.",
+      "iterations": 574,
+      "function_evals": 990,
+      "compile_s": 48.45603385055438,
+      "warm_value_grad_s": 0.013616628013551235,
+      "optimizer_loop_s": 14.049610297195613,
+      "angles": [
+        [
+          -0.20029916539533968,
+          -1.2912468805113384
+        ],
+        [
+          -0.35855210566139417,
+          -0.6178198619375266
+        ]
+      ]
+    },
+    {
+      "chi": 16,
+      "depth": 4,
+      "seed": 11,
+      "energy_per_site": -1.2604659897012653,
+      "grad_norm": null,
+      "optimizer_success": true,
+      "optimizer_status": 0,
+      "optimizer_message": "Optimization terminated successfully.",
+      "iterations": 378,
+      "function_evals": 643,
+      "compile_s": 128.96467607608065,
+      "warm_value_grad_s": 0.056537494994699955,
+      "optimizer_loop_s": 38.20070974715054,
+      "angles": [
+        [
+          -0.1823411279517988,
+          -1.4403474054933452
+        ],
+        [
+          -0.41395726549110595,
+          -1.330296303585796
+        ],
+        [
+          -0.4861013208215354,
+          -1.1528122873779458
+        ],
+        [
+          -0.4106985101493841,
+          -0.48497634276566914
+        ]
+      ]
+    }
+  ],
+  "best": {
+    "chi": 16,
+    "depth": 4,
+    "seed": 11,
+    "energy_per_site": -1.2604659897012653,
+    "grad_norm": null,
+    "optimizer_success": true,
+    "optimizer_status": 0,
+    "optimizer_message": "Optimization terminated successfully.",
+    "iterations": 378,
+    "function_evals": 643,
+    "compile_s": 128.96467607608065,
+    "warm_value_grad_s": 0.056537494994699955,
+    "optimizer_loop_s": 38.20070974715054,
+    "angles": [
+      [
+        -0.1823411279517988,
+        -1.4403474054933452
+      ],
+      [
+        -0.41395726549110595,
+        -1.330296303585796
+      ],
+      [
+        -0.4861013208215354,
+        -1.1528122873779458
+      ],
+      [
+        -0.4106985101493841,
+        -0.48497634276566914
+      ]
+    ]
+  },
+  "deepest_seed_spread": 0.0,
+  "last_depth_shift": 0.01836272313448073,
+  "last_chi_shift": 0.00010462750516881947,
+  "gradient_check": null,
+  "statevector_check": null,
+  "path_search_s": 0.0,
+  "total_wall_s": 452.51975733507425
+}

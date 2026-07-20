@@ -1,0 +1,65 @@
+{
+  "J": 1.0,
+  "algorithm": "moment-SOHS dual with correlative and term sparsity",
+  "assembly_s": 534.6310868263245,
+  "boundary": "PBC",
+  "cell": "tfim-chain--polyopt",
+  "clarabel_tolerances": {
+    "max_iter": 500,
+    "tol_feas": 1.0e-8,
+    "tol_gap_abs": 1.0e-8,
+    "tol_gap_rel": 1.0e-8
+  },
+  "clarabel_version": "0.11.1",
+  "clique_count": 65534,
+  "clique_size_histogram": {
+    "1": 32768,
+    "3": 32766
+  },
+  "cpus": 1,
+  "cs_algo": "MF",
+  "dual_status": "FEASIBLE_POINT",
+  "dualized": true,
+  "ended": "2026-07-19T15:35:28.933Z",
+  "energy_lower_bound": -65535.999928076766,
+  "energy_lower_bound_per_site": -1.999999997805077,
+  "h": 1.0,
+  "julia_version": "1.12.6",
+  "moment_basis_size_histogram": {
+    "2": 32768,
+    "8": 32766
+  },
+  "moment_matrix_block_count": 197444,
+  "moment_matrix_max_block": 3,
+  "moment_matrix_size_histogram": {
+    "1": 67224,
+    "2": 96600,
+    "3": 33620
+  },
+  "n_unique_moment_matrix_elements": 73942,
+  "nctssos_version": "0.1.0",
+  "node": "cpu1-107",
+  "objective_bound": null,
+  "objective_history": [
+    -65535.999928076766,
+    -65535.999928076766,
+    -65535.999928076766
+  ],
+  "operator_convention": "Pauli",
+  "order": 3,
+  "partition": "i64m512u",
+  "primal_status": "FEASIBLE_POINT",
+  "raw_status": "SOLVED",
+  "refinements": 2,
+  "relative_gap": null,
+  "size": 32768,
+  "slurm_job": 10006660,
+  "solve_wall_s": 757.9626519680023,
+  "solver": "Clarabel",
+  "solver_time_s": 44.060497419,
+  "started": "2026-07-19T15:12:49.992Z",
+  "status": "ok",
+  "symmetry_reduction": false,
+  "termination_status": "OPTIMAL",
+  "ts_algo": "MMD"
+}

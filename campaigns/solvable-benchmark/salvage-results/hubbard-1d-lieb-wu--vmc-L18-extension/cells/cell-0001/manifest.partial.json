@@ -1,0 +1,94 @@
+{
+  "status": "running",
+  "cell_id": "cell-0001",
+  "params": {
+    "size": 18
+  },
+  "settings": {
+    "t": 1.0,
+    "U": 4.0,
+    "alpha": 2,
+    "n_chains": 32,
+    "n_samples": 1024,
+    "final_samples": 4096,
+    "n_iter": 500,
+    "learning_rate": 0.01,
+    "diag_shift": 0.1,
+    "n_discard_per_chain": 32,
+    "sweep_multiplier": 4,
+    "progress_every": 25,
+    "seeds": [
+      1234,
+      2345,
+      3456
+    ]
+  },
+  "provenance": {
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+    "purpose": "size-first extension rung L=18",
+    "resource_basis": "a128m512u L18 probes: c8=96.0919s, c16=107.7764s, c32=105.0714s; 8 cores widest productive; projected full wall 1316s plus 50%"
+  },
+  "started_unix": 1784538962.22224,
+  "seed_results": [
+    {
+      "seed": 1234,
+      "energy": -9.835231014754985,
+      "energy_per_site": -0.5464017230419436,
+      "sigma": 0.03163667476118737,
+      "sigma_per_site": 0.001757593042288187,
+      "variance": 3.2774089456526037,
+      "variance_per_site": 0.182078274758478,
+      "r_hat": 1.0059123670881793,
+      "tau_corr": 0.1254332660337284,
+      "acceptance": 0.27596842447916664,
+      "parameter_count": 2700,
+      "wall_s": 460.82759380340576,
+      "initial_energy_per_site": -0.06613585940773171,
+      "initial_variance_per_site": 1.5599665855742473,
+      "last_training_energy_per_site": -0.5510721760784261,
+      "tail_drift_per_site": 0.006230618884511485
+    },
+    {
+      "seed": 2345,
+      "energy": -9.756899168767394,
+      "energy_per_site": -0.5420499538204108,
+      "sigma": 0.0741927463434952,
+      "sigma_per_site": 0.004121819241305289,
+      "variance": 3.4656497948105187,
+      "variance_per_site": 0.1925360997116955,
+      "r_hat": 1.0455380681072666,
+      "tau_corr": 2.7528809720303338,
+      "acceptance": 0.27982042100694443,
+      "parameter_count": 2700,
+      "wall_s": 455.8149814605713,
+      "initial_energy_per_site": -0.06279380606355268,
+      "initial_variance_per_site": 1.5667116255859344,
+      "last_training_energy_per_site": -0.5456168725613589,
+      "tail_drift_per_site": 0.003998502374578106
+    },
+    {
+      "seed": 3456,
+      "energy": -9.86582085031411,
+      "energy_per_site": -0.5481011583507839,
+      "sigma": 0.025896456913135177,
+      "sigma_per_site": 0.0014386920507297321,
+      "variance": 2.777155086312539,
+      "variance_per_site": 0.15428639368402994,
+      "r_hat": 1.0043895306326642,
+      "tau_corr": 0.0,
+      "acceptance": 0.2805989583333333,
+      "parameter_count": 2700,
+      "wall_s": 455.1053249835968,
+      "initial_energy_per_site": -0.05954236007839934,
+      "initial_variance_per_site": 1.5604608160699132,
+      "last_training_energy_per_site": -0.5454921335035657,
+      "tail_drift_per_site": 0.0017906451839134752
+    }
+  ],
+  "latest_progress": {
+    "iteration": 499,
+    "energy_per_site": -0.5454921335035657,
+    "sigma_per_site": 0.0030592460486944086,
+    "variance_per_site": 0.1861942021090054
+  }
+}

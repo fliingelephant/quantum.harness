@@ -1,0 +1,242 @@
+hubbard-1d-lieb-wu--ed
+hubbard-1d-lieb-wu--ltrg
+hubbard-1d-lieb-wu--mps
+hubbard-1d-lieb-wu--qmc
+hubbard-1d-lieb-wu--vmc
+ising-2d-onsager--mcrg
+slurm-10006123.out
+tfim-chain--ed
+tfim-chain--ltrg
+tfim-chain--polyopt
+tfim-chain--qcs
+---RESULTS---
+hubbard-1d-lieb-wu--ed-scaling
+hubbard-1d-lieb-wu--ed-validation
+hubbard-1d-lieb-wu--mps
+hubbard-1d-lieb-wu--qmc-L14-production
+hubbard-1d-lieb-wu--qmc-L14-refine
+hubbard-1d-lieb-wu--qmc-L254-frontier-wide
+hubbard-1d-lieb-wu--qmc-L30-production-longblocks
+hubbard-1d-lieb-wu--qmc-L62-production-longblocks
+hubbard-1d-lieb-wu--qmc-L62-refine-320
+hubbard-1d-lieb-wu--qmc-L62-width-probe
+hubbard-1d-lieb-wu--qmc-L6-production
+hubbard-1d-lieb-wu--qmc-L6-smoke
+hubbard-1d-lieb-wu--vmc-L18-extension
+hubbard-1d-lieb-wu--vmc-L18-scale-a128-c16
+hubbard-1d-lieb-wu--vmc-L18-scale-a128-c32
+hubbard-1d-lieb-wu--vmc-L18-scale-a128-c8
+hubbard-1d-lieb-wu--vmc-L18-scale-c8
+hubbard-1d-lieb-wu--vmc-L18-scale-c8-retry
+hubbard-1d-lieb-wu--vmc-L20-extension
+hubbard-ltrg-diagnostic
+hubbard-ltrg-diagnostic-fixed
+hubbard-ltrg-L4
+hubbard-ltrg-L4-fixed
+hubbard-ltrg-L8
+hubbard-ltrg-L8-Dc200
+hubbard-ltrg-smoke
+ising-2d-onsager--mcrg-L45
+ising-2d-onsager--mcrg-L45-cpu
+ising-2d-onsager--mcrg-probe-cpu2b-L45
+ising-2d-onsager--mcrg-probe-cpu2-L45
+ising-2d-onsager--mcrg-probe-gpu-L45
+ising-2d-onsager--mcrg-probe-L45
+ising-2d-onsager--mcrg-smoke-L18
+ising-2d-onsager--mcrg-wideprobe-L300
+tfim-chain--ed-reset-L34
+tfim-chain--ed-reset-L8
+tfim-chain--ed-reset-probe16
+tfim-chain--ed-reset-probe32
+tfim-chain--ed-reset-probe64
+tfim-chain--ed-reset-probe8
+tfim-chain--ltrg-L128
+tfim-chain--ltrg-L16
+tfim-chain--ltrg-L256
+tfim-chain--ltrg-L32
+tfim-chain--ltrg-L64
+tfim-chain--ltrg-L8
+tfim-chain--ltrg-smoke
+tfim-chain--ltrg-smoke-retry
+tfim-chain--polyopt-L1024-d3-r2
+tfim-chain--polyopt-L128-d3-r2
+tfim-chain--polyopt-L131072-d3-r2
+tfim-chain--polyopt-L16384-d3-r2
+tfim-chain--polyopt-L16-d3-r2
+tfim-chain--polyopt-L2048-d3-r2
+tfim-chain--polyopt-L256-d3-r2
+tfim-chain--polyopt-L262144-d3-r2
+tfim-chain--polyopt-L32768-d3-r2
+tfim-chain--polyopt-L32-d3-r2
+tfim-chain--polyopt-L4096-d3-r2
+tfim-chain--polyopt-L512-d3-r2
+tfim-chain--polyopt-L64-d3-r2
+tfim-chain--polyopt-L65536-d3-r2
+tfim-chain--polyopt-L8192-d3-r2
+tfim-chain--polyopt-L8-d3-r2
+tfim-chain--polyopt-reset-validate-L4-d2-t1
+tfim-chain--polyopt-reset-width-L1024-d2-t1
+tfim-chain--polyopt-reset-width-L1024-d2-t2
+tfim-chain--polyopt-reset-width-L1024-d2-t4
+tfim-chain--polyopt-reset-width-L1024-d2-t8
+tfim-chain--polyopt-smoke-L4-d2
+tfim-chain--polyopt-smoke-L4-d2-r2
+tfim-chain--polyopt-smoke-L4-d3-r2
+tfim-chain--polyopt-smoke-retry2-L4-d2
+tfim-chain--polyopt-smoke-retry3-L4-d2
+tfim-chain--polyopt-smoke-retry-L4-d2
+tfim-chain--polyopt-smoke-retry-L4-d2-r2
+tfim-chain--qcs-mps-L32
+tfim-chain--qcs-mps-L32-refine
+tfim-chain--qcs-mps-L32-refine2
+tfim-chain--qcs-mps-L64
+tfim-chain--qcs-mps-open-L128
+tfim-chain--qcs-mps-open-L256
+tfim-chain--qcs-mps-open-L256-retry1
+tfim-chain--qcs-mps-open-L64
+tfim-chain--qcs-mps-open-L64-refine
+tfim-chain--qcs-mps-scale-c1-L16
+tfim-chain--qcs-mps-scale-c8-L16
+tfim-chain--qcs-mps-smoke-L4
+---SACCT---
+JobID|JobName|State|Elapsed|AllocCPUS|CPUTimeRAW
+10007178|tfim-qcs-L20|CANCELLED by 203727|13:36:25|2|97970
+10007401|tfim-chain--mps-run-d256-retry.sbatch|COMPLETED|08:35:54|4|123816
+10007771|tfim-ltrg-L256|COMPLETED|10:27:41|4|150644
+10007843|ising-2d-onsager--mcrg-L45-cpu|CANCELLED by 203727|10:57:52|2|78944
+10007921|tfim-polyopt-L262144-d3|CANCELLED by 203727|10:09:05|1|36545
+10007982_1|hubbard-ed-L18|COMPLETED|04:42:39|16|271344
+10008425|hubbard-mps-d256-r2|TIMEOUT|06:00:09|4|86436
+10008486_1|hubbard-qmc-L6|COMPLETED|00:08:09|1|489
+10008525_1|hubbard-qmc-L14|COMPLETED|00:15:36|1|936
+10008596_1|hubbard-qmc-L14|COMPLETED|00:29:24|1|1764
+10008671_1|hubbard-qmc-L30|COMPLETED|01:04:34|1|3874
+10008925|tfim-chain--mps-collect-accounting.sbatch|COMPLETED|00:00:01|1|1
+10008952|tfim-chain--mps-collect-accounting.sbatch|COMPLETED|00:00:01|1|1
+10008955|tfim-chain--mps-cleanup-remote.sbatch|COMPLETED|00:00:03|1|3
+10008985|tfim-chain--mps-cleanup-remote.sbatch|COMPLETED|00:00:01|1|1
+10008990_1|hubbard-qmc-L62|COMPLETED|02:51:06|1|10266
+10009004|hubbard-vmc-L6|COMPLETED|00:03:16|16|3136
+10009018|hubbard-vmc-L12|COMPLETED|00:12:44|8|6112
+10009042|hubbard-vmc-L24|CANCELLED by 203727|00:08:53|8|4264
+10009046|hubbard-ed-acct|COMPLETED|00:00:01|1|1
+10009095|hubbard-ed-cleanup|COMPLETED|00:00:03|1|3
+10009125|hubbard-vmc-L24|COMPLETED|00:57:47|8|27736
+10009159|hubbard-ltrg-L4|COMPLETED|00:05:41|1|341
+10009399|hubbard-ltrg-L4|COMPLETED|00:53:44|4|12896
+10011696|hubbard-vmc-remedy|COMPLETED|01:45:48|8|50784
+10011777|hubbard-ltrg-L8|COMPLETED|01:59:53|4|28772
+10014990_1|hubbard-qmc-L62|CANCELLED by 203727|02:14:20|1|8060
+10015132|hub-mps-d256-r2|FAILED|00:00:01|8|8
+10015146|tfim-qcs-L4|COMPLETED|00:04:26|2|532
+10015159_1|tfim-ed-reset-L8|COMPLETED|00:03:41|2|442
+10015160|tfim-qcs-L16|COMPLETED|00:00:24|1|24
+10015163|hubbard-vmc-c8|FAILED|00:04:38|8|2224
+10015165|tfim-qcs-L16|COMPLETED|00:00:15|8|120
+10015167|tfim-qcs-L32|COMPLETED|00:09:49|1|589
+10015168_1|hubbard-ed-validation|COMPLETED|00:04:06|16|3936
+10015175_1|tfim-ed-probe8|COMPLETED|00:01:33|8|744
+10015178|hubbard-vmc-retry|COMPLETED|00:04:02|8|1936
+10015182_[1]|hubbard-ed-scaling|CANCELLED by 203727|00:00:00|64|0
+10015184_1|tfim-ed-probe16|COMPLETED|00:01:01|16|976
+10015187_[1]|tfim-ed-probe32|CANCELLED by 203727|00:00:00|32|0
+10015194|hubbard-vmc-c16|CANCELLED by 203727|00:00:00|16|0
+10015199|tfim-qcs-L32|COMPLETED|00:01:15|1|75
+10015206|hubbard-ltrg-L8|CANCELLED by 203727|01:32:05|4|22100
+10015212|tfim-qcs-L32|COMPLETED|00:02:56|1|176
+10015232|hubbard-ltrg-L4|COMPLETED|00:09:47|1|587
+10015235|tfim-qcs-L64|COMPLETED|00:07:13|1|433
+10015266|tfim-ltrg-L512|CANCELLED by 203727|00:00:00|4|0
+10015268_1|tfim-ed-probe32r|COMPLETED|00:02:45|32|5280
+10015283_1|tfim-ed-probe64|COMPLETED|00:00:34|64|2176
+10015295|hubbard-ltrg-L4|COMPLETED|00:10:11|1|611
+10015296|tfim-qcs-L64|COMPLETED|00:03:48|1|228
+10015299_1|tfim-ed-L34|COMPLETED|01:09:51|32|134112
+10015316|tfim-qcs-L64|COMPLETED|00:01:54|1|114
+10015324|hubbard-vmc-c8|COMPLETED|00:02:29|8|1192
+10015329|tfim-qcs-L128|COMPLETED|00:07:38|1|458
+10015333|hubbard-vmc-c16|COMPLETED|00:02:33|16|2448
+10015337|hubbard-ltrg-L4|CANCELLED by 203727|01:02:04|4|14896
+10015342|hubbard-vmc-c32|COMPLETED|00:01:53|32|3616
+10015355|hubbard-vmc-extension|COMPLETED|00:23:44|8|11392
+10015387|tfim-qcs-L256|TIMEOUT|00:30:02|1|1802
+10015398|hub-mps-acct|COMPLETED|00:00:00|1|0
+10015405|hubbard-mps-d256-r3|CANCELLED by 203727|00:00:00|8|0
+10015466|hub-mps-acct|COMPLETED|00:00:00|1|0
+10015474|hubbard-vmc-extension|COMPLETED|00:26:06|8|12528
+10015516|tfim-qcs-L256|CANCELLED by 203727|00:17:02|1|1022
+10015522|tfim-ltrg-cores|CANCELLED by 203727|00:00:00|64|0
+10015525_1|hubbard-qmc-L62|COMPLETED|00:00:56|1|56
+10015525_2|hubbard-qmc-L62|COMPLETED|00:00:49|1|49
+10015525_3|hubbard-qmc-L62|COMPLETED|00:00:49|1|49
+10015525_4|hubbard-qmc-L62|COMPLETED|00:00:56|1|56
+10015525_5|hubbard-qmc-L62|COMPLETED|00:00:48|1|48
+10015525_6|hubbard-qmc-L62|COMPLETED|00:01:00|1|60
+10015525_7|hubbard-qmc-L62|COMPLETED|00:00:57|1|57
+10015525_8|hubbard-qmc-L62|COMPLETED|00:00:58|1|58
+10015525_9|hubbard-qmc-L62|COMPLETED|00:00:48|1|48
+10015525_10|hubbard-qmc-L62|COMPLETED|00:00:49|1|49
+10015525_11|hubbard-qmc-L62|COMPLETED|00:00:55|1|55
+10015525_12|hubbard-qmc-L62|COMPLETED|00:00:52|1|52
+10015525_13|hubbard-qmc-L62|COMPLETED|00:00:55|1|55
+10015525_14|hubbard-qmc-L62|COMPLETED|00:00:57|1|57
+10015525_15|hubbard-qmc-L62|COMPLETED|00:00:55|1|55
+10015525_16|hubbard-qmc-L62|COMPLETED|00:01:08|1|68
+10015525_17|hubbard-qmc-L62|COMPLETED|00:00:55|1|55
+10015525_18|hubbard-qmc-L62|COMPLETED|00:01:29|1|89
+10015525_19|hubbard-qmc-L62|COMPLETED|00:01:20|1|80
+10015525_20|hubbard-qmc-L62|COMPLETED|00:01:20|1|80
+10015525_21|hubbard-qmc-L62|COMPLETED|00:01:20|1|80
+10015525_22|hubbard-qmc-L62|COMPLETED|00:01:20|1|80
+10015525_23|hubbard-qmc-L62|COMPLETED|00:01:29|1|89
+10015525_24|hubbard-qmc-L62|COMPLETED|00:01:50|1|110
+10015525_25|hubbard-qmc-L62|COMPLETED|00:01:50|1|110
+10015525_26|hubbard-qmc-L62|COMPLETED|00:01:16|1|76
+10015525_27|hubbard-qmc-L62|COMPLETED|00:01:17|1|77
+10015525_28|hubbard-qmc-L62|COMPLETED|00:01:16|1|76
+10015525_29|hubbard-qmc-L62|COMPLETED|00:01:17|1|77
+10015525_30|hubbard-qmc-L62|COMPLETED|00:01:18|1|78
+10015525_31|hubbard-qmc-L62|COMPLETED|00:01:16|1|76
+10015525_32|hubbard-qmc-L62|COMPLETED|00:01:16|1|76
+10015529|hub-mps-thread-probe|CANCELLED by 203727|00:00:00|32|0
+10015565|tfim-polyopt-L4-d2|COMPLETED|00:00:52|1|52
+10015566|ising-2d-onsager--mcrg-wideprobe-L300|CANCELLED by 203727|00:00:00|128|0
+10015568_1|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_2|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_3|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_4|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_5|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_6|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_7|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_8|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_9|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_10|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_11|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_12|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_13|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_14|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_15|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_16|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_17|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_18|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_19|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_20|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_21|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_22|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_23|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_24|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_25|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_26|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_27|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_28|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_29|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_30|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_31|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015568_32|hubbard-qmc-L254|CANCELLED by 203727|00:12:02|1|722
+10015574|tfim-ltrg-cancel-probe|COMPLETED|00:00:00|1|0
+10015609|tfim-ltrg-cores|CANCELLED by 203727|00:00:00|32|0
+10015610|tfim-polyopt-L1024-d2|TIMEOUT|00:10:17|4|2468
+10015611|tfim-polyopt-L1024-d2|CANCELLED by 203727|00:09:48|2|1176
+10015612|tfim-polyopt-L1024-d2|CANCELLED by 203727|00:09:03|1|543
+10015613|tfim-polyopt-L1024-d2|CANCELLED by 203727|00:00:29|8|232
+10015615|tfim-ltrg-cancel-probe32|CANCELLED by 203727|00:00:00|1|0

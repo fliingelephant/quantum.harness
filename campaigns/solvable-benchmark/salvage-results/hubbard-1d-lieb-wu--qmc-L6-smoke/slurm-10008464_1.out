@@ -1,0 +1,7 @@
+PROGRESS stage=env_start run=hubbard-1d-lieb-wu--qmc-L6-smoke cell=L6 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env
+PROGRESS stage=env_ready matlab=23.2.0.2380103 (R2023b) Update 1 cpmc_root=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env/cpmc-lab/CPMC_Lab_20160129 sha256=9a3dab0b867f31a861bdb62b4515bda20930f8afe12845f0337983026e24565b
+PROGRESS stage=heartbeat pid=679302 cpu_ticks=0 rss_kb=540
+{Error using run
+Invalid use of operator.
+} 
+PROGRESS stage=matlab_failed exit=1

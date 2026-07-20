@@ -1,0 +1,117 @@
+PROGRESS stage=bootstrap D=64 started=2026-07-20T00:28:26Z
+PROGRESS stage=construct D=64 L_cell=2 tol=1.0e-10 maxiter=500 blas_threads=4
+PROGRESS iter=1 D=64 e0=2.2565516005029851e-01 density=1.070237194044e+00 bnorm=3.263481e-01
+PROGRESS iter=10 D=64 e0=-5.7366575479892301e-01 density=1.000000221092e+00 bnorm=1.753538e-03
+PROGRESS iter=20 D=64 e0=-5.7367859097628360e-01 density=1.000000215369e+00 bnorm=1.729238e-03
+PROGRESS iter=30 D=64 e0=-5.7368538267472369e-01 density=1.000000168268e+00 bnorm=9.951493e-04
+PROGRESS iter=40 D=64 e0=-5.7368812459680774e-01 density=9.999999999683e-01 bnorm=1.809365e-04
+PROGRESS iter=50 D=64 e0=-5.7368822705438927e-01 density=9.999999999990e-01 bnorm=2.462219e-05
+PROGRESS iter=60 D=64 e0=-5.7368823263414148e-01 density=1.000000000000e+00 bnorm=4.973072e-06
+PROGRESS iter=70 D=64 e0=-5.7368823341867703e-01 density=1.000000000000e+00 bnorm=1.849104e-06
+PROGRESS iter=80 D=64 e0=-5.7368823356944754e-01 density=1.000000000000e+00 bnorm=8.273577e-07
+PROGRESS iter=90 D=64 e0=-5.7368823360109999e-01 density=1.000000000000e+00 bnorm=3.839090e-07
+PROGRESS iter=100 D=64 e0=-5.7368823360799759e-01 density=1.000000000000e+00 bnorm=1.804061e-07
+PROGRESS iter=110 D=64 e0=-5.7368823360951771e-01 density=1.000000000000e+00 bnorm=8.526638e-08
+PROGRESS iter=120 D=64 e0=-5.7368823360985965e-01 density=1.000000000000e+00 bnorm=4.041084e-08
+PROGRESS iter=130 D=64 e0=-5.7368823360993559e-01 density=1.000000000000e+00 bnorm=1.917737e-08
+PROGRESS iter=140 D=64 e0=-5.7368823360997157e-01 density=1.000000000000e+00 bnorm=9.106534e-09
+PROGRESS iter=150 D=64 e0=-5.7368823360998467e-01 density=1.000000000000e+00 bnorm=4.325607e-09
+PROGRESS iter=160 D=64 e0=-5.7368823360996957e-01 density=1.000000000000e+00 bnorm=2.054959e-09
+┌ Warning: GR1 failed to converge: normres = 1.471806403161837e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.2260072867677944e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.1978339548219761e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.4274671196142676e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.7131801193505147e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 2.0694138635464912e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+PROGRESS iter=170 D=64 e0=-5.7368823360997956e-01 density=1.000000000000e+00 bnorm=9.763117e-10
+┌ Warning: GR1 failed to converge: normres = 1.395114010923428e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.4558485716708542e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.3681060266190335e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.2634067167080065e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.426601172342213e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.3561557218819364e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.0715964920886184e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.2673204321464882e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.3881048205319605e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.5484460269762898e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.1176733903867003e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.7104406745174864e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.2403461624916334e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.3557962752113691e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+PROGRESS iter=180 D=64 e0=-5.7368823360997645e-01 density=1.000000000000e+00 bnorm=4.638609e-10
+┌ Warning: GR1 failed to converge: normres = 1.315641084302421e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.1806586193599123e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.3975090048696363e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.3513049378310226e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.5332017496082484e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.3592427654314252e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.2865991209004475e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 2.3485433360707565e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 3.041264597266289e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.369008543552898e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.255515636599903e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.1319932400932904e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.1986006232452323e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+PROGRESS iter=190 D=64 e0=-5.7368823360997112e-01 density=1.000000000000e+00 bnorm=2.203909e-10
+┌ Warning: GR1 failed to converge: normres = 1.4189004135131447e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.6211141572343563e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.2479412777168454e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.3021610509802311e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.4816004425569895e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.9541990639812746e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.1292902013528467e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.3415658384706841e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.5319847706500082e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GR1 failed to converge: normres = 1.2881008295292152e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+┌ Warning: GL3 failed to converge: normres = 1.1303238529561758e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:207
+┌ Warning: GR1 failed to converge: normres = 1.41794047740984e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+PROGRESS iter=200 D=64 e0=-5.7368823360996490e-01 density=1.000000000000e+00 bnorm=1.047133e-10
+┌ Warning: GR1 failed to converge: normres = 1.3213621325613814e-14
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/environments/infinite_envs.jl:277
+RESULT D=64 e0=-5.7368823360996979e-01 oracle=-5.7372936789845452e-01 rel_err=7.169633e-05 density=1.000000000000e+00 bnorm=9.720368e-11 converged=true wall_s=127.745
+PROGRESS stage=finished D=64 ended=2026-07-20T00:31:52Z exit_code=0

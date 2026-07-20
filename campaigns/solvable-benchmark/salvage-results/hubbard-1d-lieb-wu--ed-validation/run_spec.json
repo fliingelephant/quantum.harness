@@ -1,0 +1,14 @@
+{
+  "cells": [
+    {
+      "cell_id": "validate",
+      "params": {
+        "L": 14,
+        "mode": "validate",
+        "momentum": 0,
+        "parity": 0
+      }
+    }
+  ],
+  "run": "hubbard-1d-lieb-wu--ed-validation"
+}

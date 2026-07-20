@@ -1,0 +1,26 @@
+PROGRESS stack-smoke [CpuDevice(id=0)] 1.8.0
+Using Python 3.11.15 environment at: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs/.venv
+optax not installed, `optimizer` from jax backend cannot work
+PROGRESS setup {"J": 1.0, "L": 32, "backend": "jax", "benchmark_only": false, "boundary": "PBC", "chis": [8, 16], "contractor": "greedy", "cpu_affinity": [1], "depths": [2, 4], "devices": ["cpu:0"], "dtype": "complex128", "gradient_mode": "gradient-free", "h": 1.0, "operator": "Pauli", "representation": "mps", "seeds": [11]}
+PROGRESS depth-start L=32 chi=8 depth=2
+PROGRESS optimize L=32 chi=8 depth=2 seed=11 iter=1 e_per_site=-1.2049317134427
+PROGRESS optimize L=32 chi=8 depth=2 seed=11 iter=10 e_per_site=-1.23467972319545
+PROGRESS seed-done L=32 chi=8 depth=2 seed=11 e_per_site=-1.23902263668461 grad_norm=None nit=13 success=True
+PROGRESS depth-start L=32 chi=8 depth=4
+PROGRESS optimize L=32 chi=8 depth=4 seed=11 iter=1 e_per_site=-1.2403689372779
+PROGRESS optimize L=32 chi=8 depth=4 seed=11 iter=10 e_per_site=-1.24126158141412
+PROGRESS optimize L=32 chi=8 depth=4 seed=11 iter=20 e_per_site=-1.24714259447791
+PROGRESS optimize L=32 chi=8 depth=4 seed=11 iter=30 e_per_site=-1.24937979863202
+PROGRESS seed-done L=32 chi=8 depth=4 seed=11 e_per_site=-1.24937979863202 grad_norm=None nit=30 success=False
+PROGRESS depth-start L=32 chi=16 depth=2
+PROGRESS optimize L=32 chi=16 depth=2 seed=11 iter=1 e_per_site=-1.20493049973021
+PROGRESS optimize L=32 chi=16 depth=2 seed=11 iter=10 e_per_site=-1.22799896342759
+PROGRESS optimize L=32 chi=16 depth=2 seed=11 iter=20 e_per_site=-1.24401557326869
+PROGRESS seed-done L=32 chi=16 depth=2 seed=11 e_per_site=-1.24401557326869 grad_norm=None nit=20 success=True
+PROGRESS depth-start L=32 chi=16 depth=4
+PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=1 e_per_site=-1.24329814366464
+PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=10 e_per_site=-1.24406952945967
+PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=20 e_per_site=-1.2464321201357
+PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=30 e_per_site=-1.25008996017646
+PROGRESS seed-done L=32 chi=16 depth=4 seed=11 e_per_site=-1.25008996017646 grad_norm=None nit=30 success=False
+PROGRESS completed L=32 representation=mps best_chi=16 best_depth=4 e_per_site=-1.25008996017646 total_wall_s=570.360245

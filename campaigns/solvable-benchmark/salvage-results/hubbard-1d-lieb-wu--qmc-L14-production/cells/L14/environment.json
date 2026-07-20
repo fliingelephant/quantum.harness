@@ -1,0 +1,8 @@
+{
+  "environment": "cell-private CPMC-Lab MATLAB environment",
+  "matlab_version": "23.2.0.2380103 (R2023b) Update 1",
+  "package": "CPMC-Lab 2.0",
+  "package_root_remote": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env/cpmc-lab/CPMC_Lab_20160129",
+  "package_url": "https://cpmc-lab.wm.edu/CPMC_Lab2.0.tar.gz",
+  "tarball_sha256": "9a3dab0b867f31a861bdb62b4515bda20930f8afe12845f0337983026e24565b"
+}

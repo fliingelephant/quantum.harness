@@ -1,0 +1,11 @@
+graphviz==0.21
+h5py==3.16.0
+jax==0.10.2
+jaxlib==0.10.2
+ml-dtypes==0.5.4
+networkx==3.6.1
+numpy==2.4.6
+opt-einsum==3.4.0
+scipy==1.17.1
+tensorcircuit-ng==1.8.0
+tensornetwork-ng==0.5.1

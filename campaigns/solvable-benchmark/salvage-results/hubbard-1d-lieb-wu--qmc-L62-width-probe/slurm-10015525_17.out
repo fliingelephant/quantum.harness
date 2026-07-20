@@ -1,0 +1,25 @@
+PROGRESS stage=env_start run=hubbard-1d-lieb-wu--qmc-L62-width-probe cell=L62-chain17 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env
+PROGRESS stage=env_ready matlab=23.2.0.2380103 (R2023b) Update 1 cpmc_root=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env/cpmc-lab/CPMC_Lab_20160129 sha256=9a3dab0b867f31a861bdb62b4515bda20930f8afe12845f0337983026e24565b
+PROGRESS stage=heartbeat pid=2405281 cpu_ticks=0 rss_kb=1624
+PROGRESS stage=variant_start index=1/1 L=62 deltau=0.05 N_wlk=20 seed=27134017
+E(1)=-32.9654
+E(2)=-34.0984
+E(3)=-34.0968
+
+E_ave =
+
+ -33.720170520142709
+
+
+E_err =
+
+   0.377402900475250
+
+
+time =
+
+   1.461902000000000
+
+PROGRESS stage=variant_done index=1/1 L=62 e0_per_site=-0.5438737180668178 sigma=0.0060871436 tau_blocks=0.5 drift_z=0
+PROGRESS stage=manifest_ready path=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L62-width-probe/cells/L62-chain17/manifest.json
+PROGRESS stage=run_complete manifest=/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--qmc-L62-width-probe/cells/L62-chain17/manifest.json

@@ -1,0 +1,14 @@
+{
+  "cells": [
+    {
+      "cell_id": "scale",
+      "params": {
+        "L": 18,
+        "mode": "scale",
+        "momentum": 0,
+        "parity": 1
+      }
+    }
+  ],
+  "run": "hubbard-1d-lieb-wu--ed-scaling"
+}

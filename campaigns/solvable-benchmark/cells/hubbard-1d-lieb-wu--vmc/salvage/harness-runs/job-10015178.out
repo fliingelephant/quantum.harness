@@ -1,0 +1,167 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+PROGRESS phase=env_sync project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc
+Checked 53 packages in 3ms
+Using Python 3.12.13 environment at: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv
+ENV_READY 3.22.3 [CpuDevice(id=0)]
+SETUP {"U": 4.0, "alpha": 2, "ansatz": "complex RBM", "boundary": "PBC", "hamiltonian": "-t sum_i,sigma (cdag_i,sigma c_i+1,sigma + h.c.) + U sum_i n_i,up n_i,down", "optimizer": "SGD+SR", "sampler": "MetropolisFermionHop", "sector": {"N_down": 9, "N_up": 9}, "seeds": [1234], "size": 18, "t": 1.0}
+BACKEND {"devices": ["cpu:0"], "jax": "0.11.0", "netket": "3.22.3", "python": "3.12.13", "x64": true}
+PROGRESS size=18 seed=1234 phase=compile seed_index=1/1
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/netket/utils/struct/pytree.py:62: InsufficientSamplesForSRWarning: 
+The number of samples (1024) is less than or equal to the number of parameters (2700).
+
+In this regime, the standard QGT-based SR formulation is inefficient and potentially unstable.
+You should switch to the kernel/minSR formulation by using:
+
+    nk.driver.VMC_SR(hamiltonian, optimizer, diag_shift=0.01, variational_state=your_state)
+
+instead of:
+
+    nk.driver.VMC(hamiltonian, optimizer, preconditioner=nk.optimizer.SR())
+
+VMC_SR automatically chooses the optimal implementation and is always recommended when using SR.
+This provides the same mathematical result but with much better performance and numerical stability.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.InsufficientSamplesForSRWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  obj.__init__(*args, **kwargs)
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/netket/optimizer/qgt/qgt_onthefly.py:139: HolomorphicUndeclaredWarning: 
+Defaulting to `holomorphic=False`, but this might lead to increased
+computational cost or disabled features. Check if your variational
+function is holomorphic, and if so specify `holomorphic=True`as an extra
+keyword argument.
+
+To silence this warning, specify the `holomorphic=False/True` keyword
+argument.
+
+To numerically check whether your variational function is or not holomorphic
+you can use the following snippet:
+
+```python
+   vs = nk.vqs.MCState(...)
+
+   nk.utils.is_probably_holomorphic(vs._apply_fun, vs.parameters, vs.samples, vs.model_state)
+```
+
+if `nk.utils.is_probably_holomorphic` returns False, then your function is not holomorphic.
+If it returns True, it is probably holomorphic.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.HolomorphicUndeclaredWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  warnings.warn(HolomorphicUndeclaredWarning(), UserWarning)
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/jax/_src/interpreters/partial_eval.py:2290: HolomorphicUndeclaredWarning: 
+Defaulting to `holomorphic=False`, but this might lead to increased
+computational cost or disabled features. Check if your variational
+function is holomorphic, and if so specify `holomorphic=True`as an extra
+keyword argument.
+
+To silence this warning, specify the `holomorphic=False/True` keyword
+argument.
+
+To numerically check whether your variational function is or not holomorphic
+you can use the following snippet:
+
+```python
+   vs = nk.vqs.MCState(...)
+
+   nk.utils.is_probably_holomorphic(vs._apply_fun, vs.parameters, vs.samples, vs.model_state)
+```
+
+if `nk.utils.is_probably_holomorphic` returns False, then your function is not holomorphic.
+If it returns True, it is probably holomorphic.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.HolomorphicUndeclaredWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  ans_pytree = fun(*args, **kwargs)
+PROGRESS size=18 seed=1234 iter=1/100 e0_per_site=-0.0661358594077 sigma_per_site=0.00948478 variance_per_site=1.55997
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/netket/optimizer/qgt/qgt_onthefly.py:139: HolomorphicUndeclaredWarning: 
+Defaulting to `holomorphic=False`, but this might lead to increased
+computational cost or disabled features. Check if your variational
+function is holomorphic, and if so specify `holomorphic=True`as an extra
+keyword argument.
+
+To silence this warning, specify the `holomorphic=False/True` keyword
+argument.
+
+To numerically check whether your variational function is or not holomorphic
+you can use the following snippet:
+
+```python
+   vs = nk.vqs.MCState(...)
+
+   nk.utils.is_probably_holomorphic(vs._apply_fun, vs.parameters, vs.samples, vs.model_state)
+```
+
+if `nk.utils.is_probably_holomorphic` returns False, then your function is not holomorphic.
+If it returns True, it is probably holomorphic.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.HolomorphicUndeclaredWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  warnings.warn(HolomorphicUndeclaredWarning(), UserWarning)
+/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--vmc/.venv/lib/python3.12/site-packages/netket/optimizer/qgt/qgt_onthefly.py:139: HolomorphicUndeclaredWarning: 
+Defaulting to `holomorphic=False`, but this might lead to increased
+computational cost or disabled features. Check if your variational
+function is holomorphic, and if so specify `holomorphic=True`as an extra
+keyword argument.
+
+To silence this warning, specify the `holomorphic=False/True` keyword
+argument.
+
+To numerically check whether your variational function is or not holomorphic
+you can use the following snippet:
+
+```python
+   vs = nk.vqs.MCState(...)
+
+   nk.utils.is_probably_holomorphic(vs._apply_fun, vs.parameters, vs.samples, vs.model_state)
+```
+
+if `nk.utils.is_probably_holomorphic` returns False, then your function is not holomorphic.
+If it returns True, it is probably holomorphic.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.HolomorphicUndeclaredWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  warnings.warn(HolomorphicUndeclaredWarning(), UserWarning)
+PROGRESS size=18 seed=1234 iter=11/100 e0_per_site=-0.0741176894523 sigma_per_site=0.0111201 variance_per_site=1.55058
+PROGRESS size=18 seed=1234 iter=21/100 e0_per_site=-0.113467766189 sigma_per_site=0.00961573 variance_per_site=1.51978
+PROGRESS size=18 seed=1234 iter=31/100 e0_per_site=-0.213738729148 sigma_per_site=0.00636673 variance_per_site=1.0597
+PROGRESS size=18 seed=1234 iter=41/100 e0_per_site=-0.296810045131 sigma_per_site=0.00735998 variance_per_site=0.688669
+PROGRESS size=18 seed=1234 iter=51/100 e0_per_site=-0.386567780221 sigma_per_site=0.00633355 variance_per_site=0.467119
+PROGRESS size=18 seed=1234 iter=61/100 e0_per_site=-0.41657841794 sigma_per_site=0.00552946 variance_per_site=0.344458
+PROGRESS size=18 seed=1234 iter=71/100 e0_per_site=-0.442155040877 sigma_per_site=0.00393269 variance_per_site=0.268898
+PROGRESS size=18 seed=1234 iter=81/100 e0_per_site=-0.470919961211 sigma_per_site=0.00422092 variance_per_site=0.217703
+PROGRESS size=18 seed=1234 iter=91/100 e0_per_site=-0.479291747728 sigma_per_site=0.00542346 variance_per_site=0.209567
+PROGRESS size=18 seed=1234 iter=100/100 e0_per_site=-0.489956731373 sigma_per_site=0.00326695 variance_per_site=0.190179
+SEED_RESULT {"acceptance": 0.4286159939236111, "energy": -8.90044445956895, "energy_per_site": -0.49446913664271946, "initial_energy_per_site": -0.06613585940773171, "initial_variance_per_site": 1.5599665855742473, "last_training_energy_per_site": -0.48995673137278456, "parameter_count": 2700, "r_hat": 1.0229332635175987, "seed": 1234, "sigma": 0.06012411884166409, "sigma_per_site": 0.003340228824536894, "tail_drift_per_site": 0.010664983645115256, "tau_corr": 0.08044117333232592, "variance": 3.1886672315394744, "variance_per_site": 0.1771481795299708, "wall_s": 225.108904838562}
+FINAL {"aggregate": {"energy_per_site": -0.49446913664271946, "max_r_hat": 1.0229332635175987, "max_tail_drift_per_site": 0.010664983645115256, "seed_sem_per_site": 0.0, "seed_spread_per_site": 0.0, "sigma_per_site": 0.003340228824536894, "variance_per_site": 0.1771481795299708}, "backend": {"devices": ["cpu:0"], "jax": "0.11.0", "netket": "3.22.3", "python": "3.12.13", "x64": true}, "cell_id": "cell-0001", "convergence": {"passed": false, "r_hat_below_1p1": true, "seed_spread_below_0p02": true, "tail_drift_below_0p01": false, "variance_decreased_all_seeds": true}, "params": {"size": 18}, "provenance": {"base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea", "purpose": "L=18 chain-parallel scaling probe retry after single-seed aggregate fix", "requested_cpus": 8}, "seed_results": [{"acceptance": 0.4286159939236111, "energy": -8.90044445956895, "energy_per_site": -0.49446913664271946, "initial_energy_per_site": -0.06613585940773171, "initial_variance_per_site": 1.5599665855742473, "last_training_energy_per_site": -0.48995673137278456, "parameter_count": 2700, "r_hat": 1.0229332635175987, "seed": 1234, "sigma": 0.06012411884166409, "sigma_per_site": 0.003340228824536894, "tail_drift_per_site": 0.010664983645115256, "tau_corr": 0.08044117333232592, "variance": 3.1886672315394744, "variance_per_site": 0.1771481795299708, "wall_s": 225.108904838562}], "settings": {"U": 4.0, "alpha": 2, "diag_shift": 0.1, "final_samples": 1024, "learning_rate": 0.01, "n_chains": 32, "n_discard_per_chain": 32, "n_iter": 100, "n_samples": 1024, "progress_every": 10, "seeds": [1234], "sweep_multiplier": 4, "t": 1.0}, "status": "success", "wall_s": 233.70817136764526}

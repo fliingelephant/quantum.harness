@@ -1,0 +1,20 @@
+{
+  "cells": [
+    {
+      "cell_id": "L62",
+      "params": {
+        "L": 62,
+        "config": "results/hubbard-1d-lieb-wu--qmc-L62-production-longblocks/config.json"
+      }
+    }
+  ],
+  "provenance": {
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea"
+  },
+  "run_dir": "results/hubbard-1d-lieb-wu--qmc-L62-production-longblocks",
+  "run_id": "hubbard-1d-lieb-wu--qmc-L62-production-longblocks",
+  "settings": {
+    "method": "CPMC/AFQMC",
+    "software": "CPMC-Lab 2.0"
+  }
+}

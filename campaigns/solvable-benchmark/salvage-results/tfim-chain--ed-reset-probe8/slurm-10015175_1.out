@@ -1,0 +1,11 @@
+PROGRESS stage=env_start L=28 mode=probe env=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ed/env
+PROGRESS stage=env_ready julia=julia version 1.11.6 threads=8
+PROGRESS t=2026-07-20T08:28:33Z stage=setup L=28 J=1.0 h=1.0 boundary=PBC sector=k0_reflection_even internal_z2=unresolved mode=probe
+PROGRESS t=2026-07-20T08:29:51Z stage=dimension group_order=56 block_dim=4806078 expected_dim=4806078
+PROGRESS t=2026-07-20T08:29:51Z stage=operator term_count=56 isreal=true vector_bytes=38448624 solver_memory_estimate_bytes=115345872
+PROGRESS t=2026-07-20T08:29:55Z stage=matvec probe=1 repeats=3 matvec_s=0.98488086500000005
+PROGRESS t=2026-07-20T08:29:56Z stage=matvec probe=2 repeats=3 matvec_s=0.98930381599999995
+PROGRESS t=2026-07-20T08:29:57Z stage=matvec probe=3 repeats=3 matvec_s=0.98583369899999995
+PROGRESS t=2026-07-20T08:29:58Z stage=hermiticity matvec_median_s=0.98583369899999995 hermiticity_error=2.1684043449710089e-18
+PROGRESS t=2026-07-20T08:29:59Z stage=complete output=results/tfim-chain--ed-reset-probe8/cells/L28-t8/observables.tsv
+PROGRESS stage=manifest_ready path=results/tfim-chain--ed-reset-probe8/cells/L28-t8/manifest.json

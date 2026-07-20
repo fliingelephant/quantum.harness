@@ -1,0 +1,30 @@
+PROGRESS stage=env_start run=hubbard-1d-lieb-wu--qmc-L254-frontier-wide cell=L254-chain12 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env
+PROGRESS stage=env_ready matlab=23.2.0.2380103 (R2023b) Update 1 cpmc_root=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env/cpmc-lab/CPMC_Lab_20160129 sha256=9a3dab0b867f31a861bdb62b4515bda20930f8afe12845f0337983026e24565b
+PROGRESS stage=heartbeat pid=2838487 cpu_ticks=unavailable rss_kb=unavailable
+PROGRESS stage=variant_start index=1/1 L=254 deltau=0.1 N_wlk=400 seed=27326012
+Warning: N_wlk*N_blksteps*(N_eqblk+N_blk)*Lx*Ly*(N_up+N_dn) > 1e11
+This computation might take more than a day!
+Ctrl+c to stop running!
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=2892 rss_kb=1435436
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=5901 rss_kb=1437728
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=8913 rss_kb=1437844
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=11924 rss_kb=1601892
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=14934 rss_kb=1437888
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=17945 rss_kb=1438076
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=20957 rss_kb=1438128
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=23967 rss_kb=1438156
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=26978 rss_kb=1438156
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=29991 rss_kb=1438200
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=33000 rss_kb=1438284
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=36012 rss_kb=1438284
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=39022 rss_kb=1438284
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=42033 rss_kb=1438288
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=45045 rss_kb=1438288
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=48054 rss_kb=1438288
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=51068 rss_kb=1438288
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=54079 rss_kb=1438288
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=57087 rss_kb=1438288
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=60099 rss_kb=1438288
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=63110 rss_kb=1438624
+PROGRESS stage=heartbeat pid=2838480 cpu_ticks=66120 rss_kb=1438624
+slurmstepd: error: *** JOB 10015587 ON cpu1-63 CANCELLED AT 2026-07-20T18:13:42 ***

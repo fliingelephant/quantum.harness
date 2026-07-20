@@ -15,7 +15,7 @@ REPO="$(cd "${CELL_DIR}/../../../.." && pwd)"
 CELL_ROOT="/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg"
 REMOTE_RESULTS="/hpc2hdd/home/hzhou361/quantum.harness/results/${RUN}"
 PAYLOAD="$(tar -czf - -C "${CELL_DIR}" tfim_ltrg.jl run_ltrg.sh Project.toml | base64 | tr -d '\n')"
-REMOTE_COMMAND="mkdir -p '${CELL_ROOT}' '${REMOTE_RESULTS}'; echo '${PAYLOAD}' | base64 -d | tar -xzf - -C '${CELL_ROOT}'; exec bash '${CELL_ROOT}/run_ltrg.sh' '${RUN}' '${L}' '${BETA}' '${TAUS}' '${DCS}' >${CELL_ROOT}/job-\${SLURM_JOB_ID}.out 2>&1"
+REMOTE_COMMAND="mkdir -p '${CELL_ROOT}' '${REMOTE_RESULTS}'; echo '${PAYLOAD}' | base64 -d | tar -xzf - -C '${CELL_ROOT}'; exec bash '${CELL_ROOT}/run_ltrg.sh' '${RUN}' '${L}' '${BETA}' '${TAUS}' '${DCS}'"
 printf -v WRAPPED '%q' "${REMOTE_COMMAND}"
 
 cd "${REPO}"
@@ -24,4 +24,4 @@ scripts/harness_slurm.sh submit \
   --partition "${PARTITION}" \
   --time "${WALLTIME}" \
   --cpus "${CPUS}" \
-  --extra "--job-name=tfim-ltrg-L${L} --output=/dev/null"
+  --extra "--job-name=tfim-ltrg-L${L} --output=${REMOTE_RESULTS}/slurm-%j.out"

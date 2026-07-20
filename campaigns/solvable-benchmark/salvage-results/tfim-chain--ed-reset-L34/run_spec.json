@@ -1,0 +1,26 @@
+{
+  "run_id": "tfim-chain--ed-reset-L34",
+  "run_dir": "results/tfim-chain--ed-reset-L34",
+  "cells": [
+    {
+      "cell_id": "L34",
+      "params": {
+        "L": 34,
+        "mode": "solve",
+        "probe_repeats": 1
+      }
+    }
+  ],
+  "settings": {
+    "method": "ed",
+    "software": "XDiag.jl",
+    "sector": "k0-reflection-even",
+    "projection_wall_s": 5220,
+    "requested_wall_s": 8100,
+    "cpus": 32
+  },
+  "provenance": {
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+    "cell": "tfim-chain--ed"
+  }
+}

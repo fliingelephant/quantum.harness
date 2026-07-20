@@ -143,6 +143,18 @@ ordering or skipping.
   manifests are fetched back as cell artifacts. One cell never reuses or
   mutates another cell's env.
 
+- **R17 rebuild (ratified 2026-07-21, supersedes conflicting parts of R2/R3/R10/R13/R16)** —
+  worker = plain harness session following the repo skills, no rulebook in
+  the prompt. One oracle-validation run, then straight to the largest size;
+  each run ≤ 100 core·h AND ≤ 3 h wall, widest productive cores; bisection
+  on frontier failure is suggested, worker's call. One cell = one worktree
+  (kept permanently: `/Users/zhou/workflow/qh-cells/<cell>`, branch
+  `cell/<cell>`, `make skills` at creation) = one env. Workers this round:
+  Claude Opus 4.8 max-thinking subagents (user-directed). Banked evidence is
+  reused, never deleted. Orchestrator: audit (sacct + oracle + frontier
+  sanity), commit on the cell branch, merge to campaign branch, ask before
+  any unratified design choice.
+
 ## Bootstrap (sequential, each step machine-checked into `bootstrap.json`; any failure halts before cell 1 and reports to the user)
 
 - B1 `git fetch` + ff-only sync of main; create worktree + branch

@@ -1,0 +1,32 @@
+{
+  "J": 1.0,
+  "L": 28,
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "boundary": "PBC",
+  "cell": "tfim-chain--ed",
+  "h": 1.0,
+  "hamiltonian": "-J sum sigma_z sigma_z - h sum sigma_x",
+  "mode": "probe",
+  "observation": {
+    "L": 28,
+    "block_dim": 4806078,
+    "e0": NaN,
+    "e0_per_site": NaN,
+    "expected_dim": 4806078,
+    "group_order": 56,
+    "hermiticity_error": 9.107298248878237e-18,
+    "matvec_s": 0.577698374,
+    "max_iterations": 1000,
+    "mode": "probe",
+    "precision": 1e-12,
+    "random_seed": 42,
+    "solve_wall_s": 0.0,
+    "solver_memory_estimate_bytes": 115345872,
+    "threads": 32,
+    "vector_bytes": 38448624
+  },
+  "route": "matrix-free apply scaling probe",
+  "sector": "translation k=0; reflection parity +1; internal Z2 unresolved",
+  "software": "XDiag.jl",
+  "status": "ok"
+}

@@ -1,0 +1,71 @@
+{
+  "L": 14,
+  "U": 4.0,
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "boundary": "PBC",
+  "cell": "hubbard-1d-lieb-wu--ed",
+  "hamiltonian": "-sum_<i,sigma>(c\u2020_i,sigma c_(i+1),sigma+h.c.) + U sum_i n_i,up n_i,down",
+  "mode": "validate",
+  "momentum": 0,
+  "oracle_e0_thermodynamic": -0.5737293678984545,
+  "parity": 0,
+  "route": "matrix-free Lanczos ground-state eigenpair",
+  "sector": "N_up=N_down=L/2; translation resolved; reflection parity resolved for target",
+  "software": "XDiag.jl v0.5.0",
+  "status": "ok",
+  "t": 1.0,
+  "validation": [
+    {
+      "L": "6",
+      "abs_err": "2.9976021664879227e-14",
+      "accepted": "-0.61145102981210664",
+      "block_dim": "38",
+      "e0": "-3.6687061788728199",
+      "e0_per_site": "-0.61145102981213661",
+      "expected_dim": "38",
+      "hermiticity_error": "0",
+      "matvec_s": "0.030035325000000002",
+      "momentum": "0",
+      "parity": "1"
+    },
+    {
+      "L": "10",
+      "abs_err": "2.2082335959794364e-13",
+      "accepted": "-0.58343226357692357",
+      "block_dim": "3212",
+      "e0": "-5.8343226357714437",
+      "e0_per_site": "-0.58343226357714439",
+      "expected_dim": "3212",
+      "hermiticity_error": "2.7755575615628914e-16",
+      "matvec_s": "0.087021977",
+      "momentum": "0",
+      "parity": "1"
+    },
+    {
+      "L": "12",
+      "abs_err": "3.9779290972319359e-13",
+      "accepted": "-0.57669613020102262",
+      "block_dim": "35694",
+      "e0": "-6.9203535624170449",
+      "e0_per_site": "-0.57669613020142041",
+      "expected_dim": "35694",
+      "hermiticity_error": "4.163336342344337e-17",
+      "matvec_s": "0.13674181399999999",
+      "momentum": "6",
+      "parity": "1"
+    },
+    {
+      "L": "14",
+      "abs_err": "9.7255536957163713e-14",
+      "accepted": "-0.57773922170401992",
+      "block_dim": "421066",
+      "e0": "-8.0883491038576398",
+      "e0_per_site": "-0.57773922170411718",
+      "expected_dim": "421066",
+      "hermiticity_error": "1.7694179454963432e-16",
+      "matvec_s": "0.215563645",
+      "momentum": "0",
+      "parity": "1"
+    }
+  ]
+}

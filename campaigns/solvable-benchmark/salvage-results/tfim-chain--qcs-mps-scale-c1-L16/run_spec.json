@@ -1,0 +1,28 @@
+{
+  "run_id": "tfim-chain--qcs-mps-scale-c1-L16",
+  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--qcs-mps-scale-c1-L16",
+  "cells": [
+    {
+      "cell_id": "L16",
+      "params": {
+        "L": 16,
+        "J": 1.0,
+        "h": 1.0,
+        "representation": "mps",
+        "depths": [
+          4
+        ],
+        "chis": [
+          8
+        ],
+        "seeds": [
+          11
+        ],
+        "maxiter": 1,
+        "progress_every": 10,
+        "benchmark_only": true,
+        "gradient_mode": "gradient-free"
+      }
+    }
+  ]
+}

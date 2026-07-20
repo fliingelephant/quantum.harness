@@ -1,0 +1,213 @@
+PROGRESS phase=environment-install project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+  Installing known registries into `~/harness-runs/tfim-chain--polyopt/depot`
+       Added `General` registry to ~/harness-runs/tfim-chain--polyopt/depot/registries
+    Updating registry at `~/harness-runs/tfim-chain--polyopt/depot/registries/General.toml`
+   Resolving package versions...
+   Installed DiffRules ──────────── v1.16.0
+   Installed IrrationalConstants ── v0.2.6
+   Installed QDLDL ──────────────── v0.4.1
+   Installed DiffResults ────────── v1.1.0
+   Installed ArnoldiMethod ──────── v0.4.0
+   Installed JSON ───────────────── v1.6.1
+   Installed MutableArithmetics ─── v1.8.0
+   Installed Preferences ────────── v1.5.2
+   Installed Inflate ────────────── v0.1.5
+   Installed Bzip2_jll ──────────── v1.0.9+0
+   Installed Parsers ────────────── v2.8.6
+   Installed CodecBzip2 ─────────── v0.8.5
+   Installed Collects ───────────── v1.1.0
+   Installed SpecialFunctions ───── v2.8.0
+   Installed Clarabel ───────────── v0.11.1
+   Installed FixedSizeArrays ────── v1.3.0
+   Installed ChordalGraph ───────── v0.4.1
+   Installed TimerOutputs ───────── v0.5.29
+   Installed StaticArraysCore ───── v1.4.4
+   Installed NaNMath ────────────── v1.1.4
+   Installed JLLWrappers ────────── v1.8.0
+   Installed StaticArrays ───────── v1.9.18
+   Installed AbstractTrees ──────── v0.4.5
+   Installed PrecompileTools ────── v1.2.1
+   Installed OrderedCollections ─── v1.8.2
+   Installed TranscodingStreams ─── v0.11.3
+   Installed NCTSSoS ────────────── v0.1.0
+   Installed SnoopPrecompile ────── v1.0.3
+   Installed JuMP ───────────────── v1.30.1
+   Installed Graphs ─────────────── v1.14.0
+   Installed ForwardDiff ────────── v1.4.1
+   Installed AMD ────────────────── v0.5.3
+   Installed CommonSubexpressions ─ v0.3.1
+   Installed Statistics ─────────── v1.11.1
+   Installed FillArrays ─────────── v1.16.0
+   Installed LogExpFunctions ────── v1.0.1
+   Installed DataStructures ─────── v0.19.6
+   Installed GenericLinearAlgebra ─ v0.3.19
+   Installed MacroTools ─────────── v0.5.16
+   Installed MLStyle ────────────── v0.4.17
+   Installed OpenSpecFun_jll ────── v0.5.6+0
+   Installed SimpleTraits ───────── v0.9.6
+   Installed CodecZlib ──────────── v0.7.8
+   Installed ExprTools ──────────── v0.1.10
+   Installed DocStringExtensions ── v0.9.5
+   Installed CliqueTrees ────────── v1.19.4
+   Installed StructUtils ────────── v2.8.2
+   Installed MathOptInterface ───── v1.51.2
+    Updating `~/harness-runs/tfim-chain--polyopt/env/Project.toml`
+  [61c947e1] + Clarabel v0.11.1
+  [682c06a0] + JSON v1.6.1
+  [4076af6c] + JuMP v1.30.1
+  [bfd54a76] + NCTSSoS v0.1.0
+    Updating `~/harness-runs/tfim-chain--polyopt/env/Manifest.toml`
+  [14f7f29c] + AMD v0.5.3
+  [1520ce14] + AbstractTrees v0.4.5
+  [ec485272] + ArnoldiMethod v0.4.0
+  [60fd0770] + ChordalGraph v0.4.1
+  [61c947e1] + Clarabel v0.11.1
+  [60701a23] + CliqueTrees v1.19.4
+  [523fee87] + CodecBzip2 v0.8.5
+  [944b1d66] + CodecZlib v0.7.8
+  [08986516] + Collects v1.1.0
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [864edb3b] + DataStructures v0.19.6
+  [163ba53b] + DiffResults v1.1.0
+  [b552c78f] + DiffRules v1.16.0
+  [ffbed154] + DocStringExtensions v0.9.5
+  [e2ba6199] + ExprTools v0.1.10
+  [1a297f60] + FillArrays v1.16.0
+  [3821ddf9] + FixedSizeArrays v1.3.0
+  [f6369f11] + ForwardDiff v1.4.1
+⌅ [14197337] + GenericLinearAlgebra v0.3.19
+  [86223c79] + Graphs v1.14.0
+  [d25df0c9] + Inflate v0.1.5
+  [92d709cd] + IrrationalConstants v0.2.6
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.6.1
+  [4076af6c] + JuMP v1.30.1
+  [2ab3a3ac] + LogExpFunctions v1.0.1
+  [d8e11817] + MLStyle v0.4.17
+  [1914dd2f] + MacroTools v0.5.16
+  [b8f27783] + MathOptInterface v1.51.2
+  [d8a4904e] + MutableArithmetics v1.8.0
+  [bfd54a76] + NCTSSoS v0.1.0
+  [77ba4419] + NaNMath v1.1.4
+⌅ [bac558e1] + OrderedCollections v1.8.2
+  [69de0a69] + Parsers v2.8.6
+⌅ [aea7be01] + PrecompileTools v1.2.1
+  [21216c6a] + Preferences v1.5.2
+  [bfc457fd] + QDLDL v0.4.1
+  [699a6c99] + SimpleTraits v0.9.6
+  [66db9d55] + SnoopPrecompile v1.0.3
+  [276daf66] + SpecialFunctions v2.8.0
+  [90137ffa] + StaticArrays v1.9.18
+  [1e83bf80] + StaticArraysCore v1.4.4
+  [10745b16] + Statistics v1.11.1
+  [ec057cc2] + StructUtils v2.8.2
+  [a759f4b9] + TimerOutputs v0.5.29
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [6e34b625] + Bzip2_jll v1.0.9+0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.11.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [de0858da] + Printf v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [2f01184e] + SparseArrays v1.11.0
+  [4607b0f0] + SuiteSparse
+  [fa267f1f] + TOML v1.0.3
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.1.1+0
+  [4536629a] + OpenBLAS_jll v0.3.27+1
+  [05823500] + OpenLibm_jll v0.8.5+0
+  [bea87d4a] + SuiteSparse_jll v7.7.0+0
+  [83775a58] + Zlib_jll v1.2.13+1
+  [8e850b90] + libblastrampoline_jll v5.11.0+0
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+Precompiling project...
+    408.6 ms  ✓ Unicode
+    621.7 ms  ✓ OrderedCollections
+    615.5 ms  ✓ Serialization
+   1022.6 ms  ✓ FillArrays
+    415.9 ms  ✓ OpenLibm_jll
+    392.2 ms  ✓ Zlib_jll
+    451.2 ms  ✓ Inflate
+    576.3 ms  ✓ DocStringExtensions
+    567.8 ms  ✓ AbstractTrees
+    407.6 ms  ✓ ExprTools
+    528.4 ms  ✓ Statistics
+   1116.6 ms  ✓ IrrationalConstants
+    426.8 ms  ✓ Collects
+    547.2 ms  ✓ CompilerSupportLibraries_jll
+    452.4 ms  ✓ SuiteSparse_jll
+   2335.7 ms  ✓ MacroTools
+   1309.3 ms  ✓ InteractiveUtils
+    419.0 ms  ✓ StaticArraysCore
+    556.4 ms  ✓ TranscodingStreams
+   3215.6 ms  ✓ GenericLinearAlgebra
+   2996.3 ms  ✓ StructUtils
+    854.9 ms  ✓ Preferences
+   2032.5 ms  ✓ DataStructures
+    464.3 ms  ✓ NaNMath
+  20037.8 ms  ✓ MLStyle
+    554.9 ms  ✓ FillArrays → FillArraysStatisticsExt
+    566.3 ms  ✓ LogExpFunctions
+   1454.7 ms  ✓ FixedSizeArrays
+   2884.6 ms  ✓ TimerOutputs
+    526.5 ms  ✓ CommonSubexpressions
+   3995.9 ms  ✓ Test
+   5422.2 ms  ✓ SparseArrays
+    820.6 ms  ✓ SimpleTraits
+    428.1 ms  ✓ DiffResults
+    475.5 ms  ✓ CodecZlib
+    392.3 ms  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+    426.0 ms  ✓ SnoopPrecompile
+    417.5 ms  ✓ PrecompileTools
+    506.0 ms  ✓ JLLWrappers
+    358.3 ms  ✓ FixedSizeArrays → FixedSizeArraysRandomExt
+    739.9 ms  ✓ AMD
+    513.1 ms  ✓ SuiteSparse
+    598.7 ms  ✓ FillArrays → FillArraysSparseArraysExt
+    563.7 ms  ✓ Statistics → SparseArraysExt
+   5734.8 ms  ✓ MutableArithmetics
+   8721.0 ms  ✓ StaticArrays
+    746.4 ms  ✓ Bzip2_jll
+   2238.9 ms  ✓ OpenSpecFun_jll
+    734.3 ms  ✓ QDLDL
+   9075.6 ms  ✓ Parsers
+    622.7 ms  ✓ StaticArrays → StaticArraysStatisticsExt
+   1098.7 ms  ✓ ArnoldiMethod
+    628.7 ms  ✓ FillArrays → FillArraysStaticArraysExt
+    521.9 ms  ✓ CodecBzip2
+   2594.4 ms  ✓ SpecialFunctions
+   4274.7 ms  ✓ JSON
+    693.2 ms  ✓ DiffRules
+   5547.6 ms  ✓ Graphs
+   3839.2 ms  ✓ ForwardDiff
+   1211.1 ms  ✓ ChordalGraph
+    848.0 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+   5059.2 ms  ✓ CliqueTrees
+   1076.9 ms  ✓ CliqueTrees → AMDExt
+  46960.9 ms  ✓ MathOptInterface
+   1880.3 ms  ✓ MathOptInterface → MathOptInterfaceCliqueTreesExt
+  22676.5 ms  ✓ JuMP
+   4662.4 ms  ✓ NCTSSoS
+  86476.4 ms  ✓ Clarabel
+  68 dependencies successfully precompiled in 193 seconds. 7 already precompiled.
+  1 dependency had output during precompilation:
+┌ CliqueTrees
+│  WARNING: using Differential.symdot in module Multifrontal conflicts with an existing identifier.
+└  
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
+ERROR: LoadError: UndefVarError: `create_pauli_variables` not defined in `Main`
+Stacktrace:
+ [1] top-level scope
+   @ ~/harness-runs/tfim-chain--polyopt/tfim_polyopt.jl:17
+in expression starting at /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/tfim_polyopt.jl:17

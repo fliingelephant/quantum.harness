@@ -1,0 +1,30 @@
+[
+  {
+    "cell": "tfim-chain--ed",
+    "rule": "R11/R14",
+    "what": "Used read-only direct ssh for sstat CPU-accumulation checks, squeue --start, and the final sacct CPUTimeRaw/timeline query.",
+    "why": "harness_slurm.sh status/classify does not expose CPU accumulation, estimated start, or CPUTimeRaw, while R14 stall discrimination and R2 accounting require them.",
+    "evidence": "run.log:4"
+  },
+  {
+    "cell": "tfim-chain--ed",
+    "rule": "R2",
+    "what": "Ran the 32- and 64-core scaling probes on a128m512u rather than debug.",
+    "why": "The confirmed debug partition has a 16-core user limit, so it cannot measure the amended R2 widths; a128m512u is a plain-u default CPU pool and was also used for the frontier job.",
+    "evidence": "skills/using-slurm/profiles/hpc2.toml:39"
+  },
+  {
+    "cell": "tfim-chain--ed",
+    "rule": "R11/R14",
+    "what": "Used direct scancel on the exact never-started job 10015187 before placement-only retry on a128m512u.",
+    "why": "squeue --start projected a 20-hour Priority wait on i64m512u and harness_slurm.sh has no cancel subcommand; the unchanged probe started immediately on the live-probed idle plain-u pool.",
+    "evidence": "monitor-events.jsonl:183"
+  },
+  {
+    "cell": "tfim-chain--ed",
+    "rule": "R12",
+    "what": "Used direct ssh to delete the exact validated remote cell run directory after fetch and verification.",
+    "why": "harness_slurm.sh has no cleanup subcommand, while R12 requires removal of billed cell storage.",
+    "evidence": "run.log:7"
+  }
+]

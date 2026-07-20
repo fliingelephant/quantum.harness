@@ -1,0 +1,94 @@
+{
+  "status": "running",
+  "cell_id": "cell-0001",
+  "params": {
+    "size": 20
+  },
+  "settings": {
+    "t": 1.0,
+    "U": 4.0,
+    "alpha": 2,
+    "n_chains": 32,
+    "n_samples": 1024,
+    "final_samples": 4096,
+    "n_iter": 500,
+    "learning_rate": 0.01,
+    "diag_shift": 0.1,
+    "n_discard_per_chain": 32,
+    "sweep_multiplier": 4,
+    "progress_every": 25,
+    "seeds": [
+      1234,
+      2345,
+      3456
+    ]
+  },
+  "provenance": {
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+    "purpose": "size-first extension rung L=20 after L=18 passed",
+    "resource_basis": "L18 physics wall 1380.7245s; parameter-count projection (20/18)^2 plus 50% margin"
+  },
+  "started_unix": 1784540507.5485713,
+  "seed_results": [
+    {
+      "seed": 1234,
+      "energy": -10.441664517412143,
+      "energy_per_site": -0.5220832258706072,
+      "sigma": 0.15437852003479485,
+      "sigma_per_site": 0.007718926001739743,
+      "variance": 4.675503441548649,
+      "variance_per_site": 0.23377517207743245,
+      "r_hat": 1.1028869576054297,
+      "tau_corr": 9.939394692779985,
+      "acceptance": 0.2741455078125,
+      "parameter_count": 3320,
+      "wall_s": 521.3132469654083,
+      "initial_energy_per_site": 0.06237528367002916,
+      "initial_variance_per_site": 1.5807364724723751,
+      "last_training_energy_per_site": -0.5375212683552,
+      "tail_drift_per_site": 0.003715700684172596
+    },
+    {
+      "seed": 2345,
+      "energy": -11.136572129133334,
+      "energy_per_site": -0.5568286064566668,
+      "sigma": 0.038196211682508474,
+      "sigma_per_site": 0.0019098105841254237,
+      "variance": 2.000081090705584,
+      "variance_per_site": 0.1000040545352792,
+      "r_hat": 1.0186567272467089,
+      "tau_corr": 0.9939048300821036,
+      "acceptance": 0.2820166015625,
+      "parameter_count": 3320,
+      "wall_s": 512.3861017227173,
+      "initial_energy_per_site": 0.06008252151356998,
+      "initial_variance_per_site": 1.5319532410804517,
+      "last_training_energy_per_site": -0.5494017452561922,
+      "tail_drift_per_site": 0.0024436045090794334
+    },
+    {
+      "seed": 3456,
+      "energy": -10.86601238170396,
+      "energy_per_site": -0.543300619085198,
+      "sigma": 0.05582643153081518,
+      "sigma_per_site": 0.002791321576540759,
+      "variance": 2.305347328738165,
+      "variance_per_site": 0.11526736643690824,
+      "r_hat": 1.039388569525879,
+      "tau_corr": 2.2686835633490086,
+      "acceptance": 0.27380126953125,
+      "parameter_count": 3320,
+      "wall_s": 515.8629171848297,
+      "initial_energy_per_site": 0.04887134630665826,
+      "initial_variance_per_site": 1.5416346087541817,
+      "last_training_energy_per_site": -0.5469589839101318,
+      "tail_drift_per_site": 0.005455731499939498
+    }
+  ],
+  "latest_progress": {
+    "iteration": 499,
+    "energy_per_site": -0.5469589839101318,
+    "sigma_per_site": 0.003576159398777523,
+    "variance_per_site": 0.17877627531431378
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "status": "running",
+  "cell_id": "cell-0001",
+  "params": {
+    "size": 18
+  },
+  "settings": {
+    "t": 1.0,
+    "U": 4.0,
+    "alpha": 2,
+    "n_chains": 32,
+    "n_samples": 1024,
+    "final_samples": 1024,
+    "n_iter": 100,
+    "learning_rate": 0.01,
+    "diag_shift": 0.1,
+    "n_discard_per_chain": 32,
+    "sweep_multiplier": 4,
+    "progress_every": 10,
+    "seeds": [
+      1234
+    ]
+  },
+  "provenance": {
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+    "purpose": "L=18 chain-parallel scaling probe on a128m512u",
+    "requested_cpus": 16
+  },
+  "started_unix": 1784538645.8533142,
+  "seed_results": [
+    {
+      "seed": 1234,
+      "energy": -8.750676591046973,
+      "energy_per_site": -0.48614869950260964,
+      "sigma": 0.07484452533971711,
+      "sigma_per_site": 0.004158029185539839,
+      "variance": 3.062286984193141,
+      "variance_per_site": 0.17012705467739672,
+      "r_hat": 1.0395352994409208,
+      "tau_corr": 0.43657842558456217,
+      "acceptance": 0.4325222439236111,
+      "parameter_count": 2700,
+      "wall_s": 99.35012769699097,
+      "initial_energy_per_site": -0.06613585940773171,
+      "initial_variance_per_site": 1.5599665855742473,
+      "last_training_energy_per_site": -0.48844476428753203,
+      "tail_drift_per_site": 0.009153015328372316
+    }
+  ],
+  "latest_progress": {
+    "iteration": 99,
+    "energy_per_site": -0.48844476428753203,
+    "sigma_per_site": 0.003972821645017463,
+    "variance_per_site": 0.18382323665912959
+  }
+}

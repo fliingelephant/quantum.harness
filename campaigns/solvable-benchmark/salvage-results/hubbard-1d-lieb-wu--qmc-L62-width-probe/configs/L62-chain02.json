@@ -1,0 +1,17 @@
+{
+  "L": 62,
+  "role": "width-probe",
+  "variants": [
+    {
+      "N_blk": 3,
+      "N_blksteps": 10,
+      "N_eqblk": 1,
+      "N_wlk": 20,
+      "deltau": 0.05,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 27134002
+    }
+  ]
+}

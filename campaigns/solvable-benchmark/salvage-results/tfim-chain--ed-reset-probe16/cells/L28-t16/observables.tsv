@@ -1,0 +1,2 @@
+L	mode	block_dim	expected_dim	group_order	e0	e0_per_site	hermiticity_error	vector_bytes	solver_memory_estimate_bytes	matvec_s	solve_wall_s	precision	max_iterations	random_seed	threads
+28	probe	4806078	4806078	56	NaN	NaN	2.1684043449710089e-18	38448624	115345872	0.61306334100000004	0	9.9999999999999998e-13	1000	42	16

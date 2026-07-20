@@ -1,0 +1,31 @@
+PROGRESS stage=bootstrap run=hubbard-ltrg-L8-Dc200 L=8 beta=4.0 started=2026-07-20T08:41:37Z
+PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/env
+ENV_READY ITensors=0.9.30
+PROGRESS stage=start model=hubbard-1d-lieb-wu method=ltrg L=8 beta=4 t=1 U=4 mu=2 taus=0.1,0.05,0.02,0.01 dcs=200 cutoff=1.000e-12
+PROGRESS tau=0.1 Dc=200 step=1/40 beta=0.1 chi_a=16 chi_b=50 discarded=9.241364e-13 logn=[1.438792e+00,1.173921e-01,6.948682e-02]
+PROGRESS tau=0.1 Dc=200 step=5/40 beta=0.5 chi_a=200 chi_b=200 discarded=1.588769e-12 logn=[9.371183e-02,2.138286e-01,1.192478e-01]
+PROGRESS tau=0.1 Dc=200 step=10/40 beta=1 chi_a=200 chi_b=200 discarded=1.794230e-09 logn=[1.044936e-01,2.414798e-01,1.348374e-01]
+PROGRESS tau=0.1 Dc=200 step=15/40 beta=1.5 chi_a=200 chi_b=200 discarded=3.312087e-08 logn=[1.063238e-01,2.513212e-01,1.417830e-01]
+PROGRESS tau=0.1 Dc=200 step=20/40 beta=2 chi_a=200 chi_b=200 discarded=1.647044e-07 logn=[1.067389e-01,2.554638e-01,1.448674e-01]
+PROGRESS tau=0.1 Dc=200 step=25/40 beta=2.5 chi_a=200 chi_b=200 discarded=4.048190e-07 logn=[1.068739e-01,2.573420e-01,1.462698e-01]
+PROGRESS tau=0.1 Dc=200 step=30/40 beta=3 chi_a=200 chi_b=200 discarded=7.075325e-07 logn=[1.069470e-01,2.582703e-01,1.469518e-01]
+PROGRESS tau=0.1 Dc=200 step=35/40 beta=3.5 chi_a=200 chi_b=200 discarded=1.149175e-06 logn=[1.070041e-01,2.587684e-01,1.473077e-01]
+PROGRESS tau=0.1 Dc=200 step=40/40 beta=4 chi_a=200 chi_b=200 discarded=1.661120e-06 logn=[1.070550e-01,2.590539e-01,1.475071e-01]
+PROGRESS stage=point-complete tau=0.1 Dc=200 energy=0.242339542412 density=1.00000000077 free_energy_K=-2.60806924002 max_discarded=1.661120e-06
+PROGRESS tau=0.05 Dc=200 step=1/80 beta=0.05 chi_a=15 chi_b=29 discarded=8.866420e-13 logn=[1.411919e+00,5.436820e-02,2.996713e-02]
+PROGRESS tau=0.05 Dc=200 step=10/80 beta=0.5 chi_a=192 chi_b=178 discarded=9.670864e-13 logn=[4.761447e-02,1.079059e-01,6.006529e-02]
+PROGRESS tau=0.05 Dc=200 step=20/80 beta=1 chi_a=200 chi_b=200 discarded=8.532077e-10 logn=[5.218106e-02,1.206464e-01,6.790844e-02]
+PROGRESS tau=0.05 Dc=200 step=30/80 beta=1.5 chi_a=200 chi_b=200 discarded=8.727609e-09 logn=[5.298599e-02,1.252488e-01,7.144360e-02]
+PROGRESS tau=0.05 Dc=200 step=40/80 beta=2 chi_a=200 chi_b=200 discarded=3.665174e-08 logn=[5.317445e-02,1.271947e-01,7.304549e-02]
+PROGRESS tau=0.05 Dc=200 step=50/80 beta=2.5 chi_a=200 chi_b=200 discarded=9.283370e-08 logn=[5.323711e-02,1.280803e-01,7.378788e-02]
+PROGRESS tau=0.05 Dc=200 step=60/80 beta=3 chi_a=200 chi_b=200 discarded=1.684366e-07 logn=[5.327133e-02,1.285182e-01,7.415519e-02]
+PROGRESS tau=0.05 Dc=200 step=70/80 beta=3.5 chi_a=200 chi_b=200 discarded=2.678656e-07 logn=[5.329819e-02,1.287538e-01,7.434883e-02]
+PROGRESS tau=0.05 Dc=200 step=80/80 beta=4 chi_a=200 chi_b=200 discarded=3.837756e-07 logn=[5.332216e-02,1.288893e-01,7.445809e-02]
+PROGRESS stage=point-complete tau=0.05 Dc=200 energy=0.246966165224 density=1.0000000393 free_energy_K=-2.60689747714 max_discarded=3.837756e-07
+PROGRESS tau=0.02 Dc=200 step=1/200 beta=0.02 chi_a=15 chi_b=15 discarded=2.302245e-13 logn=[1.396394e+00,2.069983e-02,1.079915e-02]
+PROGRESS tau=0.02 Dc=200 step=25/200 beta=0.5 chi_a=167 chi_b=143 discarded=9.893201e-13 logn=[1.920088e-02,4.337406e-02,2.413541e-02]
+PROGRESS tau=0.02 Dc=200 step=50/200 beta=1 chi_a=200 chi_b=200 discarded=1.268890e-10 logn=[2.086004e-02,4.823736e-02,2.728325e-02]
+PROGRESS tau=0.02 Dc=200 step=75/200 beta=1.5 chi_a=200 chi_b=200 discarded=1.667657e-09 logn=[2.116015e-02,5.000878e-02,2.870974e-02]
+PROGRESS tau=0.02 Dc=200 step=100/200 beta=2 chi_a=200 chi_b=200 discarded=6.004339e-09 logn=[2.123216e-02,5.075874e-02,2.936343e-02]
+PROGRESS tau=0.02 Dc=200 step=125/200 beta=2.5 chi_a=200 chi_b=200 discarded=1.479171e-08 logn=[2.125658e-02,5.110024e-02,2.966960e-02]
+PROGRESS tau=0.02 Dc=200 step=150/200 beta=3 chi_a=200 chi_b=200 discarded=2.631723e-08 logn=[2.126999e-02,5.126896e-02,2.982250e-02]

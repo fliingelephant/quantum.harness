@@ -1,0 +1,27 @@
+{
+  "run_id": "tfim-chain--qcs-mps-smoke-L4",
+  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--qcs-mps-smoke-L4",
+  "cells": [
+    {
+      "cell_id": "L4",
+      "params": {
+        "L": 4,
+        "J": 1.0,
+        "h": 1.0,
+        "representation": "mps",
+        "depths": [
+          2
+        ],
+        "chis": [
+          4
+        ],
+        "seeds": [
+          11
+        ],
+        "maxiter": 20,
+        "progress_every": 10,
+        "benchmark_only": false
+      }
+    }
+  ]
+}

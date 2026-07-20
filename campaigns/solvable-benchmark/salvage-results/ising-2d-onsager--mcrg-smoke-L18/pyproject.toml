@@ -1,0 +1,9 @@
+[project]
+name = "ising-2d-onsager-mcrg"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "jax==0.4.38",
+  "numpy>=1.26,<3",
+]
+

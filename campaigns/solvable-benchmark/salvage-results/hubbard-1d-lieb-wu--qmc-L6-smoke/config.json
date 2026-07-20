@@ -1,0 +1,17 @@
+{
+  "L": 6,
+  "role": "smoke",
+  "variants": [
+    {
+      "N_blk": 20,
+      "N_blksteps": 40,
+      "N_eqblk": 2,
+      "N_wlk": 100,
+      "deltau": 0.01,
+      "itv_Em": 20,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 26072600
+    }
+  ]
+}

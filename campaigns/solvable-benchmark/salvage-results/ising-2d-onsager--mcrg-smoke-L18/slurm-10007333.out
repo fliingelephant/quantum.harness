@@ -1,0 +1,55 @@
+Downloading cpython-3.11.15-linux-x86_64-gnu (download) (29.5MiB)
+ Downloaded cpython-3.11.15-linux-x86_64-gnu (download)
+Using CPython 3.11.15
+Creating virtual environment at: .venv
+Resolved 9 packages in 975ms
+Downloading numpy (16.1MiB)
+Downloading scipy (33.7MiB)
+Downloading jax (2.1MiB)
+Downloading jaxlib (97.0MiB)
+Downloading ml-dtypes (4.8MiB)
+ Downloaded jax
+ Downloaded ml-dtypes
+ Downloaded numpy
+ Downloaded scipy
+ Downloaded jaxlib
+Prepared 6 packages in 7m 11s
+Installed 6 packages in 305ms
+ + jax==0.4.38
+ + jaxlib==0.4.38
+ + ml-dtypes==0.5.4
+ + numpy==2.4.6
+ + opt-einsum==3.4.0
+ + scipy==1.17.1
+WARNING:2026-07-20 03:29:04,171:jax._src.xla_bridge:969: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+SELF_TEST ok operator_delta=exact block_map=exact
+RUNTIME {"devices": ["TFRT_CPU_0"], "jax_version": "0.4.38", "platform": "Linux-5.4.0-162-generic-x86_64-with-glibc2.31", "python": "3.11.15", "x64": true}
+CONFIG {"kc": 0.436, "measure_progress_every": 1, "measurement_sweeps": 5, "mu": 5e-05, "output": "/hpc2hdd/home/hzhou361/quantum.harness/results/ising-2d-onsager--mcrg-smoke-L18/manifest.json", "progress_every": 1, "seed": 20260720, "self_test_only": false, "size": 18, "steps": 10, "sweeps_per_step": 1, "walkers": 16}
+PROGRESS {"acceptance": 0.5750385802469136, "elapsed_s": 1.0904832063242793, "gradient_per_block_site": 0.517069735249619, "phase": "vrg-level-1", "running_mean_rel_change": 1.0, "step": 1}
+PROGRESS {"acceptance": 0.41724537037037035, "elapsed_s": 1.18345384625718, "gradient_per_block_site": 1.0906757942998482, "phase": "vrg-level-1", "running_mean_rel_change": 0.7082346183866285, "step": 2}
+PROGRESS {"acceptance": 0.34085648148148145, "elapsed_s": 1.2872786480002105, "gradient_per_block_site": 1.5002732518601116, "phase": "vrg-level-1", "running_mean_rel_change": 0.3311691756828642, "step": 3}
+PROGRESS {"acceptance": 0.3115354938271605, "elapsed_s": 1.3904433231800795, "gradient_per_block_site": 1.486419360554786, "phase": "vrg-level-1", "running_mean_rel_change": 0.242708828364789, "step": 4}
+PROGRESS {"acceptance": 0.29320987654320985, "elapsed_s": 1.4928546990267932, "gradient_per_block_site": 1.8798163449498837, "phase": "vrg-level-1", "running_mean_rel_change": 0.2117257135135836, "step": 5}
+PROGRESS {"acceptance": 0.2822145061728395, "elapsed_s": 1.588349447119981, "gradient_per_block_site": 1.7502617749537346, "phase": "vrg-level-1", "running_mean_rel_change": 0.17125818837017878, "step": 6}
+PROGRESS {"acceptance": 0.2841435185185185, "elapsed_s": 1.7053493331186473, "gradient_per_block_site": 2.3645705865213613, "phase": "vrg-level-1", "running_mean_rel_change": 0.142869579693318, "step": 7}
+PROGRESS {"acceptance": 0.26176697530864196, "elapsed_s": 1.7741356142796576, "gradient_per_block_site": 2.473665309157323, "phase": "vrg-level-1", "running_mean_rel_change": 0.11669424917746729, "step": 8}
+PROGRESS {"acceptance": 0.2708333333333333, "elapsed_s": 1.8762049959041178, "gradient_per_block_site": 2.2606913342254344, "phase": "vrg-level-1", "running_mean_rel_change": 0.10363669662454243, "step": 9}
+PROGRESS {"acceptance": 0.2677469135802469, "elapsed_s": 1.9831922622397542, "gradient_per_block_site": 2.4928621094865195, "phase": "vrg-level-1", "running_mean_rel_change": 0.09625496259021973, "step": 10}
+COUPLINGS {"level": 1, "physical_k": [0.006857491596554756, 0.003821830167618486, 0.0019498847636233506, 0.002413490243234926, -9.505267605087045e-05, 0.001171414012241392, 0.0009655833384997745, 0.001918080938200356, 0.0005233278421419495, 0.0031679054941815095, 0.008084178937500476, 0.004213293538671679, 0.0019622767055987762]}
+PROGRESS {"acceptance": 0.9166666666666666, "elapsed_s": 0.6869858140125871, "gradient_per_block_site": 1.985346103639002, "phase": "vrg-level-2", "running_mean_rel_change": 1.0, "step": 1}
+PROGRESS {"acceptance": 0.9155092592592592, "elapsed_s": 0.7948679099790752, "gradient_per_block_site": 1.4718618531692484, "phase": "vrg-level-2", "running_mean_rel_change": 0.4265585696511538, "step": 2}
+PROGRESS {"acceptance": 0.9338348765432098, "elapsed_s": 0.8744143662042916, "gradient_per_block_site": 0.9125274814058958, "phase": "vrg-level-2", "running_mean_rel_change": 0.11792993622722488, "step": 3}
+PROGRESS {"acceptance": 0.9359567901234568, "elapsed_s": 0.9783956459723413, "gradient_per_block_site": 0.7301250315722609, "phase": "vrg-level-2", "running_mean_rel_change": 0.09202080733321005, "step": 4}
+PROGRESS {"acceptance": 0.941358024691358, "elapsed_s": 1.086237990297377, "gradient_per_block_site": 0.5482593809187692, "phase": "vrg-level-2", "running_mean_rel_change": 0.07068752131426537, "step": 5}
+PROGRESS {"acceptance": 0.9421296296296295, "elapsed_s": 1.1697658249177039, "gradient_per_block_site": 0.41440357632876923, "phase": "vrg-level-2", "running_mean_rel_change": 0.0551052602116063, "step": 6}
+PROGRESS {"acceptance": 0.9494598765432098, "elapsed_s": 1.2504098052158952, "gradient_per_block_site": 0.40049641264711705, "phase": "vrg-level-2", "running_mean_rel_change": 0.045745691061347286, "step": 7}
+PROGRESS {"acceptance": 0.9500385802469136, "elapsed_s": 1.3551641013473272, "gradient_per_block_site": 0.27172218814602567, "phase": "vrg-level-2", "running_mean_rel_change": 0.035267946701899464, "step": 8}
+PROGRESS {"acceptance": 0.9488811728395061, "elapsed_s": 1.435188108123839, "gradient_per_block_site": 0.3227486121839514, "phase": "vrg-level-2", "running_mean_rel_change": 0.03055782126319852, "step": 9}
+PROGRESS {"acceptance": 0.9488811728395061, "elapsed_s": 1.503787050023675, "gradient_per_block_site": 0.3554578858908257, "phase": "vrg-level-2", "running_mean_rel_change": 0.025074453909805602, "step": 10}
+COUPLINGS {"level": 2, "physical_k": [0.004482759033296446, 0.002792212609819023, 0.0018945045255181038, 0.003941869509983228, 0.0012276511603852246, 0.0010088069852653447, 0.002394287918479096, 0.0008424278093612298, 0.00039007123075604364, 0.0021103781007832173, 0.00479189679776009, 0.002832160900239392, 0.001187875820139011]}
+PROGRESS {"acceptance": 0.9533179012345679, "elapsed_s": 1.1649113721214235, "phase": "jacobian-measurement", "sweeps_per_walker": 1}
+PROGRESS {"acceptance": 0.9533179012345679, "elapsed_s": 1.2326871380209923, "phase": "jacobian-measurement", "sweeps_per_walker": 2}
+PROGRESS {"acceptance": 0.9537037037037037, "elapsed_s": 1.3300240891985595, "phase": "jacobian-measurement", "sweeps_per_walker": 3}
+PROGRESS {"acceptance": 0.9533661265432098, "elapsed_s": 1.4056375762447715, "phase": "jacobian-measurement", "sweeps_per_walker": 4}
+PROGRESS {"acceptance": 0.9537422839506173, "elapsed_s": 1.507176412269473, "phase": "jacobian-measurement", "sweeps_per_walker": 5}
+RESULT {"beta_exponent": {"sigma": 15.39881031467641, "value": -12.610728829768203}, "critical_temperature_estimate": {"sigma": null, "value": 2.293577981651376}, "y_h": {"sigma": 1.9569354578211833, "value": -1.3574237856860458}, "y_t": {"sigma": 0.28566967317200026, "value": -0.2662355071628131}}

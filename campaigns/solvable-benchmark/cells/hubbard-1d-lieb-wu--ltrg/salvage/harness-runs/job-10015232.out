@@ -1,0 +1,16 @@
+PROGRESS stage=bootstrap run=hubbard-ltrg-diagnostic L=4 beta=2.0 started=2026-07-20T08:49:16Z
+PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/env
+ENV_READY ITensors=0.9.30
+PROGRESS stage=start model=hubbard-1d-lieb-wu method=ltrg L=4 beta=2 t=1 U=4 mu=2 taus=0.05 dcs=150 cutoff=1.000e-12
+PROGRESS tau=0.05 Dc=150 step=1/40 beta=0.05 chi_a=15 chi_b=29 discarded=8.866420e-13 logn=[1.411919e+00,5.436820e-02,2.996713e-02]
+PROGRESS tau=0.05 Dc=150 step=5/40 beta=0.25 chi_a=82 chi_b=81 discarded=9.801815e-13 logn=[3.892691e-02,8.807210e-02,4.953345e-02]
+PROGRESS tau=0.05 Dc=150 step=10/40 beta=0.5 chi_a=150 chi_b=150 discarded=1.481280e-11 logn=[4.761447e-02,1.079059e-01,6.006529e-02]
+PROGRESS tau=0.05 Dc=150 step=15/40 beta=0.75 chi_a=150 chi_b=150 discarded=7.413018e-10 logn=[5.089165e-02,1.161370e-01,6.483973e-02]
+PROGRESS tau=0.05 Dc=150 step=20/40 beta=1 chi_a=150 chi_b=150 discarded=5.739155e-09 logn=[5.218105e-02,1.206462e-01,6.790834e-02]
+PROGRESS tau=0.05 Dc=150 step=25/40 beta=1.25 chi_a=150 chi_b=150 discarded=2.297265e-08 logn=[5.273297e-02,1.234505e-01,7.001539e-02]
+PROGRESS tau=0.05 Dc=150 step=30/40 beta=1.5 chi_a=150 chi_b=150 discarded=6.560758e-08 logn=[5.298593e-02,1.252501e-01,7.144060e-02]
+PROGRESS tau=0.05 Dc=150 step=35/40 beta=1.75 chi_a=150 chi_b=150 discarded=1.435369e-07 logn=[5.310934e-02,1.264215e-01,7.239567e-02]
+PROGRESS tau=0.05 Dc=150 step=40/40 beta=2 chi_a=150 chi_b=150 discarded=2.523465e-07 logn=[5.317413e-02,1.271966e-01,7.303783e-02]
+PROGRESS stage=point-complete tau=0.05 Dc=150 energy=0.234482209366 energy_ab=-0.49437070518 energy_ba=0.963335123912 onsite=0.416046705594 hopping=-0.181564496228 hopping_ab=-0.910417410774 hopping_ba=0.547288418318 density=1 free_energy_K=-2.73792107697 max_discarded=2.523465e-07
+FINAL L=4 beta=2 energy_tau0_Dc150=0.234480743861256 density=0.999993750039 dc_delta=NaN output=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/runs/hubbard-ltrg-diagnostic/rung.json
+PROGRESS stage=finished run=hubbard-ltrg-diagnostic L=4 ended=2026-07-20T08:59:01Z exit_code=0

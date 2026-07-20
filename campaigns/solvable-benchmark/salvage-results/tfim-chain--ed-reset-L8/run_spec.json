@@ -1,0 +1,23 @@
+{
+  "run_id": "tfim-chain--ed-reset-L8",
+  "run_dir": "results/tfim-chain--ed-reset-L8",
+  "cells": [
+    {
+      "cell_id": "L8",
+      "params": {
+        "L": 8,
+        "mode": "solve",
+        "probe_repeats": 2
+      }
+    }
+  ],
+  "settings": {
+    "method": "ed",
+    "software": "XDiag.jl",
+    "sector": "k0-reflection-even"
+  },
+  "provenance": {
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+    "cell": "tfim-chain--ed"
+  }
+}

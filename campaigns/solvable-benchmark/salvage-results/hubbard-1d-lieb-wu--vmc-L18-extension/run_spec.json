@@ -1,0 +1,24 @@
+{
+  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/hubbard-1d-lieb-wu--vmc-L18-extension",
+  "settings": {
+    "t": 1.0,
+    "U": 4.0,
+    "alpha": 2,
+    "n_chains": 32,
+    "n_samples": 1024,
+    "final_samples": 4096,
+    "n_iter": 500,
+    "learning_rate": 0.01,
+    "diag_shift": 0.1,
+    "n_discard_per_chain": 32,
+    "sweep_multiplier": 4,
+    "progress_every": 25,
+    "seeds": [1234, 2345, 3456]
+  },
+  "provenance": {
+    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+    "purpose": "size-first extension rung L=18",
+    "resource_basis": "a128m512u L18 probes: c8=96.0919s, c16=107.7764s, c32=105.0714s; 8 cores widest productive; projected full wall 1316s plus 50%"
+  },
+  "cells": [{"cell_id": "cell-0001", "params": {"size": 18}}]
+}

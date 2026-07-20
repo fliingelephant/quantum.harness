@@ -1,0 +1,2 @@
+L	mode	block_dim	expected_dim	group_order	e0	e0_per_site	hermiticity_error	vector_bytes	solver_memory_estimate_bytes	matvec_s	solve_wall_s	precision	max_iterations	random_seed	threads
+8	solve	30	30	16	-10.251661790965933	-1.2814577238707416	1.1102230246251565e-16	240	720	0.0096850399999999989	0.020902295000000001	9.9999999999999998e-13	1000	42	2

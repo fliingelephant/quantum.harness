@@ -1,0 +1,77 @@
+PROGRESS stage=bootstrap run=tfim-chain--ltrg-L256 L=256 beta=512 started=2026-07-19T22:16:00Z
+PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/env
+ENV_READY ITensors=0.9.30
+PROGRESS stage=start model=tfim-chain method=ltrg L=256 beta=512 taus=0.1,0.05,0.02,0.01 dcs=50,100,150 cutoff=1.000e-12
+PROGRESS tau=0.1 Dc=50 step=1/5120 beta=0.1 chi_a=4 chi_b=4 discarded=2.684400e-13 logn=[6.956446e-01,1.738046e-02,1.942537e-02]
+PROGRESS tau=0.1 Dc=50 step=1280/5120 beta=128 chi_a=50 chi_b=50 discarded=4.692336e-08 logn=[5.908225e-02,1.282660e-01,6.736992e-02]
+PROGRESS tau=0.1 Dc=50 step=2560/5120 beta=256 chi_a=50 chi_b=50 discarded=5.385016e-08 logn=[5.897290e-02,1.282757e-01,6.746985e-02]
+PROGRESS tau=0.1 Dc=50 step=3840/5120 beta=384 chi_a=50 chi_b=50 discarded=5.294688e-08 logn=[5.892828e-02,1.282718e-01,6.751855e-02]
+PROGRESS tau=0.1 Dc=50 step=5120/5120 beta=512 chi_a=50 chi_b=50 discarded=5.012601e-08 logn=[5.891495e-02,1.282639e-01,6.753979e-02]
+PROGRESS stage=point-complete tau=0.1 Dc=50 energy=-1.27344638409 free_energy=-1.27359378519 max_discarded=5.393988e-08
+PROGRESS tau=0.05 Dc=50 step=1/10240 beta=0.05 chi_a=3 chi_b=4 discarded=2.667742e-13 logn=[6.937720e-01,4.367468e-03,4.963221e-03]
+PROGRESS tau=0.05 Dc=50 step=2560/10240 beta=128 chi_a=50 chi_b=50 discarded=1.077858e-08 logn=[2.954635e-02,6.388267e-02,3.390335e-02]
+PROGRESS tau=0.05 Dc=50 step=5120/10240 beta=256 chi_a=50 chi_b=50 discarded=1.242344e-08 logn=[2.951187e-02,6.388719e-02,3.393343e-02]
+PROGRESS tau=0.05 Dc=50 step=7680/10240 beta=384 chi_a=50 chi_b=50 discarded=1.275971e-08 logn=[2.947918e-02,6.389022e-02,3.396311e-02]
+PROGRESS tau=0.05 Dc=50 step=10240/10240 beta=512 chi_a=50 chi_b=50 discarded=1.277400e-08 logn=[2.945703e-02,6.389204e-02,3.398346e-02]
+PROGRESS stage=point-complete tau=0.05 Dc=50 energy=-1.2733628559 free_energy=-1.27332877173 max_discarded=1.280132e-08
+PROGRESS tau=0.02 Dc=50 step=1/25600 beta=0.02 chi_a=2 chi_b=3 discarded=4.438761e-13 logn=[6.932472e-01,6.998068e-04,7.990521e-04]
+PROGRESS tau=0.02 Dc=50 step=6400/25600 beta=128 chi_a=50 chi_b=50 discarded=1.585888e-09 logn=[1.181371e-02,2.549391e-02,1.362234e-02]
+PROGRESS tau=0.02 Dc=50 step=12800/25600 beta=256 chi_a=50 chi_b=50 discarded=1.784187e-09 logn=[1.180903e-02,2.549517e-02,1.362582e-02]
+PROGRESS tau=0.02 Dc=50 step=19200/25600 beta=384 chi_a=50 chi_b=50 discarded=1.790970e-09 logn=[1.180118e-02,2.549633e-02,1.363251e-02]
+PROGRESS tau=0.02 Dc=50 step=25600/25600 beta=512 chi_a=50 chi_b=50 discarded=1.776878e-09 logn=[1.179827e-02,2.549692e-02,1.363484e-02]
+PROGRESS stage=point-complete tau=0.02 Dc=50 energy=-1.27333930899 free_energy=-1.27325491848 max_discarded=1.793687e-09
+PROGRESS tau=0.01 Dc=50 step=1/51200 beta=0.01 chi_a=2 chi_b=2 discarded=3.279970e-13 logn=[6.931722e-01,1.749879e-04,1.999407e-04]
+PROGRESS tau=0.01 Dc=50 step=12800/51200 beta=128 chi_a=50 chi_b=50 discarded=3.819790e-10 logn=[5.904849e-03,1.272724e-02,6.832684e-03]
+PROGRESS tau=0.01 Dc=50 step=25600/51200 beta=256 chi_a=50 chi_b=50 discarded=4.294218e-10 logn=[5.903189e-03,1.272749e-02,6.834110e-03]
+PROGRESS tau=0.01 Dc=50 step=38400/51200 beta=384 chi_a=50 chi_b=50 discarded=4.283048e-10 logn=[5.899733e-03,1.272930e-02,6.835768e-03]
+PROGRESS tau=0.01 Dc=50 step=51200/51200 beta=512 chi_a=50 chi_b=50 discarded=4.220951e-10 logn=[5.898865e-03,1.273079e-02,6.835147e-03]
+PROGRESS stage=point-complete tau=0.01 Dc=50 energy=-1.27333752471 free_energy=-1.27324433713 max_discarded=4.306400e-10
+PROGRESS tau=0.1 Dc=100 step=1/5120 beta=0.1 chi_a=4 chi_b=4 discarded=2.684400e-13 logn=[6.956446e-01,1.738046e-02,1.942537e-02]
+PROGRESS tau=0.1 Dc=100 step=1280/5120 beta=128 chi_a=100 chi_b=100 discarded=3.410822e-09 logn=[5.908528e-02,1.282695e-01,6.736377e-02]
+PROGRESS tau=0.1 Dc=100 step=2560/5120 beta=256 chi_a=100 chi_b=100 discarded=6.832446e-09 logn=[5.899841e-02,1.282860e-01,6.743439e-02]
+PROGRESS tau=0.1 Dc=100 step=3840/5120 beta=384 chi_a=100 chi_b=100 discarded=7.174369e-09 logn=[5.896046e-02,1.282924e-01,6.746599e-02]
+PROGRESS tau=0.1 Dc=100 step=5120/5120 beta=512 chi_a=100 chi_b=100 discarded=6.570196e-09 logn=[5.894528e-02,1.282944e-01,6.747922e-02]
+PROGRESS stage=point-complete tau=0.1 Dc=100 energy=-1.27333986723 free_energy=-1.27359719036 max_discarded=7.260904e-09
+PROGRESS tau=0.05 Dc=100 step=1/10240 beta=0.05 chi_a=3 chi_b=4 discarded=2.667742e-13 logn=[6.937720e-01,4.367468e-03,4.963221e-03]
+PROGRESS tau=0.05 Dc=100 step=2560/10240 beta=128 chi_a=100 chi_b=100 discarded=7.400332e-10 logn=[2.954707e-02,6.388681e-02,3.389871e-02]
+PROGRESS tau=0.05 Dc=100 step=5120/10240 beta=256 chi_a=100 chi_b=100 discarded=1.620524e-09 logn=[2.953104e-02,6.388795e-02,3.391373e-02]
+PROGRESS tau=0.05 Dc=100 step=7680/10240 beta=384 chi_a=100 chi_b=100 discarded=1.953820e-09 logn=[2.951282e-02,6.389019e-02,3.392973e-02]
+PROGRESS tau=0.05 Dc=100 step=10240/10240 beta=512 chi_a=100 chi_b=100 discarded=2.130040e-09 logn=[2.949645e-02,6.389209e-02,3.394421e-02]
+PROGRESS stage=point-complete tau=0.05 Dc=100 energy=-1.27329987833 free_energy=-1.27333215481 max_discarded=2.130040e-09
+PROGRESS tau=0.02 Dc=100 step=1/25600 beta=0.02 chi_a=2 chi_b=3 discarded=4.438761e-13 logn=[6.932472e-01,6.998068e-04,7.990521e-04]
+PROGRESS tau=0.02 Dc=100 step=6400/25600 beta=128 chi_a=100 chi_b=100 discarded=1.053068e-10 logn=[1.181346e-02,2.550306e-02,1.361354e-02]
+PROGRESS tau=0.02 Dc=100 step=12800/25600 beta=256 chi_a=100 chi_b=100 discarded=2.271082e-10 logn=[1.181606e-02,2.550358e-02,1.361047e-02]
+PROGRESS tau=0.02 Dc=100 step=19200/25600 beta=384 chi_a=100 chi_b=100 discarded=2.726635e-10 logn=[1.181601e-02,2.550375e-02,1.361036e-02]
+PROGRESS tau=0.02 Dc=100 step=25600/25600 beta=512 chi_a=100 chi_b=100 discarded=2.950137e-10 logn=[1.181546e-02,2.550356e-02,1.361110e-02]
+PROGRESS stage=point-complete tau=0.02 Dc=100 energy=-1.27329963057 free_energy=-1.27325809571 max_discarded=2.950137e-10
+PROGRESS tau=0.01 Dc=100 step=1/51200 beta=0.01 chi_a=2 chi_b=2 discarded=3.279970e-13 logn=[6.931722e-01,1.749879e-04,1.999407e-04]
+PROGRESS tau=0.01 Dc=100 step=12800/51200 beta=128 chi_a=100 chi_b=100 discarded=2.445883e-11 logn=[5.904640e-03,1.274180e-02,6.818383e-03]
+PROGRESS tau=0.01 Dc=100 step=25600/51200 beta=256 chi_a=100 chi_b=100 discarded=5.469260e-11 logn=[5.906272e-03,1.274265e-02,6.815921e-03]
+PROGRESS tau=0.01 Dc=100 step=38400/51200 beta=384 chi_a=100 chi_b=100 discarded=6.626571e-11 logn=[5.906600e-03,1.274190e-02,6.816344e-03]
+PROGRESS tau=0.01 Dc=100 step=51200/51200 beta=512 chi_a=100 chi_b=100 discarded=7.157307e-11 logn=[5.906755e-03,1.274046e-02,6.817635e-03]
+PROGRESS stage=point-complete tau=0.01 Dc=100 energy=-1.27329906966 free_energy=-1.27324747147 max_discarded=7.157307e-11
+PROGRESS tau=0.1 Dc=150 step=1/5120 beta=0.1 chi_a=4 chi_b=4 discarded=2.684400e-13 logn=[6.956446e-01,1.738046e-02,1.942537e-02]
+PROGRESS tau=0.1 Dc=150 step=1280/5120 beta=128 chi_a=150 chi_b=150 discarded=4.889592e-10 logn=[5.908429e-02,1.282705e-01,6.736375e-02]
+PROGRESS tau=0.1 Dc=150 step=2560/5120 beta=256 chi_a=150 chi_b=150 discarded=1.422595e-09 logn=[5.899898e-02,1.282888e-01,6.743107e-02]
+PROGRESS tau=0.1 Dc=150 step=3840/5120 beta=384 chi_a=150 chi_b=150 discarded=1.865946e-09 logn=[5.896348e-02,1.282965e-01,6.745895e-02]
+PROGRESS tau=0.1 Dc=150 step=5120/5120 beta=512 chi_a=150 chi_b=150 discarded=1.854519e-09 logn=[5.894960e-02,1.282996e-01,6.746971e-02]
+PROGRESS stage=point-complete tau=0.1 Dc=150 energy=-1.27332305552 free_energy=-1.2735981248 max_discarded=1.906419e-09
+PROGRESS tau=0.05 Dc=150 step=1/10240 beta=0.05 chi_a=3 chi_b=4 discarded=2.667742e-13 logn=[6.937720e-01,4.367468e-03,4.963221e-03]
+PROGRESS tau=0.05 Dc=150 step=2560/10240 beta=128 chi_a=150 chi_b=150 discarded=9.534739e-11 logn=[2.954638e-02,6.388601e-02,3.390022e-02]
+PROGRESS tau=0.05 Dc=150 step=5120/10240 beta=256 chi_a=150 chi_b=150 discarded=3.150118e-10 logn=[2.952958e-02,6.388794e-02,3.391523e-02]
+PROGRESS tau=0.05 Dc=150 step=7680/10240 beta=384 chi_a=150 chi_b=150 discarded=4.910310e-10 logn=[2.951320e-02,6.388978e-02,3.392980e-02]
+PROGRESS tau=0.05 Dc=150 step=10240/10240 beta=512 chi_a=150 chi_b=150 discarded=6.046072e-10 logn=[2.949948e-02,6.389137e-02,3.394193e-02]
+PROGRESS stage=point-complete tau=0.05 Dc=150 energy=-1.27331042836 free_energy=-1.27333288365 max_discarded=6.046072e-10
+PROGRESS tau=0.02 Dc=150 step=1/25600 beta=0.02 chi_a=2 chi_b=3 discarded=4.438761e-13 logn=[6.932472e-01,6.998068e-04,7.990521e-04]
+PROGRESS tau=0.02 Dc=150 step=6400/25600 beta=128 chi_a=150 chi_b=150 discarded=1.236883e-11 logn=[1.181342e-02,2.550180e-02,1.361484e-02]
+PROGRESS tau=0.02 Dc=150 step=12800/25600 beta=256 chi_a=150 chi_b=150 discarded=4.300651e-11 logn=[1.181588e-02,2.550250e-02,1.361174e-02]
+PROGRESS tau=0.02 Dc=150 step=19200/25600 beta=384 chi_a=150 chi_b=150 discarded=6.782013e-11 logn=[1.181634e-02,2.550319e-02,1.361061e-02]
+PROGRESS tau=0.02 Dc=150 step=25600/25600 beta=512 chi_a=150 chi_b=150 discarded=8.437955e-11 logn=[1.181651e-02,2.550376e-02,1.360987e-02]
+PROGRESS stage=point-complete tau=0.02 Dc=150 energy=-1.27331012948 free_energy=-1.27325872943 max_discarded=8.437955e-11
+PROGRESS tau=0.01 Dc=150 step=1/51200 beta=0.01 chi_a=2 chi_b=2 discarded=3.279970e-13 logn=[6.931722e-01,1.749879e-04,1.999407e-04]
+PROGRESS tau=0.01 Dc=150 step=12800/51200 beta=128 chi_a=150 chi_b=141 discarded=2.361846e-12 logn=[5.904758e-03,1.274082e-02,6.819239e-03]
+PROGRESS tau=0.01 Dc=150 step=25600/51200 beta=256 chi_a=150 chi_b=150 discarded=9.812853e-12 logn=[5.906897e-03,1.274223e-02,6.815720e-03]
+PROGRESS tau=0.01 Dc=150 step=38400/51200 beta=384 chi_a=150 chi_b=150 discarded=1.559571e-11 logn=[5.907967e-03,1.274333e-02,6.813553e-03]
+PROGRESS tau=0.01 Dc=150 step=51200/51200 beta=512 chi_a=150 chi_b=150 discarded=1.958033e-11 logn=[5.908810e-03,1.274403e-02,6.812020e-03]
+PROGRESS stage=point-complete tau=0.01 Dc=150 energy=-1.27331280157 free_energy=-1.2732481311 max_discarded=1.958033e-11
+FINAL L=256 beta=512 energy_tau0_Dc150=-1.27331012241748 dc_delta=1.434656e-05 output=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/runs/tfim-chain--ltrg-L256/rung.json

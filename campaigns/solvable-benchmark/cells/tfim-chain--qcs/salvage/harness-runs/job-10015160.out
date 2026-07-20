@@ -1,0 +1,7 @@
+PROGRESS stack-smoke [CpuDevice(id=0)] 1.8.0
+Using Python 3.11.15 environment at: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs/.venv
+optax not installed, `optimizer` from jax backend cannot work
+PROGRESS setup {"J": 1.0, "L": 16, "backend": "jax", "benchmark_only": true, "boundary": "PBC", "chis": [8], "contractor": "greedy", "cpu_affinity": [0], "depths": [4], "devices": ["cpu:0"], "dtype": "complex128", "gradient_mode": "gradient-free", "h": 1.0, "operator": "Pauli", "representation": "mps", "seeds": [11]}
+PROGRESS depth-start L=16 chi=8 depth=4
+PROGRESS seed-done L=16 chi=8 depth=4 seed=11 e_per_site=-0.0488367586680336 grad_norm=None nit=0 success=True
+PROGRESS completed L=16 representation=mps best_chi=8 best_depth=4 e_per_site=-0.0488367586680336 total_wall_s=8.083651

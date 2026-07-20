@@ -15,7 +15,7 @@ with (CELL_DIR / "accounting.tsv").open(newline="") as handle:
 with (CELL_DIR / "oracle.tsv").open(newline="") as handle:
     oracle = {int(row["L"]): float(row["e0_per_site"]) for row in csv.DictReader(handle, delimiter="\t")}
 events = [json.loads(line) for line in (CELL_DIR / "monitor-events.jsonl").read_text().splitlines() if line.strip()]
-deviations = json.loads((CELL_DIR / "cell-deviations.json").read_text())
+deviations = attempt["deviations"] + json.loads((CELL_DIR / "cell-deviations.json").read_text())
 termination = json.loads((CELL_DIR / "termination.json").read_text())
 
 new_runs = []
@@ -117,6 +117,10 @@ log_lines = [
     f"cell={CELL}",
     f"base_commit={BASE_COMMIT}",
     "oracle=.knowledge/solvable/tfim-chain/oracle.py J=1 h=1 PBC",
+    "NOTE read-only direct ssh sstat/squeue-start/sacct was used because harness_slurm.sh does not expose CPU accumulation, estimated start, or CPUTimeRaw required by R14/R2.",
+    "NOTE 32/64-core probes used a128m512u because debug is capped at 16 cores.",
+    "NOTE direct scancel removed exact never-started job 10015187 because harness_slurm.sh has no cancel subcommand.",
+    "NOTE direct ssh removed the exact validated R12 path /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ed because harness_slurm.sh has no cleanup command.",
     f"termination={termination['reason']}",
     "",
     "===== monitoring trace =====",

@@ -1,0 +1,616 @@
+PROGRESS stage=env_start L=34 mode=solve env=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ed/env
+PROGRESS stage=env_ready julia=julia version 1.11.6 threads=32
+PROGRESS t=2026-07-20T09:00:44Z stage=setup L=34 J=1.0 h=1.0 boundary=PBC sector=k0_reflection_even internal_z2=unresolved mode=solve
+PROGRESS t=2026-07-20T09:36:39Z stage=dimension group_order=68 block_dim=252745368 expected_dim=252745368
+PROGRESS t=2026-07-20T09:36:39Z stage=operator term_count=68 isreal=true vector_bytes=2021962944 solver_memory_estimate_bytes=6065888832
+PROGRESS t=2026-07-20T09:37:31Z stage=matvec probe=1 repeats=1 matvec_s=19.675230186
+PROGRESS t=2026-07-20T09:37:32Z stage=hermiticity matvec_median_s=19.675230186 hermiticity_error=2.45029690981724e-17
+PROGRESS t=2026-07-20T09:37:33Z stage=lanczos_start precision=1.0e-12 max_iterations=1000 random_seed=42
+Lanczos iteration 1
+MVM: 18.72514 secs
+alpha: 0.0014125635637228
+beta: 8.2479354922602948
+eigs: 0.0014125635637228 
+Lanczos iteration 2
+MVM: 18.63774 secs
+alpha: 0.0011703226840425
+beta: 11.4067400242070764
+eigs: -8.2466440500257345 8.2492269362735016 
+Lanczos iteration 3
+MVM: 18.67465 secs
+alpha: -0.0008840037116276
+beta: 13.6566119261788010
+eigs: -14.0757603879316182 0.0006240797303665 14.0768351907373859 
+convergence -> n_eigenvalue: 1, residue: 4.14e-01, precision: 1.00e-12
+Lanczos iteration 4
+MVM: 18.53527 secs
+alpha: -0.0154287977851203
+beta: 15.4092986516542787
+eigs: -18.6640885688261982 -6.0393968444171948 6.0331376203676728 
+convergence -> n_eigenvalue: 1, residue: 2.46e-01, precision: 1.00e-12
+Lanczos iteration 5
+MVM: 18.65550 secs
+alpha: -0.0619007254983495
+beta: 16.8404944633600699
+eigs: -22.4552293423586633 -10.9065991588212938 -0.0126558130982248 
+convergence -> n_eigenvalue: 1, residue: 1.69e-01, precision: 1.00e-12
+Lanczos iteration 6
+MVM: 18.58765 secs
+alpha: -0.1403938500786577
+beta: 18.0647987917687871
+eigs: -25.6821287765043493 -15.0038559176622215 -4.9706665172171594 
+convergence -> n_eigenvalue: 1, residue: 1.26e-01, precision: 1.00e-12
+Lanczos iteration 7
+MVM: 18.60859 secs
+alpha: -0.2623872695848175
+beta: 19.1629662046091163
+eigs: -28.4976839229544154 -18.5485272324519528 -9.2064818215700281 
+convergence -> n_eigenvalue: 1, residue: 9.88e-02, precision: 1.00e-12
+Lanczos iteration 8
+MVM: 18.54469 secs
+alpha: -0.5238423124969667
+beta: 20.1365463931149122
+eigs: -31.0286608827723249 -21.6900786665505372 -12.9284797047965885 
+convergence -> n_eigenvalue: 1, residue: 8.16e-02, precision: 1.00e-12
+Lanczos iteration 9
+MVM: 18.60413 secs
+alpha: -0.9257992607911252
+beta: 20.8744075837516121
+eigs: -33.3723863449224041 -24.5194910298568125 -16.2530678466793894 
+convergence -> n_eigenvalue: 1, residue: 7.02e-02, precision: 1.00e-12
+Lanczos iteration 10
+MVM: 18.62967 secs
+alpha: -1.2257148172026446
+beta: 21.2600944357630972
+eigs: -35.5344029894164493 -27.0441323923198382 -19.2183549485715055 
+convergence -> n_eigenvalue: 1, residue: 6.08e-02, precision: 1.00e-12
+Lanczos iteration 11
+MVM: 18.62573 secs
+alpha: -1.1943198964420416
+beta: 21.3797348194525938
+eigs: -37.4033856464833718 -29.2318868891426575 -21.8353807461790872 
+convergence -> n_eigenvalue: 1, residue: 5.00e-02, precision: 1.00e-12
+Lanczos iteration 12
+MVM: 18.63109 secs
+alpha: -0.9763634961724161
+beta: 21.4974825161126972
+eigs: -38.8750971066139570 -31.1073602247323571 -24.1479135113609793 
+convergence -> n_eigenvalue: 1, residue: 3.79e-02, precision: 1.00e-12
+Lanczos iteration 13
+MVM: 18.50786 secs
+alpha: -0.8368492661081750
+beta: 21.7341315201298997
+eigs: -39.9737811593993158 -32.7647861511116432 -26.2271988323249872 
+convergence -> n_eigenvalue: 1, residue: 2.75e-02, precision: 1.00e-12
+Lanczos iteration 14
+MVM: 18.64803 secs
+alpha: -0.7016183355496857
+beta: 21.9384604506106378
+eigs: -40.8012245477015796 -34.2887874323091495 -28.1078623086091355 
+convergence -> n_eigenvalue: 1, residue: 2.03e-02, precision: 1.00e-12
+Lanczos iteration 15
+MVM: 18.69883 secs
+alpha: -0.4052054850435467
+beta: 21.9532875857151311
+eigs: -41.4409745234440408 -35.6765374566800233 -29.7630280156950349 
+convergence -> n_eigenvalue: 1, residue: 1.54e-02, precision: 1.00e-12
+Lanczos iteration 16
+MVM: 18.86311 secs
+alpha: -0.0811740797004812
+beta: 21.8498998187563132
+eigs: -41.9329027191976138 -36.8591280774933949 -31.1787867791855078 
+convergence -> n_eigenvalue: 1, residue: 1.17e-02, precision: 1.00e-12
+Lanczos iteration 17
+MVM: 18.71511 secs
+alpha: 0.0665472950197774
+beta: 21.8311566960886552
+eigs: -42.2989101098689346 -37.8057377117658078 -32.4068080571040156 
+convergence -> n_eigenvalue: 1, residue: 8.65e-03, precision: 1.00e-12
+Lanczos iteration 18
+MVM: 18.57621 secs
+alpha: 0.1527246208790283
+beta: 21.9382838787118004
+eigs: -42.5658011439657002 -38.5570070359430233 -33.5248267161658404 
+convergence -> n_eigenvalue: 1, residue: 6.27e-03, precision: 1.00e-12
+Lanczos iteration 19
+MVM: 18.97736 secs
+alpha: 0.4135310500310969
+beta: 21.9901071078714452
+eigs: -42.7614099710943520 -39.1718136119905296 -34.5727829748837650 
+convergence -> n_eigenvalue: 1, residue: 4.57e-03, precision: 1.00e-12
+Lanczos iteration 20
+MVM: 18.70569 secs
+alpha: 0.7757517630953958
+beta: 21.8411404719465807
+eigs: -42.9046890425472895 -39.6832940752893180 -35.5233124209130153 
+convergence -> n_eigenvalue: 1, residue: 3.34e-03, precision: 1.00e-12
+Lanczos iteration 21
+MVM: 18.64004 secs
+alpha: 0.8461558763996604
+beta: 21.5749077370920510
+eigs: -43.0064956249626746 -40.0993917228304113 -36.3286528410412757 
+convergence -> n_eigenvalue: 1, residue: 2.37e-03, precision: 1.00e-12
+Lanczos iteration 22
+MVM: 18.66736 secs
+alpha: 0.5217584733896814
+beta: 21.3716227342831928
+eigs: -43.0758314003763942 -40.4274835763843114 -36.9865527856525560 
+convergence -> n_eigenvalue: 1, residue: 1.61e-03, precision: 1.00e-12
+Lanczos iteration 23
+MVM: 18.54320 secs
+alpha: 0.0686359295000600
+beta: 21.3206935081574436
+eigs: -43.1220794249118171 -40.6861535644927841 -37.5372556987472592 
+convergence -> n_eigenvalue: 1, residue: 1.07e-03, precision: 1.00e-12
+Lanczos iteration 24
+MVM: 18.52362 secs
+alpha: -0.2335502925380082
+beta: 21.4194191415061397
+eigs: -43.1533793348559414 -40.8985746437609663 -38.0283190267734312 
+convergence -> n_eigenvalue: 1, residue: 7.25e-04, precision: 1.00e-12
+Lanczos iteration 25
+MVM: 18.83208 secs
+alpha: -0.2985327675964995
+beta: 21.6360803625239377
+eigs: -43.1755230437189965 -41.0854816434965642 -38.4950546810780452 
+convergence -> n_eigenvalue: 1, residue: 5.13e-04, precision: 1.00e-12
+Lanczos iteration 26
+MVM: 18.76478 secs
+alpha: -0.1552695343671409
+beta: 21.8721954803097312
+eigs: -43.1922454539326708 -41.2639730934263937 -38.9542084879733324 
+convergence -> n_eigenvalue: 1, residue: 3.87e-04, precision: 1.00e-12
+Lanczos iteration 27
+MVM: 18.70688 secs
+alpha: 0.0715106008704050
+beta: 21.9733758792327443
+eigs: -43.2058331587230242 -41.4473607727415896 -39.3993450663600768 
+convergence -> n_eigenvalue: 1, residue: 3.14e-04, precision: 1.00e-12
+Lanczos iteration 28
+MVM: 19.06737 secs
+alpha: 0.1627675255610779
+beta: 21.8674199582031541
+eigs: -43.2175823987533079 -41.6420906899312797 -39.8033022990279051 
+convergence -> n_eigenvalue: 1, residue: 2.72e-04, precision: 1.00e-12
+Lanczos iteration 29
+MVM: 18.92282 secs
+alpha: -0.0028529723506971
+beta: 21.6612260924652453
+eigs: -43.2281290751069278 -41.8432089071824365 -40.1386469103932129 
+convergence -> n_eigenvalue: 1, residue: 2.44e-04, precision: 1.00e-12
+Lanczos iteration 30
+MVM: 18.70820 secs
+alpha: -0.3182656724228865
+beta: 21.5129618555658375
+eigs: -43.2377608327983012 -42.0370940401903894 -40.4004244813340279 
+convergence -> n_eigenvalue: 1, residue: 2.23e-04, precision: 1.00e-12
+Lanczos iteration 31
+MVM: 19.15107 secs
+alpha: -0.5776407328250239
+beta: 21.4565186484427954
+eigs: -43.2466788790078027 -42.2122177068193167 -40.6045051258857441 
+convergence -> n_eigenvalue: 1, residue: 2.06e-04, precision: 1.00e-12
+Lanczos iteration 32
+MVM: 19.06546 secs
+alpha: -0.6624859713179880
+beta: 21.4126571858991248
+eigs: -43.2550766517060907 -42.3642621914955058 -40.7712164038604143 
+convergence -> n_eigenvalue: 1, residue: 1.94e-04, precision: 1.00e-12
+Lanczos iteration 33
+MVM: 18.77213 secs
+alpha: -0.5802051978612899
+beta: 21.3159610781109485
+eigs: -43.2630375913286613 -42.4925858127374596 -40.9151341749675268 
+convergence -> n_eigenvalue: 1, residue: 1.84e-04, precision: 1.00e-12
+Lanczos iteration 34
+MVM: 19.18013 secs
+alpha: -0.4711917613754322
+beta: 21.2143485399054050
+eigs: -43.2704272622307897 -42.5969083551861942 -41.0433652666600963 
+convergence -> n_eigenvalue: 1, residue: 1.71e-04, precision: 1.00e-12
+Lanczos iteration 35
+MVM: 18.87072 secs
+alpha: -0.4041520644956869
+beta: 21.1858965028321542
+eigs: -43.2769792915498073 -42.6781117592746426 -41.1584215443006514 
+convergence -> n_eigenvalue: 1, residue: 1.51e-04, precision: 1.00e-12
+Lanczos iteration 36
+MVM: 18.88114 secs
+alpha: -0.3018608721283171
+beta: 21.2866650652423850
+eigs: -43.2824928917321472 -42.7392475453211276 -41.2616492765333049 
+convergence -> n_eigenvalue: 1, residue: 1.27e-04, precision: 1.00e-12
+Lanczos iteration 37
+MVM: 19.08815 secs
+alpha: -0.0868773646969094
+beta: 21.4979759631970850
+eigs: -43.2869560322735936 -42.7848021968972532 -41.3552780484174036 
+convergence -> n_eigenvalue: 1, residue: 1.03e-04, precision: 1.00e-12
+Lanczos iteration 38
+MVM: 18.80918 secs
+alpha: 0.2198895626262685
+beta: 21.7331163526902067
+eigs: -43.2905110684223899 -42.8192310117808930 -41.4426494765813800 
+convergence -> n_eigenvalue: 1, residue: 8.21e-05, precision: 1.00e-12
+Lanczos iteration 39
+MVM: 18.82466 secs
+alpha: 0.5277367667523241
+beta: 21.8743196454658211
+eigs: -43.2933488492723129 -42.8460331425183156 -41.5274345376064957 
+convergence -> n_eigenvalue: 1, residue: 6.55e-05, precision: 1.00e-12
+Lanczos iteration 40
+MVM: 18.70525 secs
+alpha: 0.7060247314090338
+beta: 21.8335072500208618
+eigs: -43.2956276354998977 -42.8675202005631206 -41.6124360155440343 
+convergence -> n_eigenvalue: 1, residue: 5.26e-05, precision: 1.00e-12
+Lanczos iteration 41
+MVM: 18.86750 secs
+alpha: 0.7165874273831911
+beta: 21.6463594761490867
+eigs: -43.2974410652553132 -42.8849321350832327 -41.6979519240503436 
+convergence -> n_eigenvalue: 1, residue: 4.19e-05, precision: 1.00e-12
+Lanczos iteration 42
+MVM: 18.71813 secs
+alpha: 0.6004758836006967
+beta: 21.4578781263510585
+eigs: -43.2988372258612912 -42.8988108480190675 -41.7809306349288576 
+convergence -> n_eigenvalue: 1, residue: 3.22e-05, precision: 1.00e-12
+Lanczos iteration 43
+MVM: 18.75352 secs
+alpha: 0.4666465091294860
+beta: 21.3578887492678859
+eigs: -43.2998641417243704 -42.9095219415910165 -41.8568769093441304 
+convergence -> n_eigenvalue: 1, residue: 2.37e-05, precision: 1.00e-12
+Lanczos iteration 44
+MVM: 18.62532 secs
+alpha: 0.3807198916732450
+beta: 21.3059446032662727
+eigs: -43.3005892720736227 -42.9175403710709986 -41.9228132654970764 
+convergence -> n_eigenvalue: 1, residue: 1.67e-05, precision: 1.00e-12
+Lanczos iteration 45
+MVM: 18.72687 secs
+alpha: 0.2587212075088354
+beta: 21.2449256709064613
+eigs: -43.3010867319472439 -42.9234176525247548 -41.9781774188773014 
+convergence -> n_eigenvalue: 1, residue: 1.15e-05, precision: 1.00e-12
+Lanczos iteration 46
+MVM: 19.00172 secs
+alpha: -0.0557376409897810
+beta: 21.1933428634244549
+eigs: -43.3014237670394238 -42.9276978803018281 -42.0242680250335283 
+convergence -> n_eigenvalue: 1, residue: 7.78e-06, precision: 1.00e-12
+Lanczos iteration 47
+MVM: 18.62557 secs
+alpha: -0.5934176226423986
+beta: 21.2075014266532307
+eigs: -43.3016559493116873 -42.9308858859525699 -42.0637592197463874 
+convergence -> n_eigenvalue: 1, residue: 5.36e-06, precision: 1.00e-12
+Lanczos iteration 48
+MVM: 18.96897 secs
+alpha: -1.1710414151477790
+beta: 21.2827891460790752
+eigs: -43.3018255470309086 -42.9334235903187960 -42.1004379018808521 
+convergence -> n_eigenvalue: 1, residue: 3.92e-06, precision: 1.00e-12
+Lanczos iteration 49
+MVM: 18.77625 secs
+alpha: -1.5195697554097891
+beta: 21.3314560101323920
+eigs: -43.3019616629854553 -42.9356719954169108 -42.1392151725717241 
+convergence -> n_eigenvalue: 1, residue: 3.14e-06, precision: 1.00e-12
+Lanczos iteration 50
+MVM: 18.77455 secs
+alpha: -1.5013059546051586
+beta: 21.2826043273022023
+eigs: -43.3020821780190630 -42.9379154347114564 -42.1866526426471964 
+convergence -> n_eigenvalue: 1, residue: 2.78e-06, precision: 1.00e-12
+Lanczos iteration 51
+MVM: 18.90399 secs
+alpha: -1.2199774237560319
+beta: 21.1661238890821686
+eigs: -43.3021958748886391 -42.9403715332955755 -42.2510468296653983 
+convergence -> n_eigenvalue: 1, residue: 2.63e-06, precision: 1.00e-12
+Lanczos iteration 52
+MVM: 18.75695 secs
+alpha: -0.9168560424219645
+beta: 21.0521853176967113
+eigs: -43.3023042835369978 -42.9431866891962599 -42.3377678519523144 
+convergence -> n_eigenvalue: 1, residue: 2.50e-06, precision: 1.00e-12
+Lanczos iteration 53
+MVM: 18.50963 secs
+alpha: -0.7750604911990129
+beta: 20.9964509487699154
+eigs: -43.3024044618497399 -42.9464245593261538 -42.4385866175067150 
+convergence -> n_eigenvalue: 1, residue: 2.31e-06, precision: 1.00e-12
+Lanczos iteration 54
+MVM: 18.72238 secs
+alpha: -0.8566898717465183
+beta: 21.0380338247546810
+eigs: -43.3024932528597617 -42.9500968204367766 -42.5351404787735845 
+convergence -> n_eigenvalue: 1, residue: 2.05e-06, precision: 1.00e-12
+Lanczos iteration 55
+MVM: 18.77102 secs
+alpha: -1.1010523959320699
+beta: 21.1862986977750687
+eigs: -43.3025707528569583 -42.9542814951832312 -42.6172754184226008 
+convergence -> n_eigenvalue: 1, residue: 1.79e-06, precision: 1.00e-12
+Lanczos iteration 56
+MVM: 18.64740 secs
+alpha: -1.3544672284419050
+beta: 21.3782449276901225
+eigs: -43.3026408245645911 -42.9593237226948617 -42.6861604558949566 
+convergence -> n_eigenvalue: 1, residue: 1.62e-06, precision: 1.00e-12
+Lanczos iteration 57
+MVM: 18.94508 secs
+alpha: -1.4376896743814052
+beta: 21.5047069443674701
+eigs: -43.3027096491099073 -42.9661499622343328 -42.7468610992938665 
+convergence -> n_eigenvalue: 1, residue: 1.59e-06, precision: 1.00e-12
+Lanczos iteration 58
+MVM: 18.66057 secs
+alpha: -1.3491469673054937
+beta: 21.4955707265677773
+eigs: -43.3027847697052763 -42.9769924206255496 -42.8030083626374704 
+convergence -> n_eigenvalue: 1, residue: 1.73e-06, precision: 1.00e-12
+Lanczos iteration 59
+MVM: 18.57210 secs
+alpha: -1.2065846807461593
+beta: 21.3657500101353079
+eigs: -43.3028755277333417 -42.9969702101678308 -42.8532981830618098 
+convergence -> n_eigenvalue: 1, residue: 2.10e-06, precision: 1.00e-12
+Lanczos iteration 60
+MVM: 18.88682 secs
+alpha: -1.1006465786155295
+beta: 21.1544573412584818
+eigs: -43.3029945202071076 -43.0335306238909965 -42.8904480758852813 
+convergence -> n_eigenvalue: 1, residue: 2.75e-06, precision: 1.00e-12
+Lanczos iteration 61
+MVM: 18.68235 secs
+alpha: -0.9775272459848621
+beta: 20.9025297246259143
+eigs: -43.3031580557155920 -43.0848452527011787 -42.9113045691013113 
+convergence -> n_eigenvalue: 1, residue: 3.78e-06, precision: 1.00e-12
+Lanczos iteration 62
+MVM: 18.63360 secs
+alpha: -0.7683452616857385
+beta: 20.6930508031948470
+eigs: -43.3033801092294865 -43.1364758394437615 -42.9217383604392708 
+convergence -> n_eigenvalue: 1, residue: 5.13e-06, precision: 1.00e-12
+Lanczos iteration 63
+MVM: 18.59085 secs
+alpha: -0.5420828072885171
+beta: 20.6209141307609300
+eigs: -43.3036564740330547 -43.1770083916522225 -42.9271021359324294 
+convergence -> n_eigenvalue: 1, residue: 6.38e-06, precision: 1.00e-12
+Lanczos iteration 64
+MVM: 18.90787 secs
+alpha: -0.3758403054876234
+beta: 20.7327527694399087
+eigs: -43.3039547673398673 -43.2041978571694543 -42.9299977413041276 
+convergence -> n_eigenvalue: 1, residue: 6.89e-06, precision: 1.00e-12
+Lanczos iteration 65
+MVM: 18.58399 secs
+alpha: -0.2667230479319112
+beta: 20.9868278993634192
+eigs: -43.3042332677576454 -43.2211493576236094 -42.9316441446125907 
+convergence -> n_eigenvalue: 1, residue: 6.43e-06, precision: 1.00e-12
+Lanczos iteration 66
+MVM: 18.66243 secs
+alpha: -0.1794595584297025
+beta: 21.2918064486896554
+eigs: -43.3044686747775387 -43.2316898482642884 -42.9326446585203598 
+convergence -> n_eigenvalue: 1, residue: 5.44e-06, precision: 1.00e-12
+Lanczos iteration 67
+MVM: 18.72998 secs
+alpha: -0.1242844378624608
+beta: 21.5423420625910786
+eigs: -43.3046602301927521 -43.2385488894673600 -42.9333058143585617 
+convergence -> n_eigenvalue: 1, residue: 4.42e-06, precision: 1.00e-12
+Lanczos iteration 68
+MVM: 18.80480 secs
+alpha: -0.2059386023463077
+beta: 21.6583713788931718
+eigs: -43.3048181483804058 -43.2433471989388281 -42.9337869161620915 
+convergence -> n_eigenvalue: 1, residue: 3.65e-06, precision: 1.00e-12
+Lanczos iteration 69
+MVM: 18.66688 secs
+alpha: -0.4243861657417707
+beta: 21.6176240324460167
+eigs: -43.3049541850024795 -43.2469915262345808 -42.9341743178382202 
+convergence -> n_eigenvalue: 1, residue: 3.14e-06, precision: 1.00e-12
+Lanczos iteration 70
+MVM: 18.59710 secs
+alpha: -0.5925223339184305
+beta: 21.4658118184057152
+eigs: -43.3050771306094759 -43.2499654133809770 -42.9345159213275167 
+convergence -> n_eigenvalue: 1, residue: 2.84e-06, precision: 1.00e-12
+Lanczos iteration 71
+MVM: 18.65712 secs
+alpha: -0.5623172158210972
+beta: 21.2800705187083459
+eigs: -43.3051907581333992 -43.2524864342003923 -42.9348352959641844 
+convergence -> n_eigenvalue: 1, residue: 2.62e-06, precision: 1.00e-12
+Lanczos iteration PROGRESS t=2026-07-20T10:10:21Z stage=lanczos_done e0=-43.305548320637925 e0_per_site=-1.2736925976658213 solve_wall_s=1967.9290503090001
+PROGRESS t=2026-07-20T10:10:22Z stage=complete output=results/tfim-chain--ed-reset-L34/cells/L34/observables.tsv
+72
+MVM: 18.75309 secs
+alpha: -0.3538963231934478
+beta: 21.1111221482793816
+eigs: -43.3052933453779332 -43.2546013378186558 -42.9351366945564905 
+convergence -> n_eigenvalue: 1, residue: 2.37e-06, precision: 1.00e-12
+Lanczos iteration 73
+MVM: 18.78685 secs
+alpha: -0.1032243567174818
+beta: 20.9546735086339631
+eigs: -43.3053796484676141 -43.2562773984982485 -42.9354092308396957 
+convergence -> n_eigenvalue: 1, residue: 1.99e-06, precision: 1.00e-12
+Lanczos iteration 74
+MVM: 18.62688 secs
+alpha: 0.0942391017696789
+beta: 20.7959895712778859
+eigs: -43.3054450512622537 -43.2574925783846354 -42.9356354513867657 
+convergence -> n_eigenvalue: 1, residue: 1.51e-06, precision: 1.00e-12
+Lanczos iteration 75
+MVM: 18.64327 secs
+alpha: 0.2394685439005548
+beta: 20.6380607470747250
+eigs: -43.3054890563400647 -43.2582871262142206 -42.9358032953252859 
+convergence -> n_eigenvalue: 1, residue: 1.02e-06, precision: 1.00e-12
+Lanczos iteration 76
+MVM: 18.76648 secs
+alpha: 0.3047210848800721
+beta: 20.5306820903841825
+eigs: -43.3055154792636898 -43.2587569825161395 -42.9359139696314998 
+convergence -> n_eigenvalue: 1, residue: 6.10e-07, precision: 1.00e-12
+Lanczos iteration 77
+MVM: 18.83242 secs
+alpha: 0.2116571400408165
+beta: 20.5201471825262445
+eigs: -43.3055300512295887 -43.2590146150262527 -42.9359803365346906 
+convergence -> n_eigenvalue: 1, residue: 3.36e-07, precision: 1.00e-12
+Lanczos iteration 78
+MVM: 18.60838 secs
+alpha: -0.0596983809660094
+beta: 20.6123147795181652
+eigs: -43.3055377993475830 -43.2591516078193763 -42.9360183337569268 
+convergence -> n_eigenvalue: 1, residue: 1.79e-07, precision: 1.00e-12
+Lanczos iteration 79
+MVM: 18.98207 secs
+alpha: -0.4494285699197511
+beta: 20.7651410887697487
+eigs: -43.3055419922388651 -43.2592259862028072 -42.9360403406394298 
+convergence -> n_eigenvalue: 1, residue: 9.68e-08, precision: 1.00e-12
+Lanczos iteration 80
+MVM: 18.65018 secs
+alpha: -0.7751566180637313
+beta: 20.9017959709171457
+eigs: -43.3055443980399986 -43.2592688863952191 -42.9360538362643709 
+convergence -> n_eigenvalue: 1, residue: 5.56e-08, precision: 1.00e-12
+Lanczos iteration 81
+MVM: 18.72437 secs
+alpha: -0.8245828899786849
+beta: 20.9734472056478047
+eigs: -43.3055458760402487 -43.2592954162158563 -42.9360627202616598 
+convergence -> n_eigenvalue: 1, residue: 3.41e-08, precision: 1.00e-12
+Lanczos iteration 82
+MVM: 18.93353 secs
+alpha: -0.5167149501997987
+beta: 20.9737989283325597
+eigs: -43.3055468236622332 -43.2593125570794967 -42.9360688519213340 
+convergence -> n_eigenvalue: 1, residue: 2.19e-08, precision: 1.00e-12
+Lanczos iteration 83
+MVM: 18.58442 secs
+alpha: -0.0129867477020524
+beta: 20.9529934163782272
+eigs: -43.3055474288206597 -43.2593235963682261 -42.9360730839509515 
+convergence -> n_eigenvalue: 1, residue: 1.40e-08, precision: 1.00e-12
+Lanczos iteration 84
+MVM: 18.83354 secs
+alpha: 0.4305294573632747
+beta: 20.9621012432640512
+eigs: -43.3055477996282150 -43.2593304202144466 -42.9360758893598344 
+convergence -> n_eigenvalue: 1, residue: 8.56e-09, precision: 1.00e-12
+Lanczos iteration 85
+MVM: 18.57836 secs
+alpha: 0.6252226299748838
+beta: 21.0179086490362721
+eigs: -43.3055480163132600 -43.2593344424272317 -42.9360776589314241 
+convergence -> n_eigenvalue: 1, residue: 5.00e-09, precision: 1.00e-12
+Lanczos iteration 86
+MVM: 18.82784 secs
+alpha: 0.5172084447782117
+beta: 21.1085978380838171
+eigs: -43.3055481400871471 -43.2593367592371081 -42.9360787461898354 
+convergence -> n_eigenvalue: 1, residue: 2.86e-09, precision: 1.00e-12
+Lanczos iteration 87
+MVM: 18.70131 secs
+alpha: 0.1997167513685971
+beta: 21.1729283368114025
+eigs: -43.3055482119130986 -43.2593381147065088 -42.9360794233111989 
+convergence -> n_eigenvalue: 1, residue: 1.66e-09, precision: 1.00e-12
+Lanczos iteration 88
+MVM: 18.80394 secs
+alpha: -0.1232256130907365
+beta: 21.1149737315322419
+eigs: -43.3055482553956637 -43.2593389421003707 -42.9360798634061140 
+convergence -> n_eigenvalue: 1, residue: 1.00e-09, precision: 1.00e-12
+Lanczos iteration 89
+MVM: 18.64481 secs
+alpha: -0.2722246136793749
+beta: 20.9010118385181656
+eigs: -43.3055482826357476 -43.2593394648985452 -42.9360801601592996 
+convergence -> n_eigenvalue: 1, residue: 6.29e-10, precision: 1.00e-12
+Lanczos iteration 90
+MVM: 18.62311 secs
+alpha: -0.2152872938032004
+beta: 20.5987752907312007
+eigs: -43.3055482995572660 -43.2593397925534688 -42.9360803590669846 
+convergence -> n_eigenvalue: 1, residue: 3.91e-10, precision: 1.00e-12
+Lanczos iteration 91
+MVM: 18.59517 secs
+alpha: -0.0963679759977825
+beta: 20.3242156127799269
+eigs: -43.3055483094721438 -43.2593399862381531 -42.9360804847714803 
+convergence -> n_eigenvalue: 1, residue: 2.29e-10, precision: 1.00e-12
+Lanczos iteration 92
+MVM: 18.85316 secs
+alpha: -0.0531591196379542
+beta: 20.1685408896139400
+eigs: -43.3055483148234117 -43.2593400916486459 -42.9360805576374602 
+convergence -> n_eigenvalue: 1, residue: 1.24e-10, precision: 1.00e-12
+Lanczos iteration 93
+MVM: 18.84178 secs
+alpha: -0.1972861613375567
+beta: 20.1710732163199005
+eigs: -43.3055483175301390 -43.2593401453760151 -42.9360805969757067 
+convergence -> n_eigenvalue: 1, residue: 6.25e-11, precision: 1.00e-12
+Lanczos iteration 94
+MVM: 18.70620 secs
+alpha: -0.5497590410300863
+beta: 20.3453450046134776
+eigs: -43.3055483188779249 -43.2593401723186801 -42.9360806177744294 
+convergence -> n_eigenvalue: 1, residue: 3.11e-11, precision: 1.00e-12
+Lanczos iteration 95
+MVM: 18.73323 secs
+alpha: -1.0100202245166088
+beta: 20.6134727143071075
+eigs: -43.3055483195811206 -43.2593401864740983 -42.9360806292757857 
+convergence -> n_eigenvalue: 1, residue: 1.62e-11, precision: 1.00e-12
+Lanczos iteration 96
+MVM: 18.63900 secs
+alpha: -1.3706340955435516
+beta: 20.8062636869013531
+eigs: -43.3055483199845881 -43.2593401946543992 -42.9360806362851264 
+convergence -> n_eigenvalue: 1, residue: 9.32e-12, precision: 1.00e-12
+Lanczos iteration 97
+MVM: 18.50938 secs
+alpha: -1.4187219983800854
+beta: 20.8238757743429233
+eigs: -43.3055483202402272 -43.2593401998785083 -42.9360806410312250 
+convergence -> n_eigenvalue: 1, residue: 5.90e-12, precision: 1.00e-12
+Lanczos iteration 98
+MVM: 18.79769 secs
+alpha: -1.1407617593831008
+beta: 20.7076416774804208
+eigs: -43.3055483204114253 -43.2593402034081151 -42.9360806444555436 
+convergence -> n_eigenvalue: 1, residue: 3.95e-12, precision: 1.00e-12
+Lanczos iteration 99
+MVM: 18.68649 secs
+alpha: -0.7297134695673373
+beta: 20.5512759979204667
+eigs: -43.3055483205250127 -43.2593402057722045 -42.9360806469196703 
+convergence -> n_eigenvalue: 1, residue: 2.62e-12, precision: 1.00e-12
+Lanczos iteration 100
+MVM: 18.83767 secs
+alpha: -0.4661344538306422
+beta: 20.4201068440342510
+eigs: -43.3055483205961878 -43.2593402072678899 -42.9360806485981499 
+convergence -> n_eigenvalue: 1, residue: 1.64e-12, precision: 1.00e-12
+Lanczos iteration 101
+MVM: 18.41909 secs
+alpha: -0.5068240852592654
+beta: 20.3525704823701474
+eigs: -43.3055483206379250 -43.2593402081542848 -42.9360806496668985 
+convergence -> n_eigenvalue: 1, residue: 9.64e-13, precision: 1.00e-12
+convergence -> n_eigenvalue: 1, residue: 9.64e-13, precision: 1.00e-12
+PROGRESS stage=manifest_ready path=results/tfim-chain--ed-reset-L34/cells/L34/manifest.json

@@ -1,0 +1,11 @@
+{
+  "run": "tfim-chain--ltrg-smoke-retry",
+  "L": 4,
+  "beta": 1.0,
+  "taus": "0.1",
+  "Dcs": "4",
+  "slurm_job": 10006422,
+  "started": "2026-07-19T14:26:28Z",
+  "ended": "2026-07-19T14:27:05Z",
+  "exit_code": 0
+}

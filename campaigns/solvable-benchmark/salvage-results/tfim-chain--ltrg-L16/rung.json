@@ -1,0 +1,29 @@
+{
+  "L": 16,
+  "beta": 32,
+  "J": 1,
+  "h": 1,
+  "cutoff": 9.9999999999999998e-13,
+  "route": "baseline single-layer linear-cooling LTRG with symmetric Trotter split",
+  "energy_per_site": -1.2752934165035441,
+  "dc_convergence_delta": 6.5886551130711624e-05,
+  "tau_extrapolations": [
+    {"Dc": 50, "energy_tau0": -1.2756514242345718, "slope_tau2": -0.033998124186209712, "fit_rms": 5.2516678364170355e-05},
+    {"Dc": 100, "energy_tau0": -1.2753593030546748, "slope_tau2": -0.0038740978158727049, "fit_rms": 3.2377183326236494e-05},
+    {"Dc": 150, "energy_tau0": -1.2752934165035441, "slope_tau2": 0.0097167261687926051, "fit_rms": 1.7908760073592863e-05}
+  ],
+  "points": [
+    {"tau": 0.10000000000000001, "Dc": 50, "steps": 320, "beta_used": 32, "energy_per_site": -1.2759731224689834, "free_energy_per_site": -1.2752697585792556, "chi_a": 50, "chi_b": 50, "max_discarded": 6.8427193541759009e-09, "final_discarded": 6.8427193541759009e-09, "normalization_log_min": 0.016929919127843415, "normalization_log_max": 0.69564458124350015},
+    {"tau": 0.050000000000000003, "Dc": 50, "steps": 640, "beta_used": 32, "energy_per_site": -1.275819522663094, "free_energy_per_site": -1.2750111348213766, "chi_a": 50, "chi_b": 50, "max_discarded": 1.5068700866166559e-09, "final_discarded": 1.5068700866166559e-09, "normalization_log_min": 0.0043380582779671863, "normalization_log_max": 0.69377201787544085},
+    {"tau": 0.02, "Dc": 50, "steps": 1600, "beta_used": 32, "energy_per_site": -1.275603537785666, "free_energy_per_site": -1.2749523673424121, "chi_a": 50, "chi_b": 50, "max_discarded": 2.1620354715758525e-10, "final_discarded": 2.1620354715758525e-10, "normalization_log_min": 0.00069904439845316533, "normalization_log_max": 0.69324717639358957},
+    {"tau": 0.01, "Dc": 50, "steps": 3200, "beta_used": 32, "energy_per_site": -1.2756514896349658, "free_energy_per_site": -1.2749393789542596, "chi_a": 50, "chi_b": 50, "max_discarded": 5.1831294529767992e-11, "final_discarded": 5.1831294529767992e-11, "normalization_log_min": 0.00017494018550744234, "normalization_log_max": 0.69317218029953331},
+    {"tau": 0.10000000000000001, "Dc": 100, "steps": 320, "beta_used": 32, "energy_per_site": -1.2753972743878215, "free_energy_per_site": -1.275473963043235, "chi_a": 100, "chi_b": 100, "max_discarded": 9.8401368434469035e-11, "final_discarded": 9.8401368434469035e-11, "normalization_log_min": 0.016929919127843415, "normalization_log_max": 0.69564458124350015},
+    {"tau": 0.050000000000000003, "Dc": 100, "steps": 640, "beta_used": 32, "energy_per_site": -1.2753662288443708, "free_energy_per_site": -1.2752140202950593, "chi_a": 100, "chi_b": 100, "max_discarded": 1.9899816804157954e-11, "final_discarded": 1.9899816804157954e-11, "normalization_log_min": 0.0043380582779671863, "normalization_log_max": 0.69377201787544085},
+    {"tau": 0.02, "Dc": 100, "steps": 1600, "beta_used": 32, "energy_per_site": -1.2754083266179492, "free_energy_per_site": -1.2751180469463159, "chi_a": 100, "chi_b": 92, "max_discarded": 2.2006288178904321e-12, "final_discarded": 2.2006288178904321e-12, "normalization_log_min": 0.00069904439845316533, "normalization_log_max": 0.69324717639358957},
+    {"tau": 0.01, "Dc": 100, "steps": 3200, "beta_used": 32, "energy_per_site": -1.2753157456401643, "free_energy_per_site": -1.2750662640736095, "chi_a": 88, "chi_b": 75, "max_discarded": 9.9993827254630209e-13, "final_discarded": 9.0647266116608583e-13, "normalization_log_min": 0.00017494018550744234, "normalization_log_max": 0.69317218029953331},
+    {"tau": 0.10000000000000001, "Dc": 150, "steps": 320, "beta_used": 32, "energy_per_site": -1.2752027047994319, "free_energy_per_site": -1.2755476497843943, "chi_a": 150, "chi_b": 150, "max_discarded": 4.3015463492684596e-12, "final_discarded": 4.3015463492684596e-12, "normalization_log_min": 0.016929919127843415, "normalization_log_max": 0.69564458124350015},
+    {"tau": 0.050000000000000003, "Dc": 150, "steps": 640, "beta_used": 32, "energy_per_site": -1.2752429422548104, "free_energy_per_site": -1.2752567845425087, "chi_a": 142, "chi_b": 123, "max_discarded": 9.9987012830139569e-13, "final_discarded": 9.6653804006612743e-13, "normalization_log_min": 0.0043380582779671863, "normalization_log_max": 0.69377201787544085},
+    {"tau": 0.02, "Dc": 150, "steps": 1600, "beta_used": 32, "energy_per_site": -1.2752859558795762, "free_energy_per_site": -1.275122430160389, "chi_a": 108, "chi_b": 93, "max_discarded": 9.9999569270154768e-13, "final_discarded": 9.8590114078694648e-13, "normalization_log_min": 0.00069904439845316533, "normalization_log_max": 0.69324717639358957},
+    {"tau": 0.01, "Dc": 150, "steps": 3200, "beta_used": 32, "energy_per_site": -1.2753157456401643, "free_energy_per_site": -1.2750662640736095, "chi_a": 88, "chi_b": 75, "max_discarded": 9.9993827254630209e-13, "final_discarded": 9.0647266116608583e-13, "normalization_log_min": 0.00017494018550744234, "normalization_log_max": 0.69317218029953331}
+  ]
+}

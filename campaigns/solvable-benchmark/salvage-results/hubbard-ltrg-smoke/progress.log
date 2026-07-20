@@ -1,0 +1,268 @@
+PROGRESS stage=bootstrap run=hubbard-ltrg-smoke L=4 beta=0.2 started=2026-07-20T05:24:48Z
+PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/env
+  Installing known registries into `~/harness-runs/hubbard-1d-lieb-wu--ltrg/depot`
+       Added `General` registry to ~/harness-runs/hubbard-1d-lieb-wu--ltrg/depot/registries
+    Updating registry at `~/harness-runs/hubbard-1d-lieb-wu--ltrg/depot/registries/General.toml`
+   Installed Adapt ─────────────────────── v4.7.0
+   Installed ArgCheck ──────────────────── v2.5.0
+   Installed Zeros ─────────────────────── v0.5.0
+   Installed Functors ──────────────────── v0.5.2
+   Installed Accessors ─────────────────── v0.1.45
+   Installed EllipsisNotation ──────────── v1.10.3
+   Installed Transducers ───────────────── v0.4.85
+   Installed Preferences ───────────────── v1.5.2
+   Installed TableTraits ───────────────── v1.0.1
+   Installed Tables ────────────────────── v1.13.0
+   Installed DataAPI ───────────────────── v1.16.0
+   Installed SplitApplyCombine ─────────── v1.3.0
+   Installed Referenceables ────────────── v0.1.3
+   Installed Setfield ──────────────────── v1.1.2
+   Installed InlineStrings ─────────────── v1.4.5
+   Installed Dictionaries ──────────────── v0.4.6
+   Installed TypeParameterAccessors ────── v0.4.23
+   Installed TimerOutputs ──────────────── v0.5.29
+   Installed Baselet ───────────────────── v0.1.1
+   Installed StaticArrays ──────────────── v1.9.18
+   Installed IteratorInterfaceExtensions ─ v1.0.0
+   Installed BlockArrays ───────────────── v1.9.5
+   Installed PrecompileTools ───────────── v1.2.1
+   Installed StaticArraysCore ──────────── v1.4.4
+   Installed DataValueInterfaces ───────── v1.0.0
+   Installed DefineSingletons ──────────── v0.1.2
+   Installed ConstructionBase ──────────── v1.6.0
+   Installed MicroCollections ──────────── v0.2.0
+   Installed OrderedCollections ────────── v2.0.1
+   Installed InitialValues ─────────────── v0.3.1
+   Installed ExternalDocstrings ────────── v0.1.1
+   Installed Indexing ──────────────────── v1.1.1
+   Installed ChainRulesCore ────────────── v1.26.1
+   Installed VectorInterface ───────────── v0.6.0
+   Installed IsApprox ──────────────────── v2.0.1
+   Installed NDTensors ─────────────────── v0.4.28
+   Installed ITensors ──────────────────── v0.9.30
+   Installed Requires ──────────────────── v1.3.1
+   Installed FillArrays ────────────────── v1.16.0
+   Installed BitIntegers ───────────────── v0.3.7
+   Installed HalfIntegers ──────────────── v1.6.0
+   Installed StridedViews ──────────────── v0.5.2
+   Installed SplittablesBase ───────────── v0.1.15
+   Installed Strided ───────────────────── v2.6.3
+   Installed BangBang ──────────────────── v0.4.9
+   Installed Compat ────────────────────── v4.18.1
+   Installed CompositionsBase ──────────── v0.1.2
+   Installed ExprTools ─────────────────── v0.1.10
+   Installed InverseFunctions ──────────── v0.1.17
+   Installed MacroTools ────────────────── v0.5.16
+   Installed SerializedElementArrays ───── v0.1.0
+   Installed ThreadedScans ─────────────── v0.1.0
+   Installed SimpleTraits ──────────────── v0.9.6
+   Installed DocStringExtensions ───────── v0.9.5
+   Installed TupleTools ────────────────── v1.6.0
+   Installed ArrayLayouts ──────────────── v1.12.2
+   Installed Folds ─────────────────────── v0.2.10
+    Updating `~/harness-runs/hubbard-1d-lieb-wu--ltrg/env/Project.toml`
+  [9136182c] + ITensors v0.9.30
+    Updating `~/harness-runs/hubbard-1d-lieb-wu--ltrg/env/Manifest.toml`
+  [7d9f7c33] + Accessors v0.1.45
+  [79e6a3ab] + Adapt v4.7.0
+  [dce04be8] + ArgCheck v2.5.0
+  [4c555306] + ArrayLayouts v1.12.2
+  [198e06fe] + BangBang v0.4.9
+  [9718e550] + Baselet v0.1.1
+  [c3b6d118] + BitIntegers v0.3.7
+  [8e7c35d0] + BlockArrays v1.9.5
+  [d360d2e6] + ChainRulesCore v1.26.1
+  [34da2185] + Compat v4.18.1
+  [a33af91c] + CompositionsBase v0.1.2
+  [187b0558] + ConstructionBase v1.6.0
+  [9a962f9c] + DataAPI v1.16.0
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [244e2a9f] + DefineSingletons v0.1.2
+  [85a47980] + Dictionaries v0.4.6
+  [ffbed154] + DocStringExtensions v0.9.5
+  [da5c29d0] + EllipsisNotation v1.10.3
+  [e2ba6199] + ExprTools v0.1.10
+  [e189563c] + ExternalDocstrings v0.1.1
+  [1a297f60] + FillArrays v1.16.0
+  [41a02a25] + Folds v0.2.10
+  [d9f16b24] + Functors v0.5.2
+  [f0d1745a] + HalfIntegers v1.6.0
+  [9136182c] + ITensors v0.9.30
+  [313cdc1a] + Indexing v1.1.1
+  [22cec73e] + InitialValues v0.3.1
+  [842dd82b] + InlineStrings v1.4.5
+  [3587e190] + InverseFunctions v0.1.17
+  [28f27b66] + IsApprox v2.0.1
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [1914dd2f] + MacroTools v0.5.16
+  [128add7d] + MicroCollections v0.2.0
+  [23ae76d9] + NDTensors v0.4.28
+  [bac558e1] + OrderedCollections v2.0.1
+⌅ [aea7be01] + PrecompileTools v1.2.1
+  [21216c6a] + Preferences v1.5.2
+  [42d2dcc6] + Referenceables v0.1.3
+  [ae029012] + Requires v1.3.1
+  [d3ce8812] + SerializedElementArrays v0.1.0
+  [efcf1570] + Setfield v1.1.2
+  [699a6c99] + SimpleTraits v0.9.6
+  [03a91e81] + SplitApplyCombine v1.3.0
+  [171d559e] + SplittablesBase v0.1.15
+  [90137ffa] + StaticArrays v1.9.18
+  [1e83bf80] + StaticArraysCore v1.4.4
+  [5e0ebb24] + Strided v2.6.3
+  [4db3bf67] + StridedViews v0.5.2
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.13.0
+  [24d252fe] + ThreadedScans v0.1.0
+  [a759f4b9] + TimerOutputs v0.5.29
+  [28d57a85] + Transducers v0.4.85
+  [9d95972d] + TupleTools v1.6.0
+  [7e5a90cf] + TypeParameterAccessors v0.4.23
+  [409d34a3] + VectorInterface v0.6.0
+  [bd1ec220] + Zeros v0.5.0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [f43a241f] + Downloads v1.6.0
+  [7b1f6079] + FileWatching v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [b27032c2] + LibCURL v0.6.4
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.11.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [ca575930] + NetworkOptions v1.2.0
+  [44cfe95a] + Pkg v1.11.0
+  [de0858da] + Printf v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.1.1+0
+  [deac9b47] + LibCURL_jll v8.6.0+0
+  [e37daf67] + LibGit2_jll v1.7.2+0
+  [29816b5a] + LibSSH2_jll v1.11.0+1
+  [c8ffd9c3] + MbedTLS_jll v2.28.6+0
+  [14a3606d] + MozillaCACerts_jll v2023.12.12
+  [4536629a] + OpenBLAS_jll v0.3.27+1
+  [bea87d4a] + SuiteSparse_jll v7.7.0+0
+  [83775a58] + Zlib_jll v1.2.13+1
+  [8e850b90] + libblastrampoline_jll v5.11.0+0
+  [8e850ede] + nghttp2_jll v1.59.0+0
+  [3f19e933] + p7zip_jll v17.4.0+2
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+Precompiling project...
+   4999.9 ms  ✓ DefineSingletons
+   5003.3 ms  ✓ DataValueInterfaces
+   5291.4 ms  ✓ ExternalDocstrings
+   5448.9 ms  ✓ Unicode
+   6297.1 ms  ✓ Zlib_jll
+   6492.8 ms  ✓ ExprTools
+   7174.0 ms  ✓ HalfIntegers
+   7121.6 ms  ✓ InverseFunctions
+   7252.8 ms  ✓ ConstructionBase
+   8284.8 ms  ✓ Zeros
+   8653.0 ms  ✓ OrderedCollections
+   8529.9 ms  ✓ VectorInterface
+   8965.1 ms  ✓ DocStringExtensions
+   9661.1 ms  ✓ Serialization
+   5205.4 ms  ✓ IteratorInterfaceExtensions
+  10729.8 ms  ✓ InlineStrings
+   6083.8 ms  ✓ DataAPI
+   6420.0 ms  ✓ ArgCheck
+   7359.7 ms  ✓ Adapt
+   5727.2 ms  ✓ CompositionsBase
+   7634.0 ms  ✓ CompilerSupportLibraries_jll
+   7398.8 ms  ✓ Future
+  16056.5 ms  ✓ FillArrays
+   8955.9 ms  ✓ SuiteSparse_jll
+   7537.2 ms  ✓ Indexing
+   6504.4 ms  ✓ StaticArraysCore
+   6632.1 ms  ✓ TupleTools
+  10193.1 ms  ✓ BitIntegers
+   7447.9 ms  ✓ Requires
+   8971.9 ms  ✓ Compat
+   5823.2 ms  ✓ TableTraits
+   6293.1 ms  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+   8098.5 ms  ✓ InverseFunctions → InverseFunctionsDatesExt
+   6663.6 ms  ✓ Zeros → ZerosRandomExt
+   6646.6 ms  ✓ SerializedElementArrays
+  13878.9 ms  ✓ InitialValues
+  10901.8 ms  ✓ Preferences
+   6722.6 ms  ✓ Referenceables
+   5879.8 ms  ✓ CompositionsBase → CompositionsBaseInverseFunctionsExt
+  15649.6 ms  ✓ Baselet
+   4903.7 ms  ✓ Compat → CompatLinearAlgebraExt
+  11175.9 ms  ✓ ThreadedScans
+  19495.3 ms  ✓ InteractiveUtils
+   5042.5 ms  ✓ PrecompileTools
+  10336.7 ms  ✓ Tables
+   9933.1 ms  ✓ Functors
+  15382.3 ms  ✓ Dictionaries
+  30290.1 ms  ✓ MacroTools
+  26480.0 ms  ✓ TimerOutputs
+  26504.9 ms  ✓ Distributed
+   6992.9 ms  ✓ IsApprox
+  18195.3 ms  ✓ ChainRulesCore
+   8941.8 ms  ✓ SplitApplyCombine
+   8996.8 ms  ✓ SimpleTraits
+   3944.6 ms  ✓ VectorInterface → VectorInterfaceChainRulesCoreExt
+  13066.1 ms  ✓ Setfield
+  25338.4 ms  ✓ EllipsisNotation
+   8497.8 ms  ✓ TypeParameterAccessors
+  19421.9 ms  ✓ Accessors
+   5565.0 ms  ✓ TypeParameterAccessors → TypeParameterAccessorsFillArraysExt
+  33639.9 ms  ✓ Test
+   5388.8 ms  ✓ Accessors → LinearAlgebraExt
+   3828.6 ms  ✓ InverseFunctions → InverseFunctionsTestExt
+   4042.4 ms  ✓ Accessors → TestExt
+  45710.2 ms  ✓ SparseArrays
+   6228.5 ms  ✓ SplittablesBase
+   6507.0 ms  ✓ BangBang
+  45061.9 ms  ✓ StridedViews
+   7029.6 ms  ✓ Adapt → AdaptSparseArraysExt
+   7372.0 ms  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+   7565.9 ms  ✓ FillArrays → FillArraysSparseArraysExt
+   5843.1 ms  ✓ BangBang → BangBangTablesExt
+   6014.9 ms  ✓ BangBang → BangBangChainRulesCoreExt
+   2808.7 ms  ✓ StridedViews → StridedViewsAdaptExt
+   6720.5 ms  ✓ MicroCollections
+   2946.6 ms  ✓ TypeParameterAccessors → TypeParameterAccessorsStridedViewsExt
+  56513.2 ms  ✓ StaticArrays
+  11549.1 ms  ✓ Transducers
+   5436.8 ms  ✓ VectorInterface → VectorInterfaceStaticArraysExt
+   5530.5 ms  ✓ Adapt → AdaptStaticArraysExt
+   5608.5 ms  ✓ ConstructionBase → ConstructionBaseStaticArraysExt
+   5751.3 ms  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+   5679.3 ms  ✓ FillArrays → FillArraysStaticArraysExt
+   6035.9 ms  ✓ Accessors → StaticArraysExt
+   6023.6 ms  ✓ BangBang → BangBangStaticArraysExt
+   4242.0 ms  ✓ Transducers → TransducersAdaptExt
+   4211.6 ms  ✓ Transducers → TransducersReferenceablesExt
+   8949.8 ms  ✓ Folds
+  74503.3 ms  ✓ Strided
+  62338.7 ms  ✓ ArrayLayouts
+   2189.4 ms  ✓ ArrayLayouts → ArrayLayoutsSparseArraysExt
+   3143.6 ms  ✓ BlockArrays
+   2092.9 ms  ✓ BlockArrays → BlockArraysAdaptExt
+   2376.0 ms  ✓ Transducers → TransducersBlockArraysExt
+   3698.8 ms  ✓ NDTensors
+   5240.5 ms  ✓ ITensors
+   2110.6 ms  ✓ ITensors → ITensorsVectorInterfaceExt
+  97 dependencies successfully precompiled in 170 seconds. 21 already precompiled.
+ENV_READY ITensors=0.9.30
+PROGRESS stage=start model=hubbard-1d-lieb-wu method=ltrg L=4 beta=0.2 t=1 U=4 mu=2 taus=0.1 dcs=8 cutoff=1.000e-12
+PROGRESS tau=0.1 Dc=8 step=1/2 beta=0.1 chi_a=8 chi_b=8 discarded=1.546725e-05 logn=[1.438792e+00,1.173911e-01,6.947251e-02]
+PROGRESS tau=0.1 Dc=8 step=2/2 beta=0.2 chi_a=8 chi_b=8 discarded=1.387400e-04 logn=[6.692682e-02,1.537991e-01,8.966782e-02]
+PROGRESS stage=point-complete tau=0.1 Dc=8 energy=0.710589462117 density=1 free_energy_K=-8.12783947118 max_discarded=1.387400e-04
+FINAL L=4 beta=0.2 energy_tau0_Dc8=0.710518410275673 density=0.999900009999 dc_delta=NaN output=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/runs/hubbard-ltrg-smoke/rung.json

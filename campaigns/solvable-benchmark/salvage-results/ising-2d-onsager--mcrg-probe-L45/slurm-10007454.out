@@ -1,0 +1,34 @@
+Resolved 9 packages in 2ms
+Checked 6 packages in 0.52ms
+WARNING:2026-07-20 03:30:24,388:jax._src.xla_bridge:969: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+SELF_TEST ok operator_delta=exact block_map=exact
+RUNTIME {"devices": ["TFRT_CPU_0"], "jax_version": "0.4.38", "platform": "Linux-5.4.0-162-generic-x86_64-with-glibc2.31", "python": "3.11.15", "x64": true}
+CONFIG {"kc": 0.436, "measure_progress_every": 1, "measurement_sweeps": 5, "mu": 5e-05, "output": "/hpc2hdd/home/hzhou361/quantum.harness/results/ising-2d-onsager--mcrg-probe-L45/manifest.json", "progress_every": 1, "seed": 20260721, "self_test_only": false, "size": 45, "steps": 10, "sweeps_per_step": 1, "walkers": 16}
+PROGRESS {"acceptance": 0.5915123456790123, "elapsed_s": 1.9029296906664968, "gradient_per_block_site": 0.5698039515569163, "phase": "vrg-level-1", "running_mean_rel_change": 1.0, "step": 1}
+PROGRESS {"acceptance": 0.4436111111111111, "elapsed_s": 2.7764664329588413, "gradient_per_block_site": 0.8060542517660481, "phase": "vrg-level-1", "running_mean_rel_change": 0.5898324427769075, "step": 2}
+PROGRESS {"acceptance": 0.3730555555555556, "elapsed_s": 3.644877244718373, "gradient_per_block_site": 0.9358959528536819, "phase": "vrg-level-1", "running_mean_rel_change": 0.2556571159639452, "step": 3}
+PROGRESS {"acceptance": 0.33555555555555555, "elapsed_s": 4.51470012171194, "gradient_per_block_site": 1.0618798843978958, "phase": "vrg-level-1", "running_mean_rel_change": 0.18996837479254258, "step": 4}
+PROGRESS {"acceptance": 0.3084876543209877, "elapsed_s": 5.383270924910903, "gradient_per_block_site": 1.3295687595682117, "phase": "vrg-level-1", "running_mean_rel_change": 0.1583249849081447, "step": 5}
+PROGRESS {"acceptance": 0.3037037037037037, "elapsed_s": 6.258994779083878, "gradient_per_block_site": 1.1707415609215963, "phase": "vrg-level-1", "running_mean_rel_change": 0.1278276220684521, "step": 6}
+PROGRESS {"acceptance": 0.2973456790123457, "elapsed_s": 7.1313585778698325, "gradient_per_block_site": 1.2085063733059034, "phase": "vrg-level-1", "running_mean_rel_change": 0.10532001448612958, "step": 7}
+PROGRESS {"acceptance": 0.29212962962962963, "elapsed_s": 8.003231037873775, "gradient_per_block_site": 1.226772841620759, "phase": "vrg-level-1", "running_mean_rel_change": 0.10181934609095467, "step": 8}
+PROGRESS {"acceptance": 0.2924382716049383, "elapsed_s": 8.874851511791348, "gradient_per_block_site": 1.089844252096216, "phase": "vrg-level-1", "running_mean_rel_change": 0.08525719326247294, "step": 9}
+PROGRESS {"acceptance": 0.29391975308641977, "elapsed_s": 9.751423860900104, "gradient_per_block_site": 1.0580858561630742, "phase": "vrg-level-1", "running_mean_rel_change": 0.07874303869298518, "step": 10}
+COUPLINGS {"level": 1, "physical_k": [0.03508485104214629, 0.017402235362254194, 0.0048400001222380345, 0.002250591887431269, -0.0025220540731535953, 0.000196013073525272, -0.0020527572972910786, 0.007046508046034538, 0.0006784380808276511, 0.00802348647099502, 0.025874667994770943, 0.014730174038081375, 0.00022506441333421768]}
+PROGRESS {"acceptance": 0.6155864197530865, "elapsed_s": 1.5054825767874718, "gradient_per_block_site": 0.45184669092377494, "phase": "vrg-level-2", "running_mean_rel_change": 1.0, "step": 1}
+PROGRESS {"acceptance": 0.7339506172839506, "elapsed_s": 2.3754608747549355, "gradient_per_block_site": 0.22193592668956408, "phase": "vrg-level-2", "running_mean_rel_change": 0.3479657347939202, "step": 2}
+PROGRESS {"acceptance": 0.790679012345679, "elapsed_s": 3.2472841208800673, "gradient_per_block_site": 0.12492960981051451, "phase": "vrg-level-2", "running_mean_rel_change": 0.09275820975699071, "step": 3}
+PROGRESS {"acceptance": 0.8094135802469136, "elapsed_s": 4.117403381038457, "gradient_per_block_site": 0.14739298272992746, "phase": "vrg-level-2", "running_mean_rel_change": 0.08036181206824217, "step": 4}
+PROGRESS {"acceptance": 0.8216666666666667, "elapsed_s": 4.991192263085395, "gradient_per_block_site": 0.18498248165304335, "phase": "vrg-level-2", "running_mean_rel_change": 0.08398016634336437, "step": 5}
+PROGRESS {"acceptance": 0.8274691358024692, "elapsed_s": 5.862914451863617, "gradient_per_block_site": 0.10828061395293569, "phase": "vrg-level-2", "running_mean_rel_change": 0.06279963181396143, "step": 6}
+PROGRESS {"acceptance": 0.8366358024691358, "elapsed_s": 6.732307490892708, "gradient_per_block_site": 0.10049261381862234, "phase": "vrg-level-2", "running_mean_rel_change": 0.05108948407480565, "step": 7}
+PROGRESS {"acceptance": 0.8365123456790123, "elapsed_s": 7.602250088006258, "gradient_per_block_site": 0.11032499688770267, "phase": "vrg-level-2", "running_mean_rel_change": 0.04815595359442194, "step": 8}
+PROGRESS {"acceptance": 0.8326234567901235, "elapsed_s": 8.471482175868005, "gradient_per_block_site": 0.1299572579307862, "phase": "vrg-level-2", "running_mean_rel_change": 0.04677663067299689, "step": 9}
+PROGRESS {"acceptance": 0.8358641975308643, "elapsed_s": 9.345562687143683, "gradient_per_block_site": 0.14255603186895396, "phase": "vrg-level-2", "running_mean_rel_change": 0.04908852802071391, "step": 10}
+COUPLINGS {"level": 2, "physical_k": [0.009378886990665268, 0.0031180371756960932, 0.00088104241798728, 0.000604978566776986, 0.00026762641236437835, 0.0009075808146181033, -0.0006202370276171446, 0.0012482950055793167, 7.299334740133945e-05, 6.99284290253394e-05, 0.0027178231472605374, 0.0017570880860978033, 0.000404403883087452]}
+PROGRESS {"acceptance": 0.8402160493827161, "elapsed_s": 2.0579840051941574, "phase": "jacobian-measurement", "sweeps_per_walker": 1}
+PROGRESS {"acceptance": 0.8375925925925926, "elapsed_s": 2.9332002052105963, "phase": "jacobian-measurement", "sweeps_per_walker": 2}
+PROGRESS {"acceptance": 0.8375617283950617, "elapsed_s": 3.8115807231515646, "phase": "jacobian-measurement", "sweeps_per_walker": 3}
+PROGRESS {"acceptance": 0.8374922839506173, "elapsed_s": 4.6877337992191315, "phase": "jacobian-measurement", "sweeps_per_walker": 4}
+PROGRESS {"acceptance": 0.8376975308641975, "elapsed_s": 5.561582732945681, "phase": "jacobian-measurement", "sweeps_per_walker": 5}
+RESULT {"beta_exponent": {"sigma": 2.9415411385189585, "value": 3.4885306225335024}, "critical_temperature_estimate": {"sigma": null, "value": 2.293577981651376}, "y_h": {"sigma": 0.20861321546526132, "value": 1.4344025389157784}, "y_t": {"sigma": 0.12293640066995466, "value": 0.1621305707998812}}

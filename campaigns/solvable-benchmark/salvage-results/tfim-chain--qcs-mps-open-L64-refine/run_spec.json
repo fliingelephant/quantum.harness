@@ -1,0 +1,32 @@
+{
+  "run_id": "tfim-chain--qcs-mps-open-L64-refine",
+  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--qcs-mps-open-L64-refine",
+  "cells": [
+    {
+      "cell_id": "L64",
+      "params": {
+        "L": 64,
+        "J": 1.0,
+        "h": 1.0,
+        "representation": "mps",
+        "depths": [
+          4
+        ],
+        "chis": [
+          8,
+          16
+        ],
+        "seeds": [
+          11
+        ],
+        "maxiter": 3000,
+        "progress_every": 10,
+        "benchmark_only": false,
+        "gradient_mode": "gradient-free",
+        "ansatz_boundary": "open",
+        "optimizer": "Nelder-Mead",
+        "warm_manifest": "/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--qcs-mps-open-L64/manifest.json"
+      }
+    }
+  ]
+}

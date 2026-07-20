@@ -1,19 +1,20 @@
 {
   "cell": "hubbard-1d-lieb-wu--qmc",
   "finite_size_fit": {
-    "chi2": 39.169744589294815,
-    "dof": 1,
-    "e0_infinity": -0.5720914228967113,
+    "chi2": 55.84587330783309,
+    "dof": 2,
+    "e0_infinity": -0.572487809704861,
     "form": "e0(L) = e0_infinity + a/L^2",
-    "inverse_size2_coefficient": -1.3912016482670673,
+    "inverse_size2_coefficient": -1.3704355480062862,
     "oracle": -0.5737293678984545,
-    "reduced_chi2": 39.169744589294815,
-    "rel_err": 0.0028549087660318163,
-    "sigma": 0.0011757926355387021,
+    "reduced_chi2": 27.922936653916544,
+    "rel_err": 0.0021640136675263448,
+    "sigma": 0.0008499673768816163,
     "sizes": [
       6,
       14,
-      30
+      30,
+      62
     ]
   },
   "fit_axes": [
@@ -90,6 +91,29 @@
       "rel_err": 0.0010878866965017648,
       "role": "production-longblocks",
       "sigma": 0.00021108664838327673
+    },
+    {
+      "L": 62,
+      "diagnostics": {
+        "max_drift_z": 1.7476975413349576,
+        "max_tau_int_blocks": 1.4664371055072851,
+        "n_variants": 9
+      },
+      "estimate": -0.5739173208961508,
+      "fit": {
+        "chi2": 13.313088364488696,
+        "deltau2_coefficient": 0.4640277910890802,
+        "dof": 6,
+        "form": "e0 = intercept + a*deltau^2 + b/N_wlk",
+        "inverse_walker_coefficient": 0.04789150431008693,
+        "reduced_chi2": 2.218848060748116,
+        "sigma_inflated_for_reduced_chi2": true
+      },
+      "manifest": "results/hubbard-1d-lieb-wu--qmc-L62-production-longblocks/cells/L62/manifest.json",
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.00032759870456817254,
+      "role": "production-longblocks",
+      "sigma": 0.000306916261649035
     }
   ]
 }

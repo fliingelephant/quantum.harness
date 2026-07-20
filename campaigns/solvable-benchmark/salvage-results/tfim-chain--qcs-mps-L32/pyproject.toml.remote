@@ -1,0 +1,10 @@
+[project]
+name = "tfim-chain-qcs-cell"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "jax[cpu]",
+  "numpy",
+  "scipy",
+  "tensorcircuit-ng",
+]

@@ -1,0 +1,190 @@
+{
+  "status": "ok",
+  "cell": "tfim-chain--qcs",
+  "run_id": "tfim-chain--qcs-mps-L64",
+  "L": 64,
+  "J": 1.0,
+  "h": 1.0,
+  "boundary": "PBC",
+  "operator_convention": "Pauli",
+  "method_route": "VQE with mps forward simulation",
+  "ansatz": "translation-invariant periodic Hamiltonian variational circuit",
+  "representation": "mps",
+  "backend": "jax-cpu",
+  "dtype": "complex128",
+  "contractor": "greedy",
+  "observable": "Pauli-sum energy per site",
+  "gradient": "Powell gradient-free after failed MPS AD check",
+  "jit_boundary": "full value-and-gradient objective",
+  "optimizer": "Nelder-Mead",
+  "versions": {
+    "python": "3.11.15",
+    "jax": "0.10.2",
+    "tensorcircuit": "1.8.0",
+    "numpy": "2.4.6"
+  },
+  "devices": [
+    "cpu:0"
+  ],
+  "cpu_affinity": [
+    1
+  ],
+  "records": [
+    {
+      "chi": 8,
+      "depth": 2,
+      "seed": 11,
+      "energy_per_site": -1.2071041369931514,
+      "grad_norm": null,
+      "optimizer_success": true,
+      "optimizer_status": 0,
+      "optimizer_message": "Optimization terminated successfully.",
+      "iterations": 224,
+      "function_evals": 409,
+      "compile_s": 25.174960917327553,
+      "warm_value_grad_s": 0.021175850182771683,
+      "optimizer_loop_s": 9.09910266008228,
+      "angles": [
+        [
+          -0.19605697472925124,
+          -1.4480102113692892e-06
+        ],
+        [
+          -0.00029259331656844806,
+          -0.7853968443349351
+        ]
+      ]
+    },
+    {
+      "chi": 8,
+      "depth": 4,
+      "seed": 11,
+      "energy_per_site": -1.240868850159299,
+      "grad_norm": null,
+      "optimizer_success": true,
+      "optimizer_status": 0,
+      "optimizer_message": "Optimization terminated successfully.",
+      "iterations": 252,
+      "function_evals": 735,
+      "compile_s": 62.51750961970538,
+      "warm_value_grad_s": 0.0491196783259511,
+      "optimizer_loop_s": 37.11442499561235,
+      "angles": [
+        [
+          -0.17830152585006492,
+          -1.4327486624949266
+        ],
+        [
+          -0.39082012186307413,
+          -0.9902203016102238
+        ],
+        [
+          0.039682271445196336,
+          -0.175531937756709
+        ],
+        [
+          -0.4208554853715015,
+          -0.5328032234793694
+        ]
+      ]
+    },
+    {
+      "chi": 16,
+      "depth": 2,
+      "seed": 11,
+      "energy_per_site": -1.2071041369931785,
+      "grad_norm": null,
+      "optimizer_success": true,
+      "optimizer_status": 0,
+      "optimizer_message": "Optimization terminated successfully.",
+      "iterations": 220,
+      "function_evals": 408,
+      "compile_s": 27.08387698698789,
+      "warm_value_grad_s": 0.042007315903902054,
+      "optimizer_loop_s": 18.663902835920453,
+      "angles": [
+        [
+          -0.19605697472925124,
+          -1.4480102113692892e-06
+        ],
+        [
+          -0.00029259331656844806,
+          -0.7853968443349351
+        ]
+      ]
+    },
+    {
+      "chi": 16,
+      "depth": 4,
+      "seed": 11,
+      "energy_per_site": -1.2555864776174293,
+      "grad_norm": null,
+      "optimizer_success": false,
+      "optimizer_status": 2,
+      "optimizer_message": "Maximum number of iterations has been exceeded.",
+      "iterations": 800,
+      "function_evals": 1264,
+      "compile_s": 68.4736875477247,
+      "warm_value_grad_s": 0.13049678318202496,
+      "optimizer_loop_s": 177.6535221999511,
+      "angles": [
+        [
+          -0.17938044626867414,
+          -1.3754489575844233
+        ],
+        [
+          -0.39707318550047055,
+          -0.9885555807601542
+        ],
+        [
+          0.03952952455522661,
+          -0.17730307405809181
+        ],
+        [
+          -0.4241641908884101,
+          -0.5344234236475063
+        ]
+      ]
+    }
+  ],
+  "best": {
+    "chi": 16,
+    "depth": 4,
+    "seed": 11,
+    "energy_per_site": -1.2555864776174293,
+    "grad_norm": null,
+    "optimizer_success": false,
+    "optimizer_status": 2,
+    "optimizer_message": "Maximum number of iterations has been exceeded.",
+    "iterations": 800,
+    "function_evals": 1264,
+    "compile_s": 68.4736875477247,
+    "warm_value_grad_s": 0.13049678318202496,
+    "optimizer_loop_s": 177.6535221999511,
+    "angles": [
+      [
+        -0.17938044626867414,
+        -1.3754489575844233
+      ],
+      [
+        -0.39707318550047055,
+        -0.9885555807601542
+      ],
+      [
+        0.03952952455522661,
+        -0.17730307405809181
+      ],
+      [
+        -0.4241641908884101,
+        -0.5344234236475063
+      ]
+    ]
+  },
+  "deepest_seed_spread": 0.0,
+  "last_depth_shift": 0.04848234062425072,
+  "last_chi_shift": 0.014717627458130211,
+  "gradient_check": null,
+  "statevector_check": null,
+  "path_search_s": 0.0,
+  "total_wall_s": 427.82566840201616
+}

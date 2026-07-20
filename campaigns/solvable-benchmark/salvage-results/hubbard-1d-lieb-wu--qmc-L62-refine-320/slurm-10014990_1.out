@@ -1,0 +1,512 @@
+PROGRESS stage=env_start run=hubbard-1d-lieb-wu--qmc-L62-refine-320 cell=L62 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env
+PROGRESS stage=env_ready matlab=23.2.0.2380103 (R2023b) Update 1 cpmc_root=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc/env/cpmc-lab/CPMC_Lab_20160129 sha256=9a3dab0b867f31a861bdb62b4515bda20930f8afe12845f0337983026e24565b
+PROGRESS stage=heartbeat pid=2387087 cpu_ticks=unavailable rss_kb=unavailable
+PROGRESS stage=variant_start index=1/9 L=62 deltau=0.1 N_wlk=100 seed=26098200
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=2947 rss_kb=1238044
+E(1)=-35.1722
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=5956 rss_kb=1241068
+E(2)=-35.3824
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=8967 rss_kb=1245324
+E(3)=-35.2738
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=11978 rss_kb=1245344
+E(4)=-35.3861
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=14989 rss_kb=1245348
+E(5)=-35.2895
+E(6)=-35.2356
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=17999 rss_kb=1245492
+E(7)=-35.2013
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=21010 rss_kb=1245492
+E(8)=-35.5592
+E(9)=-35.3857
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=24021 rss_kb=1245492
+E(10)=-35.2541
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=27031 rss_kb=1245536
+E(11)=-35.186
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=30043 rss_kb=1245536
+E(12)=-35.2989
+E(13)=-35.1058
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=33054 rss_kb=1245648
+E(14)=-35.3338
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=36064 rss_kb=1245648
+E(15)=-35.3358
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=39073 rss_kb=1245668
+E(16)=-35.2434
+E(17)=-35.2999
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=42083 rss_kb=1245688
+E(18)=-35.3147
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=45095 rss_kb=1245688
+E(19)=-35.343
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=48106 rss_kb=1245688
+E(20)=-35.4719
+E(21)=-35.2266
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=51116 rss_kb=1245688
+E(22)=-35.1339
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=54127 rss_kb=1245688
+E(23)=-35.2508
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=57137 rss_kb=1245688
+E(24)=-35.4536
+E(25)=-35.1144
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=60147 rss_kb=1245688
+E(26)=-35.3931
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=63158 rss_kb=1245692
+E(27)=-35.39
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=66169 rss_kb=1245740
+E(28)=-35.6746
+E(29)=-35.2728
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=69180 rss_kb=1245740
+E(30)=-35.3862
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=72190 rss_kb=1245792
+E(31)=-35.0534
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=75202 rss_kb=1245820
+E(32)=-35.4691
+E(33)=-35.2619
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=78214 rss_kb=1245820
+E(34)=-35.3873
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=81225 rss_kb=1245820
+E(35)=-35.1788
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=84235 rss_kb=1245820
+E(36)=-35.2541
+E(37)=-35.2996
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=87246 rss_kb=1245820
+E(38)=-35.2307
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=90259 rss_kb=1245820
+E(39)=-35.2748
+E(40)=-35.1059
+
+E_ave =
+
+ -35.297117308234320
+
+
+E_err =
+
+   0.020041059983428
+
+
+time =
+
+     9.219606540000000e+02
+
+PROGRESS stage=variant_done index=1/9 L=62 e0_per_site=-0.5693083436811988 sigma=0.0003232429 tau_blocks=0.5 drift_z=0.32252
+PROGRESS stage=variant_start index=2/9 L=62 deltau=0.1 N_wlk=200 seed=26098201
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=93267 rss_kb=1253648
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=96279 rss_kb=1255392
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=99289 rss_kb=1255392
+E(1)=-34.7841
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=102300 rss_kb=1255392
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=105311 rss_kb=1255392
+E(2)=-35.2999
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=108323 rss_kb=1255392
+E(3)=-35.1971
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=111332 rss_kb=1255392
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=114344 rss_kb=1255392
+E(4)=-35.3296
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=117354 rss_kb=1255392
+E(5)=-35.2682
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=120364 rss_kb=1255392
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=123375 rss_kb=1255392
+E(6)=-35.2374
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=126387 rss_kb=1255392
+E(7)=-35.2127
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=129399 rss_kb=1255392
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=132410 rss_kb=1255392
+E(8)=-35.1367
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=135420 rss_kb=1255392
+E(9)=-35.2627
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=138432 rss_kb=1255392
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=141442 rss_kb=1255392
+E(10)=-35.2555
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=144452 rss_kb=1255392
+E(11)=-35.4701
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=147463 rss_kb=1255392
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=150473 rss_kb=1255392
+E(12)=-35.4335
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=153485 rss_kb=1255392
+E(13)=-35.2863
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=156496 rss_kb=1255392
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=159507 rss_kb=1255392
+E(14)=-35.3463
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=162517 rss_kb=1255392
+E(15)=-35.3511
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=165527 rss_kb=1255392
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=168536 rss_kb=1255392
+E(16)=-35.2214
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=171546 rss_kb=1255392
+E(17)=-35.3715
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=174557 rss_kb=1255392
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=177567 rss_kb=1255392
+E(18)=-35.3339
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=180577 rss_kb=1255396
+E(19)=-35.2528
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=183588 rss_kb=1255396
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=186599 rss_kb=1255396
+E(20)=-35.2454
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=189610 rss_kb=1255396
+E(21)=-35.2679
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=192620 rss_kb=1255396
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=195632 rss_kb=1255396
+E(22)=-35.4189
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=198642 rss_kb=1255396
+E(23)=-35.3777
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=201653 rss_kb=1255396
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=204663 rss_kb=1255396
+E(24)=-35.448
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=207673 rss_kb=1255396
+E(25)=-35.238
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=210685 rss_kb=1255396
+E(26)=-35.2205
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=213695 rss_kb=1255396
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=216706 rss_kb=1255396
+E(27)=-35.4295
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=219717 rss_kb=1255396
+E(28)=-35.1381
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=222727 rss_kb=1255396
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=225737 rss_kb=1255396
+E(29)=-35.5127
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=228747 rss_kb=1255396
+E(30)=-35.3601
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=231757 rss_kb=1255396
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=234768 rss_kb=1255396
+E(31)=-35.3035
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=237778 rss_kb=1255396
+E(32)=-35.2515
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=240790 rss_kb=1255396
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=243800 rss_kb=1255396
+E(33)=-35.3221
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=246811 rss_kb=1255396
+E(34)=-35.3794
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=249821 rss_kb=1255396
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=252833 rss_kb=1255396
+E(35)=-35.2934
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=255843 rss_kb=1255396
+E(36)=-35.2919
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=258853 rss_kb=1255396
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=261863 rss_kb=1255396
+E(37)=-35.4953
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=264873 rss_kb=1255396
+E(38)=-35.9266
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=267884 rss_kb=1255396
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=270896 rss_kb=1255396
+E(39)=-35.4754
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=273906 rss_kb=1255396
+E(40)=-35.3649
+
+E_ave =
+
+ -35.320280831554712
+
+
+E_err =
+
+   0.025232564199693
+
+
+time =
+
+     1.830107801000000e+03
+
+PROGRESS stage=variant_done index=2/9 L=62 e0_per_site=-0.5696819488960437 sigma=0.00040697684 tau_blocks=0.830447 drift_z=2.3186
+PROGRESS stage=variant_start index=3/9 L=62 deltau=0.1 N_wlk=400 seed=26098202
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=276915 rss_kb=1255528
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=279925 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=282936 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=285946 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=288957 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=291967 rss_kb=1267540
+E(1)=-35.0257
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=294976 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=297987 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=300997 rss_kb=1267540
+E(2)=-35.3463
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=304006 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=307017 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=310026 rss_kb=1267540
+E(3)=-35.3355
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=313037 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=316048 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=319058 rss_kb=1267540
+E(4)=-35.3573
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=322068 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=325079 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=328089 rss_kb=1267540
+E(5)=-35.3077
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=331099 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=334110 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=337120 rss_kb=1267540
+E(6)=-35.2993
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=340130 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=343140 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=346150 rss_kb=1267540
+E(7)=-35.3333
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=349161 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=352171 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=355180 rss_kb=1267540
+E(8)=-35.2463
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=358191 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=361201 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=364211 rss_kb=1267540
+E(9)=-35.2728
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=367222 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=370232 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=373243 rss_kb=1267540
+E(10)=-35.3377
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=376254 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=379264 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=382274 rss_kb=1267540
+E(11)=-35.4012
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=385285 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=388295 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=391307 rss_kb=1267540
+E(12)=-35.2143
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=394317 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=397327 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=400337 rss_kb=1267540
+E(13)=-35.3984
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=403347 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=406358 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=409368 rss_kb=1267540
+E(14)=-35.2477
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=412379 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=415392 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=418402 rss_kb=1267540
+E(15)=-35.2918
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=421411 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=424421 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=427432 rss_kb=1267540
+E(16)=-35.1817
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=430444 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=433454 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=436465 rss_kb=1267540
+E(17)=-35.2213
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=439476 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=442487 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=445497 rss_kb=1267540
+E(18)=-35.3347
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=448508 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=451519 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=454530 rss_kb=1267540
+E(19)=-35.2499
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=457541 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=460551 rss_kb=1267540
+E(20)=-35.2229
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=463563 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=466573 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=469584 rss_kb=1267540
+E(21)=-35.2328
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=472594 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=475606 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=478617 rss_kb=1267540
+E(22)=-35.2386
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=481626 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=484637 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=487649 rss_kb=1267540
+E(23)=-35.3295
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=490660 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=493671 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=496681 rss_kb=1267540
+E(24)=-35.3039
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=499691 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=502701 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=505711 rss_kb=1267540
+E(25)=-35.2159
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=508722 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=511733 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=514744 rss_kb=1267540
+E(26)=-35.3834
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=517755 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=520764 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=523774 rss_kb=1267540
+E(27)=-35.199
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=526787 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=529796 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=532808 rss_kb=1267540
+E(28)=-35.3592
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=535818 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=538829 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=541839 rss_kb=1267540
+E(29)=-35.2715
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=544849 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=547861 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=550871 rss_kb=1267540
+E(30)=-35.2475
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=553880 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=556892 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=559904 rss_kb=1267540
+E(31)=-35.2745
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=562913 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=565925 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=568934 rss_kb=1267540
+E(32)=-35.2118
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=571944 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=574955 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=577966 rss_kb=1267540
+E(33)=-35.1993
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=580978 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=583988 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=586999 rss_kb=1267540
+E(34)=-35.2483
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=590009 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=593019 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=596029 rss_kb=1267540
+E(35)=-35.2862
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=599039 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=602048 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=605060 rss_kb=1267540
+E(36)=-35.3323
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=608070 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=611082 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=614093 rss_kb=1267540
+E(37)=-35.3536
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=617104 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=620113 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=623125 rss_kb=1267540
+E(38)=-35.2576
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=626135 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=629147 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=632156 rss_kb=1267540
+E(39)=-35.2323
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=635167 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=638178 rss_kb=1267540
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=641188 rss_kb=1267540
+E(40)=-35.2969
+
+E_ave =
+
+ -35.277498090574262
+
+
+E_err =
+
+   0.011322665323515
+
+
+time =
+
+     3.663290336000000e+03
+
+PROGRESS stage=variant_done index=3/9 L=62 e0_per_site=-0.5689919046866817 sigma=0.00018262363 tau_blocks=0.5 drift_z=0.331449
+PROGRESS stage=variant_start index=4/9 L=62 deltau=0.05 N_wlk=100 seed=26098203
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=644198 rss_kb=1267612
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=647208 rss_kb=1267620
+E(1)=-35.3607
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=650219 rss_kb=1267620
+E(2)=-35.3418
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=653229 rss_kb=1267620
+E(3)=-35.4777
+E(4)=-35.5615
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=656239 rss_kb=1267620
+E(5)=-35.6612
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=659249 rss_kb=1267620
+E(6)=-35.4938
+E(7)=-35.365
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=662259 rss_kb=1267620
+E(8)=-35.4747
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=665270 rss_kb=1267620
+E(9)=-35.2929
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=668282 rss_kb=1267620
+E(10)=-35.4237
+E(11)=-35.3669
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=671292 rss_kb=1267620
+E(12)=-35.391
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=674302 rss_kb=1267620
+E(13)=-35.4442
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=677312 rss_kb=1267620
+E(14)=-35.5362
+E(15)=-35.4724
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=680323 rss_kb=1267620
+E(16)=-35.5824
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=683333 rss_kb=1267620
+E(17)=-35.4607
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=686345 rss_kb=1267620
+E(18)=-35.4331
+E(19)=-35.7019
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=689356 rss_kb=1267620
+E(20)=-35.3794
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=692366 rss_kb=1267620
+E(21)=-35.4563
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=695377 rss_kb=1267620
+E(22)=-35.4901
+E(23)=-35.4519
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=698389 rss_kb=1267620
+E(24)=-35.318
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=701399 rss_kb=1267620
+E(25)=-35.484
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=704409 rss_kb=1267620
+E(26)=-35.5726
+E(27)=-35.5958
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=707420 rss_kb=1267620
+E(28)=-35.5599
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=710431 rss_kb=1267620
+E(29)=-35.503
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=713443 rss_kb=1267620
+E(30)=-35.3861
+E(31)=-35.3228
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=716455 rss_kb=1267620
+E(32)=-35.5512
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=719465 rss_kb=1267620
+E(33)=-35.4919
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=722476 rss_kb=1267620
+E(34)=-35.6569
+E(35)=-35.5454
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=725485 rss_kb=1267620
+E(36)=-35.5151
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=728497 rss_kb=1267620
+E(37)=-35.362
+E(38)=-35.5576
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=731507 rss_kb=1267620
+E(39)=-35.4069
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=734517 rss_kb=1267620
+E(40)=-35.5964
+
+E_ave =
+
+ -35.476125241761636
+
+
+E_err =
+
+   0.015861097313524
+
+
+time =
+
+     9.383699410000000e+02
+
+PROGRESS stage=variant_done index=4/9 L=62 e0_per_site=-0.5721955684155102 sigma=0.00025582415 tau_blocks=0.66237 drift_z=0.949043
+PROGRESS stage=variant_start index=5/9 L=62 deltau=0.05 N_wlk=200 seed=26098204
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=737526 rss_kb=1268444
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=740536 rss_kb=1268444
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=743546 rss_kb=1268448
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=746556 rss_kb=1268456
+E(1)=-35.2049
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=749567 rss_kb=1268456
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=752577 rss_kb=1268456
+E(2)=-35.4329
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=755588 rss_kb=1268456
+E(3)=-35.4499
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=758598 rss_kb=1268456
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=761608 rss_kb=1268456
+E(4)=-35.4767
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=764619 rss_kb=1268456
+E(5)=-35.5683
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=767630 rss_kb=1268456
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=770641 rss_kb=1268456
+E(6)=-35.5321
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=773652 rss_kb=1268456
+E(7)=-35.5925
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=776663 rss_kb=1268456
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=779673 rss_kb=1268456
+E(8)=-35.4169
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=782685 rss_kb=1268456
+E(9)=-35.5415
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=785695 rss_kb=1268456
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=788704 rss_kb=1268456
+E(10)=-35.4669
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=791715 rss_kb=1268456
+E(11)=-35.4305
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=794727 rss_kb=1268456
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=797739 rss_kb=1268456
+E(12)=-35.6118
+PROGRESS stage=heartbeat pid=2387082 cpu_ticks=800750 rss_kb=1268456
+E(13)=-35.58
+slurmstepd: error: *** JOB 10014990 ON cpu1-105 CANCELLED AT 2026-07-20T17:50:53 ***

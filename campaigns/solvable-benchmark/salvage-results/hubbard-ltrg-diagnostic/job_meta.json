@@ -1,0 +1,11 @@
+{
+  "run": "hubbard-ltrg-diagnostic",
+  "L": 4,
+  "beta": 2.0,
+  "taus": "0.05",
+  "Dcs": "150",
+  "slurm_job": 10015232,
+  "started": "2026-07-20T08:49:16Z",
+  "ended": "2026-07-20T08:59:01Z",
+  "exit_code": 0
+}

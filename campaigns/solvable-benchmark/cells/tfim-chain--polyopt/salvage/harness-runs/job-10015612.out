@@ -1,0 +1,3 @@
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
+PROGRESS phase=build route=translation size=1024 order=2 julia_threads=1 blas_threads=1
+PROGRESS phase=assembled route=translation size=1024 order=2 basis=12289 orbit_basis=13 blocks=513 max_block=26 assembly_s=205.0551619529724

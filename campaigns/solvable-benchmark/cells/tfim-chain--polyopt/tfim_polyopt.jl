@@ -2,6 +2,7 @@ using Clarabel
 using Dates
 using JSON
 using JuMP
+using LinearAlgebra
 using NCTSSoS
 
 const L = parse(Int, ENV["TFIM_L"])
@@ -16,9 +17,13 @@ println("PROGRESS phase=build size=$(L) order=$(ORDER) J=$(J) h=$(H)")
 flush(stdout)
 
 registry, (sigma_x, _, sigma_z) = create_pauli_variables(1:L)
-hamiltonian =
-    sum(ComplexF64(-J) * sigma_z[i] * sigma_z[mod1(i + 1, L)] for i in 1:L) +
-    sum(ComplexF64(-H) * sigma_x[i] for i in 1:L)
+hamiltonian_terms = Vector{Tuple{ComplexF64,typeof(sigma_x[1])}}(undef, 2L)
+for i in 1:L
+    coefficient, monomial = only(terms(sigma_z[i] * sigma_z[mod1(i + 1, L)]))
+    hamiltonian_terms[i] = (ComplexF64(-J) * coefficient, monomial)
+    hamiltonian_terms[L + i] = (ComplexF64(-H), sigma_x[i])
+end
+hamiltonian = Polynomial(hamiltonian_terms)
 problem = polyopt(hamiltonian, registry)
 solver = optimizer_with_attributes(
     Clarabel.Optimizer,
@@ -50,8 +55,21 @@ println(
 )
 flush(stdout)
 
+relaxation_started = time()
+moment_problem = NCTSSoS.moment_relax(
+    problem,
+    sparsity.corr_sparsity,
+    sparsity.cliques_term_sparsities,
+)
+relaxation_build_s = time() - relaxation_started
 solve_started = time()
-result = cs_nctssos(problem, config; dualize = true)
+raw_result = NCTSSoS.solve_sdp(moment_problem, solver; dualize = true)
+result = NCTSSoS.PolyOptResult(
+    raw_result.objective,
+    sparsity,
+    raw_result.model,
+    raw_result.n_unique_elements,
+)
 objective_history = [Float64(real(result.objective))]
 for refinement in 1:REFINEMENTS
     global result = cs_nctssos_higher(problem, result, config; dualize = true)
@@ -123,12 +141,16 @@ payload = Dict(
     "clique_size_histogram" => clique_size_histogram,
     "moment_basis_size_histogram" => basis_size_histogram,
     "assembly_s" => assembly_s,
+    "relaxation_build_s" => relaxation_build_s,
     "solve_wall_s" => solve_wall_s,
     "solver_time_s" => solver_time_s,
     "dualized" => true,
     "cs_algo" => "MF",
     "ts_algo" => "MMD",
     "symmetry_reduction" => false,
+    "kernel_fusion" => "reuse compute_sparsity output in moment_relax",
+    "julia_threads" => Threads.nthreads(),
+    "blas_threads" => BLAS.get_num_threads(),
     "clarabel_tolerances" => Dict(
         "tol_gap_abs" => 1.0e-8,
         "tol_gap_rel" => 1.0e-8,

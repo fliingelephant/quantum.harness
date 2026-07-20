@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "cell": "tfim-chain--qcs",
+  "run_id": "tfim-chain--qcs-mps-L32-refine2",
+  "L": 32,
+  "J": 1.0,
+  "h": 1.0,
+  "boundary": "PBC",
+  "operator_convention": "Pauli",
+  "method_route": "VQE with mps forward simulation",
+  "ansatz": "translation-invariant periodic Hamiltonian variational circuit",
+  "representation": "mps",
+  "backend": "jax-cpu",
+  "dtype": "complex128",
+  "contractor": "greedy",
+  "observable": "Pauli-sum energy per site",
+  "gradient": "Powell gradient-free after failed MPS AD check",
+  "jit_boundary": "full value-and-gradient objective",
+  "optimizer": "Nelder-Mead",
+  "versions": {
+    "python": "3.11.15",
+    "jax": "0.10.2",
+    "tensorcircuit": "1.8.0",
+    "numpy": "2.4.6"
+  },
+  "devices": [
+    "cpu:0"
+  ],
+  "cpu_affinity": [
+    1
+  ],
+  "records": [
+    {
+      "chi": 16,
+      "depth": 4,
+      "seed": 11,
+      "energy_per_site": -1.2558838478243295,
+      "grad_norm": null,
+      "optimizer_success": true,
+      "optimizer_status": 0,
+      "optimizer_message": "Optimization terminated successfully.",
+      "iterations": 1443,
+      "function_evals": 2299,
+      "compile_s": 24.185665667057037,
+      "warm_value_grad_s": 0.06058152066543698,
+      "optimizer_loop_s": 146.36541651794687,
+      "angles": [
+        [
+          -0.17849201918704424,
+          -1.3688521762638257
+        ],
+        [
+          -0.39776843013451235,
+          -0.9887743304878464
+        ],
+        [
+          0.039336338954870126,
+          -0.1743874584716042
+        ],
+        [
+          -0.4243232763554049,
+          -0.5309409406383582
+        ]
+      ]
+    }
+  ],
+  "best": {
+    "chi": 16,
+    "depth": 4,
+    "seed": 11,
+    "energy_per_site": -1.2558838478243295,
+    "grad_norm": null,
+    "optimizer_success": true,
+    "optimizer_status": 0,
+    "optimizer_message": "Optimization terminated successfully.",
+    "iterations": 1443,
+    "function_evals": 2299,
+    "compile_s": 24.185665667057037,
+    "warm_value_grad_s": 0.06058152066543698,
+    "optimizer_loop_s": 146.36541651794687,
+    "angles": [
+      [
+        -0.17849201918704424,
+        -1.3688521762638257
+      ],
+      [
+        -0.39776843013451235,
+        -0.9887743304878464
+      ],
+      [
+        0.039336338954870126,
+        -0.1743874584716042
+      ],
+      [
+        -0.4243232763554049,
+        -0.5309409406383582
+      ]
+    ]
+  },
+  "deepest_seed_spread": 0.0,
+  "last_depth_shift": null,
+  "last_chi_shift": null,
+  "gradient_check": null,
+  "statevector_check": null,
+  "path_search_s": 0.0,
+  "total_wall_s": 170.79457965074107
+}

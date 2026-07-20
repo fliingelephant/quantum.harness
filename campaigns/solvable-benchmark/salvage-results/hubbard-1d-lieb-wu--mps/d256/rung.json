@@ -1,0 +1,23 @@
+{
+  "D": 256,
+  "t": 1,
+  "U": 4,
+  "mu_optimization": 2,
+  "density": 1.0000000000000315,
+  "unit_cell": 2,
+  "tol": 1e-10,
+  "maxiter": 500,
+  "progress_every": 10,
+  "seed": 1213547330,
+  "iterations": 500,
+  "grand_e_per_site": -2.5737278418704488,
+  "e0_per_site": -0.57372784187038572,
+  "oracle": -0.57372936789845452,
+  "rel_err": 2.6598395588302423e-06,
+  "bnorm": 4.3699039209255399e-09,
+  "reported_error": 4.4354323184588457e-09,
+  "converged": false,
+  "wall_s_physics": 4605.96878,
+  "julia_threads": 1,
+  "blas_threads": 4
+}

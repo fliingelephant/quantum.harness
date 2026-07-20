@@ -1,0 +1,105 @@
+{
+  "L": 6,
+  "role": "production",
+  "variants": [
+    {
+      "N_blk": 40,
+      "N_blksteps": 80,
+      "N_eqblk": 3,
+      "N_wlk": 100,
+      "deltau": 0.1,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 26072600
+    },
+    {
+      "N_blk": 40,
+      "N_blksteps": 80,
+      "N_eqblk": 3,
+      "N_wlk": 200,
+      "deltau": 0.1,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 26072601
+    },
+    {
+      "N_blk": 40,
+      "N_blksteps": 80,
+      "N_eqblk": 3,
+      "N_wlk": 400,
+      "deltau": 0.1,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 26072602
+    },
+    {
+      "N_blk": 40,
+      "N_blksteps": 80,
+      "N_eqblk": 5,
+      "N_wlk": 100,
+      "deltau": 0.05,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 26072603
+    },
+    {
+      "N_blk": 40,
+      "N_blksteps": 80,
+      "N_eqblk": 5,
+      "N_wlk": 200,
+      "deltau": 0.05,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 26072604
+    },
+    {
+      "N_blk": 40,
+      "N_blksteps": 80,
+      "N_eqblk": 5,
+      "N_wlk": 400,
+      "deltau": 0.05,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 26072605
+    },
+    {
+      "N_blk": 40,
+      "N_blksteps": 80,
+      "N_eqblk": 10,
+      "N_wlk": 100,
+      "deltau": 0.025,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 26072606
+    },
+    {
+      "N_blk": 40,
+      "N_blksteps": 80,
+      "N_eqblk": 10,
+      "N_wlk": 200,
+      "deltau": 0.025,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 26072607
+    },
+    {
+      "N_blk": 40,
+      "N_blksteps": 80,
+      "N_eqblk": 10,
+      "N_wlk": 400,
+      "deltau": 0.025,
+      "itv_Em": 10,
+      "itv_modsvd": 5,
+      "itv_pc": 10,
+      "seed": 26072608
+    }
+  ]
+}

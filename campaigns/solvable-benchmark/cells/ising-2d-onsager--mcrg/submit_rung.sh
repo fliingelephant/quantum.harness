@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# -lt 10 || $# -gt 11 ]]; then
-    echo "usage: $0 RUN_ID L STEPS SWEEPS_PER_STEP MEASUREMENT_SWEEPS MU PARTITION WALLTIME CPUS SEED [cpu|gpu]" >&2
+if [[ $# -lt 10 || $# -gt 12 ]]; then
+    echo "usage: $0 RUN_ID L STEPS SWEEPS_PER_STEP MEASUREMENT_SWEEPS MU PARTITION WALLTIME CPUS SEED [cpu|gpu] [walkers]" >&2
     exit 2
 fi
 
@@ -19,19 +19,20 @@ WALLTIME="$8"
 CPUS="$9"
 SEED="${10}"
 PLATFORM="${11:-cpu}"
+WALKERS="${12:-16}"
 REMOTE_REPO="hpc2:/hpc2hdd/home/hzhou361/quantum.harness"
 ENV_FILE="${CELL_DIR}/env-${RUN_ID}.env"
 
-python3 - "${ENV_FILE}" "${RUN_ID}" "${L}" "${STEPS}" "${SWEEPS_PER_STEP}" "${MEASUREMENT_SWEEPS}" "${MU}" "${SEED}" "${PLATFORM}" <<'PY'
+python3 - "${ENV_FILE}" "${RUN_ID}" "${L}" "${STEPS}" "${SWEEPS_PER_STEP}" "${MEASUREMENT_SWEEPS}" "${MU}" "${SEED}" "${PLATFORM}" "${WALKERS}" <<'PY'
 import pathlib
 import sys
 
-path, run_id, size, steps, sweeps, measurement, mu, seed, platform = sys.argv[1:]
+path, run_id, size, steps, sweeps, measurement, mu, seed, platform, walkers = sys.argv[1:]
 progress = max(1, int(steps) // 30)
 measure_progress = max(1, int(measurement) // 25)
 content = f'''RUN_ID={run_id!r}
 L={int(size)}
-WALKERS=16
+WALKERS={int(walkers)}
 STEPS={int(steps)}
 SWEEPS_PER_STEP={int(sweeps)}
 MEASUREMENT_SWEEPS={int(measurement)}
