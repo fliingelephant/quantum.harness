@@ -1,0 +1,75 @@
+hubbard-1d-lieb-wu × mcrg — solvable-benchmark cell
+run.log — 2026-07-20
+
+STEP 0. Read method card, model card/oracle, and campaign brief before any compute.
+
+  Method card:  skills/method-mcrg/SKILL.md
+  Model card:   .knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md + oracle.py
+  Brief:        campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--mcrg/brief.md
+
+STEP 1. What observable must this cell produce?
+
+  Oracle (.knowledge/solvable/hubbard-1d-lieb-wu/oracle.py, ORACLE.md "Benchmarks"):
+    - e0_thermodynamic  = ground-state energy per site  e0(U)  [primary benchmark:
+                          U=0 → -1.2732395, U=4 → -0.5737294, U=8 → -0.3275305]
+    - mott_gap          = Mott charge gap  Δ(U)   [U=4 → 1.2867270, U=8 → 4.6795171]
+    - e0_strong_coupling_asymptote, e0_ed_per_site_L6 (cross-checks)
+  Every benchmarked observable is a QUANTUM GROUND-STATE ENERGY (per site) or a
+  spectral CHARGE GAP of the 1D Hubbard chain. result.json requires a
+  (value, oracle, rel_err) triple, i.e. an MCRG-produced number of the SAME TYPE.
+
+STEP 2. What does MCRG produce (method-card output space)?
+
+  SKILL.md:10  "MCRG computes the critical behavior of a classical spin model by
+                repeatedly coarsening the lattice and tracking how the model's
+                interactions change."
+  SKILL.md:13  "Target. The renormalized couplings K′, and the critical exponents
+                — read from how strongly K′ responds to a small change in K near
+                the flow's stationary point."
+  SKILL.md:44  "Extracting critical exponents ... and renormalized coupling
+                constants of lattice models at/near a critical fixed point."
+  MCRG output space = { renormalized couplings K′ , critical exponents y=ln λ/ln b
+  from the RG-Jacobian eigenvalues }. It NEVER forms a free energy or a
+  ground-state energy. Confirmed by grep over references/mcrg-methodology.md:
+  ZERO occurrences of "ground-state energy", "energy per site", "free energy",
+  "E_0", "e_0", or "internal energy" as a target/output.
+
+STEP 3. Scope test (brief.md:11-13 — the exact UNSUITABLE criterion).
+
+  Explicit scope boundary, SKILL.md:68 (under heading SKILL.md:66 "Route
+  elsewhere — when MCRG isn't the right tool"):
+    "MCRG fits only when the target is critical-point data (exponents or
+     renormalized couplings), or a quantum model mapped to classical."
+
+  The word "only" makes this a hard domain restriction, not a preference.
+  The requested observable (ground-state energy per site e0(U) / Mott gap Δ(U))
+  is NOT critical-point data and is NOT among {exponents, renormalized couplings}.
+  MCRG's output space is DISJOINT from the oracle's observable set — there is no
+  MCRG "value" that could be compared to any oracle quantity to form a rel_err.
+  => "cannot express the observable" clause is satisfied.
+
+  Second, independent exclusion (SKILL.md:44 "at/near a critical fixed point"):
+  the 1D Hubbard model at half filling has NO critical fixed point. Lieb & Wu's
+  result is the ABSENCE of a Mott transition — the charge gap Δ(U) > 0 for every
+  U > 0 (ORACLE.md:19,33). The only critical point is the trivial U=0 free-fermion
+  point, whose free-field data is not what the oracle benchmarks (U=4, U=8). So
+  even the RG-flow target MCRG needs is degenerate here.
+  => "domain excludes this model" clause is also satisfied.
+
+STEP 4. Rule out "this is just efficiency/routing advice" (brief.md:13).
+
+  Not an efficiency claim: MCRG is not merely slow/awkward at e0(U) — it does not
+  compute ground-state energies AT ALL. The "quantum model mapped to classical"
+  clause (SKILL.md:15,68; worked example random-TFIM-chain SKILL.md:62) describes
+  the SUBSTRATE you may sample (Trotter mapping), with the TARGET still being RG
+  flow to a fixed point / critical-point data — never an energy. Under every
+  reading of that clause the observable remains inexpressible.
+
+  Cross-check via sibling cells: hubbard-1d-lieb-wu--{ed,ltrg,mps,qmc,vmc,peps,
+  polyopt,qcs,mf} all populate a ground-state energy; mcrg is the lone method
+  whose output is exponents/RG-flow, confirming the type mismatch is method-
+  specific, not model-specific.
+
+DECISION: UNSUITABLE. Method card domain (SKILL.md:68) cannot express the oracle
+  observable (ground-state energy per site / Mott gap). No compute attempted;
+  spending compute would produce no oracle-comparable number. Total core·h = 0.

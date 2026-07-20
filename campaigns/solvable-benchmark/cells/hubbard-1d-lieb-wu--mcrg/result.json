@@ -1,0 +1,6 @@
+{
+  "status": "UNSUITABLE",
+  "software": "none (MCRG, method-mcrg/SKILL.md) — not run",
+  "runs": [],
+  "stop_reason": "MCRG's output space is {renormalized couplings K', critical exponents from RG-Jacobian eigenvalues}; the oracle observable for hubbard-1d-lieb-wu is the ground-state energy per site e0(U) (and Mott gap Δ(U)) — a quantum ground-state energy/gap. These sets are disjoint, so no MCRG value can form a (value, oracle, rel_err) triple. Exact scope quote — skills/method-mcrg/SKILL.md:68: \"MCRG fits only when the target is critical-point data (exponents or renormalized couplings), or a quantum model mapped to classical.\" Reinforced by SKILL.md:10 (\"critical behavior of a classical spin model\"), SKILL.md:13 (\"Target. The renormalized couplings K', and the critical exponents\"), SKILL.md:44 (\"at/near a critical fixed point\"). Second independent exclusion: the 1D Hubbard model at half filling has no critical fixed point — the charge gap is nonzero for every U>0 (absence of Mott transition, ORACLE.md:19,33), so MCRG's required critical-point target is degenerate. This is a domain/observable exclusion, not efficiency or routing advice; no compute attempted, 0 core·h."
+}
