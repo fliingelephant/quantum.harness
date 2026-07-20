@@ -1,0 +1,20 @@
+PROGRESS validate start 2026-07-20T17:30:43Z host=gpu3-9 cpus=4
+[L=2] full space: dim = 2^8 = 256
+  -> L=2 n=8 route=fullspace gsd=4(oracle 4) gap=4 gap_rel_err=6.66e-16 accept=True
+[L=2] flux-free sector: dim = 2^5 = 32  (4 stars, vector 0.000 GB)
+[L=2] symmetry check |<u|M|v>-<v|M|u>| = 0.00e+00
+  -> L=2 n=8 route=fluxfree gsd=4(oracle 4) gap=4 gap_rel_err=0.00e+00 accept=True
+[L=3] full space: dim = 2^18 = 262144
+  -> L=3 n=18 route=fullspace gsd=4(oracle 4) gap=4 gap_rel_err=8.88e-16 accept=True
+[L=3] flux-free sector: dim = 2^10 = 1024  (9 stars, vector 0.000 GB)
+[L=3] symmetry check |<u|M|v>-<v|M|u>| = 1.78e-14
+  -> L=3 n=18 route=fluxfree gsd=4(oracle 4) gap=4 gap_rel_err=4.44e-15 accept=True
+[L=4] flux-free sector: dim = 2^17 = 131072  (16 stars, vector 0.001 GB)
+[L=4] symmetry check |<u|M|v>-<v|M|u>| = 3.18e-12
+[L=4] Lanczos matvec ~10 (+0.1s)
+[L=4] Lanczos matvec ~20 (+0.1s)
+[L=4] Lanczos matvec ~30 (+0.1s)
+[L=4] Lanczos matvec ~40 (+0.1s)
+  -> L=4 n=32 route=fluxfree gsd=4(oracle 4) gap=4 gap_rel_err=0.00e+00 accept=True
+WROTE validate_results.json
+PROGRESS validate done 2026-07-20T17:30:51Z

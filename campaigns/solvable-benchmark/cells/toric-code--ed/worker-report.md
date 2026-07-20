@@ -1,0 +1,7 @@
+# toric-code -- ed (worker report)
+
+- **COMPLETED. Largest size = L=5 torus, n=50 qubits** (flux-free sector D=2^26): gap_pair=4.00000000003 vs oracle 4 (**rel_err 6.9e-12**), gsd=4, e0/qubit=-1 exactly; LOBPCG max residual 1.0e-9 (job 10017899, 13.9 core-h).
+- **Route:** the card-legal size lever is the toric code's extensive local Z2 charges -- all plaquette B_p are z-diagonal, so the flux-free sector is the GF(2) null space (dim L^2+1) parameterized by free coordinates; each star A_v acts as XOR-by-constant, giving a matrix-free Lanczos/Krylov solve at effective D=2^(L^2+1) instead of 2^(2L^2). Neither XDiag nor QuSpin expresses local stabilizer sectors (custom-build clause; deviation recorded).
+- **Validation (job 10017832, debug, 0.01 core-h):** flux-free == full-space kron ED at L=2,3 and both == oracle (gsd=4, gap=4, rel_err <=5e-15); L=4 LOBPCG gate reproduced eigsh values to 1.8e-15 before the frontier run.
+- **Failed attempt (job 10017836, 1.3 core-h):** ARPACK eigsh segfault at L=5 -- LP64 workspace D*ncv=2.68e9 > 2^31 overflows int32 at Lanczos vector 32 (MaxRSS 21.4 GiB = ncv*D*8 confirms); remedied by same-route switch to 64-bit LOBPCG.
+- **L=6 wall (recorded in-job):** one 2^37 Krylov vector = 1 TiB (literal MemoryError captured); >=3 vectors + uint64 index = 4 TB > the 3 TB max node, and translation reduction needs 2^37~1.4e11-state enumeration > 3 h. Frontier is memory-bound at L=5. Total 15.2 core-h; remote dir deleted after fetch.

@@ -1,0 +1,160 @@
+{
+  "phase": "validate",
+  "runs": [
+    {
+      "L": 2,
+      "n_qubits": 8,
+      "route": "fullspace",
+      "sector_dim": 256,
+      "hermiticity_error": 0.0,
+      "e0": -8.000000000000004,
+      "e0_per_qubit": -1.0000000000000004,
+      "gsd": 4,
+      "gap_pair": 3.9999999999999973,
+      "lowest_energies": [
+        -8.000000000000004,
+        -8.0,
+        -7.999999999999995,
+        -7.999999999999993,
+        -4.000000000000006,
+        -4.000000000000005,
+        -4.000000000000005,
+        -4.000000000000005
+      ],
+      "wall_s": 0.04041481018066406,
+      "oracle": {
+        "gsd": 4,
+        "gap_pair": 4.0,
+        "e0_per_qubit": -1.0
+      },
+      "gap_rel_err": 6.661338147750939e-16,
+      "e0_per_qubit_rel_err": 4.440892098500626e-16,
+      "gsd_match": true,
+      "accept": true
+    },
+    {
+      "L": 2,
+      "n_qubits": 8,
+      "route": "fluxfree",
+      "sector_dim": 32,
+      "sector_dim_log2": 5,
+      "e0": -8.0,
+      "e0_per_qubit": -1.0,
+      "gsd": 4,
+      "gap_pair": 4.0,
+      "lowest_energies": [
+        -8.0,
+        -8.0,
+        -8.0,
+        -8.0,
+        -4.0,
+        -4.0,
+        -4.0,
+        -4.0
+      ],
+      "wall_s": 0.0010671615600585938,
+      "oracle": {
+        "gsd": 4,
+        "gap_pair": 4.0,
+        "e0_per_qubit": -1.0
+      },
+      "gap_rel_err": 0.0,
+      "e0_per_qubit_rel_err": 0.0,
+      "gsd_match": true,
+      "accept": true
+    },
+    {
+      "L": 3,
+      "n_qubits": 18,
+      "route": "fullspace",
+      "sector_dim": 262144,
+      "hermiticity_error": 0.0,
+      "e0": -18.0,
+      "e0_per_qubit": -1.0,
+      "gsd": 4,
+      "gap_pair": 4.0000000000000036,
+      "lowest_energies": [
+        -18.0,
+        -18.0,
+        -17.99999999999999,
+        -17.999999999999986,
+        -13.999999999999996,
+        -13.999999999999995,
+        -13.999999999999993,
+        -13.99999999999999
+      ],
+      "wall_s": 0.8481619358062744,
+      "oracle": {
+        "gsd": 4,
+        "gap_pair": 4.0,
+        "e0_per_qubit": -1.0
+      },
+      "gap_rel_err": 8.881784197001252e-16,
+      "e0_per_qubit_rel_err": 0.0,
+      "gsd_match": true,
+      "accept": true
+    },
+    {
+      "L": 3,
+      "n_qubits": 18,
+      "route": "fluxfree",
+      "sector_dim": 1024,
+      "sector_dim_log2": 10,
+      "e0": -18.000000000000046,
+      "e0_per_qubit": -1.0000000000000027,
+      "gsd": 4,
+      "gap_pair": 4.000000000000018,
+      "lowest_energies": [
+        -18.000000000000046,
+        -18.000000000000014,
+        -18.000000000000007,
+        -17.999999999999986,
+        -14.000000000000028,
+        -14.000000000000027,
+        -14.000000000000021,
+        -14.000000000000021
+      ],
+      "wall_s": 0.12955784797668457,
+      "oracle": {
+        "gsd": 4,
+        "gap_pair": 4.0,
+        "e0_per_qubit": -1.0
+      },
+      "gap_rel_err": 4.440892098500626e-15,
+      "e0_per_qubit_rel_err": 2.6645352591003757e-15,
+      "gsd_match": true,
+      "accept": true
+    },
+    {
+      "L": 4,
+      "n_qubits": 32,
+      "route": "fluxfree",
+      "sector_dim": 131072,
+      "sector_dim_log2": 17,
+      "e0": -32.000000000000014,
+      "e0_per_qubit": -1.0000000000000004,
+      "gsd": 4,
+      "gap_pair": 4.0,
+      "lowest_energies": [
+        -32.000000000000014,
+        -32.0,
+        -31.999999999999986,
+        -31.99999999999998,
+        -28.000000000000014,
+        -28.000000000000007,
+        -28.000000000000004,
+        -27.99999999999999
+      ],
+      "wall_s": 0.6150786876678467,
+      "oracle": {
+        "gsd": 4,
+        "gap_pair": 4.0,
+        "e0_per_qubit": -1.0
+      },
+      "gap_rel_err": 0.0,
+      "e0_per_qubit_rel_err": 4.440892098500626e-16,
+      "gsd_match": true,
+      "accept": true
+    }
+  ]
+}

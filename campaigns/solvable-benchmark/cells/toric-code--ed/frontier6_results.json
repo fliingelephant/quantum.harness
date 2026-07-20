@@ -1,0 +1,16 @@
+{
+  "phase": "frontier6",
+  "runs": [
+    {
+      "L": 6,
+      "n_qubits": 72,
+      "route": "fluxfree",
+      "sector_dim": 137438953472,
+      "sector_dim_log2": 37,
+      "vector_gb_float64": 1024.0,
+      "min_memory_gb_bare_krylov": 4096.0,
+      "largest_node_memory_gb": 3000,
+      "wall": "flux-free vector = 2^37 x 8 B = 1024 GB. ANY Krylov iteration needs >=3 such vectors (psi_prev, psi, M psi) plus the uint64 index array = 4.0 TB; degeneracy-resolving variants need far more (LOBPCG block-8 ~ 6 blocks = 48 TB; ARPACK ncv~40 = 40 TB) -- all exceed the 3 TB max-memory node (i96m3tu). Translation reduction (/L^2=36) requires enumerating 2^37 ~ 1.4e11 representative states, infeasible within the 3 h wall. Frontier is memory-bound at L=5."
+    }
+  ]
+}

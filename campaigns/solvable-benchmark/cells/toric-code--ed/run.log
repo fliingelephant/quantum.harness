@@ -1,0 +1,51 @@
+# toric-code--ed run log (all times UTC; base commit 97e686c4cb5b96ca5b6d1735463fe2e69e2178ee)
+
+2026-07-20 ~16:40  Cell start. Read method-ed SKILL.md, ORACLE.md, campaign brief, hpc2 profile.
+                   Route decision: ED in the flux-free stabilizer sector. B_p are z-diagonal local
+                   Z2 charges; all-B_p=+1 sector = GF(2) null space of the plaquette parity-check
+                   matrix, dim L^2+1 (rank L^2-1; one dependency prod_p B_p = 1). Free-coordinate
+                   parameterization makes each star A_v an XOR-by-constant on the index ->
+                   matrix-free Lanczos/Krylov at effective D = 2^(L^2+1) vs full 2^(2L^2).
+                   Software: custom NumPy/SciPy (method-ed custom-build clause; XDiag has no
+                   constrained/stabilizer basis, QuSpin user_basis enumerates via the full space).
+2026-07-20 ~16:55  toric_ed.py written. Local smokes: L=2,3 fullspace vs fluxfree vs oracle all
+                   match (E0=-2L^2, gsd=4, gap=4). L=4 fluxfree exposed ARPACK under-resolution
+                   of the 4-fold ground state at ncv=20 (gsd=3); fixed with ncv floor 40 (k=8).
+                   Local rate probe: L=5 matvec 4.2 s single-core (bandwidth-bound gather).
+2026-07-20 ~17:15  hpc2 setup per R15: cell-private uv venv (Python 3.11.15, numpy 2.4.6,
+                   scipy 1.17.1) under /hpc2hdd/home/hzhou361/harness-runs/toric-code--ed/.
+                   Remote login-node smoke L=2 fluxfree + L=3 fullspace: match oracle.
+2026-07-20 17:30   VALIDATION job 10017832 (debug partition, free, 4c, 8 s): 5/5 runs accept=True.
+                   Flux-free == full-space at L=2,3; L=4 flux-free gsd=4 gap=4. Bug gate PASSED.
+                   sacct CPUTimeRAW 36 s = 0.0100 core-h.
+2026-07-20 17:33   FRONTIER attempt job 10017836 (i64m512u, 8c, 1:00:00). PD (Priority) ~25 min.
+2026-07-20 17:46   Job 10017836 FAILED: SIGSEGV after ~30 Lanczos matvecs at L=5.
+                   Diagnosis: scipy ARPACK is LP64; Lanczos basis D*ncv = 2^26*40 = 2.68e9
+                   elements; column offset j*D crosses 2^31 at j=32 -> int32 overflow.
+                   Evidence: MaxRSS 21462848K == ncv*D*8 exactly; crash at the ~30-matvec mark.
+                   sacct CPUTimeRAW 4720 s = 1.3111 core-h. (method-ed pitfall: 32-bit index
+                   arithmetic -- hit in solver workspace, not in D.)
+2026-07-20 ~17:55  Remedy (same route family): large-D solver switched to LOBPCG block-Krylov
+                   (pure NumPy 64-bit indexing; block matmat amortizes the gather -- 8 vectors
+                   per cache-line pass; block 8 = 2x the 4-fold degeneracy). matmat shape bug
+                   ((D,1) collapsed to (D,)) caught in local L=4 test and fixed. L=4 LOBPCG
+                   local: gsd=4, gap rel_err 1.3e-13, residuals ~5e-12.
+2026-07-20 18:00   FRONTIER retry job 10017899 (i64m512u, 8c, 2:30:00): in-job L=4 LOBPCG gate,
+                   then L=5, then L=6 wall probe.
+2026-07-20 19:41   Job 10017899 COMPLETED (Elapsed 1:44:07, CPUTimeRAW 49976 s = 13.8822 core-h,
+                   MaxRSS 60.7 GiB):
+                   - L=4 gate: gsd=4, gap=4, rel_err 1.78e-15, max residual 6.8e-13. PASSED.
+                   - L=5 (n=50, D=2^26): gsd=4, gap_pair=4.000000000027 rel_err 6.88e-12,
+                     e0/qubit=-1, max residual 1.02e-9 (eigenvalue error bound <= residual);
+                     LOBPCG converged in ~50 iterations (~104 min, bandwidth-bound).
+                   - L=6 wall: literal MemoryError ("Unable to allocate 1.00 TiB",
+                     shape 2^37) + recorded analysis: >=3 Krylov vectors + uint64 index
+                     = 4 TB > 3 TB max node (i96m3tu); LOBPCG block-8 ~48 TB; translation
+                     reduction requires 2^37 ~ 1.4e11 representative enumeration > 3 h wall.
+2026-07-21 03:42   Fetched validate/frontier5/frontier6 JSONs, slurm logs, env-freeze.txt.
+                   Live oracle spot-check: L=5 entry matches oracle.py --L 5 (gsd=4, gap=4,
+                   n=50); all 7 runs accept=True, schema complete. result.json assembled.
+                   Remote dir /hpc2hdd/home/hzhou361/harness-runs/toric-code--ed/ deleted.
+
+Totals: 3 slurm jobs; 15.2033 core-h (validate 0.0100 + failed 1.3111 + frontier 13.8822);
+largest size n=50 qubits (L=5 torus); frontier memory-bound; no fuse trip; no unresolved walls.
