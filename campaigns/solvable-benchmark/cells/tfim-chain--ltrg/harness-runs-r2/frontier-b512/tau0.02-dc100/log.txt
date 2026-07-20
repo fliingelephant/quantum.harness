@@ -1,0 +1,197 @@
+PROGRESS stage=start model=tfim-chain method=ltrg L=1048576 beta=512 taus=0.02 dcs=100 cutoff=1.000e-12
+PROGRESS tau=0.02 Dc=100 step=1/25600 beta=0.02 chi_a=2 chi_b=3 discarded=4.438761e-13 logn=[6.932472e-01,6.998068e-04,7.990521e-04]
+PROGRESS tau=0.02 Dc=100 step=6400/25600 beta=128 chi_a=100 chi_b=100 discarded=1.053080e-10 logn=[1.181346e-02,2.550307e-02,1.361353e-02]
+PROGRESS tau=0.02 Dc=100 step=12800/25600 beta=256 chi_a=100 chi_b=100 discarded=2.271135e-10 logn=[1.181606e-02,2.550359e-02,1.361047e-02]
+PROGRESS tau=0.02 Dc=100 step=19200/25600 beta=384 chi_a=100 chi_b=100 discarded=2.727049e-10 logn=[1.181601e-02,2.550376e-02,1.361035e-02]
+PROGRESS tau=0.02 Dc=100 step=25600/25600 beta=512 chi_a=100 chi_b=100 discarded=2.950518e-10 logn=[1.181545e-02,2.550357e-02,1.361110e-02]
+PROGRESS stage=point-complete tau=0.02 Dc=100 energy=-1.2732821376 free_energy=-1.27325388635 max_discarded=2.950518e-10
+FINAL L=1048576 beta=512 energy_tau0_Dc100=-1.27328193387687 dc_delta=NaN output=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/runs/tfim-ltrg-frontier-b512/tau0.02-dc100/rung.json
+Precompiling ITensors...
+    NetworkOptions Being precompiled by another process (pid: 3691820, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/NetworkOptions/J8H6s_xJW2K.ji.pidfile)
+    HalfIntegers Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/HalfIntegers/b0W7f_xJW2K.ji.pidfile)
+    FillArrays Being precompiled by another process (pid: 3691820, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/FillArrays/2Dg1l_xJW2K.ji.pidfile)
+    DataValueInterfaces Being precompiled by another process (pid: 3691816, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/DataValueInterfaces/9Lpkp_xJW2K.ji.pidfile)
+    Serialization Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Serialization/zGad9_xJW2K.ji.pidfile)
+    UUIDs Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/UUIDs/SIw1t_xJW2K.ji.pidfile)
+    InverseFunctions Being precompiled by another process (pid: 3691839, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/InverseFunctions/PkVmn_xJW2K.ji.pidfile)
+    VectorInterface Being precompiled by another process (pid: 3691816, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/VectorInterface/ZHBhj_xJW2K.ji.pidfile)
+    Logging Being precompiled by another process (pid: 3691816, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Logging/PWFjL_xJW2K.ji.pidfile)
+    MbedTLS_jll Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/MbedTLS_jll/u5NEn_xJW2K.ji.pidfile)
+    Zlib_jll Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Zlib_jll/xjq3Q_xJW2K.ji.pidfile)
+    DocStringExtensions Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/DocStringExtensions/KRdZs_xJW2K.ji.pidfile)
+    InlineStrings Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/InlineStrings/prmY3_xJW2K.ji.pidfile)
+    ArgTools Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ArgTools/aGHFV_xJW2K.ji.pidfile)
+    ExprTools Being precompiled by another process (pid: 3691820, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ExprTools/eM8wu_xJW2K.ji.pidfile)
+    ConstructionBase Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ConstructionBase/sBbW6_xJW2K.ji.pidfile)
+    Adapt Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Adapt/rUIgN_xJW2K.ji.pidfile)
+    MozillaCACerts_jll Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/MozillaCACerts_jll/XKIUi_xJW2K.ji.pidfile)
+    BitIntegers Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/BitIntegers/UNY4L_xJW2K.ji.pidfile)
+    SuiteSparse_jll Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/SuiteSparse_jll/ME9At_xJW2K.ji.pidfile)
+    CompositionsBase Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/CompositionsBase/KqDTx_xJW2K.ji.pidfile)
+    MacroTools Being precompiled by another process (pid: 3691816, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/MacroTools/38lnR_xJW2K.ji.pidfile)
+    nghttp2_jll Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/nghttp2_jll/KTGSA_xJW2K.ji.pidfile)
+    p7zip_jll Being precompiled by another process (pid: 3691839, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/p7zip_jll/dfuGM_xJW2K.ji.pidfile)
+    InitialValues Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/InitialValues/djxcV_xJW2K.ji.pidfile)
+    StaticArraysCore Being precompiled by another process (pid: 3691839, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/StaticArraysCore/Tzw28_xJW2K.ji.pidfile)
+    Baselet Being precompiled by another process (pid: 3691820, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Baselet/J6WYP_xJW2K.ji.pidfile)
+   1122.8 ms  ✓ ExternalDocstrings
+    649.9 ms  ✓ DataAPI
+    739.5 ms  ✓ MozillaCACerts_jll
+    608.2 ms  ✓ StaticArraysCore
+   1011.2 ms  ✓ Logging
+    894.7 ms  ✓ ExprTools
+   1040.5 ms  ✓ HalfIntegers
+   1051.7 ms  ✓ DataValueInterfaces
+    872.3 ms  ✓ IteratorInterfaceExtensions
+   1464.6 ms  ✓ DefineSingletons
+    TableTraits Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/TableTraits/I6SaN_xJW2K.ji.pidfile)
+    766.2 ms  ✓ Future
+    747.3 ms  ✓ Indexing
+    785.9 ms  ✓ CompositionsBase
+   1280.7 ms  ✓ NetworkOptions
+   1097.9 ms  ✓ MbedTLS_jll
+   1400.8 ms  ✓ Unicode
+    LibSSH2_jll Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/LibSSH2_jll/K6mup_xJW2K.ji.pidfile)
+    Printf Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Printf/3FQLY_xJW2K.ji.pidfile)
+    858.6 ms  ✓ ArgCheck
+    ThreadedScans Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ThreadedScans/MvvI5_xJW2K.ji.pidfile)
+    976.8 ms  ✓ Base64
+   1006.4 ms  ✓ Adapt
+   1183.9 ms  ✓ Zlib_jll
+    Markdown Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Markdown/AREjX_xJW2K.ji.pidfile)
+    Referenceables Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Referenceables/vkK3D_xJW2K.ji.pidfile)
+   1226.7 ms  ✓ Zeros
+   1245.5 ms  ✓ UUIDs
+    Requires Being precompiled by another process (pid: 3691816, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Requires/IyxeS_xJW2K.ji.pidfile)
+    964.3 ms  ✓ TupleTools
+   1291.2 ms  ✓ ConstructionBase
+   1107.2 ms  ✓ SuiteSparse_jll
+   1063.3 ms  ✓ nghttp2_jll
+   1430.6 ms  ✓ VectorInterface
+   1042.1 ms  ✓ p7zip_jll
+   1375.2 ms  ✓ DocStringExtensions
+   1432.5 ms  ✓ Serialization
+    ConstructionBaseLinearAlgebraExt Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ConstructionBaseLinearAlgebraExt/mc2IG_xJW2K.ji.pidfile)
+    SerializedElementArrays Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/SerializedElementArrays/yRNBm_xJW2K.ji.pidfile)
+    SparseArrays Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/SparseArrays/P9ieR_xJW2K.ji.pidfile)
+    Dictionaries Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Dictionaries/OxieO_xJW2K.ji.pidfile)
+   1770.2 ms  ✓ OrderedCollections
+   1449.8 ms  ✓ InlineStrings
+   1286.0 ms  ✓ BitIntegers
+    474.6 ms  ✓ LibSSH2_jll
+    LibGit2_jll Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/LibGit2_jll/nfCpg_xJW2K.ji.pidfile)
+    LibCURL_jll Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/LibCURL_jll/9JWaY_xJW2K.ji.pidfile)
+    517.2 ms  ✓ TableTraits
+    Tables Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Tables/Z804B_xJW2K.ji.pidfile)
+   1289.3 ms  ✓ InitialValues
+    511.3 ms  ✓ Referenceables
+    643.5 ms  ✓ Printf
+    Dates Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Dates/p8See_xJW2K.ji.pidfile)
+    TimerOutputs Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/TimerOutputs/hd2yD_xJW2K.ji.pidfile)
+    672.7 ms  ✓ Zeros → ZerosRandomExt
+    496.7 ms  ✓ Requires
+    500.9 ms  ✓ SerializedElementArrays
+   1957.6 ms  ✓ FillArrays
+    556.7 ms  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+   1574.4 ms  ✓ Baselet
+    917.4 ms  ✓ ThreadedScans
+    496.0 ms  ✓ LibGit2_jll
+    LibGit2 Being precompiled by another process (pid: 3691816, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/LibGit2/xrYJZ_xJW2K.ji.pidfile)
+    513.7 ms  ✓ LibCURL_jll
+   2063.2 ms  ✓ ArgTools
+    Tar Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Tar/G9ZYP_xJW2K.ji.pidfile)
+   1110.8 ms  ✓ Tables
+    689.4 ms  ✓ LibCURL
+    Downloads Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Downloads/eiA4B_xJW2K.ji.pidfile)
+   2509.1 ms  ✓ MacroTools
+    Setfield Being precompiled by another process (pid: 3691839, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Setfield/dVM1R_xJW2K.ji.pidfile)
+    733.2 ms  ✓ Tar
+   1623.9 ms  ✓ Dictionaries
+    SplitApplyCombine Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/SplitApplyCombine/vbX6o_xJW2K.ji.pidfile)
+   2129.3 ms  ✓ Distributed
+    631.9 ms  ✓ IsApprox
+   2068.4 ms  ✓ TimerOutputs
+    819.3 ms  ✓ SplitApplyCombine
+   1200.6 ms  ✓ Setfield
+   2849.8 ms  ✓ Markdown
+    InteractiveUtils Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/InteractiveUtils/0TrXF_xJW2K.ji.pidfile)
+   2475.6 ms  ✓ Dates
+    TOML Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/TOML/mjrwE_xJW2K.ji.pidfile)
+   2588.0 ms  ✓ LibGit2
+    480.6 ms  ✓ TOML
+    Compat Being precompiled by another process (pid: 3691839, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Compat/GSFWK_xJW2K.ji.pidfile)
+    Preferences Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Preferences/pWSk8_xJW2K.ji.pidfile)
+    624.3 ms  ✓ Compat
+    CompatLinearAlgebraExt Being precompiled by another process (pid: 3691839, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/CompatLinearAlgebraExt/Zxpzq_xJW2K.ji.pidfile)
+   1447.0 ms  ✓ InteractiveUtils
+    Test Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Test/JfdTE_xJW2K.ji.pidfile)
+    SimpleTraits Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/SimpleTraits/pLp8z_xJW2K.ji.pidfile)
+    818.3 ms  ✓ Preferences
+    PrecompileTools Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/PrecompileTools/AQ9Mk_xJW2K.ji.pidfile)
+   2991.5 ms  ✓ Downloads
+    Pkg Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Pkg/tUTdb_xJW2K.ji.pidfile)
+    499.9 ms  ✓ Compat → CompatLinearAlgebraExt
+    ChainRulesCore Being precompiled by another process (pid: 3691839, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ChainRulesCore/G6ax7_xJW2K.ji.pidfile)
+    Functors Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Functors/lER0H_xJW2K.ji.pidfile)
+    502.5 ms  ✓ PrecompileTools
+    EllipsisNotation Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/EllipsisNotation/8VWla_xJW2K.ji.pidfile)
+    StridedViews Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/StridedViews/LJ3QO_xJW2K.ji.pidfile)
+    785.7 ms  ✓ SimpleTraits
+    TypeParameterAccessors Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/TypeParameterAccessors/mAwTd_xJW2K.ji.pidfile)
+   4981.4 ms  ✓ SparseArrays
+    AdaptSparseArraysExt Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/AdaptSparseArraysExt/7qfxl_xJW2K.ji.pidfile)
+    FillArraysSparseArraysExt Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/FillArraysSparseArraysExt/pkjPP_xJW2K.ji.pidfile)
+    685.1 ms  ✓ Functors
+    675.7 ms  ✓ Adapt → AdaptSparseArraysExt
+    825.1 ms  ✓ FillArrays → FillArraysSparseArraysExt
+    988.1 ms  ✓ TypeParameterAccessors
+    TypeParameterAccessorsFillArraysExt Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/TypeParameterAccessorsFillArraysExt/7VCGB_xJW2K.ji.pidfile)
+   1504.8 ms  ✓ ChainRulesCore
+    ChainRulesCoreSparseArraysExt Being precompiled by another process (pid: 3691820, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ChainRulesCoreSparseArraysExt/QNMPN_xJW2K.ji.pidfile)
+    VectorInterfaceChainRulesCoreExt Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/VectorInterfaceChainRulesCoreExt/o2U6R_xJW2K.ji.pidfile)
+    485.9 ms  ✓ TypeParameterAccessors → TypeParameterAccessorsFillArraysExt
+    449.6 ms  ✓ VectorInterface → VectorInterfaceChainRulesCoreExt
+    712.8 ms  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+   2356.9 ms  ✓ EllipsisNotation
+   3166.4 ms  ✓ Test
+    SplittablesBase Being precompiled by another process (pid: 3691816, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/SplittablesBase/htRqy_xJW2K.ji.pidfile)
+    979.7 ms  ✓ SplittablesBase
+   4223.4 ms  ✓ StridedViews
+    StridedViewsAdaptExt Being precompiled by another process (pid: 3691812, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/StridedViewsAdaptExt/RBrSW_xJW2K.ji.pidfile)
+    TypeParameterAccessorsStridedViewsExt Being precompiled by another process (pid: 3691816, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/TypeParameterAccessorsStridedViewsExt/HFgBA_xJW2K.ji.pidfile)
+    483.4 ms  ✓ StridedViews → StridedViewsAdaptExt
+    561.2 ms  ✓ TypeParameterAccessors → TypeParameterAccessorsStridedViewsExt
+  11166.0 ms  ✓ InverseFunctions
+    Transducers Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Transducers/cATK6_xJW2K.ji.pidfile)
+   2063.3 ms  ✓ Transducers
+    TransducersAdaptExt Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/TransducersAdaptExt/H2bhQ_xJW2K.ji.pidfile)
+    TransducersReferenceablesExt Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/TransducersReferenceablesExt/jN4bn_xJW2K.ji.pidfile)
+   7380.1 ms  ✓ StaticArrays
+    596.0 ms  ✓ Transducers → TransducersAdaptExt
+    743.9 ms  ✓ Transducers → TransducersReferenceablesExt
+    Folds Being precompiled by another process (pid: 3691828, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/Folds/08uCW_xJW2K.ji.pidfile)
+    651.6 ms  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+    628.6 ms  ✓ VectorInterface → VectorInterfaceStaticArraysExt
+    699.0 ms  ✓ Adapt → AdaptStaticArraysExt
+    670.1 ms  ✓ ConstructionBase → ConstructionBaseStaticArraysExt
+    663.4 ms  ✓ FillArrays → FillArraysStaticArraysExt
+    ArrayLayouts Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ArrayLayouts/QloHc_xJW2K.ji.pidfile)
+    733.8 ms  ✓ BangBang → BangBangStaticArraysExt
+    743.8 ms  ✓ Accessors → StaticArraysExt
+   3008.3 ms  ✓ Folds
+  14842.6 ms  ✓ Strided
+  17350.5 ms  ✓ ArrayLayouts
+    ArrayLayoutsSparseArraysExt Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ArrayLayoutsSparseArraysExt/S7LmV_xJW2K.ji.pidfile)
+   1118.5 ms  ✓ ArrayLayouts → ArrayLayoutsSparseArraysExt
+   2738.5 ms  ✓ BlockArrays
+    TransducersBlockArraysExt Being precompiled by another process (pid: 3691820, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/TransducersBlockArraysExt/tfAhP_xJW2K.ji.pidfile)
+   1048.8 ms  ✓ BlockArrays → BlockArraysAdaptExt
+   1629.5 ms  ✓ Transducers → TransducersBlockArraysExt
+    NDTensors Being precompiled by another process (pid: 3691824, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/NDTensors/MfkwS_xJW2K.ji.pidfile)
+   4722.3 ms  ✓ NDTensors
+  45061.5 ms  ✓ Pkg
+    ITensors Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ITensors/P3pqL_xJW2K.ji.pidfile)
+   6307.6 ms  ✓ ITensors
+    ITensorsVectorInterfaceExt Being precompiled by another process (pid: 3691836, pidfile: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/depot/compiled/v1.11/ITensorsVectorInterfaceExt/FKyoc_xJW2K.ji.pidfile)
+   2220.8 ms  ✓ ITensors → ITensorsVectorInterfaceExt
+  107 dependencies successfully precompiled in 61 seconds. 10 already precompiled.

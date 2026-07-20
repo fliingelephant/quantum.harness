@@ -1,0 +1,2 @@
+L,beta,tau,Dc,steps,energy_per_site,free_energy_per_site,logz_per_site,chi_a,chi_b,max_discarded,final_discarded,normalization_log_min,normalization_log_max,spatial_factor_min,spatial_factor_max
+1048576,512,0.10000000000000001,150,5120,-1.2732769849228702,-1.2735946775864313,652.08047492425283,150,150,1.9059939990729088e-09,1.853842435627928e-09,0.016929919127843196,0.69564458124350015,1,1.2951801632922166

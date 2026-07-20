@@ -1,0 +1,73 @@
+{
+  "status": "COMPLETED",
+  "software": "ITensors.jl 0.9.30 (Julia 1.11.6), baseline single-layer linear-cooling LTRG, task-parallel (tau,Dc) points",
+  "runs": [
+    {
+      "size": 16,
+      "observable": "energy_per_site (bug gate: beta=32, single tau=0.05, Dc=150, vs finite-L JW oracle)",
+      "value": -1.2752429422548093,
+      "oracle": -1.275287154672,
+      "rel_err": 3.4668e-05,
+      "slurm_job": 10015847,
+      "core_h": 4.58,
+      "note": "gate PASSED: residual consistent with tau^2 Trotter envelope; also core-scaling (BLAS saturates ~1.2x by 8 threads) and huge-L probe"
+    },
+    {
+      "size": 1024,
+      "observable": "energy_per_site (thermodynamic validation: beta=32, 3-tau tau->0, Dc=150, vs exact JW u(beta=32) = e0+thermal)",
+      "value": -1.273117727876,
+      "oracle": -1.273111686025,
+      "rel_err": 4.7457e-06,
+      "slurm_job": 10015942,
+      "core_h": 0.63,
+      "note": "4-tau vs 3-tau extrapolations agree to 3.6e-6; thermal correction at beta=32 is +1.278e-4 (analytic quadrature oracle, CFT-checked). Precision ladder (job 10015989, 0.52 core-h): transfer-matrix squaring exact to 2e-10 up to L=2^20 (depth 19), broken at L=2^40 -> frontier L capped at 2^20"
+    },
+    {
+      "size": 1048576,
+      "observable": "energy_per_site (FRONTIER: thermodynamic limit L=2^20, beta=512, 3-tau tau->0, Dc=150, vs exact JW u(beta=512))",
+      "value": -1.273282554098,
+      "oracle": -1.273239045392,
+      "rel_err": 3.4172e-05,
+      "slurm_job": 10016107,
+      "core_h": 37.79,
+      "note": "truncation-limited (card's documented low-T failure mode): tau-slope vanished, Dc=200 spot moves 1.66e-5 toward exact; dc_delta(100->150)=1.5e-6, |4tau-3tau|@Dc100=6.2e-7; vs e0=-4/pi rel_err=3.3779e-05"
+    },
+    {
+      "size": 1048576,
+      "observable": "free_energy_per_site (FRONTIER native log-Z observable: L=2^20, beta=512, 3-tau tau->0, Dc=150, vs exact JW f(beta=512))",
+      "value": -1.273239780848,
+      "oracle": -1.273240044078,
+      "rel_err": 2.0674e-07,
+      "slurm_job": 10016107,
+      "core_h": 0.0,
+      "note": "same job as energy row (core_h counted there); fit rms 7.1e-8; exact anchor f(512)=e0-pi/(24*512^2), quadrature==CFT to 1e-12"
+    }
+  ],
+  "stop_reason": "Frontier reached under caps: thermodynamic-limit (L=2^20, transfer-matrix squaring precision ceiling) at beta=512 (T/J=0.00195, 4x below the LTRG card's flagship beta=120) with Dc=150 (card ceiling). Next rung beta=1024 needs ~230 min for its tau=0.02/Dc=150 critical point at measured a128 rates > 3h wall cap. Energy observable is now truncation-limited (Dc=200 spot-check moves 1.66e-5 toward exact) -- the card's documented low-T regime; going lower in T or higher in accuracy requires XTRG-class variants, not more of this method. Native free energy hits 2.1e-7 vs exact JW f(beta=512).",
+  "cell": "tfim-chain--ltrg",
+  "round": 2,
+  "frontier": {
+    "L": 1048576,
+    "beta": 512.0,
+    "Dc": 150,
+    "taus": [0.1, 0.05, 0.02],
+    "partition": "a128m512u",
+    "cores": 20,
+    "wall_s": 6803
+  },
+  "core_hours_total_round2": 43.52,
+  "core_hours_breakdown": {
+    "10015266_stale_cancelled_0s": 0.0,
+    "10015847_validate": 4.58,
+    "10015942_v2_hugeL": 0.63,
+    "10015989_v3_precision": 0.52,
+    "10016055_frontier_i64_cancelled_while_pending": 0.0,
+    "10016107_frontier_a128": 37.79
+  },
+  "provenance": {
+    "oracle_T0": "e0 = -4/pi (Pfeuty; .knowledge/solvable/tfim-chain/oracle.py, self-tested vs ED)",
+    "oracle_finite_T": "Analytic: JW free fermions eps(k)=4|sin(k/2)|, u(beta)=e0+(1/pi)int eps f_FD dk, f(beta)=e0-(1/(pi beta))int log1p(e^-beta*eps) dk; Simpson n=400001; beta=512 values match CFT e0-+pi/(24 beta^2) to all digits",
+    "combined_grid": "harness-runs-r2/results-tfim-ltrg-frontier-b512/combined_grid.csv (job-side) == harness-runs-r2/frontier-b512/combined_local.csv (local reconstruction), byte-identical",
+    "aggregation": "aggregate_frontier.py 150"
+  }
+}

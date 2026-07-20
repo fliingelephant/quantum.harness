@@ -1,0 +1,15 @@
+PROGRESS stage=start validate run=tfim-ltrg-validate-r2 threads=1,2,4,8,16 2026-07-20T11:00:31Z
+1,101.619,-1.2752429422548093
+PROGRESS stage=core-scan threads=1 elapsed_s=101.619 energy=-1.2752429422548093
+2,92.749,-1.2752429422548108
+PROGRESS stage=core-scan threads=2 elapsed_s=92.749 energy=-1.2752429422548108
+4,89.691,-1.2752429422548104
+PROGRESS stage=core-scan threads=4 elapsed_s=89.691 energy=-1.2752429422548104
+8,84.290,-1.2752429422548102
+PROGRESS stage=core-scan threads=8 elapsed_s=84.290 energy=-1.2752429422548102
+16,127.188,-1.2752429422548097
+PROGRESS stage=core-scan threads=16 elapsed_s=127.188 energy=-1.2752429422548097
+PROGRESS stage=hugeL-test 2026-07-20T11:08:47Z
+PROGRESS stage=hugeL L=1099511627776   "energy_per_site": -1.2729470196873798,
+PROGRESS stage=hugeL L=1024   "energy_per_site": -1.2731187969210962,
+FINAL stage=validate output=/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-ltrg-validate-r2/core-scaling.csv 2026-07-20T11:17:41Z
