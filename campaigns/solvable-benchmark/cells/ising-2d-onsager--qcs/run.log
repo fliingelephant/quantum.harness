@@ -1,0 +1,133 @@
+2026-07-19T23:24:48.363972Z job=10007892 event=submitted note=submitted_at=2026-07-19T23:24:00Z
+2026-07-19T23:24:49.762512Z job=10007892 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T23:24:49.763108Z job=10007892 event=PD->R note=check=1 first RUNNING state
+2026-07-19T23:24:51.213148Z job=10007892 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--qcs
+2026-07-19T23:25:03.984507Z job=10007892 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--qcs
+2026-07-19T23:25:16.540889Z job=10007892 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--qcs
+2026-07-19T23:25:28.993964Z job=10007892 event=tail-progress note=PROGRESS depth-start L=2 N=4 depth=3
+2026-07-19T23:25:40.315545Z job=10007892 event=queue-check note=check=5 state=not-in-queue (completed or purged — use: classify <run> 10007892) reason=None category=None
+2026-07-19T23:25:41.416659Z job=10007892 event=tail-progress note=PROGRESS completed L=2 N=4 best_depth=2 internal_energy_per_site=-1.69705587871093 total_wall_s=12.286480
+2026-07-19T23:25:41.417681Z job=10007892 event=terminal note=check=5 scheduler entry left squeue
+2026-07-19T23:25:42.559825Z job=10007892 event=sacct note=10007892|COMPLETED|0:0|2|53|106|2026-07-20T07:24:43|2026-07-20T07:25:36|
+2026-07-19T23:25:43.840084Z job=10007892 event=fetch note=fetched results/ising-2d-onsager--qcs-L2
+2026-07-19T23:26:20.358997Z job=10007895 event=submitted note=submitted_at=2026-07-19T23:27:00Z
+2026-07-19T23:26:21.738818Z job=10007895 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T23:26:21.739183Z job=10007895 event=PD->R note=check=1 first RUNNING state
+2026-07-19T23:26:22.921511Z job=10007895 event=tail-progress note=PROGRESS depth-start L=2 N=4 depth=2
+2026-07-19T23:26:34.305021Z job=10007895 event=queue-check note=check=2 state=not-in-queue (completed or purged — use: classify <run> 10007895) reason=None category=None
+2026-07-19T23:26:35.373256Z job=10007895 event=tail-progress note=PROGRESS completed L=2 N=4 best_depth=2 internal_energy_per_site=-1.69705611119803 total_wall_s=12.626520
+2026-07-19T23:26:35.373952Z job=10007895 event=terminal note=check=2 scheduler entry left squeue
+2026-07-19T23:26:36.603648Z job=10007895 event=sacct note=10007895|COMPLETED|0:0|2|16|32|2026-07-20T07:26:16|2026-07-20T07:26:32|
+2026-07-19T23:26:37.960430Z job=10007895 event=fetch note=fetched results/ising-2d-onsager--qcs-L2-normfix
+2026-07-19T23:27:00.769706Z job=10007897 event=submitted note=submitted_at=2026-07-19T23:28:00Z
+2026-07-19T23:27:02.127697Z job=10007897 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T23:27:02.127922Z job=10007897 event=PD->R note=check=1 first RUNNING state
+2026-07-19T23:27:21.207585Z job=10007897 event=tail-progress note=PROGRESS depth-start L=3 N=9 depth=3
+2026-07-19T23:27:38.789145Z job=10007897 event=tail-progress note=PROGRESS depth-start L=3 N=9 depth=6
+2026-07-19T23:27:56.246649Z job=10007897 event=tail-progress note=PROGRESS optimize L=3 depth=6 seed=11 iter=40 free_energy_per_site=-2.27355772513007 internal_energy_per_site=-1.61377255659485 entropy_per_site=0.290758610327092
+2026-07-19T23:28:14.156190Z job=10007897 event=tail-progress note=PROGRESS optimize L=3 depth=6 seed=29 iter=1 free_energy_per_site=-1.93719260378659 internal_energy_per_site=-0.49500571283401 entropy_per_site=0.635552716615717
+2026-07-19T23:28:31.970085Z job=10007897 event=tail-progress note=PROGRESS optimize L=3 depth=6 seed=29 iter=100 free_energy_per_site=-2.27342584912135 internal_energy_per_site=-1.61235230142511 entropy_per_site=0.291326382008389
+2026-07-19T23:28:49.631790Z job=10007897 event=tail-progress note=PROGRESS optimize L=3 depth=6 seed=29 iter=200 free_energy_per_site=-2.27368495163586 internal_energy_per_site=-1.61591066692719 entropy_per_site=0.289872440381449
+2026-07-19T23:29:07.170489Z job=10007897 event=tail-progress note=PROGRESS optimize L=3 depth=6 seed=47 iter=50 free_energy_per_site=-2.27322792577374 internal_energy_per_site=-1.60654400374897 entropy_per_site=0.293798799881616
+2026-07-19T23:29:24.679738Z job=10007897 event=tail-progress note=PROGRESS optimize L=3 depth=6 seed=47 iter=160 free_energy_per_site=-2.27342824231554 internal_energy_per_site=-1.60976551622394 entropy_per_site=0.292467398733261
+2026-07-19T23:29:42.480925Z job=10007897 event=tail-progress note=PROGRESS seed-done L=3 depth=6 seed=47 free_energy_per_site=-2.27409311345378 internal_energy_per_site=-1.61091780886802 grad_norm=0.00486064 nit=250 success=False
+2026-07-19T23:29:58.835713Z job=10007897 event=queue-check note=check=11 state=not-in-queue (completed or purged — use: classify <run> 10007897) reason=None category=None
+2026-07-19T23:29:59.899025Z job=10007897 event=tail-progress note=PROGRESS completed L=3 N=9 best_depth=6 internal_energy_per_site=-1.6112107518862 total_wall_s=159.141119
+2026-07-19T23:29:59.900376Z job=10007897 event=terminal note=check=11 scheduler entry left squeue
+2026-07-19T23:30:01.112208Z job=10007897 event=sacct note=10007897|COMPLETED|0:0|4|179|716|2026-07-20T07:26:53|2026-07-20T07:29:52|
+2026-07-19T23:30:02.422972Z job=10007897 event=fetch note=fetched results/ising-2d-onsager--qcs-L3
+2026-07-19T23:30:23.334938Z job=10007901 event=submitted note=submitted_at=2026-07-19T23:31:00Z
+2026-07-19T23:30:24.962093Z job=10007901 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T23:30:24.962434Z job=10007901 event=PD->R note=check=1 first RUNNING state
+2026-07-19T23:30:26.074211Z job=10007901 event=tail-progress note=PROGRESS optimizer-resume L=3 depth=4 seed=11
+2026-07-19T23:30:48.686442Z job=10007901 event=tail-progress note=PROGRESS depth-start L=3 N=9 depth=8
+2026-07-19T23:31:11.151703Z job=10007901 event=tail-progress note=PROGRESS optimize L=3 depth=8 seed=29 iter=10 free_energy_per_site=-2.24274168444783 internal_energy_per_site=-1.35282974640094 entropy_per_site=0.392172438483951
+2026-07-19T23:31:33.552769Z job=10007901 event=tail-progress note=PROGRESS optimize L=3 depth=8 seed=29 iter=140 free_energy_per_site=-2.27428028431206 internal_energy_per_site=-1.61137477539381 entropy_per_site=0.292133703125147
+2026-07-19T23:31:56.040516Z job=10007901 event=tail-progress note=PROGRESS optimize L=3 depth=8 seed=47 iter=20 free_energy_per_site=-2.27272572127133 internal_energy_per_site=-1.60282096664255 entropy_per_site=0.295218178274311
+2026-07-19T23:32:18.634636Z job=10007901 event=tail-progress note=PROGRESS optimize L=3 depth=8 seed=47 iter=150 free_energy_per_site=-2.27428055647376 internal_energy_per_site=-1.61118924230143 entropy_per_site=0.292215585046786
+2026-07-19T23:32:41.252668Z job=10007901 event=tail-progress note=PROGRESS optimize L=3 depth=8 seed=47 iter=270 free_energy_per_site=-2.27428092009529 internal_energy_per_site=-1.61122950439119 entropy_per_site=0.292198002318756
+2026-07-19T23:33:03.700389Z job=10007901 event=tail-progress note=PROGRESS optimize L=3 depth=8 seed=47 iter=400 free_energy_per_site=-2.27428156803635 internal_energy_per_site=-1.61123790447726 entropy_per_site=0.292194586050828
+2026-07-19T23:33:26.062467Z job=10007901 event=tail-progress note=PROGRESS seed-done L=3 depth=8 seed=47 free_energy_per_site=-2.27428161460036 internal_energy_per_site=-1.61123936860127 grad_norm=5.69389e-05 nit=500 success=False
+2026-07-19T23:33:47.598070Z job=10007901 event=queue-check note=check=10 state=not-in-queue (completed or purged — use: classify <run> 10007901) reason=None category=None
+2026-07-19T23:33:48.757871Z job=10007901 event=tail-progress note=PROGRESS completed L=3 N=9 best_depth=8 internal_energy_per_site=-1.61125191044912 total_wall_s=190.338987
+2026-07-19T23:33:48.758688Z job=10007901 event=terminal note=check=10 scheduler entry left squeue
+2026-07-19T23:33:49.993151Z job=10007901 event=sacct note=10007901|COMPLETED|0:0|4|195|780|2026-07-20T07:30:19|2026-07-20T07:33:34|
+2026-07-19T23:33:51.546760Z job=10007901 event=fetch note=fetched results/ising-2d-onsager--qcs-L3-refine
+2026-07-19T23:34:25.959285Z job=10007908 event=submitted note=submitted_at=2026-07-19T23:35:00Z
+2026-07-19T23:34:27.474097Z job=10007908 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-19T23:34:27.474403Z job=10007908 event=PD->R note=check=1 first RUNNING state
+2026-07-19T23:35:01.368870Z job=10007908 event=tail-progress note=PROGRESS optimizer-resume L=4 depth=4 seed=11
+2026-07-19T23:36:39.989647Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|00:14:27|25113936K
+2026-07-19T23:38:18.678159Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|00:27:16|25236292K
+2026-07-19T23:39:57.360458Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|00:40:25|25236292K
+2026-07-19T23:41:36.167595Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|00:52:42|25236292K
+2026-07-19T23:43:14.796194Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|01:05:35|25260140K
+2026-07-19T23:44:53.696005Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|01:18:32|25260140K
+2026-07-19T23:46:33.009877Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|01:31:46|25260140K
+2026-07-19T23:48:11.714861Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|01:44:02|25260140K
+2026-07-19T23:49:50.736770Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|01:56:46|25268976K
+2026-07-19T23:51:29.601730Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|02:09:57|25268976K
+2026-07-19T23:53:08.215914Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|02:22:12|25268976K
+2026-07-19T23:54:47.312824Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|02:35:13|25268976K
+2026-07-19T23:56:26.439647Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|02:48:07|25277848K
+2026-07-19T23:58:05.341978Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|03:01:18|25277848K
+2026-07-19T23:59:44.325318Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|03:13:28|25277848K
+2026-07-20T00:01:23.181130Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|03:26:01|25277848K
+2026-07-20T00:03:00.631083Z job=10007908 event=tail-progress note=PROGRESS gradient-check {"abs_diff": 3.227542746953027e-09, "ad": -0.048640957698173816, "epsilon": 1e-05, "finite_difference": -0.04864096092571656, "parameter": 0}
+2026-07-20T00:04:39.075110Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|03:51:20|25277848K
+2026-07-20T00:06:18.268428Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|04:04:14|25290464K
+2026-07-20T00:07:57.235894Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|04:17:26|25290464K
+2026-07-20T00:09:35.968436Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|04:29:42|25290464K
+2026-07-20T00:11:14.804246Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|04:42:37|25296152K
+2026-07-20T00:12:53.711859Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|04:55:33|25296152K
+2026-07-20T00:14:32.372435Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|05:08:42|25296152K
+2026-07-20T00:16:11.020406Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|05:20:59|25296152K
+2026-07-20T00:17:49.726447Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|05:33:43|25301240K
+2026-07-20T00:19:28.420548Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|05:46:48|25301240K
+2026-07-20T00:21:08.382442Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|05:59:18|25301240K
+2026-07-20T00:22:47.308678Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|06:12:19|25301240K
+2026-07-20T00:24:26.420018Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|06:25:14|25301332K
+2026-07-20T00:26:04.992659Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|06:38:22|25301332K
+2026-07-20T00:27:44.068954Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|06:50:33|25301332K
+2026-07-20T00:29:21.562653Z job=10007908 event=tail-progress note=PROGRESS optimize L=4 depth=4 seed=11 iter=1 free_energy_per_site=-2.17744688611565 internal_energy_per_site=-1.39630660298035 entropy_per_site=0.344238206656212
+2026-07-20T00:31:00.333687Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|07:15:54|25301332K
+2026-07-20T00:32:39.563125Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|07:28:49|25313892K
+2026-07-20T00:34:18.612752Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|07:42:01|25313892K
+2026-07-20T00:35:58.223093Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|07:54:23|25313892K
+2026-07-20T00:37:36.909327Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|08:07:18|25315600K
+2026-07-20T00:39:16.004346Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|08:20:16|25315600K
+2026-07-20T00:40:54.776865Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|08:33:22|25315600K
+2026-07-20T00:42:33.559790Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|08:45:43|25315600K
+2026-07-20T00:44:12.349917Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|08:58:24|25315600K
+2026-07-20T00:45:51.356673Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|09:11:36|25315600K
+2026-07-20T00:47:30.075568Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|09:23:58|25315600K
+2026-07-20T00:49:09.038775Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|09:36:55|25315600K
+2026-07-20T00:50:47.727338Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|09:49:50|25321128K
+2026-07-20T00:52:26.827631Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|10:03:03|25321128K
+2026-07-20T00:54:05.247736Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|10:15:21|25321128K
+2026-07-20T00:55:44.330703Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|10:28:18|25322936K
+2026-07-20T00:57:22.978431Z job=10007908 event=periodic-check note=no new output for 3 checks; utilization=10007908.batch|10:41:13|25322936K
+2026-07-20T00:58:26.204477Z job=10007908 event=monitor-resume note=rescaled interval=600.0s for long-running job
+2026-07-20T00:58:27.604060Z job=10007908 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T00:58:27.604479Z job=10007908 event=PD->R note=check=1 first RUNNING state
+2026-07-20T00:58:28.716442Z job=10007908 event=tail-progress note=PROGRESS optimize L=4 depth=4 seed=11 iter=1 free_energy_per_site=-2.17744688611565 internal_energy_per_site=-1.39630660298035 entropy_per_site=0.344238206656212
+2026-07-20T00:59:20.989073Z job=10007908 event=monitor-resume note=rescaled interval=600.0s for long-running job
+2026-07-20T00:59:22.444608Z job=10007908 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T00:59:22.444956Z job=10007908 event=PD->R note=check=1 first RUNNING state
+2026-07-20T00:59:23.577184Z job=10007908 event=tail-progress note=PROGRESS optimize L=4 depth=4 seed=11 iter=1 free_energy_per_site=-2.17744688611565 internal_energy_per_site=-1.39630660298035 entropy_per_site=0.344238206656212
+2026-07-20T01:28:36.753726Z job=10007908 event=tail-progress note=PROGRESS optimize L=4 depth=4 seed=11 iter=10 free_energy_per_site=-2.18782790836913 internal_energy_per_site=-1.38306674138093 entropy_per_site=0.354647618221214
+2026-07-20T01:29:30.851972Z job=10007908 event=tail-progress note=PROGRESS optimize L=4 depth=4 seed=11 iter=10 free_energy_per_site=-2.18782790836913 internal_energy_per_site=-1.38306674138093 entropy_per_site=0.354647618221214
+2026-07-20T01:46:52.596924Z job=10007908 event=budget-projection note=sstat=10007908.batch|17:05:43|25331076K; measured_core_h=17.095277778; declared_depth_work_factor=7.000000000; projected_core_h=119.666944444>100
+2026-07-20T01:46:53.730967Z job=10007908 event=cancel-budget note=cancelled after the measured declared-ladder projection exceeded 100 core-hours
+2026-07-20T01:47:11.359120Z job=10007908 event=monitor-resume note=rescaled interval=10.0s for long-running job
+2026-07-20T01:47:12.728936Z job=10007908 event=queue-check note=check=1 state=not-in-queue (completed or purged — use: classify <run> 10007908) reason=None category=None
+2026-07-20T01:47:13.834115Z job=10007908 event=tail-progress note=PROGRESS optimize L=4 depth=4 seed=11 iter=10 free_energy_per_site=-2.18782790836913 internal_energy_per_site=-1.38306674138093 entropy_per_site=0.354647618221214
+2026-07-20T01:47:13.834689Z job=10007908 event=terminal note=check=1 scheduler entry left squeue
+2026-07-20T01:47:14.991792Z job=10007908 event=sacct note=10007908|CANCELLED by 203727|0:0|8|7954|63632|2026-07-20T07:34:19|2026-07-20T09:46:53|
+2026-07-20T01:47:16.311656Z job=10007908 event=fetch note=fetched results/ising-2d-onsager--qcs-L4
+2026-07-20T01:48:40.949549Z job=10007908 event=queue-check note=check=6 state=not-in-queue (completed or purged — use: classify <run> 10007908) reason=None category=None
+2026-07-20T01:48:42.090906Z job=10007908 event=terminal note=check=6 scheduler entry left squeue
+2026-07-20T01:48:43.347979Z job=10007908 event=sacct note=10007908|CANCELLED by 203727|0:0|8|7954|63632|2026-07-20T07:34:19|2026-07-20T09:46:53|
+2026-07-20T01:48:44.685589Z job=10007908 event=fetch note=fetched results/ising-2d-onsager--qcs-L4
+2026-07-20T01:58:51.000000Z event=remote-cleanup note=removed and verified absent /hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--qcs; pre_delete_size=1.4G entries=20
+2026-07-20T01:58:52.000000Z event=cell-summary note=status_runtime=FAILED core_hours_total=18.129444444444445 largest_single_run_core_h=17.675555555555555 fuse_tripped=false hard_wall_projection_core_h=119.666944444

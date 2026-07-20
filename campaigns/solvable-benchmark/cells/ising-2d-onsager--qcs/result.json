@@ -1,0 +1,964 @@
+{
+  "cell": "ising-2d-onsager--qcs",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "worker_model": "gpt-5.6-sol",
+  "method_route": "differentiable variational free-energy minimization with full-statevector forward simulation",
+  "software": "TensorCircuit-NG 1.8.0 on JAX 0.10.2 CPU",
+  "status_runtime": "FAILED",
+  "failure": {
+    "stage": "L=4 declared depth/seed convergence exceeded the per-run core-hour projection",
+    "evidence": "run.log:120"
+  },
+  "unsuitable": null,
+  "runs": [
+    {
+      "size": 2,
+      "slurm_job": 10007892,
+      "partition": "debug",
+      "state": "COMPLETED",
+      "role": "normalization-diagnostic",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.029444444444444443,
+      "wall_s": 53,
+      "timeline": {
+        "submitted": "2026-07-20T07:24:42",
+        "started": "2026-07-20T07:24:43",
+        "ended": "2026-07-20T07:25:36"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T23:24:48.363972Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T23:24:00Z"
+        },
+        {
+          "t": "2026-07-19T23:24:49.762512Z",
+          "event": "queue-check",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T23:24:49.763108Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T23:24:51.213148Z",
+          "event": "tail-progress",
+          "note": "PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--qcs"
+        },
+        {
+          "t": "2026-07-19T23:25:03.984507Z",
+          "event": "tail-progress",
+          "note": "PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--qcs"
+        },
+        {
+          "t": "2026-07-19T23:25:16.540889Z",
+          "event": "tail-progress",
+          "note": "PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--qcs"
+        },
+        {
+          "t": "2026-07-19T23:25:28.993964Z",
+          "event": "tail-progress",
+          "note": "PROGRESS depth-start L=2 N=4 depth=3"
+        },
+        {
+          "t": "2026-07-19T23:25:40.315545Z",
+          "event": "queue-check",
+          "note": "check=5 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007892) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T23:25:41.416659Z",
+          "event": "tail-progress",
+          "note": "PROGRESS completed L=2 N=4 best_depth=2 internal_energy_per_site=-1.69705587871093 total_wall_s=12.286480"
+        },
+        {
+          "t": "2026-07-19T23:25:41.417681Z",
+          "event": "terminal",
+          "note": "check=5 scheduler entry left squeue"
+        },
+        {
+          "t": "2026-07-19T23:25:42.559825Z",
+          "event": "sacct",
+          "note": "10007892|COMPLETED|0:0|2|53|106|2026-07-20T07:24:43|2026-07-20T07:25:36|"
+        },
+        {
+          "t": "2026-07-19T23:25:43.840084Z",
+          "event": "fetch",
+          "note": "fetched results/ising-2d-onsager--qcs-L2"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.6970558787109313,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.19999971988899456,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "max_rss": "32764K",
+        "qubits": 4,
+        "best_depth": 2,
+        "free_energy_per_site": -2.485907358786813,
+        "entropy_per_site": 0.34763642931007754,
+        "grad_norm": 4.156850063873943e-07,
+        "last_depth_shift": 2.2218626938297348e-10,
+        "deepest_seed_spread": 1.624655965315469e-11,
+        "gradient_check_abs_diff": 3.254896352444803e-11,
+        "finite_exact": {
+          "logZ": 4.382026634673881,
+          "internal_energy_per_site": -1.6970562748477143,
+          "free_energy_per_site": -2.485907621473071
+        },
+        "compile_s": 1.3607191131450236,
+        "warm_value_grad_s": 0.0004215827211737633,
+        "optimizer_loop_s": 0.5775585756637156,
+        "path_search_s": 0.0
+      }
+    },
+    {
+      "size": 2,
+      "slurm_job": 10007895,
+      "partition": "debug",
+      "state": "COMPLETED",
+      "role": "accepted-smoke",
+      "core_h_request": 1.0,
+      "core_h_sacct": 0.008888888888888889,
+      "wall_s": 16,
+      "timeline": {
+        "submitted": "2026-07-20T07:26:15",
+        "started": "2026-07-20T07:26:16",
+        "ended": "2026-07-20T07:26:32"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T23:26:20.358997Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T23:27:00Z"
+        },
+        {
+          "t": "2026-07-19T23:26:21.738818Z",
+          "event": "queue-check",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T23:26:21.739183Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T23:26:22.921511Z",
+          "event": "tail-progress",
+          "note": "PROGRESS depth-start L=2 N=4 depth=2"
+        },
+        {
+          "t": "2026-07-19T23:26:34.305021Z",
+          "event": "queue-check",
+          "note": "check=2 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007895) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T23:26:35.373256Z",
+          "event": "tail-progress",
+          "note": "PROGRESS completed L=2 N=4 best_depth=2 internal_energy_per_site=-1.69705611119803 total_wall_s=12.626520"
+        },
+        {
+          "t": "2026-07-19T23:26:35.373952Z",
+          "event": "terminal",
+          "note": "check=2 scheduler entry left squeue"
+        },
+        {
+          "t": "2026-07-19T23:26:36.603648Z",
+          "event": "sacct",
+          "note": "10007895|COMPLETED|0:0|2|16|32|2026-07-20T07:26:16|2026-07-20T07:26:32|"
+        },
+        {
+          "t": "2026-07-19T23:26:37.960430Z",
+          "event": "fetch",
+          "note": "fetched results/ising-2d-onsager--qcs-L2-normfix"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.6970561111980307,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.19999988428219906,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "max_rss": "1192K",
+        "qubits": 4,
+        "best_depth": 2,
+        "free_energy_per_site": -2.4859076214718705,
+        "entropy_per_site": 0.34763644261791904,
+        "grad_norm": 4.151233907330399e-07,
+        "last_depth_shift": 2.2220802975425613e-10,
+        "deepest_seed_spread": 1.624878009920394e-11,
+        "gradient_check_abs_diff": 1.2430766810865579e-11,
+        "finite_exact": {
+          "logZ": 4.382026634673881,
+          "internal_energy_per_site": -1.6970562748477143,
+          "free_energy_per_site": -2.485907621473071
+        },
+        "compile_s": 1.4023781949654222,
+        "warm_value_grad_s": 0.00043130898848176,
+        "optimizer_loop_s": 0.5725343059748411,
+        "path_search_s": 0.0
+      }
+    },
+    {
+      "size": 3,
+      "slurm_job": 10007897,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "role": "convergence-diagnostic",
+      "core_h_request": 8.0,
+      "core_h_sacct": 0.1988888888888889,
+      "wall_s": 179,
+      "timeline": {
+        "submitted": "2026-07-20T07:26:53",
+        "started": "2026-07-20T07:26:53",
+        "ended": "2026-07-20T07:29:52"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T23:27:00.769706Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T23:28:00Z"
+        },
+        {
+          "t": "2026-07-19T23:27:02.127697Z",
+          "event": "queue-check",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T23:27:02.127922Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T23:27:21.207585Z",
+          "event": "tail-progress",
+          "note": "PROGRESS depth-start L=3 N=9 depth=3"
+        },
+        {
+          "t": "2026-07-19T23:27:38.789145Z",
+          "event": "tail-progress",
+          "note": "PROGRESS depth-start L=3 N=9 depth=6"
+        },
+        {
+          "t": "2026-07-19T23:27:56.246649Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=6 seed=11 iter=40 free_energy_per_site=-2.27355772513007 internal_energy_per_site=-1.61377255659485 entropy_per_site=0.290758610327092"
+        },
+        {
+          "t": "2026-07-19T23:28:14.156190Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=6 seed=29 iter=1 free_energy_per_site=-1.93719260378659 internal_energy_per_site=-0.49500571283401 entropy_per_site=0.635552716615717"
+        },
+        {
+          "t": "2026-07-19T23:28:31.970085Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=6 seed=29 iter=100 free_energy_per_site=-2.27342584912135 internal_energy_per_site=-1.61235230142511 entropy_per_site=0.291326382008389"
+        },
+        {
+          "t": "2026-07-19T23:28:49.631790Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=6 seed=29 iter=200 free_energy_per_site=-2.27368495163586 internal_energy_per_site=-1.61591066692719 entropy_per_site=0.289872440381449"
+        },
+        {
+          "t": "2026-07-19T23:29:07.170489Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=6 seed=47 iter=50 free_energy_per_site=-2.27322792577374 internal_energy_per_site=-1.60654400374897 entropy_per_site=0.293798799881616"
+        },
+        {
+          "t": "2026-07-19T23:29:24.679738Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=6 seed=47 iter=160 free_energy_per_site=-2.27342824231554 internal_energy_per_site=-1.60976551622394 entropy_per_site=0.292467398733261"
+        },
+        {
+          "t": "2026-07-19T23:29:42.480925Z",
+          "event": "tail-progress",
+          "note": "PROGRESS seed-done L=3 depth=6 seed=47 free_energy_per_site=-2.27409311345378 internal_energy_per_site=-1.61091780886802 grad_norm=0.00486064 nit=250 success=False"
+        },
+        {
+          "t": "2026-07-19T23:29:58.835713Z",
+          "event": "queue-check",
+          "note": "check=11 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007897) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T23:29:59.899025Z",
+          "event": "tail-progress",
+          "note": "PROGRESS completed L=3 N=9 best_depth=6 internal_energy_per_site=-1.6112107518862 total_wall_s=159.141119"
+        },
+        {
+          "t": "2026-07-19T23:29:59.900376Z",
+          "event": "terminal",
+          "note": "check=11 scheduler entry left squeue"
+        },
+        {
+          "t": "2026-07-19T23:30:01.112208Z",
+          "event": "sacct",
+          "note": "10007897|COMPLETED|0:0|4|179|716|2026-07-20T07:26:53|2026-07-20T07:29:52|"
+        },
+        {
+          "t": "2026-07-19T23:30:02.422972Z",
+          "event": "fetch",
+          "note": "fetched results/ising-2d-onsager--qcs-L3"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.6112107518862007,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.13929804857940833,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "max_rss": "858832K",
+        "qubits": 9,
+        "best_depth": 6,
+        "free_energy_per_site": -2.274279292333441,
+        "entropy_per_site": 0.29220554896689854,
+        "grad_norm": 2.0639172810287256e-06,
+        "last_depth_shift": 0.0011103040204787362,
+        "deepest_seed_spread": 0.00018617887966065894,
+        "gradient_check_abs_diff": 9.073922602881312e-12,
+        "finite_exact": {
+          "logZ": 9.020213400944334,
+          "internal_energy_per_site": -1.6112463815311593,
+          "free_energy_per_site": -2.27428175338782
+        },
+        "compile_s": 9.674094313755631,
+        "warm_value_grad_s": 0.09307983005419374,
+        "optimizer_loop_s": 27.458848024252802,
+        "path_search_s": 0.0
+      }
+    },
+    {
+      "size": 3,
+      "slurm_job": 10007901,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "role": "accepted-rung",
+      "core_h_request": 16.0,
+      "core_h_sacct": 0.21666666666666667,
+      "wall_s": 195,
+      "timeline": {
+        "submitted": "2026-07-20T07:30:19",
+        "started": "2026-07-20T07:30:19",
+        "ended": "2026-07-20T07:33:34"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T23:30:23.334938Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T23:31:00Z"
+        },
+        {
+          "t": "2026-07-19T23:30:24.962093Z",
+          "event": "queue-check",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T23:30:24.962434Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T23:30:26.074211Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimizer-resume L=3 depth=4 seed=11"
+        },
+        {
+          "t": "2026-07-19T23:30:48.686442Z",
+          "event": "tail-progress",
+          "note": "PROGRESS depth-start L=3 N=9 depth=8"
+        },
+        {
+          "t": "2026-07-19T23:31:11.151703Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=8 seed=29 iter=10 free_energy_per_site=-2.24274168444783 internal_energy_per_site=-1.35282974640094 entropy_per_site=0.392172438483951"
+        },
+        {
+          "t": "2026-07-19T23:31:33.552769Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=8 seed=29 iter=140 free_energy_per_site=-2.27428028431206 internal_energy_per_site=-1.61137477539381 entropy_per_site=0.292133703125147"
+        },
+        {
+          "t": "2026-07-19T23:31:56.040516Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=8 seed=47 iter=20 free_energy_per_site=-2.27272572127133 internal_energy_per_site=-1.60282096664255 entropy_per_site=0.295218178274311"
+        },
+        {
+          "t": "2026-07-19T23:32:18.634636Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=8 seed=47 iter=150 free_energy_per_site=-2.27428055647376 internal_energy_per_site=-1.61118924230143 entropy_per_site=0.292215585046786"
+        },
+        {
+          "t": "2026-07-19T23:32:41.252668Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=8 seed=47 iter=270 free_energy_per_site=-2.27428092009529 internal_energy_per_site=-1.61122950439119 entropy_per_site=0.292198002318756"
+        },
+        {
+          "t": "2026-07-19T23:33:03.700389Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=3 depth=8 seed=47 iter=400 free_energy_per_site=-2.27428156803635 internal_energy_per_site=-1.61123790447726 entropy_per_site=0.292194586050828"
+        },
+        {
+          "t": "2026-07-19T23:33:26.062467Z",
+          "event": "tail-progress",
+          "note": "PROGRESS seed-done L=3 depth=8 seed=47 free_energy_per_site=-2.27428161460036 internal_energy_per_site=-1.61123936860127 grad_norm=5.69389e-05 nit=500 success=False"
+        },
+        {
+          "t": "2026-07-19T23:33:47.598070Z",
+          "event": "queue-check",
+          "note": "check=10 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007901) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T23:33:48.757871Z",
+          "event": "tail-progress",
+          "note": "PROGRESS completed L=3 N=9 best_depth=8 internal_energy_per_site=-1.61125191044912 total_wall_s=190.338987"
+        },
+        {
+          "t": "2026-07-19T23:33:48.758688Z",
+          "event": "terminal",
+          "note": "check=10 scheduler entry left squeue"
+        },
+        {
+          "t": "2026-07-19T23:33:49.993151Z",
+          "event": "sacct",
+          "note": "10007901|COMPLETED|0:0|4|195|780|2026-07-20T07:30:19|2026-07-20T07:33:34|"
+        },
+        {
+          "t": "2026-07-19T23:33:51.546760Z",
+          "event": "fetch",
+          "note": "fetched results/ising-2d-onsager--qcs-L3-refine"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.6112519104491214,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.13932715207835347,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "max_rss": "959996K",
+        "qubits": 9,
+        "best_depth": 8,
+        "free_energy_per_site": -2.2742817217638196,
+        "entropy_per_site": 0.29218848154966326,
+        "grad_norm": 4.69475581803488e-06,
+        "last_depth_shift": 2.42942994210793e-06,
+        "deepest_seed_spread": 2.4300212553285405e-06,
+        "gradient_check_abs_diff": 2.6414922635825067e-09,
+        "finite_exact": {
+          "logZ": 9.020213400944334,
+          "internal_energy_per_site": -1.6112463815311593,
+          "free_energy_per_site": -2.27428175338782
+        },
+        "compile_s": 0.1031008898280561,
+        "warm_value_grad_s": 0.10442820703610778,
+        "optimizer_loop_s": 42.66005802480504,
+        "path_search_s": 0.0
+      }
+    },
+    {
+      "size": 4,
+      "slurm_job": 10007908,
+      "partition": "i64m512u",
+      "state": "CANCELLED by 203727",
+      "role": "hard-wall-rung",
+      "core_h_request": 64.0,
+      "core_h_sacct": 17.675555555555555,
+      "wall_s": 7954,
+      "timeline": {
+        "submitted": "2026-07-20T07:34:19",
+        "started": "2026-07-20T07:34:19",
+        "ended": "2026-07-20T09:46:53"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T23:34:25.959285Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T23:35:00Z"
+        },
+        {
+          "t": "2026-07-19T23:34:27.474097Z",
+          "event": "queue-check",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T23:34:27.474403Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T23:35:01.368870Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimizer-resume L=4 depth=4 seed=11"
+        },
+        {
+          "t": "2026-07-19T23:36:39.989647Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|00:14:27|25113936K"
+        },
+        {
+          "t": "2026-07-19T23:38:18.678159Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|00:27:16|25236292K"
+        },
+        {
+          "t": "2026-07-19T23:39:57.360458Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|00:40:25|25236292K"
+        },
+        {
+          "t": "2026-07-19T23:41:36.167595Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|00:52:42|25236292K"
+        },
+        {
+          "t": "2026-07-19T23:43:14.796194Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|01:05:35|25260140K"
+        },
+        {
+          "t": "2026-07-19T23:44:53.696005Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|01:18:32|25260140K"
+        },
+        {
+          "t": "2026-07-19T23:46:33.009877Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|01:31:46|25260140K"
+        },
+        {
+          "t": "2026-07-19T23:48:11.714861Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|01:44:02|25260140K"
+        },
+        {
+          "t": "2026-07-19T23:49:50.736770Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|01:56:46|25268976K"
+        },
+        {
+          "t": "2026-07-19T23:51:29.601730Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|02:09:57|25268976K"
+        },
+        {
+          "t": "2026-07-19T23:53:08.215914Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|02:22:12|25268976K"
+        },
+        {
+          "t": "2026-07-19T23:54:47.312824Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|02:35:13|25268976K"
+        },
+        {
+          "t": "2026-07-19T23:56:26.439647Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|02:48:07|25277848K"
+        },
+        {
+          "t": "2026-07-19T23:58:05.341978Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|03:01:18|25277848K"
+        },
+        {
+          "t": "2026-07-19T23:59:44.325318Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|03:13:28|25277848K"
+        },
+        {
+          "t": "2026-07-20T00:01:23.181130Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|03:26:01|25277848K"
+        },
+        {
+          "t": "2026-07-20T00:03:00.631083Z",
+          "event": "tail-progress",
+          "note": "PROGRESS gradient-check {\"abs_diff\": 3.227542746953027e-09, \"ad\": -0.048640957698173816, \"epsilon\": 1e-05, \"finite_difference\": -0.04864096092571656, \"parameter\": 0}"
+        },
+        {
+          "t": "2026-07-20T00:04:39.075110Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|03:51:20|25277848K"
+        },
+        {
+          "t": "2026-07-20T00:06:18.268428Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|04:04:14|25290464K"
+        },
+        {
+          "t": "2026-07-20T00:07:57.235894Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|04:17:26|25290464K"
+        },
+        {
+          "t": "2026-07-20T00:09:35.968436Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|04:29:42|25290464K"
+        },
+        {
+          "t": "2026-07-20T00:11:14.804246Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|04:42:37|25296152K"
+        },
+        {
+          "t": "2026-07-20T00:12:53.711859Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|04:55:33|25296152K"
+        },
+        {
+          "t": "2026-07-20T00:14:32.372435Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|05:08:42|25296152K"
+        },
+        {
+          "t": "2026-07-20T00:16:11.020406Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|05:20:59|25296152K"
+        },
+        {
+          "t": "2026-07-20T00:17:49.726447Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|05:33:43|25301240K"
+        },
+        {
+          "t": "2026-07-20T00:19:28.420548Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|05:46:48|25301240K"
+        },
+        {
+          "t": "2026-07-20T00:21:08.382442Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|05:59:18|25301240K"
+        },
+        {
+          "t": "2026-07-20T00:22:47.308678Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|06:12:19|25301240K"
+        },
+        {
+          "t": "2026-07-20T00:24:26.420018Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|06:25:14|25301332K"
+        },
+        {
+          "t": "2026-07-20T00:26:04.992659Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|06:38:22|25301332K"
+        },
+        {
+          "t": "2026-07-20T00:27:44.068954Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|06:50:33|25301332K"
+        },
+        {
+          "t": "2026-07-20T00:29:21.562653Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=4 depth=4 seed=11 iter=1 free_energy_per_site=-2.17744688611565 internal_energy_per_site=-1.39630660298035 entropy_per_site=0.344238206656212"
+        },
+        {
+          "t": "2026-07-20T00:31:00.333687Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|07:15:54|25301332K"
+        },
+        {
+          "t": "2026-07-20T00:32:39.563125Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|07:28:49|25313892K"
+        },
+        {
+          "t": "2026-07-20T00:34:18.612752Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|07:42:01|25313892K"
+        },
+        {
+          "t": "2026-07-20T00:35:58.223093Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|07:54:23|25313892K"
+        },
+        {
+          "t": "2026-07-20T00:37:36.909327Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|08:07:18|25315600K"
+        },
+        {
+          "t": "2026-07-20T00:39:16.004346Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|08:20:16|25315600K"
+        },
+        {
+          "t": "2026-07-20T00:40:54.776865Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|08:33:22|25315600K"
+        },
+        {
+          "t": "2026-07-20T00:42:33.559790Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|08:45:43|25315600K"
+        },
+        {
+          "t": "2026-07-20T00:44:12.349917Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|08:58:24|25315600K"
+        },
+        {
+          "t": "2026-07-20T00:45:51.356673Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|09:11:36|25315600K"
+        },
+        {
+          "t": "2026-07-20T00:47:30.075568Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|09:23:58|25315600K"
+        },
+        {
+          "t": "2026-07-20T00:49:09.038775Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|09:36:55|25315600K"
+        },
+        {
+          "t": "2026-07-20T00:50:47.727338Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|09:49:50|25321128K"
+        },
+        {
+          "t": "2026-07-20T00:52:26.827631Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|10:03:03|25321128K"
+        },
+        {
+          "t": "2026-07-20T00:54:05.247736Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|10:15:21|25321128K"
+        },
+        {
+          "t": "2026-07-20T00:55:44.330703Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|10:28:18|25322936K"
+        },
+        {
+          "t": "2026-07-20T00:57:22.978431Z",
+          "event": "periodic-check",
+          "note": "no new output for 3 checks; utilization=10007908.batch|10:41:13|25322936K"
+        },
+        {
+          "t": "2026-07-20T00:58:26.204477Z",
+          "event": "monitor-resume",
+          "note": "rescaled interval=600.0s for long-running job"
+        },
+        {
+          "t": "2026-07-20T00:58:27.604060Z",
+          "event": "queue-check",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-20T00:58:27.604479Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-20T00:58:28.716442Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=4 depth=4 seed=11 iter=1 free_energy_per_site=-2.17744688611565 internal_energy_per_site=-1.39630660298035 entropy_per_site=0.344238206656212"
+        },
+        {
+          "t": "2026-07-20T00:59:20.989073Z",
+          "event": "monitor-resume",
+          "note": "rescaled interval=600.0s for long-running job"
+        },
+        {
+          "t": "2026-07-20T00:59:22.444608Z",
+          "event": "queue-check",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-20T00:59:22.444956Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-20T00:59:23.577184Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=4 depth=4 seed=11 iter=1 free_energy_per_site=-2.17744688611565 internal_energy_per_site=-1.39630660298035 entropy_per_site=0.344238206656212"
+        },
+        {
+          "t": "2026-07-20T01:28:36.753726Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=4 depth=4 seed=11 iter=10 free_energy_per_site=-2.18782790836913 internal_energy_per_site=-1.38306674138093 entropy_per_site=0.354647618221214"
+        },
+        {
+          "t": "2026-07-20T01:29:30.851972Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=4 depth=4 seed=11 iter=10 free_energy_per_site=-2.18782790836913 internal_energy_per_site=-1.38306674138093 entropy_per_site=0.354647618221214"
+        },
+        {
+          "t": "2026-07-20T01:46:52.596924Z",
+          "event": "budget-projection",
+          "note": "sstat=10007908.batch|17:05:43|25331076K; measured_core_h=17.095277778; declared_depth_work_factor=7.000000000; projected_core_h=119.666944444>100"
+        },
+        {
+          "t": "2026-07-20T01:46:53.730967Z",
+          "event": "cancel-budget",
+          "note": "cancelled after the measured declared-ladder projection exceeded 100 core-hours"
+        },
+        {
+          "t": "2026-07-20T01:47:11.359120Z",
+          "event": "monitor-resume",
+          "note": "rescaled interval=10.0s for long-running job"
+        },
+        {
+          "t": "2026-07-20T01:47:12.728936Z",
+          "event": "queue-check",
+          "note": "check=1 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007908) reason=None category=None"
+        },
+        {
+          "t": "2026-07-20T01:47:13.834115Z",
+          "event": "tail-progress",
+          "note": "PROGRESS optimize L=4 depth=4 seed=11 iter=10 free_energy_per_site=-2.18782790836913 internal_energy_per_site=-1.38306674138093 entropy_per_site=0.354647618221214"
+        },
+        {
+          "t": "2026-07-20T01:47:13.834689Z",
+          "event": "terminal",
+          "note": "check=1 scheduler entry left squeue"
+        },
+        {
+          "t": "2026-07-20T01:47:14.991792Z",
+          "event": "sacct",
+          "note": "10007908|CANCELLED by 203727|0:0|8|7954|63632|2026-07-20T07:34:19|2026-07-20T09:46:53|"
+        },
+        {
+          "t": "2026-07-20T01:47:16.311656Z",
+          "event": "fetch",
+          "note": "fetched results/ising-2d-onsager--qcs-L4"
+        },
+        {
+          "t": "2026-07-20T01:48:40.949549Z",
+          "event": "queue-check",
+          "note": "check=6 state=not-in-queue (completed or purged \u2014 use: classify <run> 10007908) reason=None category=None"
+        },
+        {
+          "t": "2026-07-20T01:48:42.090906Z",
+          "event": "terminal",
+          "note": "check=6 scheduler entry left squeue"
+        },
+        {
+          "t": "2026-07-20T01:48:43.347979Z",
+          "event": "sacct",
+          "note": "10007908|CANCELLED by 203727|0:0|8|7954|63632|2026-07-20T07:34:19|2026-07-20T09:46:53|"
+        },
+        {
+          "t": "2026-07-20T01:48:44.685589Z",
+          "event": "fetch",
+          "note": "fetched results/ising-2d-onsager--qcs-L4"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.38306674138093,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.022024128335963407,
+          "sigma": null
+        }
+      ],
+      "diagnostics": {
+        "max_rss": "25331076K",
+        "partial": true,
+        "depth": 4,
+        "seed": 11,
+        "optimizer_iteration": 10,
+        "free_energy_per_site": -2.18782790836913,
+        "entropy_per_site": 0.354647618221214
+      },
+      "failure": {
+        "stage": "L=4 declared depth/seed convergence exceeded the per-run core-hour projection",
+        "evidence": "run.log:120"
+      }
+    }
+  ],
+  "core_hours_total": 18.129444444444445,
+  "largest_single_run_core_h": 17.675555555555555,
+  "fuse_tripped": false,
+  "deviations": [
+    {
+      "cell": "ising-2d-onsager--qcs",
+      "rule": "R11",
+      "what": "Cancelled Slurm job 10007908 with direct SSH scancel because scripts/harness_slurm.sh has no cancel subcommand.",
+      "why": "The measured CPUTime projection for the declared L=4 depth ladder was 119.666944444 core-hours, above R2; cancellation was required immediately to enforce R2/R3.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--qcs/run.log:120"
+    },
+    {
+      "cell": "ising-2d-onsager--qcs",
+      "rule": "R14",
+      "what": "The L=4 run recorded 76 monitor events and duplicate resume/tail events, exceeding the approximate 10-50 event target.",
+      "why": "The first JAX compile took about 30 minutes under the startup cadence, and two resume monitors briefly overlapped before terminal state; both streams retained live queue, output, and CPU evidence.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--qcs/run.log:110"
+    },
+    {
+      "cell": "ising-2d-onsager--qcs",
+      "rule": "R12",
+      "what": "Used direct SSH for exact-path deletion of the fetched 1.4G remote cell run directory.",
+      "why": "scripts/harness_slurm.sh has no cleanup operation; the target was validated and restricted to this cell's billed run directory.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--qcs/cleanup-evidence.json:1"
+    }
+  ],
+  "remote_cleanup": {
+    "target": "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--qcs",
+    "removed": true,
+    "verification": "CLEANUP_OK",
+    "verified_at": "2026-07-20T01:58:51Z",
+    "pre_delete_size": "1.4G",
+    "pre_delete_top_level_entries": 20
+  },
+  "hard_wall": {
+    "slurm_job": 10007908,
+    "size": 4,
+    "depth_reached": 4,
+    "optimizer_iteration_reached": 10,
+    "measured_core_h_at_projection": 17.095277778,
+    "declared_depth_work_factor": 7.0,
+    "projected_core_h": 119.666944444,
+    "cap_core_h": 100.0,
+    "evidence": "run.log:120"
+  },
+  "artifacts": [
+    "ising_qcs.py",
+    "ising-2d-onsager--qcs-run.sh",
+    "submit_rung.sh",
+    "monitor_job.py",
+    "collect_accounting.py",
+    "cancel_budget_wall.py",
+    "cleanup_remote.sh",
+    "assemble_results.py",
+    "audit_cell.py",
+    "plot_ladder.py",
+    "pyproject.toml",
+    "uv.lock",
+    "requirements.lock.txt",
+    "deviations-cell.json",
+    "cleanup-evidence.json",
+    "run.log",
+    "ladder.png",
+    "ladder.pdf",
+    "worker-report.md"
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "cell": "ising-2d-onsager--qcs",
+    "rule": "R11",
+    "what": "Cancelled Slurm job 10007908 with direct SSH scancel because scripts/harness_slurm.sh has no cancel subcommand.",
+    "why": "The measured CPUTime projection for the declared L=4 depth ladder was 119.666944444 core-hours, above R2; cancellation was required immediately to enforce R2/R3.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--qcs/run.log:120"
+  },
+  {
+    "cell": "ising-2d-onsager--qcs",
+    "rule": "R14",
+    "what": "The L=4 run recorded 76 monitor events and duplicate resume/tail events, exceeding the approximate 10-50 event target.",
+    "why": "The first JAX compile took about 30 minutes under the startup cadence, and two resume monitors briefly overlapped before terminal state; both streams retained live queue, output, and CPU evidence.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--qcs/run.log:110"
+  },
+  {
+    "cell": "ising-2d-onsager--qcs",
+    "rule": "R12",
+    "what": "Used direct SSH for exact-path deletion of the fetched 1.4G remote cell run directory.",
+    "why": "scripts/harness_slurm.sh has no cleanup operation; the target was validated and restricted to this cell's billed run directory.",
+    "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--qcs/cleanup-evidence.json:1"
+  }
+]

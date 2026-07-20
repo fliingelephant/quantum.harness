@@ -1,0 +1,116 @@
+[
+  {
+    "decision": "Campaign setup auto-confirmation",
+    "choice": "H = -sum_<ij> s_i s_j with s_i = +/-1, J = k_B = 1, square L x L torus, T = Tc = 2.269185314213022; compare internal energy per site to u(Tc) = -sqrt(2)",
+    "why": "This is the oracle's Boltzmann-ensemble convention and headline critical internal energy; the brief pre-authorizes setup confirmation.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7"
+  },
+  {
+    "decision": "QCS route",
+    "choice": "Differentiable variational classical-free-energy minimization with exact full-statevector forward simulation",
+    "why": "The QCS card covers parameterized circuits with differentiable objectives; the full probability vector is required to evaluate Shannon entropy without sampling noise.",
+    "card_ref": "skills/method-qcs/SKILL.md:41"
+  },
+  {
+    "decision": "Software",
+    "choice": "TensorCircuit-NG on the JAX CPU backend",
+    "why": "The method card recommends TensorCircuit-NG for differentiable VQE and invokes JAX for backend and compilation setup.",
+    "card_ref": "skills/method-qcs/SKILL.md:22"
+  },
+  {
+    "decision": "Representation",
+    "choice": "complex128 full statevector of N = L^2 qubits",
+    "why": "Statevector is the card's small/full-state representation, and exact oracle comparison makes the complex128 precision-check setting appropriate.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:33"
+  },
+  {
+    "decision": "Ansatz",
+    "choice": "Translation-invariant QAOA-like circuit from |+> with alternating periodic square-lattice exp(-i gamma ZZ) and RX layers",
+    "why": "This is a parameterized circuit aligned with the diagonal Ising Hamiltonian while preserving the model and square-torus bonds.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:36"
+  },
+  {
+    "decision": "Hamiltonian and objective representation",
+    "choice": "Matrix-free diagonal Pauli-Z sum; minimize F/N = <H>/N - T*S(|psi|^2)/N",
+    "why": "The card warns against dense Hamiltonians and permits Pauli/sparse forms; a diagonal action avoids a 2^N by 2^N matrix.",
+    "card_ref": "skills/method-qcs/SKILL.md:69"
+  },
+  {
+    "decision": "Gradient and JIT",
+    "choice": "Reverse-mode automatic differentiation with one JIT around the full value-and-gradient objective",
+    "why": "This is the card's default classical-simulation gradient route and benchmarkable JIT boundary.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:38"
+  },
+  {
+    "decision": "Optimizer",
+    "choice": "L-BFGS-B with depth continuation and up to 250 iterations initially",
+    "why": "The objective is smooth, and the card recommends L-BFGS for smooth tensor-network objectives.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:40"
+  },
+  {
+    "decision": "Convergence remedies",
+    "choice": "Depth sweep, three seeds at the deepest depth, and deeper/longer refinement if depth or seed stability fails",
+    "why": "The method card requires seed/depth stability before claiming ansatz convergence.",
+    "card_ref": "skills/method-qcs/SKILL.md:76"
+  },
+  {
+    "decision": "Gradient validation",
+    "choice": "Finite-difference the first parameter at each size and compare it with reverse-mode AD",
+    "why": "This is the method card's independent gradient spot-check.",
+    "card_ref": "skills/method-qcs/SKILL.md:74"
+  },
+  {
+    "decision": "Contractor",
+    "choice": "greedy throughout the full-statevector ladder",
+    "why": "Greedy is the prescribed smoke/moderate starting contractor; keeping it fixed avoids a mid-scan method change.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:51"
+  },
+  {
+    "decision": "Device",
+    "choice": "CPU allocations on hpc2 with JAX x64 enabled and no GPU fallback",
+    "why": "The ladder begins with small CPU runs, and the JAX card identifies CPU as suitable for debug and small simulations.",
+    "card_ref": "skills/using-jax/SKILL.md:29"
+  },
+  {
+    "decision": "Size ladder",
+    "choice": "L = 2 smoke, then L = 3, 4, 5, ...; project every next rung from measured statevector cost and stop only above 100 requested core-hours or at an evidenced hard wall",
+    "why": "Statevector memory is 2^N amplitudes with N = L^2, so unit L increments expose the exponential wall without skipping a feasible rung.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:95"
+  },
+  {
+    "decision": "Cross-size initialization",
+    "choice": "Warm-start L = 4 translation-invariant angles from the accepted L = 3 depth records, adding small random angles only for new layers",
+    "why": "The circuit parameter shape and seed policy are pinned reproduction knobs, and the same square-lattice layer parameters remain well-defined as L changes.",
+    "card_ref": "skills/using-tensorcircuit-ng/SKILL.md:36"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug, 2 CPUs, 00:30:00 (1 requested core-hour)",
+    "why": "Bootstrap confirms debug exists and the active profile reserves its 30-minute allocation for smoke tests.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:69"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u with adaptive CPU/walltime geometry always below 100 requested core-hours",
+    "why": "The live probe found 14 idle nodes in the active profile's default plain-u CPU pool.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "Cell-private uv project, uv.lock, Python installation, and .venv under /hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--qcs",
+    "why": "TensorCircuit-NG is Python-based and its stack workflow requires JAX to be installed and smoke-tested first in the selected environment.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--qcs/brief.md:134"
+  },
+  {
+    "decision": "L=4 monitoring cadence",
+    "choice": "Start at 30-second checks through startup and the first progress line, then rescale to 600-second checks after the compile proved multi-hour geometry",
+    "why": "R14 requires the interval to scale with expected runtime and targets roughly 10-50 checks while retaining CPU-accumulation stall evidence.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--qcs/brief.md:126"
+  },
+  {
+    "decision": "L=4 budget-wall stop",
+    "choice": "Cancel at depth 4 iteration 10 after measured CPU accumulation projected the full declared depth ladder to 119.666944444 core-hours",
+    "why": "R2 caps one run at 100 core-hours, and R3 makes budget geometry a legal mandatory ladder stop.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--qcs/brief.md:57"
+  }
+]
