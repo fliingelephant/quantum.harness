@@ -689531,3 +689531,1149 @@ index 0000000000000000000000000000000000000000..92327c4a77a26e9f8859f3944e161850
 +    main()
 +
 
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/assemble_results.py b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/assemble_results.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..43ba933d44166d84222de3ff7f7bd5573c398dbe
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/assemble_results.py
+@@ -0,0 +1,180 @@
++#!/usr/bin/env python3
++"""Assemble campaign evidence from fetched manifests, monitor logs, and sacct."""
++
++from __future__ import annotations
++
++import json
++import math
++import re
++from datetime import datetime, timezone
++from pathlib import Path
++
++
++CELL = "ising-2d-onsager--mcrg"
++BASE_COMMIT = "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea"
++ROOT = Path(__file__).resolve().parents[4]
++CELL_DIR = Path(__file__).resolve().parent
++RESULTS = ROOT / "results"
++
++
++def walltime_seconds(value):
++    days = 0
++    if "-" in value:
++        day, value = value.split("-", 1)
++        days = int(day)
++    parts = [int(part) for part in value.split(":")]
++    if len(parts) == 3:
++        hours, minutes, seconds = parts
++    else:
++        hours, minutes, seconds = 0, parts[0], parts[1]
++    return days * 86400 + hours * 3600 + minutes * 60 + seconds
++
++
++def accounting(job):
++    lines = (CELL_DIR / f"sacct-{job}.txt").read_text().splitlines()
++    parent = next(line for line in lines if line.split("|", 1)[0] == str(job))
++    fields = parent.split("|")
++    return {
++        "state": fields[1],
++        "exit_code": fields[2],
++        "cpu_time_raw": int(fields[3]),
++        "elapsed_raw": int(fields[4]),
++        "started": fields[5],
++        "ended": fields[6],
++        "max_rss": fields[7] if len(fields) > 7 else "",
++    }
++
++
++def events(job):
++    path = CELL_DIR / f"monitor-{job}.jsonl"
++    data = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
++    normalized = []
++    for event in data:
++        normalized.append({
++            "t": event["t"],
++            "event": event["event"],
++            "note": event["note"],
++        })
++    return data, normalized
++
++
++def observable(name, value, oracle, sigma):
++    return {
++        "name": name,
++        "value": float(value),
++        "oracle": float(oracle),
++        "rel_err": float(abs(value - oracle) / abs(oracle)),
++        "sigma": None if sigma is None else float(sigma),
++    }
++
++
++def main():
++    submissions = []
++    for path in CELL_DIR.glob("submission-*.json"):
++        payload = json.loads(path.read_text())
++        if payload["run_id"].startswith(CELL):
++            submissions.append(payload)
++    submissions.sort(key=lambda item: item["slurm_job"])
++    runs = []
++    for submission in submissions:
++        job = submission["slurm_job"]
++        sacct = accounting(job)
++        raw_events, monitor_events = events(job)
++        pending = next((item.get("reason") for item in raw_events if item["event"] == "pending"), None)
++        manifest_path = RESULTS / submission["run_id"] / "manifest.json"
++        manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
++        obs = []
++        if manifest and re.fullmatch(rf"{CELL}-L\d+(?:-cpu)?", submission["run_id"]):
++            measured = manifest["observables"]
++            obs = [
++                observable("critical_temperature", measured["critical_temperature_estimate"]["value"], 2.269185314213022, None),
++                observable("y_t", measured["y_t"]["value"], 1.0, measured["y_t"]["sigma"]),
++                observable("y_h", measured["y_h"]["value"], 1.875, measured["y_h"]["sigma"]),
++                observable("beta_exponent", measured["beta_exponent"]["value"], 0.125, measured["beta_exponent"]["sigma"]),
++            ]
++        # Smoke and throughput probes are implementation evidence rather than
++        # physics measurements, so they deliberately carry no observables.
++        evidence = {
++            "manifest": f"results/{submission['run_id']}/manifest.json" if manifest else None,
++            "sacct": f"sacct-{job}.txt",
++            "slurm_state": sacct["state"],
++            "exit_code": sacct["exit_code"],
++        }
++        if manifest:
++            evidence.update({
++                "flow_rel_drift": manifest["flow_rel_drift"],
++                "bias_residual_per_block_site": manifest["measurement"]["bias_residual_per_block_site"],
++                "basis_even": manifest["measurement"]["even"],
++                "basis_odd": manifest["measurement"]["odd"],
++            })
++        else:
++            evidence["failure_log"] = f"results/{submission['run_id']}/slurm-{job}.out"
++        runs.append({
++            "size": submission["size"],
++            "slurm_job": job,
++            "partition": submission["partition"],
++            "core_h_request": submission["cpus"] * walltime_seconds(submission["walltime_request"]) / 3600,
++            "core_h_sacct": sacct["cpu_time_raw"] / 3600,
++            "wall_s": sacct["elapsed_raw"],
++            "timeline": {
++                "submitted": submission["submitted"],
++                "started": sacct["started"],
++                "ended": sacct["ended"],
++            },
++            "pending_reason": pending,
++            "monitor_events": monitor_events,
++            "obs": obs,
++            "evidence": evidence,
++        })
++
++    deviations = [
++        {
++            "cell": CELL,
++            "rule": "R14",
++            "what": "First GPU smoke sbatch was rejected before job creation because 16 requested CPUs exceeded hpc2's 8-CPU-per-GPU limit; retried once with 8 CPUs.",
++            "why": "The active cluster profile did not encode the scheduler's per-GPU CPU ceiling; the retry used the limit reported verbatim by sbatch and did not alter the physics method.",
++            "evidence": "submission-rejection.log:1",
++        },
++        {
++            "cell": CELL,
++            "rule": "R15",
++            "what": "The first two-core diagnostic inherited the queued GPU run's shared environment because harness_slurm.sh appended --export=ALL after the requested run-specific export; it failed before physics and was retried once with a job-name-addressed immutable environment file.",
++            "why": "The shared active.env design was unsafe for concurrent queued jobs. Binding each submitted job name to its own cell-private environment removes the race without changing MCRG.",
++            "evidence": "results/ising-2d-onsager--mcrg-probe-cpu2-L45/slurm-10007837.out:17",
++        },
++        {
++            "cell": CELL,
++            "rule": "R14",
++            "what": "Submitted a same-method two-core production rung after the A40 rung exceeded its settle window, then cancelled the unstarted A40 job directly because harness_slurm.sh exposes no cancellation subcommand.",
++            "why": "The A40 queue's earliest declared release was about 41 hours away, with no start estimate or CPU accumulation, while a measured two-core probe projected L=45 below the 100 core-hour ceiling. The cancellation consumed zero core-hours; both submissions and the cancellation remain in the evidence.",
++            "evidence": "queue-audit.txt:1",
++        },
++    ]
++    total = sum(run["core_h_sacct"] for run in runs)
++    ladder_stop = json.loads((CELL_DIR / "ladder-stop.json").read_text())
++    payload = {
++        "cell": CELL,
++        "base_commit": BASE_COMMIT,
++        "worker_model": "gpt-5.6-sol",
++        "method_route": "variational bias-potential MCRG with b=3 majority blocking and even/odd RG-Jacobian sectors",
++        "software": "Python 3.11 + JAX 0.4.38 (CUDA 12 for production)",
++        "status_runtime": "COMPLETED",
++        "failure": None,
++        "unsuitable": None,
++        "runs": runs,
++        "core_hours_total": total,
++        "largest_single_run_core_h": max(run["core_h_sacct"] for run in runs),
++        "fuse_tripped": total >= 200.0,
++        "ladder_stop": ladder_stop,
++        "deviations": deviations,
++        "artifacts": [
++            "vmcrg.py", "pyproject.toml", "uv.lock", "run.log",
++            "ladder.png", "ladder.pdf", "choices.json", "worker-report.md",
++        ],
++    }
++    (CELL_DIR / "result.json").write_text(json.dumps(payload, indent=2) + "\n")
++    (CELL_DIR / "deviations-cell.json").write_text(json.dumps(deviations, indent=2) + "\n")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/choices.json b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/choices.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..9f555a3739ed16c9deab54097539af2631130a14
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/choices.json
+@@ -0,0 +1,116 @@
++[
++  {
++    "decision": "Campaign setup auto-confirmation",
++    "choice": "H = -K sum_<ij> s_i s_j with s_i in {-1,+1}, J = k_B = 1, square L x L torus; evaluate the critical fixed point and exponents",
++    "why": "This is the oracle convention, and the cell brief pre-authorizes the normally interactive setup confirmation.",
++    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7"
++  },
++  {
++    "decision": "MCRG variant",
++    "choice": "Variational bias-potential MCRG",
++    "why": "The assigned method card focuses on this variant for large critical lattices because its uniform-target bias removes critical slowing down and makes truncation visible.",
++    "card_ref": "skills/method-mcrg/SKILL.md:76"
++  },
++  {
++    "decision": "Software",
++    "choice": "From-scratch Python 3.11 + JAX 0.4.38 implementation",
++    "why": "No maintained MCRG package exists; the card explicitly routes the custom multi-walker sampler and stochastic optimizer to JAX vmap and jit.",
++    "card_ref": "skills/method-mcrg/SKILL.md:85"
++  },
++  {
++    "decision": "JAX backend",
++    "choice": "CPU for debug and a two-core production route; retain the already-submitted CUDA 12 single-GPU rung under monitoring; float64 enabled, all walkers vectorized together, complete Metropolis sweeps and optimization chunks jitted",
++    "why": "The initial 16-core CPU geometry exceeded 100 core-hours, but a measured two-core probe preserved throughput and projected the same L=45 paper workload below the cap. The JAX card permits CPU or single-GPU execution, while double precision protects covariance solves and whole-compute JIT minimizes dispatch overhead.",
++    "card_ref": "skills/using-jax/SKILL.md:27"
++  },
++  {
++    "decision": "Operator basis and truncation",
++    "choice": "Paper basis of 13 even operators (7 two-spin + 6 four-spin) and 5 odd operators; report Jacobian eigenvalues for nested 5/9/13 even and 3/5 odd bases",
++    "why": "The full paper basis is the dominant accuracy lever; nested covariance subspaces test whether the leading eigenvalues stop moving without changing the sampled ensemble.",
++    "card_ref": "skills/method-mcrg/SKILL.md:110"
++  },
++  {
++    "decision": "Block transformation",
++    "choice": "3 x 3 majority rule, b = 3, periodic square lattice",
++    "why": "This is the validated 2D-Ising transformation; majority respects spin-flip symmetry while decimation proliferates couplings.",
++    "card_ref": "skills/method-mcrg/SKILL.md:109"
++  },
++  {
++    "decision": "Target distribution",
++    "choice": "Uniform independent block spins",
++    "why": "Uniform target averages are analytic and the resulting bias removes critical slowing down.",
++    "card_ref": "skills/method-mcrg/SKILL.md:111"
++  },
++  {
++    "decision": "Fixed-point coupling",
++    "choice": "K_c = 0.436 in the oracle convention H = -K sum s_i s_j",
++    "why": "This is the b=3 variational-MCRG approximate fixed point selected by the card; successive K^(1) and K^(2) vectors test residual flow.",
++    "card_ref": "skills/method-mcrg/SKILL.md:184"
++  },
++  {
++    "decision": "RG depth",
++    "choice": "Two successive variational RG iterations on the same L x L lattice, using K^(1) as the fine Hamiltonian for the K^(1) -> K^(2) Jacobian",
++    "why": "At a known fixed point the card permits one small-b map for the Jacobian; the first iteration constructs K^(1), and the second supplies K^(2) plus the fine/coarse correlations.",
++    "card_ref": "skills/method-mcrg/SKILL.md:184"
++  },
++  {
++    "decision": "Optimizer",
++    "choice": "Bach-Moulines averaged SGD with the bias built from the running mean, full sampled Hessian, and running-mean resets at 10% and 20%",
++    "why": "This is the card's variational optimization equation and convergence route.",
++    "card_ref": "skills/method-mcrg/SKILL.md:174"
++  },
++  {
++    "decision": "Sampling budget",
++    "choice": "16 walkers; 20 Metropolis sweeps per variational step; L <= 90 uses 3000 steps, mu = 5e-5, and 1000000 aggregate fixed-bias measurement sweeps",
++    "why": "These are the published L=45/90 settings and statistics used for the leading-eigenvalue benchmark.",
++    "card_ref": "skills/method-mcrg/SKILL.md:113"
++  },
++  {
++    "decision": "Spin update",
++    "choice": "Sequential single-spin Metropolis on fine spins under exp[-H(sigma)-V(tau(sigma))]",
++    "why": "The method relies on the variational bias, rather than a cluster update, to decorrelate the critical ensemble.",
++    "card_ref": "skills/method-mcrg/SKILL.md:116"
++  },
++  {
++    "decision": "Coupling sign conversion",
++    "choice": "Store physical ferromagnetic K' = +J_min because the oracle uses H = -K S; the card's K' = -J_min statement uses H = +K S",
++    "why": "Reconciling the Hamiltonian sign keeps the bias V = +J S equal to -H' and makes the measured RG Jacobian positive.",
++    "card_ref": "skills/method-mcrg/SKILL.md:176"
++  },
++  {
++    "decision": "Size ladder",
++    "choice": "L=18 compile/smoke, then paper rungs L=45, 90, 150, 210, 300; project each next rung from measured flips per second and stop only above 100 requested core-hours or at an evidenced hard wall",
++    "why": "The worked example defines the validated scale ladder and the card says one JIT timing probe settles the dominant throughput uncertainty.",
++    "card_ref": "skills/method-mcrg/SKILL.md:55"
++  },
++  {
++    "decision": "Smoke partition",
++    "choice": "debug, 16 CPUs, 00:30:00 (8 requested core-hours)",
++    "why": "Bootstrap confirms the free debug partition exists and the active profile reserves its 30-minute limit for code debugging.",
++    "card_ref": "skills/using-slurm/profiles/hpc2.toml:68"
++  },
++  {
++    "decision": "GPU in-allocation smoke resources",
++    "choice": "debug, one A40 GPU, 8 CPUs, 00:30:00 (4 requested core-hours)",
++    "why": "The scheduler rejected 16 CPUs per GPU and reported its 8-CPU limit; this is the single permitted infrastructure retry and still uses the profile's debug GPU pool.",
++    "card_ref": "skills/using-slurm/profiles/hpc2.toml:68"
++  },
++  {
++    "decision": "Production partition and request ceiling",
++    "choice": "Use plain-u i64m512u with 2 CPUs and 24:00:00 for the measured CPU L=45 rung (48 requested core-hours); retain the earlier plain-u A40 request under monitoring",
++    "why": "The two-core diagnostic measured 71642 proposals/s, projecting L=45 inside the cap while the A40 queue's earliest declared release was about 41 hours away. Both requests remain individually below R2.",
++    "card_ref": "skills/using-slurm/profiles/hpc2.toml:30"
++  },
++  {
++    "decision": "Two-core throughput probe",
++    "choice": "Repeat the L=45 ten-step timing probe with 2 CPU cores before requesting the full CPU rung",
++    "why": "The method card makes updater throughput the dominant unknown and directs one JIT timing probe to settle it; reducing allocated cores tests the R2 core-hour geometry directly.",
++    "card_ref": "skills/method-mcrg/SKILL.md:133"
++  },
++  {
++    "decision": "Environment isolation",
++    "choice": "Cell-private pyproject.toml, uv.lock, .venv, code copy, and run state under /hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg",
++    "why": "JAX is the selected Python stack; the private uv project pins its runtime while only the uv download cache is shared.",
++    "card_ref": "skills/using-jax/stack.toml:2"
++  }
++]
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/ising-2d-onsager--mcrg_run.sbatch b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/ising-2d-onsager--mcrg_run.sbatch
+new file mode 100644
+index 0000000000000000000000000000000000000000..2c93f6e9ace50a50808f8a5190c3ae5e08fec9ff
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/ising-2d-onsager--mcrg_run.sbatch
+@@ -0,0 +1,38 @@
++#!/bin/bash
++set -euo pipefail
++
++REMOTE_REPO="/hpc2hdd/home/hzhou361/quantum.harness"
++CELL_ROOT="/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg"
++ENV_FILE="${REMOTE_REPO}/scripts/ising-2d-onsager--mcrg_env-${SLURM_JOB_NAME}.env"
++source "${ENV_FILE}"
++RUN_DIR="${CELL_ROOT}/${RUN_ID}"
++RESULT_DIR="${REMOTE_REPO}/results/${RUN_ID}"
++mkdir -p "${CELL_ROOT}" "${RUN_DIR}" "${RESULT_DIR}"
++cp "${REMOTE_REPO}/scripts/ising-2d-onsager--mcrg_pyproject.toml" "${CELL_ROOT}/pyproject.toml"
++cp "${REMOTE_REPO}/scripts/ising-2d-onsager--mcrg_vmcrg.py" "${RUN_DIR}/vmcrg.py"
++cd "${CELL_ROOT}"
++export UV_CACHE_DIR="${CELL_ROOT}/.uv-cache"
++export JAX_ENABLE_X64=true
++export XLA_PYTHON_CLIENT_PREALLOCATE=false
++export JAX_PLATFORMS="${JAX_PLATFORM}"
++export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
++export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
++export OPENBLAS_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
++if [[ "${UV_EXTRA}" == "none" ]]; then
++    SYNC_EXTRA=()
++else
++    SYNC_EXTRA=(--extra "${UV_EXTRA}")
++fi
++if [[ ! -x .venv/bin/python ]]; then
++    uv sync --python 3.11 "${SYNC_EXTRA[@]}"
++else
++    uv sync --offline "${SYNC_EXTRA[@]}" || uv sync --python 3.11 "${SYNC_EXTRA[@]}"
++fi
++cp pyproject.toml uv.lock "${RESULT_DIR}/"
++set -o pipefail
++PYTHONUNBUFFERED=1 uv run --offline "${SYNC_EXTRA[@]}" python "${RUN_DIR}/vmcrg.py" \
++    --size "${L}" --walkers "${WALKERS}" --steps "${STEPS}" \
++    --sweeps-per-step "${SWEEPS_PER_STEP}" --measurement-sweeps "${MEASUREMENT_SWEEPS}" \
++    --mu "${MU}" --kc "${KC}" --seed "${SEED}" \
++    --progress-every "${PROGRESS_EVERY}" --measure-progress-every "${MEASURE_PROGRESS_EVERY}" \
++    --output "${RESULT_DIR}/manifest.json" 2>&1 | tee "${RESULT_DIR}/run.log"
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/monitor-10007487.jsonl b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/monitor-10007487.jsonl
+index 4261a5d7b4b2df2455f79d049e715fe0a366ec10..94434e0cd77f3412fc81c4d925d92db650e83c9a
+--- a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/monitor-10007487.jsonl
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/monitor-10007487.jsonl
+@@ -257,3 +257,4 @@
+ {"event": "submitted", "note": "job 10007487 submitted", "submitted": "2026-07-19T19:43:39Z", "t": "2026-07-19T23:27:08.947958Z"}
+ {"event": "state-transition", "note": "SUBMITTED->not-in-queue (completed or purged \u2014 use: classify <run> 10007487)", "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10007487)", "t": "2026-07-19T23:27:10.266555Z"}
+ {"event": "left-queue", "note": "job left squeue; fetch and sacct classification required", "pending_reason": null, "t": "2026-07-19T23:27:12.504644Z"}
++{"event": "cancel-retry", "note": "Cancellation recorded: after >3h20 PENDING(Priority), no start estimate or CPU accumulation, and an audited earliest declared A40 release ~41h away; retained measured two-core MCRG retry 10007843", "t": "2026-07-19T23:27:13Z"}
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/monitor_job.py b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/monitor_job.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b1a03aa10d83b915fae9c2d8d4ddc44e0f339f8f
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/monitor_job.py
+@@ -0,0 +1,106 @@
++#!/usr/bin/env python3
++"""R14 monitor: queue transitions, progress tails, CPU accumulation, and stalls."""
++
++from __future__ import annotations
++
++import argparse
++import json
++import subprocess
++import time
++from datetime import datetime, timezone
++from pathlib import Path
++
++
++def now():
++    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
++
++
++def run(*args):
++    return subprocess.run(args, text=True, capture_output=True, check=False)
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("run_id")
++    parser.add_argument("job_id", type=int)
++    parser.add_argument("--interval", type=int, default=60)
++    parser.add_argument("--pending-interval", type=int, default=30)
++    parser.add_argument("--max-checks", type=int, default=360)
++    parser.add_argument("--submitted", required=True)
++    args = parser.parse_args()
++    cell_dir = Path(__file__).resolve().parent
++    events_path = cell_dir / f"monitor-{args.job_id}.jsonl"
++    previous_state = "SUBMITTED"
++    previous_progress = -1
++    previous_cpu = None
++    first_progress = False
++    pending_reason = None
++
++    def record(event, note, **extra):
++        payload = {"t": now(), "event": event, "note": note, **extra}
++        with events_path.open("a") as handle:
++            handle.write(json.dumps(payload, sort_keys=True) + "\n")
++        print("MONITOR " + json.dumps(payload, sort_keys=True), flush=True)
++
++    record("submitted", f"job {args.job_id} submitted", submitted=args.submitted)
++    for check in range(args.max_checks):
++        status = run("scripts/harness_slurm.sh", "status", str(args.job_id))
++        status_text = status.stdout.strip()
++        state = "UNKNOWN"
++        reason = None
++        category = None
++        for line in status_text.splitlines():
++            if line.startswith("state:"):
++                state = line.split(":", 1)[1].strip()
++            elif line.startswith("reason:"):
++                reason = line.split(":", 1)[1].strip()
++            elif line.startswith("category:"):
++                category = line.split(":", 1)[1].strip()
++        if state == "PENDING":
++            pending_reason = reason
++            record("pending", f"reason={reason}, category={category}", state=state, reason=reason, category=category)
++        elif state != previous_state:
++            event = "PD->R" if previous_state == "PENDING" and state == "RUNNING" else "state-transition"
++            record(event, f"{previous_state}->{state}", state=state)
++
++        remote_log = f"/hpc2hdd/home/hzhou361/quantum.harness/results/{args.run_id}/run.log"
++        tail = run("ssh", "hpc2", f"test -f {remote_log} && tail -n 40 {remote_log} || true")
++        progress_lines = [line for line in tail.stdout.splitlines() if line.startswith(("PROGRESS ", "SELF_TEST ", "RUNTIME ", "RESULT "))]
++        if progress_lines:
++            progress_count = len(progress_lines)
++            signature = hash(progress_lines[-1])
++            if signature != previous_progress:
++                event = "tail-progress" if first_progress else "first-progress"
++                first_progress = True
++                record(event, progress_lines[-1][:1000], state=state, visible_progress_lines=progress_count)
++                previous_progress = signature
++
++        accounting = run(
++            "ssh", "hpc2",
++            f"/opt/slurm/bin/sacct -j {args.job_id} --noheader -P --format=State,CPUTimeRaw,ElapsedRaw | head -1",
++        )
++        fields = accounting.stdout.strip().split("|")
++        cpu_raw = None
++        if len(fields) > 1:
++            try:
++                cpu_raw = int(fields[1])
++            except ValueError:
++                pass
++        if state == "RUNNING" and not progress_lines and previous_cpu is not None and cpu_raw == previous_cpu:
++            record("stall", "no new progress and CPUTimeRaw did not increase over one interval", cpu_time_raw=cpu_raw)
++        elif state == "RUNNING":
++            record("pulse", "job running; CPU accounting sampled", cpu_time_raw=cpu_raw)
++        previous_cpu = cpu_raw
++        previous_state = state
++        if state.startswith("not-in-queue"):
++            break
++        time.sleep(args.pending_interval if state == "PENDING" else args.interval)
++    else:
++        record("monitor-timeout", f"still monitored after {args.max_checks} checks")
++        raise SystemExit(2)
++
++    record("left-queue", "job left squeue; fetch and sacct classification required", pending_reason=pending_reason)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/plot_ladder.py b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/plot_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..50dd550ee50270ec81daf702bc6af59f1a1a9912
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/plot_ladder.py
+@@ -0,0 +1,34 @@
++#!/usr/bin/env python3
++import json
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++
++
++CELL = Path(__file__).resolve().parent
++result = json.loads((CELL / "result.json").read_text())
++runs = [run for run in result["runs"] if any(obs["name"] == "y_t" for obs in run["obs"])]
++sizes = [run["size"] for run in runs]
++
++fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.8), constrained_layout=True)
++colors = {"y_t": "#0072B2", "y_h": "#D55E00"}
++markers = {"y_t": "o", "y_h": "s"}
++for name, exact, axis in (("y_t", 1.0, axes[0]), ("y_h", 1.875, axes[1])):
++    values, errors = [], []
++    for run in runs:
++        obs = next(item for item in run["obs"] if item["name"] == name)
++        values.append(obs["value"])
++        errors.append(obs["sigma"] or 0.0)
++    axis.axhline(exact, color="black", linestyle="--", linewidth=1.0, label="Exact")
++    axis.errorbar(sizes, values, yerr=errors, color=colors[name], marker=markers[name],
++                  linewidth=1.3, capsize=3, label="VMCRG (SEM, 16 walkers)")
++    axis.set_xlabel("Linear size L")
++    axis.set_ylabel(name.replace("_", ""))
++    axis.spines[["top", "right"]].set_visible(False)
++    axis.legend(frameon=False, fontsize=7)
++axes[0].text(-0.18, 1.03, "A", transform=axes[0].transAxes, fontweight="bold")
++axes[1].text(-0.18, 1.03, "B", transform=axes[1].transAxes, fontweight="bold")
++fig.suptitle("2D Ising variational-MCRG size ladder", fontsize=10)
++fig.savefig(CELL / "ladder.png", dpi=400)
++fig.savefig(CELL / "ladder.pdf")
++
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/pyproject.toml b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/pyproject.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..bda50d3016cc24acdb6239c6d258641fb51b7703
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/pyproject.toml
+@@ -0,0 +1,11 @@
++[project]
++name = "ising-2d-onsager-mcrg"
++version = "0.1.0"
++requires-python = ">=3.11"
++dependencies = [
++  "jax==0.4.38",
++  "numpy>=1.26,<3",
++]
++
++[project.optional-dependencies]
++cuda12 = ["jax[cuda12]==0.4.38"]
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/queue-audit.txt b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/queue-audit.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..abb45d391c3b124a03054eb6889143e27c442a30
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/queue-audit.txt
+@@ -0,0 +1,14 @@
++2026-07-19T22:44:11Z A40 queue audit for job 10007487
++command: squeue -p i64m1tga40u -o "%i|%t|%M|%l|%R|%Q"
++10006082|PD|0:00|7-00:00:00|(Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions)|4294082282
++10007487|PD|0:00|4:00:00|(Priority)|4294081675
++job 10007487 was the first runnable pending job; all 24 A40 GPUs on gpu3-[1,6,13] were allocated.
++
++2026-07-19T22:48:26Z declared end-time audit
++command: squeue -p i64m1tga40u -t R -o "%i|%N|%L|%e|%j"
++9977684|gpu3-1|1-16:47:01|2026-07-21T23:36:10|wrap
++The earliest declared A40 release was 2026-07-21T23:36:10, about 41 hours after this audit.
++
++2026-07-19T22:48:26Z alternative A800 audit
++command: squeue -p i64m1tga800u -o "%i|%t|%M|%l|%R|%Q"
++The A800 queue contained 45 higher-priority PENDING jobs, so switching GPU pools would worsen queue position.
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/submission-rejection.log b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/submission-rejection.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..f88dc51daeb3aabc5e96a810163213295b8d6e77
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/submission-rejection.log
+@@ -0,0 +1,5 @@
++2026-07-20 GPU smoke submission, debug partition, 16 CPUs, 1 GPU
++sbatch: error: CPU 超限: 每 GPU 对应 CPU 不能超过 8 核
++sbatch: error: 申请核数：16 ；申请卡数: 1 (每卡 16 核)
++sbatch: error: Batch job submission failed: Unspecified error
++No job ID was created and no compute ran. Retried once with 8 CPUs and 1 GPU.
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/submit_rung.sh b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/submit_rung.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..96458043663d734ee4177af5c7ae9de8139239f9
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/submit_rung.sh
+@@ -0,0 +1,83 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++if [[ $# -lt 10 || $# -gt 11 ]]; then
++    echo "usage: $0 RUN_ID L STEPS SWEEPS_PER_STEP MEASUREMENT_SWEEPS MU PARTITION WALLTIME CPUS SEED [cpu|gpu]" >&2
++    exit 2
++fi
++
++CELL_DIR="$(cd "$(dirname "$0")" && pwd)"
++REPO_ROOT="$(cd "${CELL_DIR}/../../../.." && pwd)"
++RUN_ID="$1"
++L="$2"
++STEPS="$3"
++SWEEPS_PER_STEP="$4"
++MEASUREMENT_SWEEPS="$5"
++MU="$6"
++PARTITION="$7"
++WALLTIME="$8"
++CPUS="$9"
++SEED="${10}"
++PLATFORM="${11:-cpu}"
++REMOTE_REPO="hpc2:/hpc2hdd/home/hzhou361/quantum.harness"
++ENV_FILE="${CELL_DIR}/env-${RUN_ID}.env"
++
++python3 - "${ENV_FILE}" "${RUN_ID}" "${L}" "${STEPS}" "${SWEEPS_PER_STEP}" "${MEASUREMENT_SWEEPS}" "${MU}" "${SEED}" "${PLATFORM}" <<'PY'
++import pathlib
++import sys
++
++path, run_id, size, steps, sweeps, measurement, mu, seed, platform = sys.argv[1:]
++progress = max(1, int(steps) // 30)
++measure_progress = max(1, int(measurement) // 25)
++content = f'''RUN_ID={run_id!r}
++L={int(size)}
++WALKERS=16
++STEPS={int(steps)}
++SWEEPS_PER_STEP={int(sweeps)}
++MEASUREMENT_SWEEPS={int(measurement)}
++MU={float(mu):.12g}
++KC=0.436
++SEED={int(seed)}
++PROGRESS_EVERY={progress}
++MEASURE_PROGRESS_EVERY={measure_progress}
++JAX_PLATFORM={'cuda' if platform == 'gpu' else 'cpu'}
++UV_EXTRA={'cuda12' if platform == 'gpu' else 'none'}
++'''
++pathlib.Path(path).write_text(content)
++PY
++
++rsync -az "${CELL_DIR}/vmcrg.py" "${REMOTE_REPO}/scripts/ising-2d-onsager--mcrg_vmcrg.py"
++rsync -az "${CELL_DIR}/pyproject.toml" "${REMOTE_REPO}/scripts/ising-2d-onsager--mcrg_pyproject.toml"
++rsync -az "${CELL_DIR}/ising-2d-onsager--mcrg_run.sbatch" "${REMOTE_REPO}/scripts/ising-2d-onsager--mcrg_run.sbatch"
++REMOTE_ENV="/hpc2hdd/home/hzhou361/quantum.harness/scripts/ising-2d-onsager--mcrg_env-${RUN_ID}.env"
++rsync -az "${ENV_FILE}" "hpc2:${REMOTE_ENV}"
++ssh hpc2 "mkdir -p /hpc2hdd/home/hzhou361/quantum.harness/results/${RUN_ID}"
++
++cd "${REPO_ROOT}"
++SUBMITTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
++if [[ "${PLATFORM}" == "gpu" ]]; then
++    GRES=" --gres=gpu:1"
++else
++    GRES=""
++fi
++OUTPUT="$(scripts/harness_slurm.sh submit \
++    --script scripts/ising-2d-onsager--mcrg_run.sbatch \
++    --partition "${PARTITION}" --time "${WALLTIME}" --cpus "${CPUS}" \
++    --extra "--job-name=${RUN_ID} --output=results/${RUN_ID}/slurm-%j.out${GRES}")"
++printf '%s\n' "${OUTPUT}"
++JOB_ID="$(printf '%s\n' "${OUTPUT}" | awk '/^job_id:/{print $2}')"
++test -n "${JOB_ID}"
++scripts/harness_slurm.sh status "${JOB_ID}"
++python3 - "${CELL_DIR}" "${RUN_ID}" "${L}" "${JOB_ID}" "${PARTITION}" "${WALLTIME}" "${CPUS}" "${SUBMITTED}" <<'PY'
++import json
++import pathlib
++import sys
++
++cell_dir, run_id, size, job, partition, walltime, cpus, submitted = sys.argv[1:]
++payload = {
++    "run_id": run_id, "size": int(size), "slurm_job": int(job),
++    "partition": partition, "walltime_request": walltime,
++    "cpus": int(cpus), "submitted": submitted,
++}
++(pathlib.Path(cell_dir) / f"submission-{job}.json").write_text(json.dumps(payload, indent=2) + "\n")
++PY
+diff --git a/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/vmcrg.py b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/vmcrg.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..92327c4a77a26e9f8859f3944e161850ed0e07e0
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/ising-2d-onsager--mcrg/vmcrg.py
+@@ -0,0 +1,487 @@
++#!/usr/bin/env python3
++"""Variational MCRG for the square-lattice Ising model.
++
++Implements Wu--Car bias-potential MCRG with the paper's b=3 majority map,
++13 even and 5 odd operators, averaged SGD, and fine/coarse covariance
++Jacobian.  All long loops are JAX-jitted; host-side chunks provide flushed
++progress and incremental checkpoints suitable for Slurm monitoring.
++"""
++
++from __future__ import annotations
++
++import argparse
++import json
++import math
++import os
++import platform
++import time
++from pathlib import Path
++
++os.environ.setdefault("JAX_ENABLE_X64", "true")
++
++import jax
++import jax.numpy as jnp
++import numpy as np
++
++jax.config.update("jax_enable_x64", True)
++
++
++EVEN_SHAPES = (
++    ((0, 0), (1, 0)),
++    ((0, 0), (1, 1)),
++    ((0, 0), (2, 0)),
++    ((0, 0), (2, 1)),
++    ((0, 0), (2, 2)),
++    ((0, 0), (3, 0)),
++    ((0, 0), (3, 1)),
++    ((0, 0), (1, 0), (0, 1), (1, 1)),
++    ((0, 0), (1, 1), (2, 0), (1, -1)),
++    ((0, 0), (-1, 0), (1, 0), (0, 1)),
++    ((0, 0), (-1, 0), (1, 0), (-1, 1)),
++    ((0, 0), (0, 1), (1, 0), (-1, 1)),
++    ((0, 0), (0, 1), (1, 0), (-1, -1)),
++)
++
++ODD_SHAPES = (
++    ((0, 0),),
++    ((0, 0), (0, -1), (-1, 0)),
++    ((0, 0), (-1, 0), (1, 0)),
++    ((0, 0), (1, -1), (-1, 0)),
++    ((0, 0), (1, -1), (-1, -1)),
++)
++
++
++def canonical(shape):
++    xmin = min(x for x, _ in shape)
++    ymin = min(y for _, y in shape)
++    return tuple(sorted((x - xmin, y - ymin) for x, y in shape))
++
++
++def orbit(shape):
++    variants = set()
++    for reflect in (False, True):
++        for rotation in range(4):
++            transformed = []
++            for x, y in shape:
++                if reflect:
++                    x = -x
++                for _ in range(rotation):
++                    x, y = -y, x
++                transformed.append((x, y))
++            variants.add(canonical(transformed))
++    return tuple(sorted(variants))
++
++
++EVEN_ORBITS = tuple(orbit(shape) for shape in EVEN_SHAPES)
++ODD_ORBITS = tuple(orbit(shape) for shape in ODD_SHAPES)
++
++
++def incidence_table(orbits):
++    per_operator = []
++    max_incidence = 0
++    max_other = 0
++    for shapes in orbits:
++        entries = []
++        for shape in shapes:
++            for center in shape:
++                entries.append(tuple((x - center[0], y - center[1]) for x, y in shape if (x, y) != center))
++        per_operator.append(entries)
++        max_incidence = max(max_incidence, len(entries))
++        max_other = max(max_other, max((len(entry) for entry in entries), default=0))
++    offsets = np.zeros((len(orbits), max_incidence, max_other, 2), dtype=np.int32)
++    other_mask = np.zeros((len(orbits), max_incidence, max_other), dtype=bool)
++    incidence_mask = np.zeros((len(orbits), max_incidence), dtype=bool)
++    for operator, entries in enumerate(per_operator):
++        for incidence, entry in enumerate(entries):
++            incidence_mask[operator, incidence] = True
++            for other, xy in enumerate(entry):
++                offsets[operator, incidence, other] = xy
++                other_mask[operator, incidence, other] = True
++    return jnp.asarray(offsets), jnp.asarray(other_mask), jnp.asarray(incidence_mask)
++
++
++EVEN_INCIDENCE = incidence_table(EVEN_ORBITS)
++
++
++def operator_sums(spins, orbits):
++    values = []
++    for shapes in orbits:
++        total = jnp.zeros(spins.shape[:-2], dtype=jnp.float64)
++        for shape in shapes:
++            product = jnp.ones_like(spins, dtype=jnp.int8)
++            for dx, dy in shape:
++                product = product * jnp.roll(spins, shift=(-dx, -dy), axis=(-2, -1))
++            total = total + jnp.sum(product, axis=(-2, -1), dtype=jnp.float64)
++        values.append(total)
++    return jnp.stack(values, axis=-1)
++
++
++def block_state(spins):
++    walkers, size, _ = spins.shape
++    coarse_size = size // 3
++    block_sums = spins.reshape(walkers, coarse_size, 3, coarse_size, 3).sum(axis=(2, 4))
++    return block_sums, jnp.where(block_sums > 0, 1, -1).astype(jnp.int8)
++
++
++def local_deltas(spins, x, y, incidence):
++    offsets, other_mask, incidence_mask = incidence
++    size = spins.shape[-1]
++    xs = (x + offsets[..., 0]) % size
++    ys = (y + offsets[..., 1]) % size
++    neighbors = spins[:, xs, ys]
++    factors = jnp.where(other_mask[None, ...], neighbors, 1)
++    products = jnp.prod(factors, axis=-1, dtype=jnp.int32)
++    products = jnp.where(incidence_mask[None, ...], products, 0)
++    return -2.0 * spins[:, x, y, None] * jnp.sum(products, axis=-1)
++
++
++def make_sweep(size):
++    sites = jnp.arange(size * size, dtype=jnp.int32)
++
++    def sweep(spins, block_sums, coarse, fine_k, bias_j, key):
++        randoms = jax.random.uniform(key, (size * size, spins.shape[0]), dtype=jnp.float64)
++
++        def update(carry, site_random):
++            current_spins, current_sums, current_coarse, accepted = carry
++            site, uniform = site_random
++            x, y = site // size, site % size
++            bx, by = x // 3, y // 3
++            spin = current_spins[:, x, y]
++            fine_delta = local_deltas(current_spins, x, y, EVEN_INCIDENCE)
++            proposed_sum = current_sums[:, bx, by] - 2 * spin
++            proposed_coarse = jnp.where(proposed_sum > 0, 1, -1).astype(jnp.int8)
++            coarse_changed = proposed_coarse != current_coarse[:, bx, by]
++            coarse_delta = local_deltas(current_coarse, bx, by, EVEN_INCIDENCE)
++            coarse_delta = coarse_delta * coarse_changed[:, None]
++            delta_energy = -jnp.sum(fine_delta * fine_k[None, :], axis=1)
++            delta_energy += jnp.sum(coarse_delta * bias_j[None, :], axis=1)
++            take = (delta_energy <= 0.0) | (uniform < jnp.exp(-delta_energy))
++            next_spins = current_spins.at[:, x, y].set(jnp.where(take, -spin, spin))
++            next_sums = current_sums.at[:, bx, by].set(jnp.where(take, proposed_sum, current_sums[:, bx, by]))
++            next_coarse = current_coarse.at[:, bx, by].set(jnp.where(take, proposed_coarse, current_coarse[:, bx, by]))
++            return (next_spins, next_sums, next_coarse, accepted + take), None
++
++        initial = (spins, block_sums, coarse, jnp.zeros(spins.shape[0], dtype=jnp.int32))
++        final, _ = jax.lax.scan(update, initial, (sites, randoms))
++        return final
++
++    return jax.jit(sweep)
++
++
++def make_optimization_chunk(size, sweeps_per_step):
++    sweep = make_sweep(size)
++
++    def chunk(state, fine_k, mu, keys, steps, reset_one, reset_two):
++        def variational_step(carry, step_data):
++            spins, block_sums, coarse, instant_j, running_sum, running_count = carry
++            key, step = step_data
++            bias_j = running_sum / running_count
++            sweep_keys = jax.random.split(key, sweeps_per_step)
++
++            def do_sweep(sweep_state, sweep_key):
++                next_spins, next_sums, next_coarse, accepted = sweep(*sweep_state, fine_k, bias_j, sweep_key)
++                return (next_spins, next_sums, next_coarse), jnp.sum(accepted)
++
++            (spins, block_sums, coarse), accepted = jax.lax.scan(
++                do_sweep, (spins, block_sums, coarse), sweep_keys
++            )
++            coarse_ops = operator_sums(coarse, EVEN_ORBITS)
++            means = jnp.mean(coarse_ops, axis=0)
++            centered = coarse_ops - means
++            hessian = centered.T @ centered / coarse_ops.shape[0]
++            gradient = -means
++            next_j = instant_j - mu * (gradient + hessian @ (instant_j - bias_j))
++            should_reset = (step + 1 == reset_one) | (step + 1 == reset_two)
++            next_sum = jnp.where(should_reset, next_j, running_sum + next_j)
++            next_count = jnp.where(should_reset, 1.0, running_count + 1.0)
++            diagnostics = (
++                jnp.linalg.norm(gradient) / coarse.shape[-1] ** 2,
++                jnp.sum(accepted) / (sweeps_per_step * size * size * spins.shape[0]),
++                next_sum / next_count,
++            )
++            return (spins, block_sums, coarse, next_j, next_sum, next_count), diagnostics
++
++        return jax.lax.scan(variational_step, state, (keys, steps))
++
++    return jax.jit(chunk)
++
++
++def optimize_level(spins, fine_k, steps, sweeps_per_step, walkers, mu, seed, progress_every, label, trace):
++    size = spins.shape[-1]
++    block_sums, coarse = block_state(spins)
++    zeros = jnp.zeros(len(EVEN_ORBITS), dtype=jnp.float64)
++    state = (spins, block_sums, coarse, zeros, zeros, jnp.asarray(1.0))
++    run_chunk = make_optimization_chunk(size, sweeps_per_step)
++    started = time.monotonic()
++    compiled_s = None
++    last_progress = started
++    root_key = jax.random.PRNGKey(seed)
++    reset_one, reset_two = round(0.1 * steps), round(0.2 * steps)
++    previous_j = np.zeros(len(EVEN_ORBITS))
++    for begin in range(0, steps, progress_every):
++        count = min(progress_every, steps - begin)
++        root_key, chunk_key = jax.random.split(root_key)
++        keys = jax.random.split(chunk_key, count)
++        indices = jnp.arange(begin, begin + count, dtype=jnp.int32)
++        call_started = time.monotonic()
++        state, diagnostics = run_chunk(state, jnp.asarray(fine_k), mu, keys, indices, reset_one, reset_two)
++        jax.block_until_ready(state[0])
++        call_s = time.monotonic() - call_started
++        if compiled_s is None:
++            compiled_s = call_s
++        gradient = float(diagnostics[0][-1])
++        acceptance = float(diagnostics[1][-1])
++        current_j = np.asarray(diagnostics[2][-1])
++        plateau_delta = float(np.linalg.norm(current_j - previous_j) / max(np.linalg.norm(current_j), 1e-12))
++        previous_j = current_j
++        now = time.monotonic()
++        event = {
++            "phase": label,
++            "step": begin + count,
++            "gradient_per_block_site": gradient,
++            "acceptance": acceptance,
++            "running_mean_rel_change": plateau_delta,
++            "elapsed_s": now - started,
++        }
++        trace.append(event)
++        print("PROGRESS " + json.dumps(event, sort_keys=True), flush=True)
++        last_progress = now
++    total_s = time.monotonic() - started
++    bias_j = np.asarray(state[4] / state[5])
++    return state[0], bias_j, total_s, float(compiled_s or 0.0), last_progress
++
++
++def make_measurement_chunk(size):
++    sweep = make_sweep(size)
++    n_even, n_odd = len(EVEN_ORBITS), len(ODD_ORBITS)
++
++    def chunk(state, fine_k, bias_j, keys):
++        def measurement_step(carry, key):
++            (
++                spins, block_sums, coarse, count,
++                sum_fe, sum_ce, sum_fo, sum_co,
++                sum_ace, sum_bce, sum_aco, sum_bco,
++                accepted,
++            ) = carry
++            spins, block_sums, coarse, accepted_sweep = sweep(spins, block_sums, coarse, fine_k, bias_j, key)
++            fine_even = operator_sums(spins, EVEN_ORBITS)
++            coarse_even = operator_sums(coarse, EVEN_ORBITS)
++            fine_odd = operator_sums(spins, ODD_ORBITS)
++            coarse_odd = operator_sums(coarse, ODD_ORBITS)
++            return (
++                spins, block_sums, coarse, count + 1.0,
++                sum_fe + fine_even, sum_ce + coarse_even,
++                sum_fo + fine_odd, sum_co + coarse_odd,
++                sum_ace + jnp.einsum("wi,wj->wij", fine_even, coarse_even),
++                sum_bce + jnp.einsum("wi,wj->wij", coarse_even, coarse_even),
++                sum_aco + jnp.einsum("wi,wj->wij", fine_odd, coarse_odd),
++                sum_bco + jnp.einsum("wi,wj->wij", coarse_odd, coarse_odd),
++                accepted + accepted_sweep,
++            ), None
++
++        return jax.lax.scan(measurement_step, state, keys)
++
++    return jax.jit(chunk)
++
++
++def measure_jacobian(spins, fine_k, bias_j, sweeps, seed, progress_every, label, trace):
++    walkers, size, _ = spins.shape
++    block_sums, coarse = block_state(spins)
++    n_even, n_odd = len(EVEN_ORBITS), len(ODD_ORBITS)
++    z_we = jnp.zeros((walkers, n_even), dtype=jnp.float64)
++    z_wo = jnp.zeros((walkers, n_odd), dtype=jnp.float64)
++    state = (
++        spins, block_sums, coarse, jnp.asarray(0.0),
++        z_we, z_we, z_wo, z_wo,
++        jnp.zeros((walkers, n_even, n_even), dtype=jnp.float64),
++        jnp.zeros((walkers, n_even, n_even), dtype=jnp.float64),
++        jnp.zeros((walkers, n_odd, n_odd), dtype=jnp.float64),
++        jnp.zeros((walkers, n_odd, n_odd), dtype=jnp.float64),
++        jnp.zeros(walkers, dtype=jnp.int64),
++    )
++    run_chunk = make_measurement_chunk(size)
++    started = time.monotonic()
++    root_key = jax.random.PRNGKey(seed)
++    for begin in range(0, sweeps, progress_every):
++        count = min(progress_every, sweeps - begin)
++        root_key, chunk_key = jax.random.split(root_key)
++        keys = jax.random.split(chunk_key, count)
++        state, _ = run_chunk(state, jnp.asarray(fine_k), jnp.asarray(bias_j), keys)
++        jax.block_until_ready(state[0])
++        event = {
++            "phase": label,
++            "sweeps_per_walker": begin + count,
++            "acceptance": float(jnp.sum(state[-1]) / ((begin + count) * walkers * size * size)),
++            "elapsed_s": time.monotonic() - started,
++        }
++        trace.append(event)
++        print("PROGRESS " + json.dumps(event, sort_keys=True), flush=True)
++
++    arrays = [np.asarray(value) for value in state]
++    (
++        spins, _, coarse, count,
++        sum_fe, sum_ce, sum_fo, sum_co,
++        sum_ace, sum_bce, sum_aco, sum_bco, accepted,
++    ) = arrays
++    mean_fe, mean_ce = sum_fe / count, sum_ce / count
++    mean_fo, mean_co = sum_fo / count, sum_co / count
++    a_even = sum_ace / count - np.einsum("wi,wj->wij", mean_fe, mean_ce)
++    b_even = sum_bce / count - np.einsum("wi,wj->wij", mean_ce, mean_ce)
++    a_odd = sum_aco / count - np.einsum("wi,wj->wij", mean_fo, mean_co)
++    b_odd = sum_bco / count - np.einsum("wi,wj->wij", mean_co, mean_co)
++
++    def sector_results(a, b, basis_sizes):
++        output = {}
++        for basis in basis_sizes:
++            eigenvalues = []
++            condition_numbers = []
++            for walker in range(walkers):
++                aa = a[walker, :basis, :basis]
++                bb = b[walker, :basis, :basis]
++                transform = np.linalg.lstsq(bb.T, aa.T, rcond=1e-10)[0].T
++                values = np.linalg.eigvals(transform)
++                eigenvalues.append(float(np.max(values.real)))
++                condition_numbers.append(float(np.linalg.cond(bb)))
++            eigenvalues = np.asarray(eigenvalues)
++            exponent = np.log(np.abs(eigenvalues)) / math.log(3.0)
++            output[str(basis)] = {
++                "lambda_walkers": eigenvalues.tolist(),
++                "lambda": float(np.mean(eigenvalues)),
++                "lambda_sigma": float(np.std(eigenvalues, ddof=1) / math.sqrt(walkers)),
++                "y_walkers": exponent.tolist(),
++                "y": float(np.mean(exponent)),
++                "y_sigma": float(np.std(exponent, ddof=1) / math.sqrt(walkers)),
++                "condition_number_median": float(np.median(condition_numbers)),
++            }
++        return output
++
++    return spins, {
++        "even": sector_results(a_even, b_even, (5, 9, 13)),
++        "odd": sector_results(a_odd, b_odd, (3, 5)),
++        "bias_residual_per_block_site": float(np.max(np.abs(np.mean(mean_ce, axis=0))) / coarse.shape[-1] ** 2),
++        "acceptance": float(np.sum(accepted) / (count * walkers * size * size)),
++        "measurement_sweeps_per_walker": int(count),
++        "measurement_sweeps_aggregate": int(count * walkers),
++        "wall_s": time.monotonic() - started,
++    }
++
++
++def self_test():
++    assert len(EVEN_ORBITS) == 13 and len(ODD_ORBITS) == 5
++    assert len(EVEN_ORBITS[0]) == 2
++    rng = np.random.default_rng(7)
++    spins_np = rng.choice(np.array([-1, 1], dtype=np.int8), size=(2, 18, 18))
++    spins = jnp.asarray(spins_np)
++    before = np.asarray(operator_sums(spins, EVEN_ORBITS))
++    for x, y in ((0, 0), (5, 7), (17, 17)):
++        delta = np.asarray(local_deltas(spins, x, y, EVEN_INCIDENCE))
++        flipped = spins_np.copy()
++        flipped[:, x, y] *= -1
++        after = np.asarray(operator_sums(jnp.asarray(flipped), EVEN_ORBITS))
++        np.testing.assert_allclose(after - before, delta, rtol=0, atol=0)
++    sums, coarse = block_state(spins)
++    np.testing.assert_array_equal(np.asarray(coarse), np.sign(np.asarray(sums)))
++    print("SELF_TEST ok operator_delta=exact block_map=exact", flush=True)
++
++
++def parse_args():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--size", type=int, required=True)
++    parser.add_argument("--walkers", type=int, default=16)
++    parser.add_argument("--steps", type=int, default=3000)
++    parser.add_argument("--sweeps-per-step", type=int, default=20)
++    parser.add_argument("--measurement-sweeps", type=int, default=62500, help="Per walker")
++    parser.add_argument("--mu", type=float, default=5e-5)
++    parser.add_argument("--kc", type=float, default=0.436)
++    parser.add_argument("--seed", type=int, default=20260720)
++    parser.add_argument("--progress-every", type=int, default=100)
++    parser.add_argument("--measure-progress-every", type=int, default=2500)
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--self-test-only", action="store_true")
++    return parser.parse_args()
++
++
++def main():
++    args = parse_args()
++    self_test()
++    if args.self_test_only:
++        return
++    if args.size % 3:
++        raise ValueError("L must be divisible by b=3")
++    started = time.monotonic()
++    print("RUNTIME " + json.dumps({
++        "jax_version": jax.__version__,
++        "devices": [str(device) for device in jax.devices()],
++        "platform": platform.platform(),
++        "python": platform.python_version(),
++        "x64": bool(jax.config.jax_enable_x64),
++    }, sort_keys=True), flush=True)
++    config = vars(args).copy()
++    config["output"] = str(config["output"])
++    print("CONFIG " + json.dumps(config, sort_keys=True), flush=True)
++    key = jax.random.PRNGKey(args.seed)
++    spins = jax.random.choice(key, jnp.asarray([-1, 1], dtype=jnp.int8), shape=(args.walkers, args.size, args.size))
++    trace = []
++    bare_k = np.zeros(len(EVEN_ORBITS), dtype=np.float64)
++    bare_k[0] = args.kc
++
++    spins, k1, level1_s, compile_s, _ = optimize_level(
++        spins, bare_k, args.steps, args.sweeps_per_step, args.walkers,
++        args.mu, args.seed + 1, args.progress_every, "vrg-level-1", trace,
++    )
++    print("COUPLINGS " + json.dumps({"level": 1, "physical_k": k1.tolist()}), flush=True)
++    spins, k2, level2_s, _, _ = optimize_level(
++        spins, k1, args.steps, args.sweeps_per_step, args.walkers,
++        args.mu, args.seed + 2, args.progress_every, "vrg-level-2", trace,
++    )
++    print("COUPLINGS " + json.dumps({"level": 2, "physical_k": k2.tolist()}), flush=True)
++    spins, measurement = measure_jacobian(
++        spins, k1, k2, args.measurement_sweeps, args.seed + 3,
++        args.measure_progress_every, "jacobian-measurement", trace,
++    )
++    yt = measurement["even"]["13"]["y"]
++    yt_sigma = measurement["even"]["13"]["y_sigma"]
++    yh = measurement["odd"]["5"]["y"]
++    yh_sigma = measurement["odd"]["5"]["y_sigma"]
++    beta = (2.0 - yh) / yt
++    beta_sigma = math.sqrt((yh_sigma / yt) ** 2 + ((2.0 - yh) * yt_sigma / yt ** 2) ** 2)
++    total_s = time.monotonic() - started
++    flips = args.walkers * args.size * args.size * (
++        2 * args.steps * args.sweeps_per_step + args.measurement_sweeps
++    )
++    result = {
++        "status": "ok",
++        "config": config,
++        "runtime": {
++            "jax_version": jax.__version__,
++            "devices": [str(device) for device in jax.devices()],
++            "python": platform.python_version(),
++            "x64": bool(jax.config.jax_enable_x64),
++            "compile_and_first_chunk_s": compile_s,
++            "vrg_level_1_s": level1_s,
++            "vrg_level_2_s": level2_s,
++            "total_s": total_s,
++            "spin_flip_proposals": int(flips),
++            "proposals_per_s": float(flips / total_s),
++        },
++        "renormalized_couplings": {"k1": k1.tolist(), "k2": k2.tolist()},
++        "flow_rel_drift": float(np.linalg.norm(k2 - k1) / max(np.linalg.norm(k1), 1e-15)),
++        "measurement": measurement,
++        "observables": {
++            "critical_temperature_estimate": {"value": 1.0 / args.kc, "sigma": None},
++            "y_t": {"value": yt, "sigma": yt_sigma},
++            "y_h": {"value": yh, "sigma": yh_sigma},
++            "beta_exponent": {"value": beta, "sigma": beta_sigma},
++        },
++        "trace": trace,
++    }
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    temporary = args.output.with_suffix(args.output.suffix + ".tmp")
++    temporary.write_text(json.dumps(result, indent=2) + "\n")
++    temporary.replace(args.output)
++    print("RESULT " + json.dumps(result["observables"], sort_keys=True), flush=True)
++
++
++if __name__ == "__main__":
++    main()
++
+
+codex
+The fixed-bias measurement is 17,500/62,500 sweeps complete (28%). Acceptance is stationary at 0.33346 and the observed rate is 3.65 sweeps/s; accounting is 76,112 seconds (21.14 core·h), with no autocorrelation-related slowdown visible as sampling grows.

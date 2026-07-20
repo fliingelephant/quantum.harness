@@ -39,6 +39,7 @@ progress_every = int(cfg.get("progress_every", 10))
 benchmark_only = bool(cfg.get("benchmark_only", False))
 gradient_mode = cfg.get("gradient_mode", "reverse-ad")
 optimizer_name = cfg.get("optimizer", "L-BFGS-B" if gradient_mode == "reverse-ad" else "Powell")
+ansatz_boundary = cfg.get("ansatz_boundary", "periodic")
 warm_records = {}
 if cfg.get("warm_manifest"):
     warm_manifest = json.loads(pathlib.Path(cfg["warm_manifest"]).read_text())
@@ -70,7 +71,8 @@ def circuit(params, chi):
     for i in range(L):
         c.h(i)
     for layer in range(params.shape[0]):
-        for i in range(L):
+        entangler_sites = range(L) if ansatz_boundary == "periodic" else range(L - 1)
+        for i in entangler_sites:
             c.exp1(i, (i + 1) % L, theta=params[layer, 0], unitary=tc.gates._zz_matrix)
         for i in range(L):
             c.rx(i, theta=params[layer, 1])
@@ -117,6 +119,7 @@ emit("PROGRESS setup " + json.dumps({
     "benchmark_only": benchmark_only,
     "gradient_mode": gradient_mode,
     "optimizer": optimizer_name,
+    "ansatz_boundary": ansatz_boundary,
 }, sort_keys=True))
 
 started = time.perf_counter()
@@ -176,7 +179,8 @@ for chi in chis:
                 for i in range(L):
                     dense.h(i)
                 for layer in range(depth):
-                    for i in range(L):
+                    entangler_sites = range(L) if ansatz_boundary == "periodic" else range(L - 1)
+                    for i in entangler_sites:
                         dense.exp1(i, (i + 1) % L, theta=x0[layer, 0], unitary=tc.gates._zz_matrix)
                     for i in range(L):
                         dense.rx(i, theta=x0[layer, 1])
@@ -295,7 +299,7 @@ manifest = {
     "boundary": "PBC",
     "operator_convention": "Pauli",
     "method_route": f"VQE with {representation} forward simulation",
-    "ansatz": "translation-invariant periodic Hamiltonian variational circuit",
+    "ansatz": f"translation-invariant Hamiltonian variational circuit with {ansatz_boundary} entangler layer",
     "representation": representation,
     "backend": "jax-cpu",
     "dtype": "complex128",

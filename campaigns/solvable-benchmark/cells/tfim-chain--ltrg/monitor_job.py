@@ -14,7 +14,9 @@ parser.add_argument("run")
 parser.add_argument("job_id", type=int)
 parser.add_argument("--submitted", required=True)
 parser.add_argument("--interval", type=float, default=10.0)
+parser.add_argument("--pending-interval", type=float, default=10.0)
 parser.add_argument("--max-checks", type=int, default=360)
+parser.add_argument("--resume", action="store_true")
 args = parser.parse_args()
 
 repo = pathlib.Path(__file__).resolve().parents[4]
@@ -22,7 +24,6 @@ cell_dir = pathlib.Path(__file__).resolve().parent
 events_path = cell_dir / "monitor-events.jsonl"
 run_log = cell_dir / "run.log"
 remote_log = f"/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/job-{args.job_id}.out"
-literal_remote_log = "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ltrg/job-${SLURM_JOB_ID}.out"
 last_state = None
 last_log = ""
 last_growth_check = 0
@@ -51,7 +52,7 @@ def record(event, note, **extra):
     print(json.dumps(payload, sort_keys=True), flush=True)
 
 
-record("submitted", f"submitted_at={args.submitted}")
+record("monitor-resume" if args.resume else "submitted", f"submitted_at={args.submitted}")
 for check in range(1, args.max_checks + 1):
     status = subprocess.run(
         [str(repo / "scripts/harness_slurm.sh"), "status", str(args.job_id)],
@@ -87,10 +88,7 @@ for check in range(1, args.max_checks + 1):
             "-o",
             "BatchMode=yes",
             "hpc2",
-            (
-                f"if test -f {remote_log}; then tail -n 100 {remote_log}; "
-                f"elif test -f '{literal_remote_log}'; then tail -n 100 '{literal_remote_log}'; fi"
-            ),
+            f"if test -f {remote_log}; then tail -n 100 {remote_log}; fi",
         ],
         text=True,
         capture_output=True,
@@ -125,7 +123,7 @@ for check in range(1, args.max_checks + 1):
         record("left-queue", f"check={check} scheduler entry left squeue")
         break
     last_state = state
-    time.sleep(args.interval)
+    time.sleep(args.pending_interval if state == "PENDING" else args.interval)
 else:
     record("monitor-timeout", f"still queued/running after {args.max_checks} checks")
     raise SystemExit(2)

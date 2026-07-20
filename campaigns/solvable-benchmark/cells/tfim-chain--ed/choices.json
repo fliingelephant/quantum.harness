@@ -61,8 +61,8 @@
   },
   {
     "decision": "Thread width",
-    "choice": "Benchmark 8, 16, 32, and 64 OpenMP threads on a representative matrix-free apply; use the widest productively scaling width",
-    "why": "Thread count controls the shared-memory matvec rate and the campaign requires measured wide-short allocation geometry.",
+    "choice": "32 OpenMP and Julia threads for frontier runs",
+    "why": "At L=28 the median matvec times were 0.986 s (8c), 0.613 s (16c), 0.578 s (32c), and 0.602 s (64c); 32 is the widest productive width.",
     "card_ref": "skills/using-xdiag/SKILL.md:48"
   },
   {
@@ -79,9 +79,9 @@
   },
   {
     "decision": "Production partition",
-    "choice": "i64m512u",
-    "why": "The cell brief fixes the default plain-u CPU partition and the queue probe confirmed it is available.",
-    "card_ref": "campaigns/solvable-benchmark/cells/tfim-chain--ed/brief.md:20"
+    "choice": "a128m512u after an i64m512u probe projected a 20-hour Priority wait",
+    "why": "This is a plain-u default-CPU pool with 500 GB nodes; the live probe showed five idle nodes and the 32/64-core scaling measurements were taken there.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:40"
   },
   {
     "decision": "Environment isolation",

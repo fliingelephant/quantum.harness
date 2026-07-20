@@ -70,3 +70,7 @@
 {"size":256,"attempt":2,"t":"2026-07-20T08:08:02Z","event":"cancel-retry","note":"job left queue at six-hour limit before satisfying bnorm; progress log preserved; one R14 infrastructure retry prepared"}
 {"size":256,"attempt":3,"t":"2026-07-20T08:08:25Z","event":"submitted","note":"job 10015132; i64m512u; 8 CPUs; 12:00:00; request 96.0 core-hours; identical maxiter=1000 physics route"}
 {"size":256,"attempt":3,"t":"2026-07-20T08:08:38Z","event":"pending","note":"immediate status PENDING; reason Priority; category queued"}
+{"size":256,"attempt":3,"t":"2026-07-20T09:21:38Z","event":"PD->R","note":"accounting later showed start after 73 minutes pending for Priority"}
+{"size":256,"attempt":3,"t":"2026-07-20T09:21:39Z","event":"cancel-retry","note":"failed before physics with exit 127 because launcher referenced an unshipped remote campaign path; CPUTimeRaw=8 seconds; corrected to proven shipped scripts path"}
+{"size":256,"attempt":4,"t":"2026-07-20T09:24:23Z","event":"submitted","note":"job 10015405; corrected launcher; i64m512u; 8 CPUs; 12:00:00; request 96.0 core-hours; unchanged maxiter=1000 VUMPS route"}
+{"size":256,"attempt":4,"t":"2026-07-20T09:24:31Z","event":"pending","note":"immediate status PENDING; reason Priority; category queued"}

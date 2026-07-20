@@ -32,7 +32,12 @@ ordering or skipping.
   uncertainty with the card's timeout-retry remedy (each retry a deviation
   entry; the 200 fuse bounds total spend), not with narrow-long walltime
   headroom. Narrow-long is legal only when measured scaling shows the kernel
-  cannot productively use ≥ 8 cores.** Cell fuse: cumulative core·h (all runs
+  cannot productively use ≥ 8 cores. Wall cap (amended 2026-07-21,
+  user-directed): no walltime request may exceed 3 h (smokes ≤ 30 min); both
+  caps bind: cores × wall ≤ 100 core·h AND wall ≤ 3 h. The frontier is the
+  largest size fitting those caps at the widest productive core count — never
+  trade user wall-clock for size; a kernel that cannot parallelize takes its
+  frontier from the 3 h cap.** Cell fuse: cumulative core·h (all runs
   + retries) ≥ 200 → halt cell, record state. Smoke tests target the free `debug` partition if
   bootstrap confirmed it, else minimal i64m512u jobs.
 - **R3 frontier protocol (amended 2026-07-21, user-directed; replaces the

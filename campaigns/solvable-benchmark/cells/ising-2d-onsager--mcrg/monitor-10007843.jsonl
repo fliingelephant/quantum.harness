@@ -119,3 +119,14 @@
 {"cpu_time_raw": 70072, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T08:36:57.022367Z"}
 {"event": "tail-progress", "note": "PROGRESS {\"acceptance\": 0.33341479938271606, \"elapsed_s\": 2740.053231612779, \"phase\": \"jacobian-measurement\", \"sweeps_per_walker\": 10000}", "state": "RUNNING", "t": "2026-07-20T08:46:59.892545Z", "visible_progress_lines": 38}
 {"cpu_time_raw": 71280, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T08:47:01.129381Z"}
+{"event": "tail-progress", "note": "PROGRESS {\"acceptance\": 0.33344004938271604, \"elapsed_s\": 3424.485285394825, \"phase\": \"jacobian-measurement\", \"sweeps_per_walker\": 12500}", "state": "RUNNING", "t": "2026-07-20T08:57:03.695212Z", "visible_progress_lines": 38}
+{"cpu_time_raw": 72488, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T08:57:05.001730Z"}
+{"event": "tail-progress", "note": "PROGRESS {\"acceptance\": 0.33346216666666667, \"elapsed_s\": 4109.223898512777, \"phase\": \"jacobian-measurement\", \"sweeps_per_walker\": 15000}", "state": "RUNNING", "t": "2026-07-20T09:07:07.783786Z", "visible_progress_lines": 38}
+{"cpu_time_raw": 73696, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T09:07:09.066988Z"}
+{"event": "tail-progress", "note": "PROGRESS {\"acceptance\": 0.3334659417989418, \"elapsed_s\": 4793.693343071733, \"phase\": \"jacobian-measurement\", \"sweeps_per_walker\": 17500}", "state": "RUNNING", "t": "2026-07-20T09:17:11.745391Z", "visible_progress_lines": 38}
+{"cpu_time_raw": 74904, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T09:17:13.186298Z"}
+{"cpu_time_raw": 76112, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T09:27:17.242922Z"}
+{"event": "tail-progress", "note": "PROGRESS {\"acceptance\": 0.3334571311728395, \"elapsed_s\": 5478.485506559722, \"phase\": \"jacobian-measurement\", \"sweeps_per_walker\": 20000}", "state": "RUNNING", "t": "2026-07-20T09:37:20.181120Z", "visible_progress_lines": 38}
+{"cpu_time_raw": 77320, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T09:37:21.365738Z"}
+{"event": "tail-progress", "note": "PROGRESS {\"acceptance\": 0.3334528573388203, \"elapsed_s\": 6163.073683546856, \"phase\": \"jacobian-measurement\", \"sweeps_per_walker\": 22500}", "state": "RUNNING", "t": "2026-07-20T09:47:23.868604Z", "visible_progress_lines": 39}
+{"cpu_time_raw": 78528, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T09:47:24.983711Z"}

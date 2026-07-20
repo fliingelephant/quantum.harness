@@ -97,6 +97,14 @@ end
 
 hphysical, hevolution, density_bond =
     hubbard_bonds(t_hop, U_hubbard, chemical_potential)
+onsite_bond = zeros(Float64, q^2, q^2)
+for site1 in 1:q, site2 in 1:q
+    ket = pair_index(site1, site2)
+    bits = pair_bits(site1, site2)
+    onsite_bond[ket, ket] =
+        (U_hubbard / 2) * (bits[1] * bits[2] + bits[3] * bits[4])
+end
+hopping_bond = hphysical - onsite_bond
 norm(hphysical - hphysical') < 1e-12 || error("physical Hubbard bond is not Hermitian")
 norm(hevolution - hevolution') < 1e-12 || error("evolution Hubbard bond is not Hermitian")
 
@@ -221,7 +229,7 @@ function impurity_expectation(
         ket2 = mod(p2 - 1, q) + 1
         bra2 = div(p2 - 1, q) + 1
         weight_ab = observable[pair_index(bra1, bra2), pair_index(ket1, ket2)]
-        weight_ba = observable[pair_index(bra2, bra1), pair_index(ket2, ket1)]
+        weight_ba = observable[pair_index(bra1, bra2), pair_index(ket1, ket2)]
         impurity_ab .+= weight_ab .* (tensor_a[p1] * tensor_b[p2])
         impurity_ba .+= weight_ba .* (tensor_b[p1] * tensor_a[p2])
     end
@@ -235,7 +243,14 @@ function impurity_expectation(
     denominator = tr(denominator_matrix)
     value_ab = exp(power_ab_log - denominator_log) * tr(impurity_ab * power_ab) / denominator
     value_ba = exp(power_ba_log - denominator_log) * tr(impurity_ba * power_ba) / denominator
-    return real((value_ab + value_ba) / 2), denominator_log, denominator, spatial_factors
+    return (
+        real((value_ab + value_ba) / 2),
+        denominator_log,
+        denominator,
+        spatial_factors,
+        real(value_ab),
+        real(value_ba),
+    )
 end
 
 function run_point(tau, dc)
@@ -289,7 +304,7 @@ function run_point(tau, dc)
         end
     end
 
-    energy, denominator_log, denominator, spatial_factors = impurity_expectation(
+    energy, denominator_log, denominator, spatial_factors, energy_ab, energy_ba = impurity_expectation(
         gamma_a,
         gamma_b,
         lambda_a,
@@ -297,12 +312,28 @@ function run_point(tau, dc)
         hphysical,
         L,
     )
-    density, _, _, _ = impurity_expectation(
+    density, _, _, _, density_ab, density_ba = impurity_expectation(
         gamma_a,
         gamma_b,
         lambda_a,
         lambda_b,
         density_bond,
+        L,
+    )
+    onsite, _, _, _, onsite_ab, onsite_ba = impurity_expectation(
+        gamma_a,
+        gamma_b,
+        lambda_a,
+        lambda_b,
+        onsite_bond,
+        L,
+    )
+    hopping, _, _, _, hopping_ab, hopping_ba = impurity_expectation(
+        gamma_a,
+        gamma_b,
+        lambda_a,
+        lambda_b,
+        hopping_bond,
         L,
     )
     logz_per_site = denominator_log / L + log(abs(denominator)) / L + lognorm_site
@@ -313,7 +344,17 @@ function run_point(tau, dc)
         steps=steps,
         beta_used=beta_used,
         energy=energy,
+        energy_ab=energy_ab,
+        energy_ba=energy_ba,
         density=density,
+        density_ab=density_ab,
+        density_ba=density_ba,
+        onsite=onsite,
+        onsite_ab=onsite_ab,
+        onsite_ba=onsite_ba,
+        hopping=hopping,
+        hopping_ab=hopping_ab,
+        hopping_ba=hopping_ba,
         free_energy_evolution=free_energy_evolution,
         logz_per_site=logz_per_site,
         chi_a=length(lambda_a),
@@ -376,10 +417,16 @@ for dc in dcs, tau in taus
         flush(io)
     end
     @printf(
-        "PROGRESS stage=point-complete tau=%.5g Dc=%d energy=%.12g density=%.12g free_energy_K=%.12g max_discarded=%.6e\n",
+        "PROGRESS stage=point-complete tau=%.5g Dc=%d energy=%.12g energy_ab=%.12g energy_ba=%.12g onsite=%.12g hopping=%.12g hopping_ab=%.12g hopping_ba=%.12g density=%.12g free_energy_K=%.12g max_discarded=%.6e\n",
         point.tau,
         point.dc,
         point.energy,
+        point.energy_ab,
+        point.energy_ba,
+        point.onsite,
+        point.hopping,
+        point.hopping_ab,
+        point.hopping_ba,
         point.density,
         point.free_energy_evolution,
         point.max_discarded,

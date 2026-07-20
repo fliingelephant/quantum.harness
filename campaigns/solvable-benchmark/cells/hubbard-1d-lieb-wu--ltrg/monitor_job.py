@@ -15,6 +15,7 @@ parser.add_argument("job_id", type=int)
 parser.add_argument("--submitted", required=True)
 parser.add_argument("--interval", type=float, default=10.0)
 parser.add_argument("--max-checks", type=int, default=360)
+parser.add_argument("--resume", action="store_true")
 args = parser.parse_args()
 
 repo = pathlib.Path(__file__).resolve().parents[4]
@@ -56,15 +57,32 @@ def record(event, note, **extra):
     print(json.dumps(payload, sort_keys=True), flush=True)
 
 
-record("submitted", f"submitted_at={args.submitted}")
+if args.resume:
+    prior = []
+    if events_path.exists():
+        prior = [
+            json.loads(line)
+            for line in events_path.read_text().splitlines()
+            if line.strip() and json.loads(line).get("job_id") == args.job_id
+        ]
+    running_seen = any(item.get("event") == "PD->R" for item in prior)
+    prior_reasons = [item.get("pending_reason") for item in prior if item.get("pending_reason")]
+    pending_reason = prior_reasons[-1] if prior_reasons else None
+    record("monitor-resume", "reattached after local monitor transport failure")
+else:
+    record("submitted", f"submitted_at={args.submitted}")
 for check in range(1, args.max_checks + 1):
     status = subprocess.run(
         [str(repo / "scripts/harness_slurm.sh"), "status", str(args.job_id)],
         cwd=repo,
         text=True,
         capture_output=True,
-        check=True,
+        check=False,
     )
+    if status.returncode != 0:
+        record("transport-retry", f"status exit={status.returncode}; check={check}")
+        time.sleep(args.interval)
+        continue
     fields = {}
     for line in status.stdout.splitlines():
         if ":" in line:
@@ -86,7 +104,7 @@ for check in range(1, args.max_checks + 1):
         running_seen = True
         record("PD->R", f"check={check} first RUNNING state", state=state)
 
-    tail = subprocess.run(
+    tail_result = subprocess.run(
         [
             "ssh",
             "-o",
@@ -96,8 +114,14 @@ for check in range(1, args.max_checks + 1):
         ],
         text=True,
         capture_output=True,
-        check=True,
-    ).stdout
+        check=False,
+    )
+    if tail_result.returncode != 0:
+        record("transport-retry", f"tail exit={tail_result.returncode}; check={check}")
+        last_state = state
+        time.sleep(args.interval)
+        continue
+    tail = tail_result.stdout
     if tail != last_log:
         lines = tail.splitlines()
         progress = [

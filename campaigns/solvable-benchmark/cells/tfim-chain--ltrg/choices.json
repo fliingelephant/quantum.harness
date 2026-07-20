@@ -82,5 +82,11 @@
     "choice": "Four CPU cores on i64m512u for 16:00:00 (64 requested core-hours)",
     "why": "The L = 128 measurement projected the doubled rung within the single-run budget, so the ladder continued with walltime scaled by the observed contraction cost.",
     "card_ref": "skills/method-ltrg/SKILL.md:76"
+  },
+  {
+    "decision": "Production resources for L = 512",
+    "choice": "Four CPU cores on i64m512u for 25:00:00 (100 requested core-hours)",
+    "why": "L = 256 used 41.8456 actual core-hours, so the doubled-rung projection was 83.6911 core-hours and R3 required continuing; the request is the largest allocation permitted by R2.",
+    "card_ref": "skills/method-ltrg/SKILL.md:76"
   }
 ]
