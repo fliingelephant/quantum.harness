@@ -1,0 +1,261 @@
+{
+  "cell": "toric-code--ed",
+  "base_commit": "97e686c4cb5b96ca5b6d1735463fe2e69e2178ee",
+  "status": "COMPLETED",
+  "software": "custom NumPy/SciPy exact diagonalization; matrix-free scipy.sparse.linalg eigensolvers -- ARPACK eigsh Lanczos (validation, D<=2^17) and LOBPCG block-Krylov (frontier, D=2^26, where LP64 ARPACK's D*ncv>2^31 workspace segfaults); numpy 2.4.6, scipy 1.17.1 (cell-private uv venv, Python 3.11)",
+  "model": "toric code H = -sum_v A_v - sum_p B_p on an LxL square torus, spin-1/2 on 2L^2 edges, A_v=prod sigma^x (star), B_p=prod sigma^z (plaquette), J=1, PBC x PBC; matches .knowledge/solvable/toric-code/ORACLE.md",
+  "method_route": "exact diagonalization restricted to the flux-free symmetry sector (all plaquette charges B_p=+1): the sector is the GF(2) null space of the LxL plaquette parity-check matrix (dim L^2+1), parameterized by L^2+1 free coordinates so each star A_v acts as XOR-by-constant on the index; M=-sum_v A_v is diagonalized matrix-free by Lanczos/Krylov iteration (ARPACK Lanczos at validation sizes, LOBPCG block-Krylov at the frontier) and H=M-L^2 I. gsd and gap emerge from the numerical spectrum (not the analytic stabilizer count).",
+  "observable_primary": "gap_pair (oracle 4, size-independent); companions gsd (oracle 4) and e0_per_qubit (oracle -1)",
+  "runs": [
+    {
+      "size": 8,
+      "L": 2,
+      "n_qubits": 8,
+      "route": "fullspace",
+      "solver": null,
+      "sector_dim": 256,
+      "observable": "gap_pair",
+      "value": 3.9999999999999973,
+      "oracle": 4.0,
+      "rel_err": 6.661338147750939e-16,
+      "companions": [
+        {
+          "observable": "gsd",
+          "value": 4,
+          "oracle": 4,
+          "rel_err": 0.0
+        },
+        {
+          "observable": "e0_per_qubit",
+          "value": -1.0000000000000004,
+          "oracle": -1.0,
+          "rel_err": 4.440892098500626e-16
+        }
+      ],
+      "accept": true,
+      "wall_s": 0.04041481018066406,
+      "slurm_job": "10017832",
+      "core_h": 0.01
+    },
+    {
+      "size": 8,
+      "L": 2,
+      "n_qubits": 8,
+      "route": "fluxfree",
+      "solver": null,
+      "sector_dim": 32,
+      "observable": "gap_pair",
+      "value": 4.0,
+      "oracle": 4.0,
+      "rel_err": 0.0,
+      "companions": [
+        {
+          "observable": "gsd",
+          "value": 4,
+          "oracle": 4,
+          "rel_err": 0.0
+        },
+        {
+          "observable": "e0_per_qubit",
+          "value": -1.0,
+          "oracle": -1.0,
+          "rel_err": 0.0
+        }
+      ],
+      "accept": true,
+      "wall_s": 0.0010671615600585938,
+      "slurm_job": "10017832",
+      "core_h": 0.0
+    },
+    {
+      "size": 18,
+      "L": 3,
+      "n_qubits": 18,
+      "route": "fullspace",
+      "solver": null,
+      "sector_dim": 262144,
+      "observable": "gap_pair",
+      "value": 4.0000000000000036,
+      "oracle": 4.0,
+      "rel_err": 8.881784197001252e-16,
+      "companions": [
+        {
+          "observable": "gsd",
+          "value": 4,
+          "oracle": 4,
+          "rel_err": 0.0
+        },
+        {
+          "observable": "e0_per_qubit",
+          "value": -1.0,
+          "oracle": -1.0,
+          "rel_err": 0.0
+        }
+      ],
+      "accept": true,
+      "wall_s": 0.8481619358062744,
+      "slurm_job": "10017832",
+      "core_h": 0.0
+    },
+    {
+      "size": 18,
+      "L": 3,
+      "n_qubits": 18,
+      "route": "fluxfree",
+      "solver": null,
+      "sector_dim": 1024,
+      "observable": "gap_pair",
+      "value": 4.000000000000018,
+      "oracle": 4.0,
+      "rel_err": 4.440892098500626e-15,
+      "companions": [
+        {
+          "observable": "gsd",
+          "value": 4,
+          "oracle": 4,
+          "rel_err": 0.0
+        },
+        {
+          "observable": "e0_per_qubit",
+          "value": -1.0000000000000027,
+          "oracle": -1.0,
+          "rel_err": 2.6645352591003757e-15
+        }
+      ],
+      "accept": true,
+      "wall_s": 0.12955784797668457,
+      "slurm_job": "10017832",
+      "core_h": 0.0
+    },
+    {
+      "size": 32,
+      "L": 4,
+      "n_qubits": 32,
+      "route": "fluxfree",
+      "solver": null,
+      "sector_dim": 131072,
+      "observable": "gap_pair",
+      "value": 4.0,
+      "oracle": 4.0,
+      "rel_err": 0.0,
+      "companions": [
+        {
+          "observable": "gsd",
+          "value": 4,
+          "oracle": 4,
+          "rel_err": 0.0
+        },
+        {
+          "observable": "e0_per_qubit",
+          "value": -1.0000000000000004,
+          "oracle": -1.0,
+          "rel_err": 4.440892098500626e-16
+        }
+      ],
+      "accept": true,
+      "wall_s": 0.6150786876678467,
+      "slurm_job": "10017832",
+      "core_h": 0.0
+    },
+    {
+      "size": 32,
+      "L": 4,
+      "n_qubits": 32,
+      "route": "fluxfree",
+      "solver": "lobpcg",
+      "sector_dim": 131072,
+      "observable": "gap_pair",
+      "value": 3.999999999999993,
+      "oracle": 4.0,
+      "rel_err": 1.7763568394002505e-15,
+      "companions": [
+        {
+          "observable": "gsd",
+          "value": 4,
+          "oracle": 4,
+          "rel_err": 0.0
+        },
+        {
+          "observable": "e0_per_qubit",
+          "value": -1.0,
+          "oracle": -1.0,
+          "rel_err": 0.0
+        }
+      ],
+      "accept": true,
+      "wall_s": 8.051167488098145,
+      "slurm_job": "10017899",
+      "core_h": 0.0,
+      "max_residual": 6.753627944250603e-13
+    },
+    {
+      "size": 50,
+      "L": 5,
+      "n_qubits": 50,
+      "route": "fluxfree",
+      "solver": "lobpcg",
+      "sector_dim": 67108864,
+      "observable": "gap_pair",
+      "value": 4.000000000027526,
+      "oracle": 4.0,
+      "rel_err": 6.88160639583657e-12,
+      "companions": [
+        {
+          "observable": "gsd",
+          "value": 4,
+          "oracle": 4,
+          "rel_err": 0.0
+        },
+        {
+          "observable": "e0_per_qubit",
+          "value": -1.000000000000559,
+          "oracle": -1.0,
+          "rel_err": 5.591083152012288e-13
+        }
+      ],
+      "accept": true,
+      "wall_s": 6237.44593667984,
+      "slurm_job": "10017899",
+      "core_h": 13.8822,
+      "max_residual": 1.0201354288713493e-09
+    }
+  ],
+  "largest_size": 50,
+  "largest_L": 5,
+  "frontier_wall": {
+    "L": 6,
+    "n_qubits": 72,
+    "route": "fluxfree",
+    "sector_dim": 137438953472,
+    "sector_dim_log2": 37,
+    "vector_gb_float64": 1024.0,
+    "min_memory_gb_bare_krylov": 4096.0,
+    "largest_node_memory_gb": 3000,
+    "wall": "flux-free vector = 2^37 x 8 B = 1024 GB. ANY Krylov iteration needs >=3 such vectors (psi_prev, psi, M psi) plus the uint64 index array = 4.0 TB; degeneracy-resolving variants need far more (LOBPCG block-8 ~ 6 blocks = 48 TB; ARPACK ncv~40 = 40 TB) -- all exceed the 3 TB max-memory node (i96m3tu). Translation reduction (/L^2=36) requires enumerating 2^37 ~ 1.4e11 representative states, infeasible within the 3 h wall. Frontier is memory-bound at L=5."
+  },
+  "failed_attempts": [
+    {
+      "slurm_job": 10017836,
+      "size": 50,
+      "L": 5,
+      "core_h": 1.3111,
+      "stage": "frontier L=5, ARPACK eigsh",
+      "evidence": "slurm-frontier-10017836.out: SIGSEGV after ~30 matvecs; sacct MaxRSS 21462848K = ncv*D*8 = 40*2^26*8",
+      "diagnosis": "scipy ARPACK is LP64 (32-bit Fortran ints); Lanczos basis D*ncv = 2^26*40 = 2.68e9 elements -- column offset j*D crosses 2^31 at basis vector j=32 -> int32 overflow -> segfault. The method-ed card's 32-bit-index pitfall, hit in the solver workspace rather than in D.",
+      "remedy": "same-route solver switch to LOBPCG (64-bit NumPy end-to-end), gated at L=4 against the eigsh-validated values"
+    }
+  ],
+  "core_hours_total": 15.2033,
+  "largest_single_run_core_h": 13.8822,
+  "deviations": [
+    {
+      "cell": "toric-code--ed",
+      "rule": "R4",
+      "what": "custom NumPy/SciPy build instead of XDiag/QuSpin",
+      "why": "method-ed 'Select software' sanctions a custom build when neither tool expresses the target: XDiag has no constrained basis (feature matrix) and QuSpin's user_basis enumerates by pre-check over the full 2^(2L^2) space (infeasible at L>=5), so neither expresses the local Z2 plaquette-flux stabilizer sectors. Flux-free GF(2) enumeration + scipy Lanczos/Krylov eigensolvers is the sanctioned custom build; it is the mandated size lever (R3) turning effective D from 2^(2L^2) into 2^(L^2+1).",
+      "card_ref": "skills/method-ed/SKILL.md (Select software: custom-build clause)",
+      "evidence": "frontier5_results.json"
+    }
+  ],
+  "stop_reason": "Largest square torus reachable under the caps is L=5 (n=50 qubits, flux-free sector D=2^26), oracle-verified gap_pair=4.00000000003 (rel_err 6.88e-12), gsd=4, e0/qubit=-1. Frontier is MEMORY-bound: L=6 (n=72) flux-free needs a 2^37x8B=1.1 TB Krylov vector (>=3 vectors + uint64 index > the 3 TB max-memory node), and the translation-reduced route requires enumerating 2^37~1.4e11 representative states (>3 h wall). Cores are not the binding lever (the matvec is a memory-bandwidth-bound gather); L=5 solves inside the wall."
+}

@@ -1,0 +1,42 @@
+PROGRESS frontier start 2026-07-20T17:57:00Z host=cpu1-62 cpus=8 mem=503G
+[L=4] flux-free sector: dim = 2^17 = 131072  (16 stars, vector 0.001 GB)
+[L=4] symmetry check |<u|M|v>-<v|M|u>| = 4.55e-13
+/hpc2hdd/home/hzhou361/harness-runs/toric-code--ed/toric_ed.py:250: UserWarning: Exited at iteration 50 with accuracies 
+[4.78213060e-04 1.68788764e-05 1.77916630e-08 6.65175529e-08
+ 4.15122583e-04 5.78032533e-04 1.24283712e-07 9.61078865e-08]
+not reaching the requested tolerance 1e-12.
+Use iteration 30 instead with accuracy 
+1.84502673095853e-08.
+
+  vals, X = lobpcg(op, X, largest=False, tol=1e-12, maxiter=50)
+/hpc2hdd/home/hzhou361/harness-runs/toric-code--ed/toric_ed.py:250: UserWarning: Exited postprocessing with accuracies 
+[1.10777637e-08 1.39442917e-08 1.00519685e-08 5.39584847e-09
+ 1.38330790e-09 4.01875477e-09 6.16128999e-08 5.11857249e-09]
+not reaching the requested tolerance 1e-12.
+  vals, X = lobpcg(op, X, largest=False, tol=1e-12, maxiter=50)
+[L=4] LOBPCG chunk 1 (<=50 iters each): evals=[-32. -32. -32. -32. -28. -28. -28. -28.] max_residual=6.16e-08 (+6s)
+[L=4] LOBPCG chunk 2 (<=50 iters each): evals=[-32. -32. -32. -32. -28. -28. -28. -28.] max_residual=6.75e-13 (+8s)
+  -> L=4 n=32 route=fluxfree gsd=4(oracle 4) gap=4 gap_rel_err=1.78e-15 accept=True
+[L=5] flux-free sector: dim = 2^26 = 67108864  (25 stars, vector 0.500 GB)
+/hpc2hdd/home/hzhou361/harness-runs/toric-code--ed/toric_ed.py:250: UserWarning: Exited at iteration 50 with accuracies 
+[2.34800989e-10 1.18725630e-10 1.01047291e-10 4.03297151e-11
+ 7.99196844e-10 2.90972286e-10 5.58475184e-10 1.02159575e-09]
+not reaching the requested tolerance 1e-12.
+Use iteration 51 instead with accuracy 
+3.956429612683601e-10.
+
+  vals, X = lobpcg(op, X, largest=False, tol=1e-12, maxiter=50)
+/hpc2hdd/home/hzhou361/harness-runs/toric-code--ed/toric_ed.py:250: UserWarning: Exited postprocessing with accuracies 
+[4.89277844e-11 1.01601222e-10 2.34967666e-10 1.18720772e-10
+ 5.61278229e-10 1.02013543e-09 2.84785680e-10 8.01324258e-10]
+not reaching the requested tolerance 1e-12.
+  vals, X = lobpcg(op, X, largest=False, tol=1e-12, maxiter=50)
+[L=5] LOBPCG chunk 1 (<=50 iters each): evals=[-50. -50. -50. -50. -46. -46. -46. -46.] max_residual=1.02e-09 (+6237s)
+  -> L=5 n=50 route=fluxfree gsd=4(oracle 4) gap=4.00000000003 gap_rel_err=6.88e-12 accept=True
+WROTE frontier5_results.json
+PROGRESS L5 done 2026-07-20T19:41:07Z; attempting L6 (expected memory wall)
+WROTE frontier6_results.json
+MEMWALL flux-free vector = 2^37 x 8 B = 1024 GB. ANY Krylov iteration needs >=3 such vectors (psi_prev, psi, M psi) plus the uint64 index array = 4.0 TB; degeneracy-resolving variants need far more (LOBPCG block-8 ~ 6 blocks = 48 TB; ARPACK ncv~40 = 40 TB) -- all exceed the 3 TB max-memory node (i96m3tu). Translation reduction (/L^2=36) requires enumerating 2^37 ~ 1.4e11 representative states, infeasible within the 3 h wall. Frontier is memory-bound at L=5.
+attempting np.zeros(2^37) = 1024 GB ...
+MemoryError as expected: Unable to allocate 1.00 TiB for an array with shape (137438953472,) and data type float64
+PROGRESS frontier done 2026-07-20T19:41:07Z

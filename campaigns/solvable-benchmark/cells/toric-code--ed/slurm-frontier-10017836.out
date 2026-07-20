@@ -1,0 +1,6 @@
+PROGRESS frontier start 2026-07-20T17:36:59Z host=cpu1-62 cpus=8 mem=503G
+[L=5] flux-free sector: dim = 2^26 = 67108864  (25 stars, vector 0.500 GB)
+[L=5] Lanczos matvec ~10 (+157.9s)
+[L=5] Lanczos matvec ~20 (+175.6s)
+[L=5] Lanczos matvec ~30 (+176.7s)
+/var/spool/slurmd/job10017836/slurm_script: line 9: 298401 Segmentation fault      (core dumped) .venv/bin/python run_cell.py frontier5
