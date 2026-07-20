@@ -114,7 +114,7 @@
 2026-07-20T06:09:45.108369Z job=10009125 event=left-queue note=check=29 scheduler entry left squeue
 2026-07-20T06:10:00Z job=10009125 event=sacct state=COMPLETED exit=0:0 partition=i64m512u cpus=8 elapsed_s=3467 CPUTimeRaw=27736 core_h=7.704444444444444 MaxRSS=879332K
 2026-07-20T06:10:00Z rung=L24 status=nonconverged e0_per_site=-0.5362526339667673 sigma_per_site=0.0022465949961035644 variance_per_site=0.13635492658770343 max_tail_drift=0.01980103126776378 max_R_hat=1.1280264125244739 convergence_passed=false remedy=diag_shift0.1_chains32_sweep4L_discard32
-2026-07-20T06:15:26.440051Z job=10011696 event=submitted note=submitted_at=2026-07-20T06:20:00Z
+2026-07-20T06:15:26.440051Z job=10011696 event=submitted note=submitted_at=2026-07-20T06:15:05Z
 2026-07-20T06:15:27.798433Z job=10011696 event=queue note=check=1 state=PENDING reason=Priority category=queued
 2026-07-20T06:17:31.265173Z job=10011696 event=queue note=check=2 state=RUNNING reason=None category=queued
 2026-07-20T06:17:31.265547Z job=10011696 event=PD->R note=check=2 first RUNNING state
@@ -170,3 +170,11 @@
 2026-07-20T07:57:40.380222Z job=10011696 event=tail-progress note=PROGRESS size=24 seed=3456 iter=426/500 e0_per_site=-0.524587307045 sigma_per_site=0.0126114 variance_per_site=0.261192
 2026-07-20T07:59:42.862948Z job=10011696 event=tail-progress note=PROGRESS size=24 seed=3456 iter=451/500 e0_per_site=-0.530614002651 sigma_per_site=0.00597439 variance_per_site=0.140523
 2026-07-20T08:01:45.646933Z job=10011696 event=tail-progress note=PROGRESS size=24 seed=3456 iter=476/500 e0_per_site=-0.51599560771 sigma_per_site=0.0108683 variance_per_site=0.242229
+2026-07-20T08:03:47.277968Z job=10011696 event=queue note=check=54 state=not-in-queue (completed or purged — use: classify <run> 10011696) reason=None category=None
+2026-07-20T08:03:48.428745Z job=10011696 event=tail-progress note=11281321623703, "initial_energy_per_site": 0.036692142324952756, "initial_variance_per_site": 1.4875699419705486, "last_training_energy_per_site": -0.5161377999006685, "parameter_count": 4752, "r_hat": 1.0791764080916366, "seed": 3456, "sigma": 0.10306744518160563, "sigma_per_site": 0.004294476882566901, "tail_drift_per_site": 0.00014219219020561447, "tau_corr": 5.51132045409788, "variance": 3.6191209227577406, "variance_per_site": 0.15079670511490587, "wall_s": 2099.3292355537415}], "settings": {"U": 4.0, "alpha": 2, "diag_shift": 0.1, "final_samples": 4096, "learning_rate": 0.01, "n_chains": 32, "n_discard_per_chain": 32, "n_iter": 500, "n_samples": 1024, "progress_every": 25, "seeds": [1234, 2345, 3456], "sweep_multiplier": 4, "t": 1.0}, "status": "success", "wall_s": 6316.336556196213}
+2026-07-20T08:03:48.429706Z job=10011696 event=left-queue note=check=54 scheduler entry left squeue
+2026-07-20T08:04:30Z job=10011696 event=sacct state=COMPLETED exit=0:0 partition=i64m512u cpus=8 elapsed_s=6348 CPUTimeRaw=50784 core_h=14.106666666666667 MaxRSS=881008K
+2026-07-20T08:05:00Z rung=L24-remedy status=nonconverged e0_per_site=-0.514185700390418 sigma_per_site=0.011354327102098547 variance_per_site=0.39222008192298885 seed_spread=0.026365632316070364 max_tail_drift=0.02641348540887606 max_R_hat=1.2152093395399315 convergence_passed=false
+2026-07-20T08:05:01Z cell=FAILED stage=convergence hard_wall=L24 remedies=diag_shift0.1_chains32_sweep4L_discard32 reason=seed_spread_tail_drift_R_hat_failed core_hours_total=25.564444444444444
+2026-07-20T08:05:10Z job=10011696 event=accounting-fallback note=harness_slurm_classify_returned_NO-SACCT_for_non-array_wrap_direct_sacct_required_CPUTimeRaw=50784
+2026-07-20T08:07:00Z event=remote-cleanup note=verified_then_deleted_exact_cell_env_and_four_remote_result_dirs_all_postcheck_absent_shared_uv_cache_untouched

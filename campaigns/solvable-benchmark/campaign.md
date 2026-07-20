@@ -37,7 +37,16 @@ ordering or skipping.
   bootstrap confirmed it, else minimal i64m512u jobs.
 - **R3 ladder** — climb until the next rung's projection exceeds 100 core·h or
   a hard wall: crash, OOM, or failure of the card's own convergence criteria
-  after applying the card's own remedies. "Converged, stopping early" and any
+  after applying the card's own remedies. **Allocation (amended 2026-07-20,
+  user-directed): SIZE-FIRST. The campaign's primary question is the largest
+  size achievable. Reach the largest rung that passes the card's minimal
+  acceptance criteria before spending budget on refinement (extra depths,
+  seeds, samples, tolerance-polishing) at smaller rungs; refine at the
+  frontier with residual budget. Smoke-measure per-iteration cost; when a
+  card-legal restructuring (kernel fusion/scan, batching, wider cores per
+  measured scaling) materially improves throughput, adopt it and record the
+  choice — a frontier understated by avoidable implementation overhead
+  defeats the Objective.** "Converged, stopping early" and any
   other discretionary give-up are illegal. Under-budget termination requires a
   recorded hard wall.
 - **R4 method fidelity** — the `method-*` SKILL.md is the spec: its algorithm

@@ -56,12 +56,28 @@ timeline / pending_reason / monitor_events per R14.
 
 - **R2 budget** — one run ≤ 100 core·h: reject any submission whose
   cores × walltime request could exceed it; verify actuals via
-  `sacct` `CPUTimeRaw`. Cell fuse: cumulative core·h (all runs + retries) ≥ 200
-  → halt cell, record state. Smoke tests target the free `debug` partition if
+  `sacct` `CPUTimeRaw`. **Geometry (amended 2026-07-20, user-directed):
+  prefer wide-and-short. Request the widest core count the kernel's measured
+  smoke scaling supports (up to the 64-core node), walltime from the measured
+  rate plus ~50% margin — e.g. 64c × 1.5h ≈ 96 core·h — and absorb runtime
+  uncertainty with the card's timeout-retry remedy (each retry a deviation
+  entry; the 200 fuse bounds total spend), not with narrow-long walltime
+  headroom. Narrow-long is legal only when measured scaling shows the kernel
+  cannot productively use ≥ 8 cores.** Cell fuse: cumulative core·h (all runs
+  + retries) ≥ 200 → halt cell, record state. Smoke tests target the free `debug` partition if
   bootstrap confirmed it, else minimal i64m512u jobs.
 - **R3 ladder** — climb until the next rung's projection exceeds 100 core·h or
   a hard wall: crash, OOM, or failure of the card's own convergence criteria
-  after applying the card's own remedies. "Converged, stopping early" and any
+  after applying the card's own remedies. **Allocation (amended 2026-07-20,
+  user-directed): SIZE-FIRST. The campaign's primary question is the largest
+  size achievable. Reach the largest rung that passes the card's minimal
+  acceptance criteria before spending budget on refinement (extra depths,
+  seeds, samples, tolerance-polishing) at smaller rungs; refine at the
+  frontier with residual budget. Smoke-measure per-iteration cost; when a
+  card-legal restructuring (kernel fusion/scan, batching, wider cores per
+  measured scaling) materially improves throughput, adopt it and record the
+  choice — a frontier understated by avoidable implementation overhead
+  defeats the Objective.** "Converged, stopping early" and any
   other discretionary give-up are illegal. Under-budget termination requires a
   recorded hard wall.
 - **R4 method fidelity** — the `method-*` SKILL.md is the spec: its algorithm

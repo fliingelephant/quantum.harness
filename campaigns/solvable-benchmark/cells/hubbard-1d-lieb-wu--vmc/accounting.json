@@ -1,0 +1,103 @@
+{
+  "software": "NetKet 3.22.3 / JAX 0.11.0 (CPU x64)",
+  "status_runtime": "FAILED",
+  "failure": {
+    "stage": "L=24 VMC convergence after prescribed SR and decorrelation remedies",
+    "evidence": "runs/L24-remedy/manifest.json:108"
+  },
+  "next_rung_projection": null,
+  "jobs": [
+    {
+      "size": 6,
+      "slurm_job": 10009004,
+      "partition": "debug",
+      "state": "COMPLETED",
+      "core_h_request": 8.0,
+      "cpu_time_raw": 3136,
+      "wall_s": 196,
+      "max_rss_kib": 885944,
+      "timeline": {
+        "submitted": "2026-07-20T12:40:12+08:00",
+        "started": "2026-07-20T12:40:12+08:00",
+        "ended": "2026-07-20T12:43:28+08:00"
+      },
+      "accepted": true
+    },
+    {
+      "size": 12,
+      "slurm_job": 10009018,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "core_h_request": 4.0,
+      "cpu_time_raw": 6112,
+      "wall_s": 764,
+      "max_rss_kib": 981680,
+      "timeline": {
+        "submitted": "2026-07-20T12:45:37+08:00",
+        "started": "2026-07-20T12:46:26+08:00",
+        "ended": "2026-07-20T12:59:10+08:00"
+      },
+      "accepted": true
+    },
+    {
+      "size": 24,
+      "slurm_job": 10009042,
+      "partition": "i64m512u",
+      "state": "CANCELLED",
+      "core_h_request": 8.0,
+      "cpu_time_raw": 4264,
+      "wall_s": 533,
+      "max_rss_kib": 736648,
+      "timeline": {
+        "submitted": "2026-07-20T13:00:34+08:00",
+        "started": "2026-07-20T13:01:26+08:00",
+        "ended": "2026-07-20T13:10:19+08:00"
+      },
+      "accepted": false,
+      "failure": {
+        "stage": "resource-request correction",
+        "evidence": "run.log:73"
+      }
+    },
+    {
+      "size": 24,
+      "slurm_job": 10009125,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "core_h_request": 16.0,
+      "cpu_time_raw": 27736,
+      "wall_s": 3467,
+      "max_rss_kib": 879332,
+      "timeline": {
+        "submitted": "2026-07-20T13:10:49+08:00",
+        "started": "2026-07-20T13:11:26+08:00",
+        "ended": "2026-07-20T14:09:13+08:00"
+      },
+      "accepted": false,
+      "failure": {
+        "stage": "baseline VMC convergence",
+        "evidence": "runs/L24-baseline/manifest.json:107"
+      }
+    },
+    {
+      "size": 24,
+      "slurm_job": 10011696,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "core_h_request": 24.0,
+      "cpu_time_raw": 50784,
+      "wall_s": 6348,
+      "max_rss_kib": 881008,
+      "timeline": {
+        "submitted": "2026-07-20T14:15:05+08:00",
+        "started": "2026-07-20T14:16:28+08:00",
+        "ended": "2026-07-20T16:02:16+08:00"
+      },
+      "accepted": false,
+      "failure": {
+        "stage": "remedied VMC convergence hard wall",
+        "evidence": "runs/L24-remedy/manifest.json:108"
+      }
+    }
+  ]
+}

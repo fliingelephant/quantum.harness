@@ -110,3 +110,4 @@
 {"cpu_time_raw": 64030, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T07:46:36.468754Z"}
 {"event": "tail-progress", "note": "PROGRESS {\"acceptance\": 0.33266049382716045, \"elapsed_s\": 16277.415117094759, \"gradient_per_block_site\": 0.10817224490552664, \"phase\": \"vrg-level-2\", \"running_mean_rel_change\": 0.0003943953758684228, \"step\": 3000}", "state": "RUNNING", "t": "2026-07-20T07:56:40.210740Z", "visible_progress_lines": 38}
 {"cpu_time_raw": 65240, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T07:56:41.389638Z"}
+{"cpu_time_raw": 66448, "event": "pulse", "note": "job running; CPU accounting sampled", "t": "2026-07-20T08:06:45.319048Z"}
