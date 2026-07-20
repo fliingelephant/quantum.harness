@@ -1,0 +1,47 @@
+toric-code × qmc — solvable-benchmark cell — investigation log
+worktree: /Users/zhou/workflow/qh-cells/toric-code--qmc  (branch cell/toric-code--qmc)
+date: 2026-07-21
+
+[1] Read method card skills/method-qmc/SKILL.md.
+    Three routes: SSE (sign-free spin/boson lattices), CPMC/AFQMC (single-band
+    repulsive Hubbard ground state, via CPMC-Lab), DMC (plane-wave solids via QE
+    orbitals). Only the SSE route can even address a spin model.
+
+[2] Read oracle card .knowledge/solvable/toric-code/ORACLE.md + oracle.py + model
+    card .knowledge/models/toric-code/MODEL.md.
+    H = -sum_v A_v - sum_p B_p on an LxL torus; spin-1/2 on edges (n=2L^2);
+    A_v = prod X over 4 edges at a vertex, B_p = prod Z over 4 edges of a face.
+    Commuting-projector stabilizer Hamiltonian, solved exactly.
+    oracle.py compute() returns exactly: gsd, gap_pair, n_qubits.
+
+[3] Ran the oracle (cd .knowledge/solvable && uv run python toric-code/oracle.py):
+      L=2 -> gsd=4, gap_pair=4.0, n_qubits=8
+      L=3 -> gsd=4, gap_pair=4.0, n_qubits=18
+      L=4 -> gsd=4, gap_pair=4.0, n_qubits=32
+    Benchmark observables gsd and gap_pair are SIZE-INDEPENDENT constants (4, 4).
+
+[4] Read tool skill skills/using-sse/SKILL.md and references/sse-api.md.
+    SSE observable set (Carlo measure/evaluables): energy, magnetization,
+    uniform/staggered susceptibility, Binder ratios, specific heat, correlation
+    functions. All are thermal expectation values <O> = Tr(O e^{-beta H})/Z.
+    No estimator for a ground-state-degeneracy count or a spectral gap.
+    grep for "toric" across method-qmc + using-sse: no hits (no documented path).
+
+[5] Suitability determination (brief.md test: "cannot express the observable").
+    - Oracle benchmarks gsd (degeneracy count) and gap_pair (spectral gap) are
+      NOT thermal expectation values, so no SSE estimator can produce them.
+        scope: skills/method-qmc/SKILL.md:32  (SSE observable domain)
+        scope: skills/using-sse/references/sse-api.md:18-19  (SSE observable set)
+    - The other two QMC routes exclude a spin-stabilizer model by domain:
+        skills/method-qmc/SKILL.md:31  CPMC/AFQMC = single-band Hubbard ground state
+        skills/method-qmc/SKILL.md:14  DMC = plane-wave solids
+    - Corroboration (model card, .knowledge/models/toric-code/MODEL.md):
+        C12: "commuting projectors mean no Monte Carlo is needed"
+        How it is studied: "not run as a variational/sampling compute target"
+        Recommended methods: exact stabilizer analysis, ED, DMRG (no QMC).
+    Ruling is observable-expressibility, NOT a sign-problem or operator-support
+    argument (per the cell's explicit warning those must be quoted, not assumed;
+    I do not rest on either).
+
+[6] RESULT: UNSUITABLE. No compute launched; hpc2 remote dir never created; no
+    remote env to delete. Total spend = 0 core·h.

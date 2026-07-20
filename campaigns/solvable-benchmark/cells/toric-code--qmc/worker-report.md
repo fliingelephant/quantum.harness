@@ -1,0 +1,6 @@
+# toric-code × qmc — UNSUITABLE (observable not expressible)
+
+- **Oracle benchmarks**: `gsd = 4` (ground-state degeneracy), `gap_pair = 4.0` (spectral gap) — size-independent topological/spectral constants, neither a thermal expectation value ⟨O⟩ = Tr(O·e^{−βH})/Z.
+- **QMC/SSE** (only spin-model route in `method-qmc`) measures only ⟨O⟩; its observable set — {susceptibility, magnetization, structure factor, stiffness, energy, Binder ratios} (`skills/method-qmc/SKILL.md:32`); {energy, magnetization, susceptibility, Binder ratios, specific heat, correlation functions} (`skills/using-sse/references/sse-api.md:18-19`) — has **no estimator for a degeneracy count or a spectral gap**. CPMC (Hubbard fermions, `:31`) and DMC (plane-wave solids, `:14`) excluded by domain.
+- **Corroboration**: model card — "commuting projectors mean no Monte Carlo is needed"; "not run as a variational/sampling compute target" (`.knowledge/models/toric-code/MODEL.md`, C12 / How it is studied); QMC absent from its Recommended methods (exact stabilizer analysis, ED, DMRG).
+- **No compute spent** (0 core·h). Ruling is observable-expressibility, not a sign-problem or operator-support argument. No frontier attempt is warranted — the exact answers (4, 4) are L-independent, so QMC's large-size reach adds nothing even in principle.
