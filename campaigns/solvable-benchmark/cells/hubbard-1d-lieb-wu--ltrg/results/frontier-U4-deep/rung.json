@@ -1,0 +1,17 @@
+{
+  "model": "hubbard-1d-lieb-wu", "method": "ltrg",
+  "t": 1, "U": 4, "mu": 2, "cutoff": 1.00e-12,
+  "Ls": [8192], "betas": [24.0,32.0,40.0,48.0], "taus": [0.025], "Dcs": [150],
+  "route": "baseline single-layer linear-cooling LTRG; one cooling to beta_max, checkpoint measurement; L=large is thermodynamic",
+  "tau0": [
+    {"L": 8192, "Dc": 150, "beta": 24, "energy_tau0": -0.57283634366639968, "slope_tau2": 0, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 150, "beta": 32, "energy_tau0": -0.57332181429730389, "slope_tau2": 0, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 150, "beta": 40, "energy_tau0": -0.57676387723362099, "slope_tau2": 0, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 150, "beta": 48, "energy_tau0": -0.57856089808421984, "slope_tau2": 0, "fit_rms": 0.000e+00}
+  ],
+  "beta_reach": 48,
+  "L_thermo": 8192,
+  "Dc_max": 150,
+  "u_at_beta_reach_tau0": -0.57856089808421984,
+  "e0_betainf_extrap_T2": -0.57931784726212243
+}

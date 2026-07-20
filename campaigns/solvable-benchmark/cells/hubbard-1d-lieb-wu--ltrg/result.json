@@ -1,0 +1,67 @@
+{
+  "status": "COMPLETED",
+  "software": "ITensors.jl 0.9.30 (Julia 1.11.6), LTRG single-layer linear cooling (iTEBD-style Trotter cooling of the infinite-chain thermal MPO, SVD-truncated to Dc; thermodynamic limit via 2-site unit cell + binary-exponentiated spatial trace at L=8192)",
+  "runs": [
+    {
+      "size": "U=0 engine check, L=1024 (=thermo), beta=2, Dc=100, tau=0.05",
+      "observable": "u(beta=2) vs exact free-fermion thermodynamics",
+      "value": -1.11920,
+      "oracle": -1.117942,
+      "rel_err": 1.1e-3,
+      "note": "residual is pure O(tau^2) Trotter (coefficient -0.50); L=64 == L=1024 confirms thermodynamic trace",
+      "slurm_job": "10015911",
+      "core_h": 2.1
+    },
+    {
+      "size": "banked-point reproduce, L=4 trace, beta=2, Dc=150, tau=0.05",
+      "observable": "u vs banked salvage value -0.4932725",
+      "value": -0.4933038,
+      "oracle": -0.4932725,
+      "rel_err": 6.3e-5,
+      "note": "3e-5 absolute BLAS-threading-order noise; validates frontier driver against banked hubbard_ltrg.jl physics core",
+      "slurm_job": "10015912",
+      "core_h": 6.7
+    },
+    {
+      "size": "L=8192 (thermodynamic), Dc=150, tau->0 {0.05,0.025}, beta=24",
+      "observable": "u(beta=24) MAIN tau->0 vs DEEP Trotter-corrected (internal cross-check)",
+      "value": -0.572834,
+      "oracle": -0.572847,
+      "rel_err": 2.3e-5,
+      "note": "two independent coolings agree to 1.3e-5 absolute",
+      "slurm_job": "10016058+10016059",
+      "core_h": 181.9
+    },
+    {
+      "size": "L=8192 (thermodynamic), Dc=150, tau=0.025 (Trotter-corrected), beta=32",
+      "observable": "u(beta=32), largest beta passing blind quality gates",
+      "value": -0.573333,
+      "oracle": -0.5737293679,
+      "rel_err": 6.9e-4,
+      "slurm_job": "10016059",
+      "core_h": 89.5
+    },
+    {
+      "size": "L=8192 (thermodynamic), Dc=150, T^2 window beta={24,32}",
+      "observable": "ground-state energy per site e0(U=4) via u = e0 + a/beta^2 (a=0.640, physical: pi*c/6v)",
+      "value": -0.5739579,
+      "oracle": -0.5737293679,
+      "rel_err": 3.98e-4,
+      "note": "HEADLINE. Window selected by blind gates: bond-translation symmetry |e_ab-e_ba| < 1e-3 and stable T^2 coefficient",
+      "slurm_job": "10016058+10016059",
+      "core_h": 181.9
+    },
+    {
+      "size": "L=8192 (thermodynamic), Dc=150, tau=0.025, beta=48 (deepest reach)",
+      "observable": "u(beta=48) — FAILS blind gates (truncation drift)",
+      "value": -0.578572,
+      "oracle": -0.5737293679,
+      "rel_err": 8.44e-3,
+      "note": "unphysical u<e0; bond asymmetry 2.2e-3 (4.1e-3 at beta=40), effective T^2 coefficient jumps 0.64 -> 9.8 past beta=32: accumulated SVD truncation wall",
+      "slurm_job": "10016059",
+      "core_h": 89.5
+    }
+  ],
+  "total_core_h_this_round": 197.2,
+  "stop_reason": "Frontier wall reached and characterized: at Dc=150 the accumulated SVD truncation breaks translation symmetry (|e_ab-e_ba| 9.2e-4 -> 4.1e-3) and the T^2 cooling law (a: 0.64 -> 9.8) beyond beta~32-40, so deeper beta no longer improves e0. Next rung needs Dc>=300: step cost scales as Dc^3 (~8x, ~36 s/step x 2560 steps ~ 26 h wall), exceeding the 3 h walltime cap at any core count (SVD threading saturates ~32c). Per-run caps respected (max 92.4 core-h, max 2:53:10 wall)."
+}

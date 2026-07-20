@@ -1,0 +1,33 @@
+PROGRESS stage=bootstrap run=frontier-U4-deep Ls=8192 betas=24,32,40,48 taus=0.025 dcs=150 U=4.0 started=2026-07-20T11:32:49Z
+PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/env
+ENV_READY ITensors=0.9.30
+PROGRESS stage=threads cpus=32
+PROGRESS stage=start model=hubbard-1d-lieb-wu method=ltrg-frontier Ls=8192 betas=24.0,32.0,40.0,48.0 taus=0.025 dcs=150 t=1 U=4 mu=2 cutoff=1.00e-12
+PROGRESS stage=cooling-begin tau=0.025 Dc=150 steps=1920 beta_max=48
+PROGRESS step tau=0.025 Dc=150 step=1/1920 beta=0.025 chi=[15,15] disc=9.059e-13 wall=17.6s
+PROGRESS step tau=0.025 Dc=150 step=96/1920 beta=2.4 chi=[150,150] disc=1.122e-07 wall=444.5s
+PROGRESS step tau=0.025 Dc=150 step=192/1920 beta=4.8 chi=[150,150] disc=3.261e-07 wall=993.7s
+PROGRESS step tau=0.025 Dc=150 step=288/1920 beta=7.2 chi=[150,150] disc=4.300e-07 wall=1539.6s
+PROGRESS step tau=0.025 Dc=150 step=384/1920 beta=9.6 chi=[150,150] disc=6.085e-07 wall=2066.3s
+PROGRESS step tau=0.025 Dc=150 step=480/1920 beta=12 chi=[150,150] disc=7.195e-07 wall=2595.5s
+PROGRESS step tau=0.025 Dc=150 step=576/1920 beta=14.4 chi=[150,150] disc=8.118e-07 wall=3119.5s
+PROGRESS step tau=0.025 Dc=150 step=672/1920 beta=16.8 chi=[150,150] disc=8.859e-07 wall=3626.4s
+PROGRESS step tau=0.025 Dc=150 step=768/1920 beta=19.2 chi=[150,150] disc=9.404e-07 wall=4134.5s
+PROGRESS step tau=0.025 Dc=150 step=864/1920 beta=21.6 chi=[150,150] disc=9.783e-07 wall=4638.1s
+PROGRESS step tau=0.025 Dc=150 step=960/1920 beta=24 chi=[150,150] disc=1.004e-06 wall=5104.5s
+PROGRESS point tau=0.025 Dc=150 beta=24 L=8192 energy=-0.5728363437 density=1 e_ab=-0.57290933 e_ba=-0.57276336 chi=[150,150] maxdisc=1.004e-06 wall=5104.5s
+PROGRESS step tau=0.025 Dc=150 step=1056/1920 beta=26.4 chi=[150,150] disc=1.022e-06 wall=5580.0s
+PROGRESS step tau=0.025 Dc=150 step=1152/1920 beta=28.8 chi=[150,150] disc=1.035e-06 wall=6071.9s
+PROGRESS step tau=0.025 Dc=150 step=1248/1920 beta=31.2 chi=[150,150] disc=1.044e-06 wall=6575.7s
+PROGRESS point tau=0.025 Dc=150 beta=32 L=8192 energy=-0.5733218143 density=1 e_ab=-0.57286254 e_ba=-0.57378109 chi=[150,150] maxdisc=1.047e-06 wall=6740.5s
+PROGRESS step tau=0.025 Dc=150 step=1344/1920 beta=33.6 chi=[150,150] disc=1.048e-06 wall=7071.8s
+PROGRESS step tau=0.025 Dc=150 step=1440/1920 beta=36 chi=[150,150] disc=1.038e-06 wall=7566.8s
+PROGRESS step tau=0.025 Dc=150 step=1536/1920 beta=38.4 chi=[150,150] disc=1.026e-06 wall=8053.3s
+PROGRESS point tau=0.025 Dc=150 beta=40 L=8192 energy=-0.5767638772 density=1 e_ab=-0.57473379 e_ba=-0.57879396 chi=[150,150] maxdisc=1.048e-06 wall=8380.0s
+PROGRESS step tau=0.025 Dc=150 step=1632/1920 beta=40.8 chi=[150,150] disc=1.005e-06 wall=8545.5s
+PROGRESS step tau=0.025 Dc=150 step=1728/1920 beta=43.2 chi=[150,150] disc=9.911e-07 wall=9040.1s
+PROGRESS step tau=0.025 Dc=150 step=1824/1920 beta=45.6 chi=[150,150] disc=9.970e-07 wall=9533.8s
+PROGRESS step tau=0.025 Dc=150 step=1920/1920 beta=48 chi=[150,150] disc=1.001e-06 wall=10030.3s
+PROGRESS point tau=0.025 Dc=150 beta=48 L=8192 energy=-0.5785608981 density=1 e_ab=-0.57748286 e_ba=-0.57963894 chi=[150,150] maxdisc=1.048e-06 wall=10030.3s
+FINAL beta_reach=48 L_thermo=8192 Dc_max=150 u_at_reach=-0.57856089808422 e0_T2_extrap=-0.579317847262122 output=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/runs/frontier-U4-deep/rung.json
+PROGRESS stage=finished run=frontier-U4-deep ended=2026-07-20T14:20:38Z exit_code=0
