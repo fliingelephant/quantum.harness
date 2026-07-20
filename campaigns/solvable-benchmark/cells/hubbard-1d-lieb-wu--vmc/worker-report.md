@@ -40,3 +40,7 @@ The cluster entrypoint is `hubbard-1d-lieb-wu--vmc-run.sh`; the physics program 
 ```
 
 The ladder figure uses circles for passed gates and crosses for failed convergence. Error bars are the combined standard error from final Monte Carlo estimates and between-seed dispersion.
+
+## Extension (size-first bisection, concluded)
+
+The salvaged extension rungs are verified and recorded: **L=18 (job 10015355) passed all four gates** (`e/site = −0.5455176 ± 0.0023890`, rel. err `0.04917` vs the thermodynamic Lieb–Wu oracle, spread 0.00605, drift 0.00623, R̂ 1.0455), while L=20 (job 10015474) failed spread and R̂ — both driven by one stuck seed (1234, τ ≈ 9.9). Because a single seed-fragile draw is weak frontier evidence, one independent three-seed confirmation (job 10015822, seeds 4567/5678/6789, 3.74 core·h) reran the exact remedied protocol: it failed again, this time on tail drift (0.01759 > 0.01) with spread and R̂ passing — two independent L=20 failures through different gates make the wall robust, so no L=22 attempt. Final bracket: **largest passing L = 18, smallest failing L = 20** (width 2). Cumulative spend 39.12 core·h; both remote roots cleaned after fetch; `status_runtime` remains FAILED per directive (the L=24 wall stands; the extension sharpens where it is).

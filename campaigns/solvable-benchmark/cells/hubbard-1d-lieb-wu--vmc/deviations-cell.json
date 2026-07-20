@@ -26,5 +26,12 @@
     "what": "Removed the exact remote cell environment and four fetched result directories with direct SSH after read-only target verification.",
     "why": "R12 requires cleanup, but harness_slurm.sh has no cleanup subcommand; only the explicit cell-owned paths were removed and their absence was verified.",
     "evidence": "run.log:180"
+  },
+  {
+    "cell": "hubbard-1d-lieb-wu--vmc",
+    "rule": "R11",
+    "what": "Repeated the two previously recorded R11 fallbacks for the confirmation round: direct SSH sacct for job 10015822 facts and direct SSH removal of the remote cell root plus the eight cell-owned results directories after fetch verification.",
+    "why": "harness_slurm.sh classify still joins only array-cell records (this cell submits non-array --wrap jobs) and still exposes no cleanup subcommand; the same minimal direct commands satisfy R2/R12/R14 accounting without new mechanisms.",
+    "evidence": "run.log:497"
   }
 ]

@@ -41,6 +41,7 @@ for fact in accounting["jobs"]:
     )
     run = {
         "size": fact["size"],
+        "run_kind": fact.get("run_kind", "ladder"),
         "slurm_job": fact["slurm_job"],
         "partition": fact["partition"],
         "state": fact["state"],
@@ -52,7 +53,7 @@ for fact in accounting["jobs"]:
         "monitor_events": job_events,
         "obs": [],
     }
-    if fact.get("manifest"):
+    if fact.get("manifest") and fact.get("run_kind") != "scaling_probe":
         manifest = json.loads((cell_dir / fact["manifest"]).read_text())
         aggregate = manifest["aggregate"]
         value = aggregate["energy_per_site"]
@@ -101,6 +102,8 @@ artifacts = [
     "requirements.txt",
     "settings.json",
     "settings-remedy.json",
+    "settings-scaling.json",
+    "extension-directive.md",
     "provenance.json",
     "accounting.json",
     "deviations-cell.json",
