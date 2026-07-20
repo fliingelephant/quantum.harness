@@ -1,0 +1,16 @@
+host=cpu3-7 date=2026-07-20T20:13:02+08:00 SLURM_CPUS=128
+[bench] host=cpu3-7 ncpu=128 U=4.0 sub=65536
+[bench] validation (e_MF vs exact Lieb-Wu e0):
+  L=         1,000  e_mf=-0.4691052399  rel_err=18.2358%  n_iter=5  wall=0.14s
+  L=     1,000,000  e_mf=-0.4691052399  rel_err=18.2358%  n_iter=5  wall=0.14s
+  L= 1,000,000,000  e_mf=-0.4691052399  rel_err=18.2358%  n_iter=5  wall=11.98s
+[bench] scaling — one BZ pass over L=3,000,000,000:
+  workers=  1  pass= 45.97s  rate=    65.3 Mpts/s  agg=6.525e+07 pts/s
+  workers=  8  pass=  5.96s  rate=   503.0 Mpts/s  agg=5.030e+08 pts/s
+  workers= 16  pass=  3.08s  rate=   973.4 Mpts/s  agg=9.734e+08 pts/s
+  workers= 32  pass=  1.57s  rate=  1907.9 Mpts/s  agg=1.908e+09 pts/s
+  workers= 64  pass=  0.93s  rate=  3243.2 Mpts/s  agg=3.243e+09 pts/s
+  workers= 96  pass=  0.74s  rate=  4046.4 Mpts/s  agg=4.046e+09 pts/s
+  workers=128  pass=  0.78s  rate=  3830.8 Mpts/s  agg=3.831e+09 pts/s
+[cluster_run] wrote results/bench/bench.json
+BENCH_DONE rc=0

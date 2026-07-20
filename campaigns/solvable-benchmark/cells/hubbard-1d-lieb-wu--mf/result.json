@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETED",
+  "software": "Python 3.12 + numpy 2.5.1 (cell-private uv venv); pure-numpy momentum-space SDW unrestricted Hartree-Fock",
+  "method_route": "momentum-space N\u00e9el/SDW unrestricted Hartree-Fock; the Hubbard interaction is diagonalised into a 2x2 Bloch problem per k, so the self-consistent field is a scalar gap equation and the energy is an O(L) Brillouin-zone sum",
+  "model": "hubbard-1d-lieb-wu",
+  "method": "mf",
+  "U": 4.0,
+  "convention": "t=1, half filling, PBC; e0 = E/N",
+  "runs": [
+    {
+      "size": 1000000000,
+      "observable": "ground_state_energy_per_site_e0",
+      "value": -0.469105239891,
+      "oracle": -0.573729367898,
+      "rel_err": 0.18235798,
+      "slurm_job": 10016304,
+      "core_h": 2.6667,
+      "role": "validation (bug gate + rate); e_MF frozen for L>~100"
+    },
+    {
+      "size": 2200000000000,
+      "observable": "ground_state_energy_per_site_e0",
+      "value": -0.469105239891,
+      "oracle": -0.573729367898,
+      "rel_err": 0.18235798,
+      "slurm_job": 10016329,
+      "core_h": 64.8533,
+      "role": "largest size; full SDW-UHF self-consistent solve over the BZ mesh",
+      "Delta": 1.5379277027,
+      "n_iter": 5,
+      "gap_residual": 1.0880185641326534e-14
+    }
+  ],
+  "total_core_h": 67.52,
+  "cluster": "hpc2 (HKUST-GZ Phase II), a128m512u partition",
+  "stop_reason": "Reached the campaign frontier: full self-consistent SDW-UHF solved over an L=2.20e+12-site Brillouin-zone mesh in 64.8533 core-h (< 100 core-h/run cap; 64 cores on one a128 node, ~1.1 h wall). Mean-field energy is size-frozen for L>~100 (converges as 1/L^2), so larger L only spends compute without changing the number: rel_err stays at the intrinsic mean-field bias of 18.24% vs the exact Lieb-Wu e0. Not UNSUITABLE \u2014 the mf card's scope explicitly covers 'unrestricted Hartree-Fock for lattice fermion models (Hubbard, t-J)'."
+}

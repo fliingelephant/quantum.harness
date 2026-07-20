@@ -1,0 +1,10 @@
+host=cpu3-7 date=2026-07-20T20:18:45+08:00 SLURM_JOB_ID=10016329 SLURM_CPUS=64
+[frontier] U=4.0 L=2,200,000,000,000 workers=64 sub=65536 max_iter=6 host=cpu3-7 ncpu=128
+PROGRESS iter=1 Delta=1.663036610806 gap_g=-5.027e-02 elapsed=619.9s
+PROGRESS iter=2 Delta=1.531972564550 gap_g=2.513e-03 elapsed=1229.8s
+PROGRESS iter=3 Delta=1.537914222146 gap_g=5.675e-06 elapsed=1837.7s
+PROGRESS iter=4 Delta=1.537927702600 gap_g=2.909e-11 elapsed=2447.2s
+PROGRESS iter=5 Delta=1.537927702669 gap_g=-1.088e-14 elapsed=3066.2s
+[frontier] RESULT L=2,200,000,000,000 e_mf=-0.469105239891 oracle=-0.573729367898 rel_err=18.235798% Delta=1.537927702669 n_iter=5 gap_residual=1.09e-14 wall=3648.1s
+[cluster_run] wrote results/frontier/frontier.json
+FRONTIER_DONE rc=0

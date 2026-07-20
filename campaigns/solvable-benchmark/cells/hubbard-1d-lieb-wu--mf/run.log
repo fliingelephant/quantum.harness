@@ -1,0 +1,77 @@
+# hubbard-1d-lieb-wu × mf — run log (2026-07-20, worker: claude-fable-5)
+
+== 1. Oracle reference (local): uv run python hubbard-1d-lieb-wu/oracle.py --U 4.0 ==
+e0_thermodynamic = -0.5737293678984545
+mott_gap = 1.286727022012898
+
+== 2. Local bug gate: validate_local.py (oracle venv, laptop) ==
+========================================================================
+1D Hubbard chain — mean-field (SDW-UHF) local bug gate,  U = 4.0
+========================================================================
+
+[1] U=0 limit:  e_MF(L=2e5,Δ=0) = -1.2732395446   -4/π = -1.2732395447   |Δ|=1.05e-10
+
+[2a] variational bound — mean-field energy above exact ED at same L:
+        L       e_kUHF         e_ED  UHF>=ED?
+        6   -0.4727203   -0.6114510      True
+        8   -0.4685703   -0.5754408      True
+
+[2b] real-space free UHF (unconstrained)  vs  momentum-space Néel  (same L):
+        L      e_rsUHF       e_kUHF   m_stag  agree?
+        6   -0.4727203   -0.4727203   0.3789    True
+        8   -0.4685703   -0.4685703   0.3856    True
+       10   -0.4691965   -0.4691965   0.3842    True
+       12   -0.4690887   -0.4690887   0.3845    True
+
+[3] thermodynamic mean field (quadrature): Δ*=1.5379277027  e_MF=-0.4691052399
+             L           Δ(L)        e_MF(L)    e_MF(L)-e_MF(∞)
+           100   1.5379277027  -0.4691052399          4.441e-16
+          1000   1.5379277027  -0.4691052399          2.220e-16
+         10000   1.5379277027  -0.4691052399          4.441e-16
+        100000   1.5379277027  -0.4691052399          2.220e-16
+       1000000   1.5379277027  -0.4691052399          2.220e-16
+
+[4] EXACT Lieb-Wu   e0(4.0) = -0.5737293679
+    mean-field       e_MF   = -0.4691052399   (variational upper bound)
+    absolute bias           = +0.104624
+    relative error rel_err  = 18.2358%
+
+ALL LOCAL CHECKS PASSED
+
+== 3. Remote env: hpc2:/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--mf, uv venv py3.12.13 + numpy 2.5.1 (tuna mirror) ==
+
+== 4. Bench job 10016304 (a128m512u, 128 cpus, 75 s = 2.67 core·h): validation + scaling ==
+host=cpu3-7 date=2026-07-20T20:13:02+08:00 SLURM_CPUS=128
+[bench] host=cpu3-7 ncpu=128 U=4.0 sub=65536
+[bench] validation (e_MF vs exact Lieb-Wu e0):
+  L=         1,000  e_mf=-0.4691052399  rel_err=18.2358%  n_iter=5  wall=0.14s
+  L=     1,000,000  e_mf=-0.4691052399  rel_err=18.2358%  n_iter=5  wall=0.14s
+  L= 1,000,000,000  e_mf=-0.4691052399  rel_err=18.2358%  n_iter=5  wall=11.98s
+[bench] scaling — one BZ pass over L=3,000,000,000:
+  workers=  1  pass= 45.97s  rate=    65.3 Mpts/s  agg=6.525e+07 pts/s
+  workers=  8  pass=  5.96s  rate=   503.0 Mpts/s  agg=5.030e+08 pts/s
+  workers= 16  pass=  3.08s  rate=   973.4 Mpts/s  agg=9.734e+08 pts/s
+  workers= 32  pass=  1.57s  rate=  1907.9 Mpts/s  agg=1.908e+09 pts/s
+  workers= 64  pass=  0.93s  rate=  3243.2 Mpts/s  agg=3.243e+09 pts/s
+  workers= 96  pass=  0.74s  rate=  4046.4 Mpts/s  agg=4.046e+09 pts/s
+  workers=128  pass=  0.78s  rate=  3830.8 Mpts/s  agg=3.831e+09 pts/s
+[cluster_run] wrote results/bench/bench.json
+BENCH_DONE rc=0
+
+== 5. Frontier job 10016329 (a128m512u, -c 64, 1:00:48 = 64.85 core·h): L=2.2e12 ==
+host=cpu3-7 date=2026-07-20T20:18:45+08:00 SLURM_JOB_ID=10016329 SLURM_CPUS=64
+[frontier] U=4.0 L=2,200,000,000,000 workers=64 sub=65536 max_iter=6 host=cpu3-7 ncpu=128
+PROGRESS iter=1 Delta=1.663036610806 gap_g=-5.027e-02 elapsed=619.9s
+PROGRESS iter=2 Delta=1.531972564550 gap_g=2.513e-03 elapsed=1229.8s
+PROGRESS iter=3 Delta=1.537914222146 gap_g=5.675e-06 elapsed=1837.7s
+PROGRESS iter=4 Delta=1.537927702600 gap_g=2.909e-11 elapsed=2447.2s
+PROGRESS iter=5 Delta=1.537927702669 gap_g=-1.088e-14 elapsed=3066.2s
+[frontier] RESULT L=2,200,000,000,000 e_mf=-0.469105239891 oracle=-0.573729367898 rel_err=18.235798% Delta=1.537927702669 n_iter=5 gap_residual=1.09e-14 wall=3648.1s
+[cluster_run] wrote results/frontier/frontier.json
+FRONTIER_DONE rc=0
+
+== 6. sacct ==
+10016304|COMPLETED|00:01:15|75|128|MaxRSS 35 MB
+10016329|COMPLETED|01:00:48|3648|64|MaxRSS 1.9 GB (coordinator-confirmed)
+
+== 7. Totals: 67.52 core·h; per-run caps respected (<=100 core·h, <=3 h wall); remote dir deleted after final fetch ==
