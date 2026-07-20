@@ -1,0 +1,21 @@
+{
+  "dtype": "float32",
+  "host": "cpu3-1",
+  "records": [
+    {
+      "L": 88000,
+      "n_qubits": 15488000000,
+      "e0": -0.5,
+      "n_iter": 2,
+      "engine": "stencil",
+      "seed": 1,
+      "dtype": "float32",
+      "wall_s": 825.8987445831299,
+      "e0_oracle": -1.0,
+      "rel_err": 0.5,
+      "e0_mf_analytic": -0.5,
+      "peak_rss_gb": 433.69259008,
+      "cpus_avail": 128
+    }
+  ]
+}

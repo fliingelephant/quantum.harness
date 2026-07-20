@@ -1,0 +1,56 @@
+{
+  "status": "COMPLETED",
+  "software": "pure-numpy self-consistent-field mean field (variational product-state / Weiss decoupling); cell-private uv venv, numpy 2.5.1, Python 3.12.13 (local + hpc2). Two engines: oracle-faithful index-based (validation) and np.roll stencil, O(L^2) memory/time (large-L frontier).",
+  "method_route": "Weiss / variational product-state mean field for the toric-code spin model. Ansatz |psi> = prod_i |n_i>, each edge qubit a Bloch vector (<sx_i>,<sz_i>). Energy E = -sum_v prod_{i in v}<sx_i> - sum_p prod_{i in p}<sz_i>, minimised by self-consistently aligning each spin with its molecular field (leave-one-out over its 2 stars + 2 plaquettes). Converges in ~2 iterations to the fully sigma^x-polarised state.",
+  "model": "toric-code H = -sum_v A_v - sum_p B_p on an LxL square torus, spin-1/2 on 2L^2 edges, A_v = prod sigma^x (star), B_p = prod sigma^z (plaquette), J=1, PBC x PBC; matches .knowledge/solvable/toric-code/ORACLE.md",
+  "observable_primary": "ground_state_energy_per_qubit_e0",
+  "observable_note": "The oracle's headline numbers gsd=4 and gap_pair=4 are topological / spectral constants a single product state CANNOT represent (a product state has no topological degeneracy: gsd_MF = 1 vs 4). Mean field expresses the ground-state energy, so per the worker brief the benchmarked observable is the energy per qubit, with an ANALYTIC oracle e0 = -1 (all commuting stabilisers +1: E = -(N_v+N_p) = -2L^2 = -n_qubits; ORACLE.md line 19; independently reproduced by toric-code--ed, e0_per_qubit=-1.0).",
+  "convention": "e0 = E / n_qubits, n_qubits = 2L^2, J=1",
+  "runs": [
+    {
+      "size": 18, "L": 3, "observable": "ground_state_energy_per_qubit_e0",
+      "value": -0.5, "oracle": -1.0, "rel_err": 0.5,
+      "role": "oracle-scale bug gate (n_qubits=18 matches the oracle instance)",
+      "slurm_job": 10018572, "core_h": 0.0
+    },
+    {
+      "size": 3200000000, "L": 40000, "observable": "ground_state_energy_per_qubit_e0",
+      "value": -0.5, "oracle": -1.0, "rel_err": 0.5,
+      "role": "size-independence (same job also ran L=1000, 10000; all e0=-1/2)",
+      "peak_rss_gb": 89.65, "n_iter": 2, "slurm_job": 10018572, "core_h": 0.8
+    },
+    {
+      "size": 15488000000, "L": 88000, "observable": "ground_state_energy_per_qubit_e0",
+      "value": -0.5, "oracle": -1.0, "rel_err": 0.5,
+      "role": "largest size (frontier): explicit real-space lattice, all 1.5e10 qubits stored + updated per SCF iteration; float32, deterministic non-uniform (stripe) start relaxed by the real-space SCF",
+      "peak_rss_gb": 433.69, "n_iter": 2, "wall_s": 825.9, "slurm_job": 10018635, "core_h": 3.68
+    }
+  ],
+  "largest_size": 15488000000,
+  "intrinsic_bias_pct": 50.0,
+  "failed_attempts": [
+    {
+      "slurm_job": 10018588, "partition": "i96m3tu", "L": 175000, "size": 61250000000,
+      "core_h": 0.0, "stage": "3TB-node frontier attempt",
+      "evidence": "PENDING (Priority) > 2 min then cancelled; sacct Elapsed 0",
+      "diagnosis": "i96m3tu bigmem nodes had 2000-3000 GB FREE memory but all CPUs allocated (CPU-saturated, not memory-saturated); a -c1 backfill did not start promptly. Not worth a day-long queue for a size-frozen number."
+    },
+    {
+      "slurm_job": 10018604, "partition": "debug", "L": 88000, "size": 15488000000,
+      "core_h": 2.33, "stage": "frontier on shared node gpu3-9",
+      "evidence": "8+ min with no completed SCF iteration; cancelled (sacct Elapsed 00:08:45)",
+      "diagnosis": "landed on the shared 'mix' debug node gpu3-9 (GPU jobs co-resident) -> contended memory bandwidth stalled the bandwidth-bound np.roll SCF. Remedy: cheap deterministic (stripe) init + --exclude the shared/busy nodes -> re-ran on fully-idle cpu3-1 (job 10018635)."
+    }
+  ],
+  "deviations": [
+    {
+      "rule": "local-vs-remote",
+      "what": "frontier run on the cluster rather than local",
+      "why": "n=1.5e10 qubits needs ~434 GB (>> the 16 GB local cap); memory-bound => cluster. The full validation gate (bug gate, stencil==index correctness, 200-start global-min, size-independence L=2..16) ran locally, being trivially cheap."
+    }
+  ],
+  "cluster": "hpc2 (HKUST-GZ Phase II), debug partition (free, instant, 30-min cap); i64m512u/a128m512u saturated, i96m3tu CPU-saturated. Note: debug bills a 16-CPU minimum, so -c2 requests are accounted at AllocCPUS=16.",
+  "core_hours_total": 6.81,
+  "core_hours_breakdown": "validation 10018572 = 0.80 (16c x 181s); cancelled gpu3-9 frontier 10018604 = 2.33 (16c x 525s, contended node); bigmem attempt 10018588 = 0 (never ran); frontier 10018635 = 3.68 (16c x 827s). All < 100 core-h/run; total < 200 core-h/cell.",
+  "stop_reason": "COMPLETED. Mean field benchmarks the ground-state energy per qubit: e0_MF = -1/2 EXACTLY at every L (fully sigma^x-polarised product state), the GLOBAL product-state minimum -- proven by an AM-GM bound (each edge in 2 stars + 2 plaquettes => sum_v prod<sx> + sum_p prod<sz> <= L^2 => e0 >= -1/2, saturated by all-sigma^x) and confirmed by 200 random local-search starts that never dip below -1/2. Vs the exact e0 = -1 (all commuting stabilisers +1) this is rel_err = 0.5 = the INTRINSIC mean-field bias: a product state cannot satisfy star AND plaquette stabilisers simultaneously, missing the topological long-range entanglement (it also gives gsd=1 vs 4). NOT UNSUITABLE -- method-mf card scope covers 'Weiss mean-field decoupling of spin models' (skills/method-mf/SKILL.md:12,30) and the energy is expressible with an analytic oracle; this mirrors hubbard-1d--mf (COMPLETED at its intrinsic 18.24% bias). Largest EXPLICIT lattice genuinely instantiated + solved: L=88000 => n=1.5488e10 qubits, memory-bound at ~434 GB on one debug node (job 10018635). Because the converged MF state is uniform, e0=-1/2 is a closed-form constant with NO finite-size dependence (exact at all L, not just asymptotically) -- so the result holds for arbitrary L (thermodynamic limit reached at any size) and the frontier size measures implementation reach, not a physics limit. Unlike hubbard-1d--mf (whose MF is a genuine O(L) Brillouin-zone sum, hence L=2.2e12), the toric-code MF energy is a closed-form constant with no O(L) computation to scale up, so the honest genuinely-computed frontier is the largest explicit real-space lattice."
+}

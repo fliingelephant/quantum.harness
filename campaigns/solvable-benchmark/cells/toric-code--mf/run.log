@@ -1,0 +1,58 @@
+# toric-code x mf — run log
+
+## Setup / routing
+- Brief: campaigns/solvable-benchmark/cells/toric-code--mf/brief.md. Method FIXED = mf.
+- Oracle (`.knowledge/solvable/toric-code/oracle.py`): gsd=4, gap_pair=4.0, n_qubits=18 (L=3 torus).
+- Method card skills/method-mf/SKILL.md scope (line 12/30) explicitly covers "Weiss
+  mean-field decoupling of spin models" — the toric code is a spin model, so NOT
+  domain-excluded. UNSUITABLE rejected.
+- Observable choice: the oracle's headline numbers (gsd, gap_pair) are topological /
+  spectral constants a single product state cannot represent (a product state has no
+  topological degeneracy: gsd_MF=1 vs 4). MF *can* express the ground-state energy.
+  Per the worker brief, benchmark energy-per-qubit against its analytic oracle.
+  - Exact oracle (analytic): e0 = E/n = -1. Derivation: H=-sum_v A_v - sum_p B_p is a
+    commuting-projector (frustration-free) stabilizer H; the ground state has every
+    A_v=B_p=+1 simultaneously => E=-(N_v+N_p)=-2L^2=-n => e0=-1. (ORACLE.md line 19;
+    independently reproduced by the toric-code--ed cell: e0_per_qubit=-1.0.)
+  - MF value (analytic): e0=-1/2 — a product state satisfies all star OR all plaquette
+    terms, never both. Rigorous bound: with a_i=<sx_i>^2, b_i=<sz_i>^2, a_i+b_i<=1 and
+    every edge in exactly 2 stars + 2 plaquettes, AM-GM gives
+    sum_v prod<sx> + sum_p prod<sz> <= L^2 => e0 >= -1/2, saturated by all-sigma^x.
+  => rel_err = |(-1/2)-(-1)|/|-1| = 0.5 (intrinsic MF bias, size-independent).
+
+## Software
+- Pure numpy self-consistent-field (variational product-state / Weiss mean field).
+  Two engines: index-based (oracle-faithful, small L) and stencil/np.roll (O(L^2),
+  large L). Cell-private uv venv (numpy 2.5.1, py 3.12.13) local + on hpc2.
+
+## Local validation gate (validate_local.py) — ALL PASS
+- [1] independent oracle ED at L=2: E_ground=-8 => e0_exact=-1, gsd=4.
+- [2] stencil energy == oracle-indexed energy for RANDOM non-uniform states (L=2..5),
+      |d|=0 — the np.roll star/plaquette formulas are byte-for-byte faithful.
+- [3] 200 unbiased random SCF starts at L=2,3,4 never dip below e0=-1/2 (best hits
+      exactly -1/2) — confirms -1/2 is the GLOBAL product-state minimum (AM-GM bound).
+- [4] e0=-1/2 to <1e-12 for L=2..16 (size-independent).
+- [5] variational: e0_MF=-1/2 >= e0_exact=-1.
+
+## Compute (hpc2; i64m512u & a128m512u saturated, i96m3tu CPU-saturated but RAM-free,
+##          debug = 4 idle 512GB nodes + one 1TB node, instant/free/30-min cap)
+- Job 10018572 (debug, -c16): bug gate + size-independence L=3,1000,10000,40000
+  (float32). e0=-0.5 at every size. L=40000 (n=3.2e9): peakRSS 89.7GB, 53.6s/iter,
+  2 iters. Rate = 56 bytes/L^2, 53.6s/(1.6e9 L^2) per iter.
+- Job 10018588 (i96m3tu, -c1, 1800GB): frontier attempt on 3TB node — PENDING
+  (Priority) >2min on the CPU-saturated bigmem partition; cancelled (not worth a
+  day-long wait for a 4x-bigger but frozen number).
+- Job 10018604 (debug, -c2, 470GB): first FRONTIER attempt L=88000 on shared node
+  gpu3-9 — >8 min with no completed SCF iteration (contended memory bandwidth from
+  co-resident GPU jobs); CANCELLED (2.33 core-h). Remedy: cheap deterministic
+  (stripe) init to skip the O(N) RNG draw + --exclude the shared/busy nodes.
+- Job 10018635 (debug, -c2 [billed 16], 470GB, node cpu3-1 idle): FRONTIER L=88000
+  => n=2L^2=1.5488e10 qubits. init ~2.6min, 2 SCF iters @ ~5.7min (iter1 e0=-0.49999988,
+  iter2 e0=-0.500000000000 |de|=1.2e-7), wall 825.9s, peakRSS 433.7GB (= 56 bytes/L^2).
+  RESULT: e0=-0.5 exactly, rel_err=0.5. 3.68 core-h.
+
+## Result
+- COMPLETED. e0_MF = -1/2 (all L), e0_exact = -1 => rel_err = 0.5 (50% intrinsic bias).
+- Largest size: n = 1.5488e10 qubits (L=88000), memory-bound explicit lattice.
+- Total 6.81 core-h (0.80 val + 2.33 cancelled + 0 bigmem + 3.68 frontier); < 200 cap.
+- Remote dir /hpc2hdd/home/hzhou361/harness-runs/toric-code--mf deleted after final fetch.
