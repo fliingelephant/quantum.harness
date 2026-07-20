@@ -136,5 +136,29 @@
     "choice": "Cell-private CPMC-Lab tarball, extracted package, environment.json, and run state under /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qmc",
     "why": "The official package is installed with the tool card's URL and mechanics while honoring the campaign's one-cell/one-environment rule.",
     "card_ref": "skills/using-cpmc-lab/stack.toml:28"
+  },
+  {
+    "decision": "R3 frontier size",
+    "choice": "L=254 (closed-shell 4n+2), the killed round's ambition with corrected per-chain geometry",
+    "why": "Measured rate 1.427e-2 s/(step*walker) puts beta_total=160-240 chains at 0.95-2.54 h; L=510 needs >5.9 h/chain at the cheapest useful geometry, over the 3 h wall cap.",
+    "card_ref": "RESET.md caps + calibration job 10015877"
+  },
+  {
+    "decision": "R3 wide geometry",
+    "choice": "35 independent 1-core chains in one Slurm array (5-point L-shaped deltau/N_wlk grid x 5-15 seeds)",
+    "why": "CPMC-Lab is single-core by design (-singleCompThread, BLAS pinned); QMC parallelism = independent chains. Calibration confirmed 1.0 core utilization (CPUTimeRAW == Elapsed), so width = array tasks, not threads.",
+    "card_ref": "skills/method-qmc/SKILL.md:85"
+  },
+  {
+    "decision": "R3 projection-transient control",
+    "choice": "Uniform beta_eq=80, block-beta=8, drop first 5 measurement blocks in analysis (kept windows start at beta=120)",
+    "why": "The half-filled chain's spin sector is gapless (finite-size spin gap ~2pi*v_s/L ~ 0.026 at L=254), so the free-electron-trial transient decays slowly; windowing dilutes it below the statistical error while keeping every grid point's window aligned so it cancels in the bias slopes.",
+    "card_ref": "calib-r3 E(beta) traces + banked L=62 long-window evidence"
+  },
+  {
+    "decision": "R3 expensive-corner treatment",
+    "choice": "beta_meas=80 (not 160) for dt=0.025 and N_wlk=400 corners",
+    "why": "Keeps their walls at 2.54 h under the 2:50 request; the 2D fit needs their slopes, not their depth.",
+    "card_ref": "RESET.md wall cap"
   }
 ]

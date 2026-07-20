@@ -1,0 +1,75 @@
+{
+  "status": "COMPLETED",
+  "software": "official CPMC-Lab 2.0 MATLAB package (MATLAB R2023b); ground-state constrained-path auxiliary-field QMC, mixed energy estimator, free-electron RHF trial",
+  "cell": "hubbard-1d-lieb-wu--qmc",
+  "method_route": "ground-state constrained-path AFQMC (CPMC)",
+  "hamiltonian": "-t sum_<ij>,s (c^dag c + h.c.) + U sum_i n_up n_dn; t=1, U=4, half filling, PBC",
+  "observable_note": "e0 = E/N per site; finite-L PBC CPMC compared to the Lieb-Wu thermodynamic oracle -0.5737294. Finite-size offset ~1/L^2 -> largest L is the tightest benchmark.",
+  "runs": [
+    {
+      "size": 6,
+      "observable": "e0_per_site",
+      "value": -0.6112690245537845,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.06543094838048139,
+      "slurm_job": 10008486,
+      "core_h": 0.136,
+      "sigma": 0.00043407074071703306,
+      "role": "banked-verification",
+      "extrapolation": "deltau^2 & 1/N_wlk to zero"
+    },
+    {
+      "size": 14,
+      "observable": "e0_per_site",
+      "value": -0.5778064359076139,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.007106256429043424,
+      "slurm_job": 10008596,
+      "core_h": 0.49,
+      "sigma": 0.00027046317899709967,
+      "role": "banked-verification",
+      "extrapolation": "deltau^2 & 1/N_wlk to zero"
+    },
+    {
+      "size": 30,
+      "observable": "e0_per_site",
+      "value": -0.5743535204451836,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.0010878866965017648,
+      "slurm_job": 10008671,
+      "core_h": 1.076,
+      "sigma": 0.00021108664838327673,
+      "role": "banked-verification",
+      "extrapolation": "deltau^2 & 1/N_wlk to zero"
+    },
+    {
+      "size": 62,
+      "observable": "e0_per_site",
+      "value": -0.5739173208961508,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.00032759870456817254,
+      "slurm_job": 10008990,
+      "core_h": 2.852,
+      "sigma": 0.000306916261649035,
+      "role": "banked-verification",
+      "extrapolation": "deltau^2 & 1/N_wlk to zero"
+    },
+    {
+      "size": 254,
+      "observable": "e0_per_site",
+      "value": -0.5725469202640573,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.0020609850228313848,
+      "slurm_job": "10016146+10016782",
+      "core_h": 121.01,
+      "sigma": 0.0009979082633424393,
+      "role": "frontier",
+      "extrapolation": "L-shaped grid; deltau^2 & 1/N_wlk to zero; late-block projection control",
+      "max_drift_z": 3.1386386204282597,
+      "chi2_dof": 7.482240562300403
+    }
+  ],
+  "largest_size": 254,
+  "round_core_h": 121.97,
+  "stop_reason": "Frontier settled at L=254: the largest closed-shell size whose full bias-extrapolation grid (deltau -> 0 via {0.1,0.05,0.025}, N_wlk -> inf via {100,200,400}, beta_eq=80 with windowed measurement) fits per-chain under the 3 h wall cap at the measured rate 1.427e-2 s/(step*walker); L=510 needs >5.9 h/chain at the cheapest useful geometry. Joint 67-chain fit over jobs 10016146+10016782 gives e0=-0.572547 +/- 1.0e-3 vs oracle -0.573729 (rel_err 2.06e-3, 1.2 sigma, constraint bias included). Walker line flat at dt=0.1 (population-control bias <= 7e-4/site at N_wlk=100); remaining deviation is Trotter curvature beyond dt^2 plus CP constraint bias, both irreducible in CPMC-Lab under the caps."
+}

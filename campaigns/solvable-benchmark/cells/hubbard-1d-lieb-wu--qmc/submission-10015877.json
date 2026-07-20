@@ -1,0 +1,10 @@
+{
+  "cpus_per_task": 1,
+  "job_id": 10015877,
+  "partition": "i64m512u",
+  "requested_core_h": 2.5,
+  "run": "hubbard-1d-lieb-wu--qmc-calib-r3",
+  "submitted": "2026-07-20T11:04:15Z",
+  "tasks": 3,
+  "walltime": "00:50:00"
+}

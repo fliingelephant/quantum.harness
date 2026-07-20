@@ -1,0 +1,15 @@
+{
+  "run_id": "hubbard-1d-lieb-wu--qmc-a128-probe",
+  "role": "a128-rate-probe",
+  "cells": [
+    {
+      "L": 254,
+      "deltau": 0.05,
+      "N_wlk": 100,
+      "N_blksteps": 50,
+      "N_eqblk": 1,
+      "N_blk": 5,
+      "seed": 41259901
+    }
+  ]
+}
