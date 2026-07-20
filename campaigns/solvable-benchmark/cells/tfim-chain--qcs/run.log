@@ -1,0 +1,9 @@
+2026-07-20T08:15:00.168431Z job=10015146 event=submitted note=submitted_at=2026-07-20T16:15:00Z
+2026-07-20T08:15:01.536610Z job=10015146 event=queue-check note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T08:15:01.537081Z job=10015146 event=PD->R note=check=1 first RUNNING state
+2026-07-20T08:15:02.770469Z job=10015146 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs
+2026-07-20T08:15:40.632666Z job=10015146 event=tail-progress note=PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs
+2026-07-20T08:16:19.676296Z job=10015146 event=periodic-check note=no new output for 3 checks; utilization=10015146.batch|00:00:02|30800K
+2026-07-20T08:16:59.166731Z job=10015146 event=periodic-check note=no new output for 3 checks; utilization=10015146.batch|00:00:03|30800K
+2026-07-20T08:17:38.304906Z job=10015146 event=periodic-check note=no new output for 3 checks; utilization=10015146.batch|00:00:03|31032K
+2026-07-20T08:18:17.259204Z job=10015146 event=periodic-check note=no new output for 3 checks; utilization=10015146.batch|00:00:04|31032K

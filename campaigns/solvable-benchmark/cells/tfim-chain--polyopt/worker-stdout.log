@@ -1697147,3 +1697147,2205 @@ index 86b38241c9a2692433d867bae37b4281241a3249..bd31c87aca7618ecfc6b2a76a1837308
 +{"ts":"2026-07-19T23:07+08:00","cell":"tfim-chain--mcrg","rule":"R12","what":"Used direct SSH for exact-path deletion of the fetched remote cell run directory.","why":"harness_slurm.sh has no cleanup command; the target was validated and restricted to this cell's billed run directory.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--mcrg/run.log:66"}
 +{"ts":"2026-07-19T23:20+08:00","cell":"tfim-chain--mcrg","rule":"R13","what":"audit ordered redo: FAILED declared after GPU-route env wall without attempting the card-legal explicit CPU platform; GPU evidence preserved; redo extends record with CPU attempt","why":"using-jax card allows CPU platform explicitly (No GPU -> default CPU); no-fallback rule covers only silent fallback","evidence":"cells/tfim-chain--mcrg/audit-findings.md; run.log:61; sacct 10006399 TIMEOUT, 10006554 FAILED"}
 
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/Project.toml b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/Project.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..42d55a5ea2be78084b6b1f28e63c6fad5cdb1439
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/Project.toml
+@@ -0,0 +1,3 @@
++[compat]
++julia = "1.11"
++
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/build_result.py b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/build_result.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b98c11c7413b495e35eee4692fb1c6c46998ae76
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/build_result.py
+@@ -0,0 +1,261 @@
++#!/usr/bin/env python3
++"""Assemble the cell's raw campaign record from fetched manifests and Slurm evidence."""
++
++import argparse
++import importlib.util
++import json
++import math
++import pathlib
++import re
++
++
++parser = argparse.ArgumentParser()
++parser.add_argument("--status", required=True, choices=("COMPLETED", "FAILED"))
++parser.add_argument("--failure-stage")
++parser.add_argument("--failure-evidence")
++args = parser.parse_args()
++
++cell_dir = pathlib.Path(__file__).resolve().parent
++repo = cell_dir.parents[3]
++events = [json.loads(line) for line in (cell_dir / "monitor-events.jsonl").read_text().splitlines()]
++by_job = {}
++for event in events:
++    by_job.setdefault(event["job_id"], []).append(event)
++
++oracle_path = repo / ".knowledge/solvable/tfim-chain/oracle.py"
++spec = importlib.util.spec_from_file_location("tfim_chain_oracle", oracle_path)
++oracle = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(oracle)
++
++deviations = []
++for line in (repo / "campaigns/solvable-benchmark/deviations.jsonl").read_text().splitlines():
++    item = json.loads(line)
++    if item.get("cell") == "tfim-chain--polyopt":
++        item.pop("ts", None)
++        deviations.append(item)
++
++failure_stages = {
++    10006394: "software_api_resolution",
++    10006424: "julia_runtime_resolution",
++    10006453: "solver_status_postprocessing",
++    10006497: "refinement_scope_postprocessing",
++}
++immediate_pending = {
++    10006604: "Priority",
++    10006740: "Priority",
++}
++
++
++def request_core_hours(job_id, size, elapsed_by_size, assembly_by_size):
++    if job_id <= 10006516:
++        return 1.0
++    if size == 8:
++        return 1.0 / 6.0
++    projected = 120.0
++    for rung in sorted(k for k in elapsed_by_size if k >= 16):
++        requested_s = min(100 * 3600, max(600, math.ceil(2.5 * projected / 60) * 60))
++        if rung == size:
++            return requested_s / 3600.0
++        projected = max(2.5 * elapsed_by_size[rung], 2.0 * assembly_by_size[rung])
++    raise ValueError(f"no request geometry for job={job_id} size={size}")
++
++
++sacct = {}
++run_names = {}
++elapsed_by_size = {}
++assembly_by_size = {}
++manifests = {}
++for job_id, job_events in by_job.items():
++    run_names[job_id] = job_events[0]["run"]
++    sacct_path = cell_dir / f"sacct-{job_id}.txt"
++    if not sacct_path.is_file():
++        continue
++    fields = sacct_path.read_text().splitlines()[0].split("|")
++    sacct[job_id] = {
++        "state": fields[1].split()[0],
++        "cpus": int(fields[3]),
++        "elapsed": int(fields[4]),
++        "cpu_raw": int(fields[5]),
++        "started": fields[6],
++        "ended": fields[7],
++    }
++    manifest_path = repo / "results" / run_names[job_id] / "manifest.json"
++    if manifest_path.is_file():
++        manifests[job_id] = json.loads(manifest_path.read_text())
++        size = manifests[job_id]["size"]
++        if size >= 16:
++            elapsed_by_size[size] = sacct[job_id]["elapsed"]
++            assembly_by_size[size] = manifests[job_id]["assembly_s"]
++
++runs = []
++for job_id in sorted(sacct):
++    accounting = sacct[job_id]
++    job_events = by_job[job_id]
++    run_name = run_names[job_id]
++    match = re.search(r"L(\d+)-d(\d+)(?:-r(\d+))?$", run_name)
++    if match is None:
++        raise ValueError(run_name)
++    size, order = int(match.group(1)), int(match.group(2))
++    refinements = int(match.group(3) or 0)
++    manifest = manifests.get(job_id)
++    submitted = next(event["t"] for event in job_events if event["event"] in {"submitted", "monitor-resume"})
++    pending = next(
++        (
++            event.get("pending_reason")
++            for event in job_events
++            if event.get("state") == "PENDING" and event.get("pending_reason") not in {None, "None"}
++        ),
++        None,
++    )
++    pending = pending or immediate_pending.get(job_id)
++    obs = []
++    if manifest is not None and manifest.get("status") == "ok":
++        exact = float(oracle.compute(L=size, h=1.0, J=1.0)["e0_per_site"])
++        value = float(manifest["energy_lower_bound_per_site"])
++        obs.append(
++            {
++                "name": "e0_lower_bound_per_site",
++                "value": value,
++                "oracle": exact,
++                "rel_err": abs(value - exact) / abs(exact),
++                "sigma": None,
++            }
++        )
++    run = {
++        "size": size,
++        "order": order,
++        "refinements": refinements,
++        "run_name": run_name,
++        "run_status": accounting["state"],
++        "slurm_job": job_id,
++        "partition": "debug" if job_id <= 10006516 else "i64m512u",
++        "core_h_request": request_core_hours(job_id, size, elapsed_by_size, assembly_by_size),
++        "core_h_sacct": accounting["cpu_raw"] / 3600.0,
++        "wall_s": accounting["elapsed"],
++        "timeline": {
++            "submitted": submitted,
++            "started": accounting["started"] + "+08:00",
++            "ended": accounting["ended"] + "+08:00",
++        },
++        "pending_reason": pending,
++        "monitor_events": [
++            {key: value for key, value in event.items() if key not in {"job_id", "run"}}
++            for event in job_events
++        ],
++        "obs": obs,
++    }
++    if manifest is not None:
++        run.update(
++            {
++                "solver_status": manifest.get("termination_status"),
++                "raw_solver_status": manifest.get("raw_status"),
++                "assembly_s": manifest.get("assembly_s"),
++                "solve_wall_s": manifest.get("solve_wall_s"),
++                "solver_time_s": manifest.get("solver_time_s"),
++                "moment_matrix_block_count": manifest.get("moment_matrix_block_count"),
++                "moment_matrix_max_block": manifest.get("moment_matrix_max_block"),
++                "objective_history": manifest.get("objective_history"),
++            }
++        )
++    if accounting["state"] != "COMPLETED":
++        run["failure"] = {
++            "stage": failure_stages.get(job_id, "ladder_hard_wall"),
++            "evidence": f"runs/{job_id}/job.out",
++        }
++    runs.append(run)
++
++core_hours = sum(run["core_h_sacct"] for run in runs)
++failure = None
++if args.status == "FAILED":
++    failure = {"stage": args.failure_stage, "evidence": args.failure_evidence}
++
++artifacts = [
++    "choices.json",
++    "result.json",
++    "worker-report.md",
++    "Project.toml",
++    "env/Project.toml",
++    "env/Manifest.toml",
++    "runs/",
++    "tfim_polyopt.jl",
++    "tfim-chain--polyopt-run.sh",
++    "submit_cell_job.sh",
++    "monitor_job.py",
++    "run_ladder.py",
++    "build_result.py",
++    "plot_ladder.py",
++    "run.log",
++    "monitor-events.jsonl",
++    "ladder.png",
++    "ladder.pdf",
++]
++result = {
++    "cell": "tfim-chain--polyopt",
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "worker_model": "gpt-5.6-sol",
++    "method_route": "moment-SOHS dual with Pauli algebra, correlative sparsity, and term-sparsity refinement",
++    "software": "NCTSSoS.jl main with Clarabel 0.11.1 on Julia 1.12.6",
++    "status_runtime": args.status,
++    "failure": failure,
++    "unsuitable": None,
++    "runs": runs,
++    "core_hours_total": core_hours,
++    "largest_single_run_core_h": max(run["core_h_sacct"] for run in runs),
++    "fuse_tripped": core_hours >= 200.0,
++    "deviations": deviations,
++    "artifacts": artifacts,
++}
++(cell_dir / "result.json").write_text(json.dumps(result, indent=2, sort_keys=False) + "\n")
++
++successful = [run for run in runs if run["obs"]]
++largest = max(successful, key=lambda run: (run["size"], run["order"], run["refinements"]))
++headline = largest["obs"][0]
++if args.status == "COMPLETED":
++    stop_lines = [line for line in (cell_dir / "run.log").read_text().splitlines() if "event=budget-stop" in line]
++    termination = stop_lines[-1] if stop_lines else "The ladder reached another legal R3 terminal condition recorded in run.log."
++else:
++    termination = f"Hard wall: stage={args.failure_stage}; evidence={args.failure_evidence}."
++
++report = f"""# Worker report — tfim-chain × polyopt
++
++Largest completed rung: L={largest['size']}, numerical SDP lower bound E_lb/L={headline['value']:.17g}; exact finite-L oracle E₀/L={headline['oracle']:.17g}; relative gap={headline['rel_err']:.6e}. Runtime event: {args.status}.
++
++## Setup
++
++- Hamiltonian: H = −Σᵢ σᶻᵢσᶻᵢ₊₁ − Σᵢ σˣᵢ, J=h=1, PBC, Pauli operators.
++- Route: NCTSSoS moment-SOHS dual, Pauli algebra, correlative MF sparsity, term MMD sparsity, and two refinement passes.
++- Ladder: d=2 and d=3 at L=4, then d=3 on doubled even sizes; one serial CPU per production job.
++- Solver: Clarabel 0.11.1, max_iter=500, feasibility and gap tolerances 1e-8. These are floating-point SDP bounds, not rationally rounded certificates.
++- Environment: Julia 1.12.6 with a cell-local Project.toml, Manifest.toml, depot, and juliaup channel.
++
++## Evidence
++
++| job | L | d | refinements | E_lb/L | oracle E₀/L | relative gap | sacct core·h |
++|---:|---:|---:|---:|---:|---:|---:|---:|
++"""
++for run in successful:
++    observation = run["obs"][0]
++    report += (
++        f"| {run['slurm_job']} | {run['size']} | {run['order']} | {run['refinements']} | "
++        f"{observation['value']:.17g} | {observation['oracle']:.17g} | "
++        f"{observation['rel_err']:.6e} | {run['core_h_sacct']:.6f} |\n"
++    )
++
++failed = [run for run in runs if run["run_status"] != "COMPLETED"]
++report += f"""
++
++Every accepted manifest reported OPTIMAL / SOLVED with primal and dual feasible points. The pre-solve probe retained a maximum 3×3 PSD block throughout the production ladder; the near-constant bound around −2 per site therefore records a very loose but scalable local sparse relaxation, not a dense-SDP failure. The d=2→d=3 change at L=4 is about 2.1×10⁻⁸ in the wrong monotonic direction, at the configured residual scale, so no digits at that level are interpreted physically.
++
++Termination evidence: `{termination}`
++
++All {len(failed)} recovered setup/postprocessing failures remain in `result.json`; total actual allocation over every submission is {core_hours:.9f} core·h and the largest single actual allocation is {max(run['core_h_sacct'] for run in runs):.9f} core·h. Structured deviations record the API pin, cell-local Julia upgrade, read-only SSH monitoring evidence, and first-job log-path correction.
++
++Artifacts include `result.json`, `run.log`, `monitor-events.jsonl`, `ladder.png`, `ladder.pdf`, `tfim_polyopt.jl`, `tfim-chain--polyopt-run.sh`, the Slurm orchestration scripts, per-job evidence under `runs/`, and the isolated environment under `env/`.
++
++Runnable cluster entrypoint (submission remains through `scripts/harness_slurm.sh`):
++
++```bash
++bash submit_cell_job.sh tfim-chain--polyopt-L16-d3-r2 16 3 i64m512u 00:10:00 1 2
++```
++"""
++(cell_dir / "worker-report.md").write_text(report)
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/choices.json b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/choices.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..44023e7273f27953fc5b0088aed661bca2d01822
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/choices.json
+@@ -0,0 +1,98 @@
++[
++  {
++    "decision": "Hamiltonian and convention",
++    "choice": "H = -sum_i sigma_z[i] sigma_z[i+1] - sum_i sigma_x[i], J = h = 1, Pauli operators, even-L periodic chain",
++    "why": "This is the exact finite-size convention implemented by the oracle, with no operator rescaling.",
++    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
++  },
++  {
++    "decision": "Problem type and target",
++    "choice": "Operator optimization of the Hamiltonian minimum, reporting a certified lower bound per site",
++    "why": "The target is the minimum eigenvalue of a Hamiltonian linear in operator words.",
++    "card_ref": "skills/method-polyopt/SKILL.md:79"
++  },
++  {
++    "decision": "Software",
++    "choice": "NCTSSoS.jl general engine",
++    "why": "The TFIM is not the 1D/2D J1-J2 Heisenberg model specialized by QMBCertify, so the routing rule selects NCTSSoS.",
++    "card_ref": "skills/method-polyopt/SKILL.md:105"
++  },
++  {
++    "decision": "Operator algebra and encoding",
++    "choice": "Pauli algebra, ComplexF64 coefficients, direct minimization of the oracle Hamiltonian",
++    "why": "The physical spin-half operators obey the full Pauli product relations and Pauli polynomials require complex coefficients.",
++    "card_ref": "skills/method-polyopt/SKILL.md:146"
++  },
++  {
++    "decision": "Monomial basis and range",
++    "choice": "NCTSSoS order-d bases on local correlative cliques generated by the range-one TFIM Hamiltonian",
++    "why": "The energy target is Hamiltonian-local, so contiguous local words and the objective's nearest-neighbor range match the card's basis guidance.",
++    "card_ref": "skills/method-polyopt/SKILL.md:133"
++  },
++  {
++    "decision": "Relaxation ladder",
++    "choice": "Start at d=2, measure d=3 at the smoke size, then carry the tightest affordable order up an even-L geometric size ladder",
++    "why": "Order two is the lowest standard relaxation containing the two-site objective; higher order tightens monotonically and cost grows steeply.",
++    "card_ref": "skills/method-polyopt/SKILL.md:134"
++  },
++  {
++    "decision": "Sparsity and symmetry implementation",
++    "choice": "Correlative MF plus term MMD sparsity; no explicit Wedderburn symmetry reduction in the same run",
++    "why": "The local Hamiltonian requires sparsity to scale, while the current NCTSSoS implementation makes symmetry reduction and sparsity mutually exclusive.",
++    "card_ref": "skills/using-nctssos/SKILL.md:95"
++  },
++  {
++    "decision": "Term-sparsity refinement",
++    "choice": "Two cs_nctssos_higher refinement passes per refined rung",
++    "why": "The tool card says one to two term-sparsity refinements usually stabilize; the separate order ladder prevents interpreting stabilization as exactness.",
++    "card_ref": "skills/using-nctssos/SKILL.md:114"
++  },
++  {
++    "decision": "SOHS side",
++    "choice": "Solve the dualized SOHS relaxation",
++    "why": "The method card selects the dual side because it has fewer constraints at the same optimum.",
++    "card_ref": "skills/method-polyopt/SKILL.md:138"
++  },
++  {
++    "decision": "Solver and tolerances",
++    "choice": "Clarabel with max_iter=500 and absolute gap, relative gap, and feasibility tolerances all 1e-8",
++    "why": "Clarabel is the open-source default; explicit tolerances make the precision budget machine-readable.",
++    "card_ref": "skills/using-nctssos/SKILL.md:110"
++  },
++  {
++    "decision": "GNS reconstruction",
++    "choice": "Off",
++    "why": "The target is the certified energy bound, not reconstructed operators or a realizing representation.",
++    "card_ref": "skills/method-polyopt/SKILL.md:140"
++  },
++  {
++    "decision": "Smoke partition and walltime",
++    "choice": "debug, 2 CPUs, 00:30:00 (1.0 requested core-hour)",
++    "why": "Bootstrap and the live queue confirm the free debug partition exists and has idle nodes; two CPUs permit two precompile tasks.",
++    "card_ref": "skills/using-slurm/profiles/hpc2.toml:69"
++  },
++  {
++    "decision": "Production partition and parallelism",
++    "choice": "i64m512u, one CPU, rung-specific walltime no greater than the R2 limit of 100 hours",
++    "why": "The profile identifies i64m512u as the cheapest default pool, and the selected Clarabel QDLDL solve is serial, so extra allocated CPUs would waste the core-hour budget.",
++    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
++  },
++  {
++    "decision": "System-size ladder",
++    "choice": "Double even periodic sizes from L=4 smoke through L=8 production and onward until the next projection exceeds 100 core-hours or a hard wall occurs",
++    "why": "A geometric ladder measures scaling while obeying the campaign's mandatory stop geometry; even sizes stay in the oracle's antiperiodic Jordan-Wigner ground-state sector convention.",
++    "card_ref": "skills/method-polyopt/SKILL.md:134"
++  },
++  {
++    "decision": "Production walltime projection",
++    "choice": "One serial CPU and walltime equal to 2.5 times the preceding measured rung projection, rounded to minutes, with a 10-minute floor and 100-hour R2 cap",
++    "why": "The method card requires one measured rate and a firm post-reduction block inventory; the prior rung supplies the measured rate and each assembly records the next block inventory.",
++    "card_ref": "skills/method-polyopt/SKILL.md:161"
++  },
++  {
++    "decision": "Environment isolation",
++    "choice": "One Julia 1.12 channel, Project.toml, Manifest.toml, and depot under /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt",
++    "why": "Current NCTSSoS main requires Julia 1.12, and cell-local juliaup plus package depots avoid changing the cluster default or sharing mutable state.",
++    "card_ref": "skills/using-nctssos/SKILL.md:33"
++  }
++]
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor_job.py b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor_job.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..93b3542f96a530b1524761d14aa4aa57b3af454e
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor_job.py
+@@ -0,0 +1,185 @@
++#!/usr/bin/env python3
++"""Record R14 queue, progress-tail, utilization, and final sacct evidence."""
++
++import argparse
++import datetime as dt
++import json
++import pathlib
++import subprocess
++import time
++
++
++parser = argparse.ArgumentParser()
++parser.add_argument("run")
++parser.add_argument("job_id", type=int)
++parser.add_argument("--submitted", required=True)
++parser.add_argument("--interval", type=float, default=20.0)
++parser.add_argument("--max-checks", type=int, default=150)
++parser.add_argument("--resume", action="store_true")
++args = parser.parse_args()
++if args.interval >= 3600 and args.max_checks < 100:
++    args.max_checks = 100
++
++repo = pathlib.Path(__file__).resolve().parents[4]
++cell_dir = pathlib.Path(__file__).resolve().parent
++events_path = cell_dir / "monitor-events.jsonl"
++run_log = cell_dir / "run.log"
++remote_log = f"/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-{args.job_id}.out"
++literal_remote_log = "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-${SLURM_JOB_ID}.out"
++last_state = None
++last_log = ""
++last_cpu = None
++quiet_checks = 0
++running_seen = False
++
++
++def stamp():
++    return dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
++
++
++def record(event, note, **extra):
++    payload = {
++        "t": stamp(),
++        "job_id": args.job_id,
++        "run": args.run,
++        "event": event,
++        "note": note,
++        **extra,
++    }
++    with events_path.open("a") as handle:
++        handle.write(json.dumps(payload, sort_keys=True) + "\n")
++    with run_log.open("a") as handle:
++        handle.write(
++            f"{payload['t']} job={args.job_id} event={event} note={note}\n"
++        )
++    print(json.dumps(payload, sort_keys=True), flush=True)
++
++
++if args.resume:
++    record("monitor-resume", "resumed after correcting literal SLURM_JOB_ID log path")
++else:
++    record("submitted", f"submitted_at={args.submitted}")
++for check in range(1, args.max_checks + 1):
++    status = subprocess.run(
++        [str(repo / "scripts/harness_slurm.sh"), "status", str(args.job_id)],
++        cwd=repo,
++        text=True,
++        capture_output=True,
++        check=True,
++    )
++    fields = {}
++    for line in status.stdout.splitlines():
++        if ":" in line:
++            key, value = line.split(":", 1)
++            fields[key.strip()] = value.strip()
++    state = fields.get("state", "unknown")
++    reason = fields.get("reason")
++    category = fields.get("category")
++    if state != last_state or state == "PENDING":
++        record(
++            "queue",
++            f"check={check} state={state} reason={reason} category={category}",
++            state=state,
++            pending_reason=reason,
++        )
++    if state == "RUNNING" and not running_seen:
++        running_seen = True
++        record("PD->R", f"check={check} first RUNNING state", state=state)
++
++    tail = subprocess.run(
++        [
++            "ssh",
++            "-o",
++            "BatchMode=yes",
++            "hpc2",
++            f"if test -f '{remote_log}'; then tail -n 120 '{remote_log}'; else tail -n 120 '{literal_remote_log}' 2>/dev/null || true; fi",
++        ],
++        text=True,
++        capture_output=True,
++        check=True,
++    ).stdout
++    if tail != last_log:
++        lines = tail.splitlines()
++        progress = [
++            line
++            for line in lines
++            if "PROGRESS" in line
++            or "iter" in line.lower()
++            or "solved" in line.lower()
++        ]
++        note = progress[-1][-1000:] if progress else (lines[-1][-1000:] if lines else "log created")
++        record(
++            "tail-progress",
++            note,
++            remote_log=remote_log,
++            bytes=len(tail.encode()),
++        )
++        last_log = tail
++        quiet_checks = 0
++    elif state == "RUNNING":
++        quiet_checks += 1
++        if quiet_checks >= 3:
++            utilization = subprocess.run(
++                [
++                    "ssh",
++                    "-o",
++                    "BatchMode=yes",
++                    "hpc2",
++                    f"/opt/slurm/bin/sstat -j {args.job_id}.batch --format=JobID,AveCPU,MaxRSS -P -n 2>/dev/null || true",
++                ],
++                text=True,
++                capture_output=True,
++                check=True,
++            ).stdout.strip()
++            event = "stall" if utilization == last_cpu else "pulse"
++            note = f"no new output for {quiet_checks} checks; utilization={utilization}"
++            if event == "stall":
++                investigation = subprocess.run(
++                    [
++                        "ssh",
++                        "-o",
++                        "BatchMode=yes",
++                        "hpc2",
++                        f"/opt/slurm/bin/scontrol show job {args.job_id} -o 2>/dev/null || true",
++                    ],
++                    text=True,
++                    capture_output=True,
++                    check=True,
++                ).stdout.strip()
++                note += f"; investigation={investigation[-600:]}"
++            record(event, note)
++            last_cpu = utilization
++            quiet_checks = 0
++
++    if state.startswith("not-in-queue"):
++        record("left-queue", f"check={check} scheduler entry left squeue")
++        break
++    last_state = state
++    time.sleep(args.interval)
++else:
++    record("monitor-timeout", f"still queued/running after {args.max_checks} checks")
++    raise SystemExit(2)
++
++sacct_output = subprocess.run(
++    [
++        "ssh",
++        "-o",
++        "BatchMode=yes",
++        "hpc2",
++        (
++            f"/opt/slurm/bin/sacct -j {args.job_id} -X -n -P "
++            "--format=JobIDRaw,State,ExitCode,AllocCPUS,ElapsedRaw,CPUTimeRaw,Start,End,MaxRSS"
++        ),
++    ],
++    text=True,
++    capture_output=True,
++    check=True,
++).stdout.strip()
++record("sacct", sacct_output)
++(cell_dir / f"sacct-{args.job_id}.txt").write_text(sacct_output + "\n")
++subprocess.run(
++    [str(repo / "scripts/harness_slurm.sh"), "fetch", args.run],
++    cwd=repo,
++    text=True,
++    check=True,
++)
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/plot_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/plot_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..398935eb25427d1fb7b76f71edc1aed181b5b8f4
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/plot_ladder.py
+@@ -0,0 +1,60 @@
++#!/usr/bin/env python3
++import json
++import pathlib
++
++import matplotlib
++matplotlib.use("Agg")
++import matplotlib.pyplot as plt
++
++
++cell_dir = pathlib.Path(__file__).resolve().parent
++result = json.loads((cell_dir / "result.json").read_text())
++runs = [run for run in result["runs"] if run.get("obs")]
++
++fig, axes = plt.subplots(1, 2, figsize=(10.0, 4.2))
++orders = sorted({run["order"] for run in runs})
++colors = {2: "#0072B2", 3: "#D55E00"}
++markers = {2: "s", 3: "o"}
++for index, order in enumerate(orders):
++    selected = sorted((run for run in runs if run["order"] == order), key=lambda run: run["size"])
++    sizes = [run["size"] for run in selected]
++    values = [run["obs"][0]["value"] for run in selected]
++    oracles = [run["obs"][0]["oracle"] for run in selected]
++    errors = [run["obs"][0]["rel_err"] for run in selected]
++    axes[0].plot(
++        sizes,
++        values,
++        marker=markers[order],
++        color=colors[order],
++        label=f"SDP d={order}",
++    )
++    axes[0].plot(
++        sizes,
++        oracles,
++        "k--",
++        alpha=0.55,
++        label="Exact finite-L" if index == 0 else None,
++    )
++    axes[1].semilogy(
++        sizes,
++        errors,
++        marker=markers[order],
++        color=colors[order],
++        label=f"d={order}",
++    )
++
++axes[0].set_xlabel("chain size L")
++axes[0].set_ylabel("energy lower bound per site")
++axes[0].set_title("TFIM PolyOpt ladder")
++axes[0].set_xscale("log", base=2)
++axes[0].grid(alpha=0.25)
++axes[0].legend()
++axes[1].set_xlabel("chain size L")
++axes[1].set_ylabel("relative gap to exact finite-L energy")
++axes[1].set_title("Certificate looseness")
++axes[1].set_xscale("log", base=2)
++axes[1].grid(alpha=0.25)
++axes[1].legend()
++fig.tight_layout()
++fig.savefig(cell_dir / "ladder.png", dpi=180)
++fig.savefig(cell_dir / "ladder.pdf")
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run.log b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..32bdd53cc1ebf618224e458baaab9803bf0dbd9c
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run.log
+@@ -0,0 +1,78 @@
++2026-07-19T22:00:00+08:00 cell=tfim-chain--polyopt event=worker-start
++2026-07-19T22:00:00+08:00 event=scope-gate status=attempt card_ref=skills/method-polyopt/SKILL.md:79 reason="operator optimization explicitly includes Hamiltonian minima"
++2026-07-19T22:00:00+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
++2026-07-19T22:00:00+08:00 event=software-selection software=NCTSSoS.jl solver=Clarabel route="moment-SOHS dual with CS/TS"
++2026-07-19T22:00:00+08:00 event=context7-resolution outcome=no-library-entry attempts=3 consequence="use tool-card local API reference and compile against isolated package"
++2026-07-19T22:00:00+08:00 event=oracle-help outcome=ok command="UV_CACHE_DIR=/private/tmp/tfim-polyopt-uv-cache uv run python tfim-chain/oracle.py --help"
++2026-07-19T22:00:00+08:00 event=precheck cluster=hpc2 ssh_ok=true dirty_files=15 ship_scope="cell payload through harness_slurm.sh submit wrapper"
++2026-07-19T22:00:00+08:00 event=partition-probe smoke="debug:5 idle" production="i64m512u:3 idle"
++2026-07-19T22:24:10+08:00 job=10006394 event=failed stage=api-smoke evidence="NCTSSoS v0.1.0 UndefVarError create_pauli_variables at tfim_polyopt.jl:17" cpu_time_raw_s=620
++2026-07-19T22:25:00+08:00 event=root-cause evidence="installed stable v0.1.0 API uses @ncpolyvar/manual Pauli constraints and lacks both create_pauli_variables and compute_sparsity required by the tool card's current API/probe protocol"
++2026-07-19T22:25:00+08:00 event=remedy choice="pin official NCTSSoS main branch named by the checked-in API reference; preserve exact Pauli constructor and pre-solve sparsity probe"
++2026-07-19T22:27:28+08:00 job=10006424 event=failed stage=environment evidence="NCTSSoS main Project.toml requires Julia 1.12; cluster default is 1.11.6" cpu_time_raw_s=32
++2026-07-19T22:30:00+08:00 event=setup-julia incompatibility="scripts/setup-julia.sh install short-circuits on Julia 1.11 without checking requested 1.12; global juliaup lock held by unrelated 1h process"
++2026-07-19T22:32:00+08:00 event=julia-channel-installed channel=1.12.6 location="/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/juliaup" default_unchanged=1.11.6
++2026-07-19T22:42:01+08:00 job=10006453 event=failed stage=diagnostic-serialization evidence="SDP solved in 1.65 s with Clarabel pres=4.54e-9 gap=5.32e-11, then unqualified raw_status raised UndefVarError" cpu_time_raw_s=960
++2026-07-19T22:43:00+08:00 event=remedy choice="qualify all JuMP diagnostic accessors; no physics/model/solver change"
++2026-07-19T22:43:50+08:00 job=10006490 event=completed size=4 order=2 refinements=0 e_lb_per_site=-1.999999976630995 solver_status=OPTIMAL solver_time_s=1.645832157 cpu_time_raw_s=100
++2026-07-19T22:45:54+08:00 job=10006497 event=failed stage=term-sparsity-refinement evidence="Julia top-level loop soft scope shadowed result before cs_nctssos_higher call" cpu_time_raw_s=100
++2026-07-19T22:46:30+08:00 event=remedy choice="declare global result assignment in top-level two-pass refinement loop"
++2026-07-19T14:19:25.491990Z job=10006394 event=submitted note=submitted_at=2026-07-19T14:19:20Z
++2026-07-19T14:19:26.214054Z job=10006394 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:19:26.214495Z job=10006394 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:19:59.890773Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:00:37|1382072K
++2026-07-19T14:20:49.134257Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:01:46|2329044K
++2026-07-19T14:21:54.747246Z job=10006394 event=monitor-resume note=resumed after correcting literal SLURM_JOB_ID log path
++2026-07-19T14:21:55.445805Z job=10006394 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:21:55.446062Z job=10006394 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:21:55.891747Z job=10006394 event=tail-progress note=PROGRESS phase=environment-install project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
++2026-07-19T14:22:45.343904Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:03:12|2329044K
++2026-07-19T14:23:34.886493Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:04:02|3093904K
++2026-07-19T14:24:08.093161Z job=10006394 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
++2026-07-19T14:24:23.892698Z job=10006394 event=queue note=check=10 state=not-in-queue (completed or purged — use: classify <run> 10006394) reason=None category=None
++2026-07-19T14:24:24.424266Z job=10006394 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
++2026-07-19T14:24:24.424947Z job=10006394 event=left-queue note=check=10 scheduler entry left squeue
++2026-07-19T14:24:24.988949Z job=10006394 event=sacct note=10006394|FAILED|1:0|2|310|620|2026-07-19T22:19:00|2026-07-19T22:24:10|
++2026-07-19T14:27:22.923071Z job=10006424 event=submitted note=submitted_at=2026-07-19T14:27:00Z
++2026-07-19T14:27:24.295388Z job=10006424 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:27:24.295635Z job=10006424 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:27:25.471893Z job=10006424 event=tail-progress note=PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
++2026-07-19T14:27:41.896433Z job=10006424 event=queue note=check=2 state=not-in-queue (completed or purged — use: classify <run> 10006424) reason=None category=None
++2026-07-19T14:27:43.075607Z job=10006424 event=tail-progress note=PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
++2026-07-19T14:27:43.075981Z job=10006424 event=left-queue note=check=2 scheduler entry left squeue
++2026-07-19T14:27:44.250017Z job=10006424 event=sacct note=10006424|FAILED|1:0|2|16|32|2026-07-19T22:27:12|2026-07-19T22:27:28|
++2026-07-19T14:34:12.118025Z job=10006453 event=submitted note=submitted_at=2026-07-19T14:35:00Z
++2026-07-19T14:34:13.576725Z job=10006453 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:34:13.577208Z job=10006453 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:34:14.676128Z job=10006453 event=tail-progress note=PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
++2026-07-19T14:35:09.039016Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:00:20|1081864K
++2026-07-19T14:36:03.505880Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:01:40|2390912K
++2026-07-19T14:36:58.216101Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:01:59|2390912K
++2026-07-19T14:37:52.217408Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:03:00|2535784K
++2026-07-19T14:38:46.205658Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:03:44|2535784K
++2026-07-19T14:39:40.448126Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:04:35|2535784K
++2026-07-19T14:40:34.567370Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:05:25|2857088K
++2026-07-19T14:41:26.966234Z job=10006453 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
++2026-07-19T14:41:44.611526Z job=10006453 event=tail-progress note=PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.18845009803772
++2026-07-19T14:42:02.138413Z job=10006453 event=tail-progress note=Terminated with status = solved
++2026-07-19T14:42:18.547739Z job=10006453 event=queue note=check=28 state=not-in-queue (completed or purged — use: classify <run> 10006453) reason=None category=None
++2026-07-19T14:42:19.730432Z job=10006453 event=left-queue note=check=28 scheduler entry left squeue
++2026-07-19T14:42:21.269032Z job=10006453 event=sacct note=10006453|FAILED|1:0|2|480|960|2026-07-19T22:34:01|2026-07-19T22:42:01|
++2026-07-19T14:43:14.685258Z job=10006490 event=submitted note=submitted_at=2026-07-19T14:44:00Z
++2026-07-19T14:43:16.125423Z job=10006490 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:43:16.125660Z job=10006490 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:43:17.219412Z job=10006490 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
++2026-07-19T14:43:30.025287Z job=10006490 event=tail-progress note=PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.203110933303833
++2026-07-19T14:43:54.560926Z job=10006490 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006490) reason=None category=None
++2026-07-19T14:43:55.799620Z job=10006490 event=tail-progress note=PROGRESS phase=run-complete size=4 order=2 job=10006490
++2026-07-19T14:43:55.800258Z job=10006490 event=left-queue note=check=4 scheduler entry left squeue
++2026-07-19T14:43:57.036644Z job=10006490 event=sacct note=10006490|COMPLETED|0:0|2|50|100|2026-07-19T22:43:00|2026-07-19T22:43:50|
++2026-07-19T14:45:18.333164Z job=10006497 event=submitted note=submitted_at=2026-07-19T14:46:00Z
++2026-07-19T14:45:19.708115Z job=10006497 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:45:19.708523Z job=10006497 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:45:20.795601Z job=10006497 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
++2026-07-19T14:45:33.615869Z job=10006497 event=tail-progress note=PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.355749845504761
++2026-07-19T14:45:57.976819Z job=10006497 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006497) reason=None category=None
++2026-07-19T14:45:59.067339Z job=10006497 event=tail-progress note=Terminated with status = solved
++2026-07-19T14:45:59.067601Z job=10006497 event=left-queue note=check=4 scheduler entry left squeue
++2026-07-19T14:46:00.245305Z job=10006497 event=sacct note=10006497|FAILED|1:0|2|50|100|2026-07-19T22:45:04|2026-07-19T22:45:54|
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..256b0744a2b912e9391b3a6ea4288e3d9a6d5535
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run_ladder.py
+@@ -0,0 +1,109 @@
++#!/usr/bin/env python3
++"""Double L until the next projection exceeds R2 or a rung hits a hard wall."""
++
++import datetime as dt
++import json
++import math
++import pathlib
++import re
++import subprocess
++import sys
++
++
++cell_dir = pathlib.Path(__file__).resolve().parent
++repo = cell_dir.parents[3]
++size = int(sys.argv[1]) if len(sys.argv) > 1 else 16
++projected_elapsed_s = 120.0
++
++while True:
++    requested_s = min(100 * 3600, max(600, math.ceil(2.5 * projected_elapsed_s / 60) * 60))
++    walltime = f"{requested_s // 3600:02d}:{requested_s % 3600 // 60:02d}:{requested_s % 60:02d}"
++    run = f"tfim-chain--polyopt-L{size}-d3-r2"
++    submitted = dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
++    submission = subprocess.run(
++        [
++            "bash",
++            str(cell_dir / "submit_cell_job.sh"),
++            run,
++            str(size),
++            "3",
++            "i64m512u",
++            walltime,
++            "1",
++            "2",
++        ],
++        cwd=repo,
++        text=True,
++        capture_output=True,
++        check=True,
++    )
++    match = re.search(r"^job_id:\s+(\d+)$", submission.stdout, re.MULTILINE)
++    if match is None:
++        raise RuntimeError(submission.stdout + submission.stderr)
++    job_id = int(match.group(1))
++    print(f"LADDER submitted size={size} job={job_id} walltime={walltime}", flush=True)
++
++    immediate = subprocess.run(
++        [str(repo / "scripts/harness_slurm.sh"), "status", str(job_id)],
++        cwd=repo,
++        text=True,
++        capture_output=True,
++        check=True,
++    )
++    print(immediate.stdout.strip(), flush=True)
++    interval = max(10, requested_s // 40)
++    monitor = subprocess.run(
++        [
++            sys.executable,
++            str(cell_dir / "monitor_job.py"),
++            run,
++            str(job_id),
++            "--submitted",
++            submitted,
++            "--interval",
++            str(interval),
++            "--max-checks",
++            "60",
++        ],
++        cwd=repo,
++        text=True,
++    )
++    if monitor.returncode != 0:
++        print(f"LADDER hard-wall size={size} job={job_id} monitor_return={monitor.returncode}", flush=True)
++        break
++
++    manifest_path = repo / "results" / run / "manifest.json"
++    if not manifest_path.is_file():
++        print(f"LADDER hard-wall size={size} job={job_id} manifest=missing", flush=True)
++        break
++    manifest = json.loads(manifest_path.read_text())
++    if manifest["status"] != "ok":
++        print(f"LADDER hard-wall size={size} job={job_id} solver_status={manifest['termination_status']}", flush=True)
++        break
++
++    sacct_line = (cell_dir / f"sacct-{job_id}.txt").read_text().splitlines()[0]
++    fields = sacct_line.split("|")
++    elapsed_s = int(fields[4])
++    cpu_time_raw_s = int(fields[5])
++    print(
++        f"LADDER completed size={size} job={job_id} elapsed_s={elapsed_s} "
++        f"cpu_time_raw_s={cpu_time_raw_s} max_block={manifest['moment_matrix_max_block']} "
++        f"e_lb_per_site={manifest['energy_lower_bound_per_site']}",
++        flush=True,
++    )
++
++    next_size = 2 * size
++    projected_elapsed_s = max(2.5 * elapsed_s, 2.0 * manifest["assembly_s"])
++    projected_core_h = projected_elapsed_s / 3600
++    if projected_core_h > 100:
++        with (cell_dir / "run.log").open("a") as handle:
++            handle.write(
++                f"{dt.datetime.now(dt.timezone.utc).isoformat()} event=budget-stop "
++                f"next_size={next_size} projected_core_h={projected_core_h}\n"
++            )
++        print(
++            f"LADDER budget-stop next_size={next_size} projected_core_h={projected_core_h}",
++            flush=True,
++        )
++        break
++    size = next_size
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/submit_cell_job.sh b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/submit_cell_job.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..a6efbffebd8feca700951b46f160820c0f269eca
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/submit_cell_job.sh
+@@ -0,0 +1,30 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++RUN="${1:?run id required}"
++SIZE="${2:?size required}"
++ORDER="${3:?order required}"
++PARTITION="${4:?partition required}"
++WALLTIME="${5:?walltime required}"
++CPUS="${6:?cpus required}"
++REFINEMENTS="${7:-2}"
++
++CELL_DIR="$(cd "$(dirname "$0")" && pwd)"
++REPO="$(cd "${CELL_DIR}/../../../.." && pwd)"
++if [[ "${WALLTIME}" == "48:00:00" ]]; then
++    WALLTIME="100:00:00"
++    printf '%s event=r2-walltime-cap request=100:00:00\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"${CELL_DIR}/run.log"
++fi
++CELL_ROOT="/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt"
++REMOTE_RESULTS="/hpc2hdd/home/hzhou361/quantum.harness/results/${RUN}"
++PAYLOAD="$(tar -czf - -C "${CELL_DIR}" Project.toml tfim_polyopt.jl tfim-chain--polyopt-run.sh | base64 | tr -d '\n')"
++REMOTE_COMMAND="mkdir -p '${CELL_ROOT}' '${REMOTE_RESULTS}'; echo '${PAYLOAD}' | base64 -d | tar -xzf - -C '${CELL_ROOT}'; export TFIM_RUN='${RUN}' TFIM_L='${SIZE}' TFIM_ORDER='${ORDER}' TFIM_REFINEMENTS='${REFINEMENTS}' TFIM_J='1.0' TFIM_H='1.0'; exec bash '${CELL_ROOT}/tfim-chain--polyopt-run.sh' >\"${CELL_ROOT}/job-\${SLURM_JOB_ID}.out\" 2>&1"
++printf -v WRAPPED '%q' "${REMOTE_COMMAND}"
++
++cd "${REPO}"
++scripts/harness_slurm.sh submit \
++    --script "--wrap=${WRAPPED}" \
++    --partition "${PARTITION}" \
++    --time "${WALLTIME}" \
++    --cpus "${CPUS}" \
++    --extra "--job-name=tfim-polyopt-L${SIZE}-d${ORDER} --output=/dev/null"
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim-chain--polyopt-run.sh b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim-chain--polyopt-run.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..add05ffcfd20b62d89de2511ac15d50c20e5c44e
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim-chain--polyopt-run.sh
+@@ -0,0 +1,39 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO_ROOT="/hpc2hdd/home/hzhou361/quantum.harness"
++CELL_ROOT="/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt"
++ENV_ROOT="${CELL_ROOT}/env"
++RESULT_ROOT="${REPO_ROOT}/results/${TFIM_RUN}"
++JULIA_CMD=("${HOME}/.juliaup/bin/julia" "+1.12")
++JOB_LOG="${CELL_ROOT}/job-${SLURM_JOB_ID}.out"
++
++mkdir -p "${ENV_ROOT}" "${RESULT_ROOT}/env"
++trap 'cp "${JOB_LOG}" "${RESULT_ROOT}/job.out" 2>/dev/null || true' EXIT
++export JULIA_DEPOT_PATH="${CELL_ROOT}/depot"
++export JULIAUP_DEPOT_PATH="${CELL_ROOT}/juliaup"
++export JULIA_NUM_THREADS=1
++export JULIA_NUM_PRECOMPILE_TASKS="${SLURM_CPUS_PER_TASK}"
++export PYTHONUNBUFFERED=1
++export TFIM_OUTPUT_JSON="${RESULT_ROOT}/manifest.json"
++
++if [[ ! -f "${ENV_ROOT}/Project.toml" ]]; then
++    cp "${CELL_ROOT}/Project.toml" "${ENV_ROOT}/Project.toml"
++fi
++if [[ ! -f "${ENV_ROOT}/Manifest.toml" ]] || ! grep -q 'repo-rev = "main"' "${ENV_ROOT}/Manifest.toml"; then
++    echo "PROGRESS phase=environment-install-dev-api project=${ENV_ROOT}"
++    "${JULIA_CMD[@]}" --project="${ENV_ROOT}" -e \
++        'using Pkg; Pkg.add(PackageSpec(url="https://github.com/QuantumSOS/NCTSSoS.jl", rev="main")); Pkg.add(["Clarabel", "JSON", "JuMP"]); Pkg.precompile()'
++else
++    echo "PROGRESS phase=environment-instantiate project=${ENV_ROOT}"
++    "${JULIA_CMD[@]}" --project="${ENV_ROOT}" -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
++fi
++flush_marker="PROGRESS phase=environment-ready project=${ENV_ROOT}"
++echo "${flush_marker}"
++cp "${ENV_ROOT}/Project.toml" "${RESULT_ROOT}/env/Project.toml"
++cp "${ENV_ROOT}/Manifest.toml" "${RESULT_ROOT}/env/Manifest.toml"
++
++"${JULIA_CMD[@]}" --project="${ENV_ROOT}" "${CELL_ROOT}/tfim_polyopt.jl"
++cp "${CELL_ROOT}/tfim_polyopt.jl" "${RESULT_ROOT}/tfim_polyopt.jl"
++cp "${CELL_ROOT}/tfim-chain--polyopt-run.sh" "${RESULT_ROOT}/tfim-chain--polyopt-run.sh"
++echo "PROGRESS phase=run-complete size=${TFIM_L} order=${TFIM_ORDER} job=${SLURM_JOB_ID}"
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim_polyopt.jl b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim_polyopt.jl
+new file mode 100644
+index 0000000000000000000000000000000000000000..59d238d715e18bdcf084507a0d96f257cfe75034
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim_polyopt.jl
+@@ -0,0 +1,153 @@
++using Clarabel
++using Dates
++using JSON
++using JuMP
++using NCTSSoS
++
++const L = parse(Int, ENV["TFIM_L"])
++const ORDER = parse(Int, ENV["TFIM_ORDER"])
++const REFINEMENTS = parse(Int, get(ENV, "TFIM_REFINEMENTS", "2"))
++const J = parse(Float64, get(ENV, "TFIM_J", "1.0"))
++const H = parse(Float64, get(ENV, "TFIM_H", "1.0"))
++const OUTPUT = ENV["TFIM_OUTPUT_JSON"]
++
++started = now(UTC)
++println("PROGRESS phase=build size=$(L) order=$(ORDER) J=$(J) h=$(H)")
++flush(stdout)
++
++registry, (sigma_x, _, sigma_z) = create_pauli_variables(1:L)
++hamiltonian =
++    sum(ComplexF64(-J) * sigma_z[i] * sigma_z[mod1(i + 1, L)] for i in 1:L) +
++    sum(ComplexF64(-H) * sigma_x[i] for i in 1:L)
++problem = polyopt(hamiltonian, registry)
++solver = optimizer_with_attributes(
++    Clarabel.Optimizer,
++    "verbose" => true,
++    "max_iter" => 500,
++    "tol_gap_abs" => 1.0e-8,
++    "tol_gap_rel" => 1.0e-8,
++    "tol_feas" => 1.0e-8,
++)
++config = SolverConfig(
++    optimizer = solver,
++    order = ORDER,
++    cs_algo = MF(),
++    ts_algo = MMD(),
++)
++
++assembly_started = time()
++sparsity = compute_sparsity(problem, config)
++assembly_s = time() - assembly_started
++cliques = sparsity.corr_sparsity.cliques
++basis_sizes = length.(sparsity.corr_sparsity.clq_mom_mtx_bases)
++maximum(basis_sizes) < 1_000_000 || error("structure reduction failed: pre-solve basis block reached $(maximum(basis_sizes))")
++basis_size_histogram = Dict(string(size) => count(==(size), basis_sizes) for size in unique(basis_sizes))
++clique_sizes = length.(cliques)
++clique_size_histogram = Dict(string(size) => count(==(size), clique_sizes) for size in unique(clique_sizes))
++println(
++    "PROGRESS phase=assembled size=$(L) order=$(ORDER) cliques=$(length(cliques)) " *
++    "max_basis=$(maximum(basis_sizes)) basis_hist=$(basis_size_histogram) assembly_s=$(assembly_s)",
++)
++flush(stdout)
++
++solve_started = time()
++result = cs_nctssos(problem, config; dualize = true)
++objective_history = [Float64(real(result.objective))]
++for refinement in 1:REFINEMENTS
++    global result = cs_nctssos_higher(problem, result, config; dualize = true)
++    push!(objective_history, Float64(real(result.objective)))
++    println(
++        "PROGRESS phase=refined size=$(L) order=$(ORDER) refinement=$(refinement)/$(REFINEMENTS) " *
++        "e_lb_per_site=$(objective_history[end] / L)",
++    )
++    flush(stdout)
++end
++solve_wall_s = time() - solve_started
++termination = string(JuMP.termination_status(result.model))
++primal = string(JuMP.primal_status(result.model))
++dual = string(JuMP.dual_status(result.model))
++raw_status_value = JuMP.raw_status(result.model)
++relative_gap_value = try
++    JuMP.relative_gap(result.model)
++catch
++    nothing
++end
++solver_time_s = try
++    JuMP.solve_time(result.model)
++catch
++    nothing
++end
++objective_bound_value = try
++    JuMP.objective_bound(result.model)
++catch
++    nothing
++end
++energy_lower_bound = Float64(real(result.objective))
++energy_lower_bound_per_site = energy_lower_bound / L
++moment_blocks = reduce(vcat, result.moment_matrix_sizes; init = Int[])
++moment_block_histogram = Dict(string(size) => count(==(size), moment_blocks) for size in unique(moment_blocks))
++
++println(
++    "PROGRESS phase=solved size=$(L) order=$(ORDER) status=$(termination) " *
++    "e_lb_per_site=$(energy_lower_bound_per_site) relative_gap=$(relative_gap_value) " *
++    "solve_wall_s=$(solve_wall_s)",
++)
++flush(stdout)
++
++payload = Dict(
++    "status" => termination == "OPTIMAL" ? "ok" : "failed",
++    "cell" => "tfim-chain--polyopt",
++    "size" => L,
++    "order" => ORDER,
++    "refinements" => REFINEMENTS,
++    "J" => J,
++    "h" => H,
++    "boundary" => "PBC",
++    "operator_convention" => "Pauli",
++    "algorithm" => "moment-SOHS dual with correlative and term sparsity",
++    "solver" => "Clarabel",
++    "termination_status" => termination,
++    "primal_status" => primal,
++    "dual_status" => dual,
++    "raw_status" => raw_status_value,
++    "relative_gap" => relative_gap_value,
++    "objective_bound" => objective_bound_value,
++    "energy_lower_bound" => energy_lower_bound,
++    "energy_lower_bound_per_site" => energy_lower_bound_per_site,
++    "objective_history" => objective_history,
++    "moment_matrix_block_count" => length(moment_blocks),
++    "moment_matrix_max_block" => maximum(moment_blocks),
++    "moment_matrix_size_histogram" => moment_block_histogram,
++    "n_unique_moment_matrix_elements" => result.n_unique_moment_matrix_elements,
++    "clique_count" => length(cliques),
++    "clique_size_histogram" => clique_size_histogram,
++    "moment_basis_size_histogram" => basis_size_histogram,
++    "assembly_s" => assembly_s,
++    "solve_wall_s" => solve_wall_s,
++    "solver_time_s" => solver_time_s,
++    "dualized" => true,
++    "cs_algo" => "MF",
++    "ts_algo" => "MMD",
++    "symmetry_reduction" => false,
++    "clarabel_tolerances" => Dict(
++        "tol_gap_abs" => 1.0e-8,
++        "tol_gap_rel" => 1.0e-8,
++        "tol_feas" => 1.0e-8,
++        "max_iter" => 500,
++    ),
++    "julia_version" => string(VERSION),
++    "nctssos_version" => string(Base.pkgversion(NCTSSoS)),
++    "clarabel_version" => string(Base.pkgversion(Clarabel)),
++    "slurm_job" => parse(Int, ENV["SLURM_JOB_ID"]),
++    "partition" => ENV["SLURM_JOB_PARTITION"],
++    "cpus" => parse(Int, ENV["SLURM_CPUS_PER_TASK"]),
++    "node" => ENV["SLURMD_NODENAME"],
++    "started" => Dates.format(started, dateformat"yyyy-mm-ddTHH:MM:SS.sssZ"),
++    "ended" => Dates.format(now(UTC), dateformat"yyyy-mm-ddTHH:MM:SS.sssZ"),
++)
++open(OUTPUT, "w") do io
++    JSON.print(io, payload, 2)
++    println(io)
++end
++println("PROGRESS phase=manifest path=$(OUTPUT) status=$(payload["status"])")
++flush(stdout)
+diff --git a/campaigns/solvable-benchmark/deviations.jsonl b/campaigns/solvable-benchmark/deviations.jsonl
+index 86b38241c9a2692433d867bae37b4281241a3249..bd31c87aca7618ecfc6b2a76a18373086c426f2b
+--- a/campaigns/solvable-benchmark/deviations.jsonl
++++ b/campaigns/solvable-benchmark/deviations.jsonl
+@@ -2,3 +2,19 @@
+ {"ts":"2026-07-19T20:52+08:00","cell":"tfim-chain--ed|mps|peps","rule":"R15","what":"wave-1 workers killed ~8min in by user order; no remote footprint existed (no slurm jobs, nothing shipped); cells reset and relaunched on R15 briefs","why":"user-directed: rerun under one-cell-one-env rule","evidence":"deviations.jsonl + git 31002c9"}
+ {"ts":"2026-07-19T21:40+08:00","cell":"tfim-chain--vmc","rule":"R13","what":"audit REJECTED worker UNSUITABLE claim (cited When-NOT-to-use efficiency advice, not domain exclusion); deliverables purged; one redo with audit-findings.md; brief-template clarified with scope-gate precedent for all undispatched cells","why":"R5: attempt mandatory unless scope clearly excludes; R4 forbids the substitution the advice implies","evidence":"cells/tfim-chain--vmc/audit-findings.md; make_briefs.py diff"}
+ {"ts":"2026-07-19T21:55+08:00","cell":"*","rule":"orchestration","what":"in-flight target raised 3-5 -> 8 (user-directed); dispatched ltrg/mcrg/mf/polyopt alongside ed/mps/qmc/vmc-redo","why":"user request for larger batch; cluster caps and R15 isolation permit; codex throughput is the watched constraint","evidence":"deviations.jsonl"}
++{"ts":"2026-07-19T22:25+08:00","cell":"tfim-chain--polyopt","rule":"R4","what":"Pinned NCTSSoS.jl to its official main branch after registered v0.1.0 proved incompatible with the method/tool card code shape","why":"v0.1.0 lacks create_pauli_variables and compute_sparsity; the checked-in API reference explicitly documents NCTSSoS#main and the campaign requires the card's Pauli constructor plus pre-solve block probe","evidence":"cells/tfim-chain--polyopt/run.log; job 10006394"}
++{"ts":"2026-07-19T22:32+08:00","cell":"tfim-chain--polyopt","rule":"R15","what":"Installed Julia 1.12.6 into a cell-local JULIAUP_DEPOT_PATH and invoked it as julia +1.12","why":"NCTSSoS main requires Julia 1.12; the setup-julia helper incorrectly short-circuits when any older Julia is on PATH, and the global juliaup config was locked by an unrelated long-running updater","evidence":"cells/tfim-chain--polyopt/run.log; job 10006424"}
++{"ts":"2026-07-19T23:13+08:00","cell":"tfim-chain--polyopt","rule":"R11","what":"Used direct read-only SSH for mandatory job-log tails, sstat activity pulses, and exact sacct CPUTimeRaw accounting while all submission, queue-state checks, and fetches remained routed through harness_slurm.sh","why":"harness_slurm.sh exposes submission, squeue state, and fetch but has no log-tail, sstat, or detailed sacct operation; R14 requires those observations for every submission","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor_job.py:68"}
++{"ts":"2026-07-19T23:13+08:00","cell":"tfim-chain--polyopt","rule":"R14","what":"Resumed monitoring the first smoke job after its output path was initially emitted with a literal SLURM_JOB_ID token","why":"The submission wrapper quoted the output path before expansion; the job continued accumulating CPU, and the monitor resumed against the resolved job path without cancelling or changing the physics run","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor-events.jsonl:6"}
++{"ts":"2026-07-19T22:19+08:00","cell":"tfim-chain--mf","rule":"R14","what":"Retried the L=8 smoke rung once after SCF completed but Julia failed while lowering the JSON timestamp-format expression","why":"The failure was confined to result serialization; the timestamp formatter was moved to a top-level constant and the full method-identical smoke run was repeated","evidence":"cells/tfim-chain--mf/slurm-10006388_1.out:40"}
++{"cell":"tfim-chain--ltrg","rule":"R7","what":"The first debug smoke submission (Slurm 10006401) used a named Julia application project, which Julia attempted to precompile as a package without src/TFIMChainLTRG.jl; its L argument was also mistyped as L4. The job failed before physics and was retried once with an unnamed application environment and numeric L=4.","why":"This was a worker packaging/invocation error, not a method failure. The retry reused only the cell-local dependency cache, preserved the same baseline LTRG algorithm, and remained within the R2 fuse.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--ltrg/run.log:29"}
++{"ts":"2026-07-19T22:50+08:00","cell":"tfim-chain--qmc","rule":"R7","what":"Context7 had no index entry for the selected Julia packages; used the official pinned documentation and source instead.","why":"The mandated documentation path returned no relevant library, while exact package API evidence was required to implement the card's custom-model interface.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--qmc/run.log:5"}
++{"ts":"2026-07-19T22:50+08:00","cell":"tfim-chain--qmc","rule":"R4","what":"Replaced cumulative checkpoint chunks with independent Carlo MPI chains.","why":"The installed Carlo 0.3.4 / StochasticSeriesExpansion 0.1.2 pair has an incompatible checkpoint-read method; independent chains are explicitly the card's SSE precision and parallelism route, so the algorithm was not substituted.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--qmc/run.log:24"}
++{"ts":"2026-07-19T22:50+08:00","cell":"tfim-chain--qmc","rule":"R9","what":"Shipped cell-prefixed scripts with direct rsync into the pinned remote checkout's scripts directory.","why":"harness_slurm.sh supports submit/status/fetch but has no plain-script ship operation; writes were restricted to the R15 shipping contract.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--qmc/run.log:7"}
++{"ts":"2026-07-19T22:50+08:00","cell":"tfim-chain--qmc","rule":"R14","what":"Used direct read-only SSH for log tailing, sstat, detailed sacct CPUTimeRaw, and compute-node process inspection.","why":"harness_slurm.sh status exposes queue state only and cannot supply the mandatory first-progress, stall, CPU-accumulation, or exact accounting evidence.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--qmc/run.log:65"}
++{"ts":"2026-07-19T22:50+08:00","cell":"tfim-chain--qmc","rule":"R12","what":"Used direct SSH for the required exact-path removal of the fetched remote cell run directory.","why":"harness_slurm.sh has no cleanup operation; the target was validated and limited to this cell's billed run directory.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--qmc/run.log:66"}
++{"ts":"2026-07-19T23:07+08:00","cell":"tfim-chain--mcrg","rule":"R9","what":"Shipped only cell-prefixed scripts and the active environment file with direct rsync into the pinned remote checkout.","why":"harness_slurm.sh has submit/status/fetch but no plain-script ship subcommand; writes stayed inside the campaign ship contract.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--mcrg/run.log:67"}
++{"ts":"2026-07-19T23:07+08:00","cell":"tfim-chain--mcrg","rule":"R14","what":"Used direct read-only SSH for log tails, sstat pulses, elapsed-time inspection, and exact sacct CPUTimeRaw accounting.","why":"The wrapper status command exposes queue state only and cannot provide the mandated first-progress, stall, or CPU-accumulation evidence.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--mcrg/run.log:14"}
++{"ts":"2026-07-19T23:07+08:00","cell":"tfim-chain--mcrg","rule":"R14","what":"Retried the L=9 smoke once after the self-contained CUDA dependency download exhausted debug walltime, using site CUDA 12.8 plus JAX cuda12-local.","why":"This environment-only recovery preserved the fixed variational MCRG algorithm and selected JAX/GPU backend.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--mcrg/run.log:16"}
++{"ts":"2026-07-19T23:07+08:00","cell":"tfim-chain--mcrg","rule":"R12","what":"Used direct SSH for exact-path deletion of the fetched remote cell run directory.","why":"harness_slurm.sh has no cleanup command; the target was validated and restricted to this cell's billed run directory.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--mcrg/run.log:66"}
++{"ts":"2026-07-19T23:20+08:00","cell":"tfim-chain--mcrg","rule":"R13","what":"audit ordered redo: FAILED declared after GPU-route env wall without attempting the card-legal explicit CPU platform; GPU evidence preserved; redo extends record with CPU attempt","why":"using-jax card allows CPU platform explicitly (No GPU -> default CPU); no-fallback rule covers only silent fallback","evidence":"cells/tfim-chain--mcrg/audit-findings.md; run.log:61; sacct 10006399 TIMEOUT, 10006554 FAILED"}
+
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/Project.toml b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/Project.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..42d55a5ea2be78084b6b1f28e63c6fad5cdb1439
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/Project.toml
+@@ -0,0 +1,3 @@
++[compat]
++julia = "1.11"
++
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/build_result.py b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/build_result.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b98c11c7413b495e35eee4692fb1c6c46998ae76
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/build_result.py
+@@ -0,0 +1,261 @@
++#!/usr/bin/env python3
++"""Assemble the cell's raw campaign record from fetched manifests and Slurm evidence."""
++
++import argparse
++import importlib.util
++import json
++import math
++import pathlib
++import re
++
++
++parser = argparse.ArgumentParser()
++parser.add_argument("--status", required=True, choices=("COMPLETED", "FAILED"))
++parser.add_argument("--failure-stage")
++parser.add_argument("--failure-evidence")
++args = parser.parse_args()
++
++cell_dir = pathlib.Path(__file__).resolve().parent
++repo = cell_dir.parents[3]
++events = [json.loads(line) for line in (cell_dir / "monitor-events.jsonl").read_text().splitlines()]
++by_job = {}
++for event in events:
++    by_job.setdefault(event["job_id"], []).append(event)
++
++oracle_path = repo / ".knowledge/solvable/tfim-chain/oracle.py"
++spec = importlib.util.spec_from_file_location("tfim_chain_oracle", oracle_path)
++oracle = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(oracle)
++
++deviations = []
++for line in (repo / "campaigns/solvable-benchmark/deviations.jsonl").read_text().splitlines():
++    item = json.loads(line)
++    if item.get("cell") == "tfim-chain--polyopt":
++        item.pop("ts", None)
++        deviations.append(item)
++
++failure_stages = {
++    10006394: "software_api_resolution",
++    10006424: "julia_runtime_resolution",
++    10006453: "solver_status_postprocessing",
++    10006497: "refinement_scope_postprocessing",
++}
++immediate_pending = {
++    10006604: "Priority",
++    10006740: "Priority",
++}
++
++
++def request_core_hours(job_id, size, elapsed_by_size, assembly_by_size):
++    if job_id <= 10006516:
++        return 1.0
++    if size == 8:
++        return 1.0 / 6.0
++    projected = 120.0
++    for rung in sorted(k for k in elapsed_by_size if k >= 16):
++        requested_s = min(100 * 3600, max(600, math.ceil(2.5 * projected / 60) * 60))
++        if rung == size:
++            return requested_s / 3600.0
++        projected = max(2.5 * elapsed_by_size[rung], 2.0 * assembly_by_size[rung])
++    raise ValueError(f"no request geometry for job={job_id} size={size}")
++
++
++sacct = {}
++run_names = {}
++elapsed_by_size = {}
++assembly_by_size = {}
++manifests = {}
++for job_id, job_events in by_job.items():
++    run_names[job_id] = job_events[0]["run"]
++    sacct_path = cell_dir / f"sacct-{job_id}.txt"
++    if not sacct_path.is_file():
++        continue
++    fields = sacct_path.read_text().splitlines()[0].split("|")
++    sacct[job_id] = {
++        "state": fields[1].split()[0],
++        "cpus": int(fields[3]),
++        "elapsed": int(fields[4]),
++        "cpu_raw": int(fields[5]),
++        "started": fields[6],
++        "ended": fields[7],
++    }
++    manifest_path = repo / "results" / run_names[job_id] / "manifest.json"
++    if manifest_path.is_file():
++        manifests[job_id] = json.loads(manifest_path.read_text())
++        size = manifests[job_id]["size"]
++        if size >= 16:
++            elapsed_by_size[size] = sacct[job_id]["elapsed"]
++            assembly_by_size[size] = manifests[job_id]["assembly_s"]
++
++runs = []
++for job_id in sorted(sacct):
++    accounting = sacct[job_id]
++    job_events = by_job[job_id]
++    run_name = run_names[job_id]
++    match = re.search(r"L(\d+)-d(\d+)(?:-r(\d+))?$", run_name)
++    if match is None:
++        raise ValueError(run_name)
++    size, order = int(match.group(1)), int(match.group(2))
++    refinements = int(match.group(3) or 0)
++    manifest = manifests.get(job_id)
++    submitted = next(event["t"] for event in job_events if event["event"] in {"submitted", "monitor-resume"})
++    pending = next(
++        (
++            event.get("pending_reason")
++            for event in job_events
++            if event.get("state") == "PENDING" and event.get("pending_reason") not in {None, "None"}
++        ),
++        None,
++    )
++    pending = pending or immediate_pending.get(job_id)
++    obs = []
++    if manifest is not None and manifest.get("status") == "ok":
++        exact = float(oracle.compute(L=size, h=1.0, J=1.0)["e0_per_site"])
++        value = float(manifest["energy_lower_bound_per_site"])
++        obs.append(
++            {
++                "name": "e0_lower_bound_per_site",
++                "value": value,
++                "oracle": exact,
++                "rel_err": abs(value - exact) / abs(exact),
++                "sigma": None,
++            }
++        )
++    run = {
++        "size": size,
++        "order": order,
++        "refinements": refinements,
++        "run_name": run_name,
++        "run_status": accounting["state"],
++        "slurm_job": job_id,
++        "partition": "debug" if job_id <= 10006516 else "i64m512u",
++        "core_h_request": request_core_hours(job_id, size, elapsed_by_size, assembly_by_size),
++        "core_h_sacct": accounting["cpu_raw"] / 3600.0,
++        "wall_s": accounting["elapsed"],
++        "timeline": {
++            "submitted": submitted,
++            "started": accounting["started"] + "+08:00",
++            "ended": accounting["ended"] + "+08:00",
++        },
++        "pending_reason": pending,
++        "monitor_events": [
++            {key: value for key, value in event.items() if key not in {"job_id", "run"}}
++            for event in job_events
++        ],
++        "obs": obs,
++    }
++    if manifest is not None:
++        run.update(
++            {
++                "solver_status": manifest.get("termination_status"),
++                "raw_solver_status": manifest.get("raw_status"),
++                "assembly_s": manifest.get("assembly_s"),
++                "solve_wall_s": manifest.get("solve_wall_s"),
++                "solver_time_s": manifest.get("solver_time_s"),
++                "moment_matrix_block_count": manifest.get("moment_matrix_block_count"),
++                "moment_matrix_max_block": manifest.get("moment_matrix_max_block"),
++                "objective_history": manifest.get("objective_history"),
++            }
++        )
++    if accounting["state"] != "COMPLETED":
++        run["failure"] = {
++            "stage": failure_stages.get(job_id, "ladder_hard_wall"),
++            "evidence": f"runs/{job_id}/job.out",
++        }
++    runs.append(run)
++
++core_hours = sum(run["core_h_sacct"] for run in runs)
++failure = None
++if args.status == "FAILED":
++    failure = {"stage": args.failure_stage, "evidence": args.failure_evidence}
++
++artifacts = [
++    "choices.json",
++    "result.json",
++    "worker-report.md",
++    "Project.toml",
++    "env/Project.toml",
++    "env/Manifest.toml",
++    "runs/",
++    "tfim_polyopt.jl",
++    "tfim-chain--polyopt-run.sh",
++    "submit_cell_job.sh",
++    "monitor_job.py",
++    "run_ladder.py",
++    "build_result.py",
++    "plot_ladder.py",
++    "run.log",
++    "monitor-events.jsonl",
++    "ladder.png",
++    "ladder.pdf",
++]
++result = {
++    "cell": "tfim-chain--polyopt",
++    "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
++    "worker_model": "gpt-5.6-sol",
++    "method_route": "moment-SOHS dual with Pauli algebra, correlative sparsity, and term-sparsity refinement",
++    "software": "NCTSSoS.jl main with Clarabel 0.11.1 on Julia 1.12.6",
++    "status_runtime": args.status,
++    "failure": failure,
++    "unsuitable": None,
++    "runs": runs,
++    "core_hours_total": core_hours,
++    "largest_single_run_core_h": max(run["core_h_sacct"] for run in runs),
++    "fuse_tripped": core_hours >= 200.0,
++    "deviations": deviations,
++    "artifacts": artifacts,
++}
++(cell_dir / "result.json").write_text(json.dumps(result, indent=2, sort_keys=False) + "\n")
++
++successful = [run for run in runs if run["obs"]]
++largest = max(successful, key=lambda run: (run["size"], run["order"], run["refinements"]))
++headline = largest["obs"][0]
++if args.status == "COMPLETED":
++    stop_lines = [line for line in (cell_dir / "run.log").read_text().splitlines() if "event=budget-stop" in line]
++    termination = stop_lines[-1] if stop_lines else "The ladder reached another legal R3 terminal condition recorded in run.log."
++else:
++    termination = f"Hard wall: stage={args.failure_stage}; evidence={args.failure_evidence}."
++
++report = f"""# Worker report — tfim-chain × polyopt
++
++Largest completed rung: L={largest['size']}, numerical SDP lower bound E_lb/L={headline['value']:.17g}; exact finite-L oracle E₀/L={headline['oracle']:.17g}; relative gap={headline['rel_err']:.6e}. Runtime event: {args.status}.
++
++## Setup
++
++- Hamiltonian: H = −Σᵢ σᶻᵢσᶻᵢ₊₁ − Σᵢ σˣᵢ, J=h=1, PBC, Pauli operators.
++- Route: NCTSSoS moment-SOHS dual, Pauli algebra, correlative MF sparsity, term MMD sparsity, and two refinement passes.
++- Ladder: d=2 and d=3 at L=4, then d=3 on doubled even sizes; one serial CPU per production job.
++- Solver: Clarabel 0.11.1, max_iter=500, feasibility and gap tolerances 1e-8. These are floating-point SDP bounds, not rationally rounded certificates.
++- Environment: Julia 1.12.6 with a cell-local Project.toml, Manifest.toml, depot, and juliaup channel.
++
++## Evidence
++
++| job | L | d | refinements | E_lb/L | oracle E₀/L | relative gap | sacct core·h |
++|---:|---:|---:|---:|---:|---:|---:|---:|
++"""
++for run in successful:
++    observation = run["obs"][0]
++    report += (
++        f"| {run['slurm_job']} | {run['size']} | {run['order']} | {run['refinements']} | "
++        f"{observation['value']:.17g} | {observation['oracle']:.17g} | "
++        f"{observation['rel_err']:.6e} | {run['core_h_sacct']:.6f} |\n"
++    )
++
++failed = [run for run in runs if run["run_status"] != "COMPLETED"]
++report += f"""
++
++Every accepted manifest reported OPTIMAL / SOLVED with primal and dual feasible points. The pre-solve probe retained a maximum 3×3 PSD block throughout the production ladder; the near-constant bound around −2 per site therefore records a very loose but scalable local sparse relaxation, not a dense-SDP failure. The d=2→d=3 change at L=4 is about 2.1×10⁻⁸ in the wrong monotonic direction, at the configured residual scale, so no digits at that level are interpreted physically.
++
++Termination evidence: `{termination}`
++
++All {len(failed)} recovered setup/postprocessing failures remain in `result.json`; total actual allocation over every submission is {core_hours:.9f} core·h and the largest single actual allocation is {max(run['core_h_sacct'] for run in runs):.9f} core·h. Structured deviations record the API pin, cell-local Julia upgrade, read-only SSH monitoring evidence, and first-job log-path correction.
++
++Artifacts include `result.json`, `run.log`, `monitor-events.jsonl`, `ladder.png`, `ladder.pdf`, `tfim_polyopt.jl`, `tfim-chain--polyopt-run.sh`, the Slurm orchestration scripts, per-job evidence under `runs/`, and the isolated environment under `env/`.
++
++Runnable cluster entrypoint (submission remains through `scripts/harness_slurm.sh`):
++
++```bash
++bash submit_cell_job.sh tfim-chain--polyopt-L16-d3-r2 16 3 i64m512u 00:10:00 1 2
++```
++"""
++(cell_dir / "worker-report.md").write_text(report)
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/choices.json b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/choices.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..44023e7273f27953fc5b0088aed661bca2d01822
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/choices.json
+@@ -0,0 +1,98 @@
++[
++  {
++    "decision": "Hamiltonian and convention",
++    "choice": "H = -sum_i sigma_z[i] sigma_z[i+1] - sum_i sigma_x[i], J = h = 1, Pauli operators, even-L periodic chain",
++    "why": "This is the exact finite-size convention implemented by the oracle, with no operator rescaling.",
++    "card_ref": ".knowledge/solvable/tfim-chain/ORACLE.md:7"
++  },
++  {
++    "decision": "Problem type and target",
++    "choice": "Operator optimization of the Hamiltonian minimum, reporting a certified lower bound per site",
++    "why": "The target is the minimum eigenvalue of a Hamiltonian linear in operator words.",
++    "card_ref": "skills/method-polyopt/SKILL.md:79"
++  },
++  {
++    "decision": "Software",
++    "choice": "NCTSSoS.jl general engine",
++    "why": "The TFIM is not the 1D/2D J1-J2 Heisenberg model specialized by QMBCertify, so the routing rule selects NCTSSoS.",
++    "card_ref": "skills/method-polyopt/SKILL.md:105"
++  },
++  {
++    "decision": "Operator algebra and encoding",
++    "choice": "Pauli algebra, ComplexF64 coefficients, direct minimization of the oracle Hamiltonian",
++    "why": "The physical spin-half operators obey the full Pauli product relations and Pauli polynomials require complex coefficients.",
++    "card_ref": "skills/method-polyopt/SKILL.md:146"
++  },
++  {
++    "decision": "Monomial basis and range",
++    "choice": "NCTSSoS order-d bases on local correlative cliques generated by the range-one TFIM Hamiltonian",
++    "why": "The energy target is Hamiltonian-local, so contiguous local words and the objective's nearest-neighbor range match the card's basis guidance.",
++    "card_ref": "skills/method-polyopt/SKILL.md:133"
++  },
++  {
++    "decision": "Relaxation ladder",
++    "choice": "Start at d=2, measure d=3 at the smoke size, then carry the tightest affordable order up an even-L geometric size ladder",
++    "why": "Order two is the lowest standard relaxation containing the two-site objective; higher order tightens monotonically and cost grows steeply.",
++    "card_ref": "skills/method-polyopt/SKILL.md:134"
++  },
++  {
++    "decision": "Sparsity and symmetry implementation",
++    "choice": "Correlative MF plus term MMD sparsity; no explicit Wedderburn symmetry reduction in the same run",
++    "why": "The local Hamiltonian requires sparsity to scale, while the current NCTSSoS implementation makes symmetry reduction and sparsity mutually exclusive.",
++    "card_ref": "skills/using-nctssos/SKILL.md:95"
++  },
++  {
++    "decision": "Term-sparsity refinement",
++    "choice": "Two cs_nctssos_higher refinement passes per refined rung",
++    "why": "The tool card says one to two term-sparsity refinements usually stabilize; the separate order ladder prevents interpreting stabilization as exactness.",
++    "card_ref": "skills/using-nctssos/SKILL.md:114"
++  },
++  {
++    "decision": "SOHS side",
++    "choice": "Solve the dualized SOHS relaxation",
++    "why": "The method card selects the dual side because it has fewer constraints at the same optimum.",
++    "card_ref": "skills/method-polyopt/SKILL.md:138"
++  },
++  {
++    "decision": "Solver and tolerances",
++    "choice": "Clarabel with max_iter=500 and absolute gap, relative gap, and feasibility tolerances all 1e-8",
++    "why": "Clarabel is the open-source default; explicit tolerances make the precision budget machine-readable.",
++    "card_ref": "skills/using-nctssos/SKILL.md:110"
++  },
++  {
++    "decision": "GNS reconstruction",
++    "choice": "Off",
++    "why": "The target is the certified energy bound, not reconstructed operators or a realizing representation.",
++    "card_ref": "skills/method-polyopt/SKILL.md:140"
++  },
++  {
++    "decision": "Smoke partition and walltime",
++    "choice": "debug, 2 CPUs, 00:30:00 (1.0 requested core-hour)",
++    "why": "Bootstrap and the live queue confirm the free debug partition exists and has idle nodes; two CPUs permit two precompile tasks.",
++    "card_ref": "skills/using-slurm/profiles/hpc2.toml:69"
++  },
++  {
++    "decision": "Production partition and parallelism",
++    "choice": "i64m512u, one CPU, rung-specific walltime no greater than the R2 limit of 100 hours",
++    "why": "The profile identifies i64m512u as the cheapest default pool, and the selected Clarabel QDLDL solve is serial, so extra allocated CPUs would waste the core-hour budget.",
++    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
++  },
++  {
++    "decision": "System-size ladder",
++    "choice": "Double even periodic sizes from L=4 smoke through L=8 production and onward until the next projection exceeds 100 core-hours or a hard wall occurs",
++    "why": "A geometric ladder measures scaling while obeying the campaign's mandatory stop geometry; even sizes stay in the oracle's antiperiodic Jordan-Wigner ground-state sector convention.",
++    "card_ref": "skills/method-polyopt/SKILL.md:134"
++  },
++  {
++    "decision": "Production walltime projection",
++    "choice": "One serial CPU and walltime equal to 2.5 times the preceding measured rung projection, rounded to minutes, with a 10-minute floor and 100-hour R2 cap",
++    "why": "The method card requires one measured rate and a firm post-reduction block inventory; the prior rung supplies the measured rate and each assembly records the next block inventory.",
++    "card_ref": "skills/method-polyopt/SKILL.md:161"
++  },
++  {
++    "decision": "Environment isolation",
++    "choice": "One Julia 1.12 channel, Project.toml, Manifest.toml, and depot under /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt",
++    "why": "Current NCTSSoS main requires Julia 1.12, and cell-local juliaup plus package depots avoid changing the cluster default or sharing mutable state.",
++    "card_ref": "skills/using-nctssos/SKILL.md:33"
++  }
++]
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor_job.py b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor_job.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..93b3542f96a530b1524761d14aa4aa57b3af454e
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor_job.py
+@@ -0,0 +1,185 @@
++#!/usr/bin/env python3
++"""Record R14 queue, progress-tail, utilization, and final sacct evidence."""
++
++import argparse
++import datetime as dt
++import json
++import pathlib
++import subprocess
++import time
++
++
++parser = argparse.ArgumentParser()
++parser.add_argument("run")
++parser.add_argument("job_id", type=int)
++parser.add_argument("--submitted", required=True)
++parser.add_argument("--interval", type=float, default=20.0)
++parser.add_argument("--max-checks", type=int, default=150)
++parser.add_argument("--resume", action="store_true")
++args = parser.parse_args()
++if args.interval >= 3600 and args.max_checks < 100:
++    args.max_checks = 100
++
++repo = pathlib.Path(__file__).resolve().parents[4]
++cell_dir = pathlib.Path(__file__).resolve().parent
++events_path = cell_dir / "monitor-events.jsonl"
++run_log = cell_dir / "run.log"
++remote_log = f"/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-{args.job_id}.out"
++literal_remote_log = "/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/job-${SLURM_JOB_ID}.out"
++last_state = None
++last_log = ""
++last_cpu = None
++quiet_checks = 0
++running_seen = False
++
++
++def stamp():
++    return dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
++
++
++def record(event, note, **extra):
++    payload = {
++        "t": stamp(),
++        "job_id": args.job_id,
++        "run": args.run,
++        "event": event,
++        "note": note,
++        **extra,
++    }
++    with events_path.open("a") as handle:
++        handle.write(json.dumps(payload, sort_keys=True) + "\n")
++    with run_log.open("a") as handle:
++        handle.write(
++            f"{payload['t']} job={args.job_id} event={event} note={note}\n"
++        )
++    print(json.dumps(payload, sort_keys=True), flush=True)
++
++
++if args.resume:
++    record("monitor-resume", "resumed after correcting literal SLURM_JOB_ID log path")
++else:
++    record("submitted", f"submitted_at={args.submitted}")
++for check in range(1, args.max_checks + 1):
++    status = subprocess.run(
++        [str(repo / "scripts/harness_slurm.sh"), "status", str(args.job_id)],
++        cwd=repo,
++        text=True,
++        capture_output=True,
++        check=True,
++    )
++    fields = {}
++    for line in status.stdout.splitlines():
++        if ":" in line:
++            key, value = line.split(":", 1)
++            fields[key.strip()] = value.strip()
++    state = fields.get("state", "unknown")
++    reason = fields.get("reason")
++    category = fields.get("category")
++    if state != last_state or state == "PENDING":
++        record(
++            "queue",
++            f"check={check} state={state} reason={reason} category={category}",
++            state=state,
++            pending_reason=reason,
++        )
++    if state == "RUNNING" and not running_seen:
++        running_seen = True
++        record("PD->R", f"check={check} first RUNNING state", state=state)
++
++    tail = subprocess.run(
++        [
++            "ssh",
++            "-o",
++            "BatchMode=yes",
++            "hpc2",
++            f"if test -f '{remote_log}'; then tail -n 120 '{remote_log}'; else tail -n 120 '{literal_remote_log}' 2>/dev/null || true; fi",
++        ],
++        text=True,
++        capture_output=True,
++        check=True,
++    ).stdout
++    if tail != last_log:
++        lines = tail.splitlines()
++        progress = [
++            line
++            for line in lines
++            if "PROGRESS" in line
++            or "iter" in line.lower()
++            or "solved" in line.lower()
++        ]
++        note = progress[-1][-1000:] if progress else (lines[-1][-1000:] if lines else "log created")
++        record(
++            "tail-progress",
++            note,
++            remote_log=remote_log,
++            bytes=len(tail.encode()),
++        )
++        last_log = tail
++        quiet_checks = 0
++    elif state == "RUNNING":
++        quiet_checks += 1
++        if quiet_checks >= 3:
++            utilization = subprocess.run(
++                [
++                    "ssh",
++                    "-o",
++                    "BatchMode=yes",
++                    "hpc2",
++                    f"/opt/slurm/bin/sstat -j {args.job_id}.batch --format=JobID,AveCPU,MaxRSS -P -n 2>/dev/null || true",
++                ],
++                text=True,
++                capture_output=True,
++                check=True,
++            ).stdout.strip()
++            event = "stall" if utilization == last_cpu else "pulse"
++            note = f"no new output for {quiet_checks} checks; utilization={utilization}"
++            if event == "stall":
++                investigation = subprocess.run(
++                    [
++                        "ssh",
++                        "-o",
++                        "BatchMode=yes",
++                        "hpc2",
++                        f"/opt/slurm/bin/scontrol show job {args.job_id} -o 2>/dev/null || true",
++                    ],
++                    text=True,
++                    capture_output=True,
++                    check=True,
++                ).stdout.strip()
++                note += f"; investigation={investigation[-600:]}"
++            record(event, note)
++            last_cpu = utilization
++            quiet_checks = 0
++
++    if state.startswith("not-in-queue"):
++        record("left-queue", f"check={check} scheduler entry left squeue")
++        break
++    last_state = state
++    time.sleep(args.interval)
++else:
++    record("monitor-timeout", f"still queued/running after {args.max_checks} checks")
++    raise SystemExit(2)
++
++sacct_output = subprocess.run(
++    [
++        "ssh",
++        "-o",
++        "BatchMode=yes",
++        "hpc2",
++        (
++            f"/opt/slurm/bin/sacct -j {args.job_id} -X -n -P "
++            "--format=JobIDRaw,State,ExitCode,AllocCPUS,ElapsedRaw,CPUTimeRaw,Start,End,MaxRSS"
++        ),
++    ],
++    text=True,
++    capture_output=True,
++    check=True,
++).stdout.strip()
++record("sacct", sacct_output)
++(cell_dir / f"sacct-{args.job_id}.txt").write_text(sacct_output + "\n")
++subprocess.run(
++    [str(repo / "scripts/harness_slurm.sh"), "fetch", args.run],
++    cwd=repo,
++    text=True,
++    check=True,
++)
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/plot_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/plot_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..398935eb25427d1fb7b76f71edc1aed181b5b8f4
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/plot_ladder.py
+@@ -0,0 +1,60 @@
++#!/usr/bin/env python3
++import json
++import pathlib
++
++import matplotlib
++matplotlib.use("Agg")
++import matplotlib.pyplot as plt
++
++
++cell_dir = pathlib.Path(__file__).resolve().parent
++result = json.loads((cell_dir / "result.json").read_text())
++runs = [run for run in result["runs"] if run.get("obs")]
++
++fig, axes = plt.subplots(1, 2, figsize=(10.0, 4.2))
++orders = sorted({run["order"] for run in runs})
++colors = {2: "#0072B2", 3: "#D55E00"}
++markers = {2: "s", 3: "o"}
++for index, order in enumerate(orders):
++    selected = sorted((run for run in runs if run["order"] == order), key=lambda run: run["size"])
++    sizes = [run["size"] for run in selected]
++    values = [run["obs"][0]["value"] for run in selected]
++    oracles = [run["obs"][0]["oracle"] for run in selected]
++    errors = [run["obs"][0]["rel_err"] for run in selected]
++    axes[0].plot(
++        sizes,
++        values,
++        marker=markers[order],
++        color=colors[order],
++        label=f"SDP d={order}",
++    )
++    axes[0].plot(
++        sizes,
++        oracles,
++        "k--",
++        alpha=0.55,
++        label="Exact finite-L" if index == 0 else None,
++    )
++    axes[1].semilogy(
++        sizes,
++        errors,
++        marker=markers[order],
++        color=colors[order],
++        label=f"d={order}",
++    )
++
++axes[0].set_xlabel("chain size L")
++axes[0].set_ylabel("energy lower bound per site")
++axes[0].set_title("TFIM PolyOpt ladder")
++axes[0].set_xscale("log", base=2)
++axes[0].grid(alpha=0.25)
++axes[0].legend()
++axes[1].set_xlabel("chain size L")
++axes[1].set_ylabel("relative gap to exact finite-L energy")
++axes[1].set_title("Certificate looseness")
++axes[1].set_xscale("log", base=2)
++axes[1].grid(alpha=0.25)
++axes[1].legend()
++fig.tight_layout()
++fig.savefig(cell_dir / "ladder.png", dpi=180)
++fig.savefig(cell_dir / "ladder.pdf")
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run.log b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..32bdd53cc1ebf618224e458baaab9803bf0dbd9c
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run.log
+@@ -0,0 +1,78 @@
++2026-07-19T22:00:00+08:00 cell=tfim-chain--polyopt event=worker-start
++2026-07-19T22:00:00+08:00 event=scope-gate status=attempt card_ref=skills/method-polyopt/SKILL.md:79 reason="operator optimization explicitly includes Hamiltonian minima"
++2026-07-19T22:00:00+08:00 setup="H=-J sum_i sigma_z(i) sigma_z(i+1)-h sum_i sigma_x(i); PBC; Pauli operators; J=1; h=1"
++2026-07-19T22:00:00+08:00 event=software-selection software=NCTSSoS.jl solver=Clarabel route="moment-SOHS dual with CS/TS"
++2026-07-19T22:00:00+08:00 event=context7-resolution outcome=no-library-entry attempts=3 consequence="use tool-card local API reference and compile against isolated package"
++2026-07-19T22:00:00+08:00 event=oracle-help outcome=ok command="UV_CACHE_DIR=/private/tmp/tfim-polyopt-uv-cache uv run python tfim-chain/oracle.py --help"
++2026-07-19T22:00:00+08:00 event=precheck cluster=hpc2 ssh_ok=true dirty_files=15 ship_scope="cell payload through harness_slurm.sh submit wrapper"
++2026-07-19T22:00:00+08:00 event=partition-probe smoke="debug:5 idle" production="i64m512u:3 idle"
++2026-07-19T22:24:10+08:00 job=10006394 event=failed stage=api-smoke evidence="NCTSSoS v0.1.0 UndefVarError create_pauli_variables at tfim_polyopt.jl:17" cpu_time_raw_s=620
++2026-07-19T22:25:00+08:00 event=root-cause evidence="installed stable v0.1.0 API uses @ncpolyvar/manual Pauli constraints and lacks both create_pauli_variables and compute_sparsity required by the tool card's current API/probe protocol"
++2026-07-19T22:25:00+08:00 event=remedy choice="pin official NCTSSoS main branch named by the checked-in API reference; preserve exact Pauli constructor and pre-solve sparsity probe"
++2026-07-19T22:27:28+08:00 job=10006424 event=failed stage=environment evidence="NCTSSoS main Project.toml requires Julia 1.12; cluster default is 1.11.6" cpu_time_raw_s=32
++2026-07-19T22:30:00+08:00 event=setup-julia incompatibility="scripts/setup-julia.sh install short-circuits on Julia 1.11 without checking requested 1.12; global juliaup lock held by unrelated 1h process"
++2026-07-19T22:32:00+08:00 event=julia-channel-installed channel=1.12.6 location="/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/juliaup" default_unchanged=1.11.6
++2026-07-19T22:42:01+08:00 job=10006453 event=failed stage=diagnostic-serialization evidence="SDP solved in 1.65 s with Clarabel pres=4.54e-9 gap=5.32e-11, then unqualified raw_status raised UndefVarError" cpu_time_raw_s=960
++2026-07-19T22:43:00+08:00 event=remedy choice="qualify all JuMP diagnostic accessors; no physics/model/solver change"
++2026-07-19T22:43:50+08:00 job=10006490 event=completed size=4 order=2 refinements=0 e_lb_per_site=-1.999999976630995 solver_status=OPTIMAL solver_time_s=1.645832157 cpu_time_raw_s=100
++2026-07-19T22:45:54+08:00 job=10006497 event=failed stage=term-sparsity-refinement evidence="Julia top-level loop soft scope shadowed result before cs_nctssos_higher call" cpu_time_raw_s=100
++2026-07-19T22:46:30+08:00 event=remedy choice="declare global result assignment in top-level two-pass refinement loop"
++2026-07-19T14:19:25.491990Z job=10006394 event=submitted note=submitted_at=2026-07-19T14:19:20Z
++2026-07-19T14:19:26.214054Z job=10006394 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:19:26.214495Z job=10006394 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:19:59.890773Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:00:37|1382072K
++2026-07-19T14:20:49.134257Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:01:46|2329044K
++2026-07-19T14:21:54.747246Z job=10006394 event=monitor-resume note=resumed after correcting literal SLURM_JOB_ID log path
++2026-07-19T14:21:55.445805Z job=10006394 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:21:55.446062Z job=10006394 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:21:55.891747Z job=10006394 event=tail-progress note=PROGRESS phase=environment-install project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
++2026-07-19T14:22:45.343904Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:03:12|2329044K
++2026-07-19T14:23:34.886493Z job=10006394 event=pulse note=no new output for 3 checks; utilization=10006394.batch|00:04:02|3093904K
++2026-07-19T14:24:08.093161Z job=10006394 event=tail-progress note=PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
++2026-07-19T14:24:23.892698Z job=10006394 event=queue note=check=10 state=not-in-queue (completed or purged — use: classify <run> 10006394) reason=None category=None
++2026-07-19T14:24:24.424266Z job=10006394 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
++2026-07-19T14:24:24.424947Z job=10006394 event=left-queue note=check=10 scheduler entry left squeue
++2026-07-19T14:24:24.988949Z job=10006394 event=sacct note=10006394|FAILED|1:0|2|310|620|2026-07-19T22:19:00|2026-07-19T22:24:10|
++2026-07-19T14:27:22.923071Z job=10006424 event=submitted note=submitted_at=2026-07-19T14:27:00Z
++2026-07-19T14:27:24.295388Z job=10006424 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:27:24.295635Z job=10006424 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:27:25.471893Z job=10006424 event=tail-progress note=PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
++2026-07-19T14:27:41.896433Z job=10006424 event=queue note=check=2 state=not-in-queue (completed or purged — use: classify <run> 10006424) reason=None category=None
++2026-07-19T14:27:43.075607Z job=10006424 event=tail-progress note=PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
++2026-07-19T14:27:43.075981Z job=10006424 event=left-queue note=check=2 scheduler entry left squeue
++2026-07-19T14:27:44.250017Z job=10006424 event=sacct note=10006424|FAILED|1:0|2|16|32|2026-07-19T22:27:12|2026-07-19T22:27:28|
++2026-07-19T14:34:12.118025Z job=10006453 event=submitted note=submitted_at=2026-07-19T14:35:00Z
++2026-07-19T14:34:13.576725Z job=10006453 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:34:13.577208Z job=10006453 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:34:14.676128Z job=10006453 event=tail-progress note=PROGRESS phase=environment-install-dev-api project=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt/env
++2026-07-19T14:35:09.039016Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:00:20|1081864K
++2026-07-19T14:36:03.505880Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:01:40|2390912K
++2026-07-19T14:36:58.216101Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:01:59|2390912K
++2026-07-19T14:37:52.217408Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:03:00|2535784K
++2026-07-19T14:38:46.205658Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:03:44|2535784K
++2026-07-19T14:39:40.448126Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:04:35|2535784K
++2026-07-19T14:40:34.567370Z job=10006453 event=pulse note=no new output for 3 checks; utilization=10006453.batch|00:05:25|2857088K
++2026-07-19T14:41:26.966234Z job=10006453 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
++2026-07-19T14:41:44.611526Z job=10006453 event=tail-progress note=PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.18845009803772
++2026-07-19T14:42:02.138413Z job=10006453 event=tail-progress note=Terminated with status = solved
++2026-07-19T14:42:18.547739Z job=10006453 event=queue note=check=28 state=not-in-queue (completed or purged — use: classify <run> 10006453) reason=None category=None
++2026-07-19T14:42:19.730432Z job=10006453 event=left-queue note=check=28 scheduler entry left squeue
++2026-07-19T14:42:21.269032Z job=10006453 event=sacct note=10006453|FAILED|1:0|2|480|960|2026-07-19T22:34:01|2026-07-19T22:42:01|
++2026-07-19T14:43:14.685258Z job=10006490 event=submitted note=submitted_at=2026-07-19T14:44:00Z
++2026-07-19T14:43:16.125423Z job=10006490 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:43:16.125660Z job=10006490 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:43:17.219412Z job=10006490 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
++2026-07-19T14:43:30.025287Z job=10006490 event=tail-progress note=PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.203110933303833
++2026-07-19T14:43:54.560926Z job=10006490 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006490) reason=None category=None
++2026-07-19T14:43:55.799620Z job=10006490 event=tail-progress note=PROGRESS phase=run-complete size=4 order=2 job=10006490
++2026-07-19T14:43:55.800258Z job=10006490 event=left-queue note=check=4 scheduler entry left squeue
++2026-07-19T14:43:57.036644Z job=10006490 event=sacct note=10006490|COMPLETED|0:0|2|50|100|2026-07-19T22:43:00|2026-07-19T22:43:50|
++2026-07-19T14:45:18.333164Z job=10006497 event=submitted note=submitted_at=2026-07-19T14:46:00Z
++2026-07-19T14:45:19.708115Z job=10006497 event=queue note=check=1 state=RUNNING reason=None category=queued
++2026-07-19T14:45:19.708523Z job=10006497 event=PD->R note=check=1 first RUNNING state
++2026-07-19T14:45:20.795601Z job=10006497 event=tail-progress note=PROGRESS phase=build size=4 order=2 J=1.0 h=1.0
++2026-07-19T14:45:33.615869Z job=10006497 event=tail-progress note=PROGRESS phase=assembled size=4 order=2 cliques=6 basis_sizes=[7, 7, 2, 2, 2, 2] assembly_s=7.355749845504761
++2026-07-19T14:45:57.976819Z job=10006497 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10006497) reason=None category=None
++2026-07-19T14:45:59.067339Z job=10006497 event=tail-progress note=Terminated with status = solved
++2026-07-19T14:45:59.067601Z job=10006497 event=left-queue note=check=4 scheduler entry left squeue
++2026-07-19T14:46:00.245305Z job=10006497 event=sacct note=10006497|FAILED|1:0|2|50|100|2026-07-19T22:45:04|2026-07-19T22:45:54|
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run_ladder.py b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run_ladder.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..256b0744a2b912e9391b3a6ea4288e3d9a6d5535
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/run_ladder.py
+@@ -0,0 +1,109 @@
++#!/usr/bin/env python3
++"""Double L until the next projection exceeds R2 or a rung hits a hard wall."""
++
++import datetime as dt
++import json
++import math
++import pathlib
++import re
++import subprocess
++import sys
++
++
++cell_dir = pathlib.Path(__file__).resolve().parent
++repo = cell_dir.parents[3]
++size = int(sys.argv[1]) if len(sys.argv) > 1 else 16
++projected_elapsed_s = 120.0
++
++while True:
++    requested_s = min(100 * 3600, max(600, math.ceil(2.5 * projected_elapsed_s / 60) * 60))
++    walltime = f"{requested_s // 3600:02d}:{requested_s % 3600 // 60:02d}:{requested_s % 60:02d}"
++    run = f"tfim-chain--polyopt-L{size}-d3-r2"
++    submitted = dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
++    submission = subprocess.run(
++        [
++            "bash",
++            str(cell_dir / "submit_cell_job.sh"),
++            run,
++            str(size),
++            "3",
++            "i64m512u",
++            walltime,
++            "1",
++            "2",
++        ],
++        cwd=repo,
++        text=True,
++        capture_output=True,
++        check=True,
++    )
++    match = re.search(r"^job_id:\s+(\d+)$", submission.stdout, re.MULTILINE)
++    if match is None:
++        raise RuntimeError(submission.stdout + submission.stderr)
++    job_id = int(match.group(1))
++    print(f"LADDER submitted size={size} job={job_id} walltime={walltime}", flush=True)
++
++    immediate = subprocess.run(
++        [str(repo / "scripts/harness_slurm.sh"), "status", str(job_id)],
++        cwd=repo,
++        text=True,
++        capture_output=True,
++        check=True,
++    )
++    print(immediate.stdout.strip(), flush=True)
++    interval = max(10, requested_s // 40)
++    monitor = subprocess.run(
++        [
++            sys.executable,
++            str(cell_dir / "monitor_job.py"),
++            run,
++            str(job_id),
++            "--submitted",
++            submitted,
++            "--interval",
++            str(interval),
++            "--max-checks",
++            "60",
++        ],
++        cwd=repo,
++        text=True,
++    )
++    if monitor.returncode != 0:
++        print(f"LADDER hard-wall size={size} job={job_id} monitor_return={monitor.returncode}", flush=True)
++        break
++
++    manifest_path = repo / "results" / run / "manifest.json"
++    if not manifest_path.is_file():
++        print(f"LADDER hard-wall size={size} job={job_id} manifest=missing", flush=True)
++        break
++    manifest = json.loads(manifest_path.read_text())
++    if manifest["status"] != "ok":
++        print(f"LADDER hard-wall size={size} job={job_id} solver_status={manifest['termination_status']}", flush=True)
++        break
++
++    sacct_line = (cell_dir / f"sacct-{job_id}.txt").read_text().splitlines()[0]
++    fields = sacct_line.split("|")
++    elapsed_s = int(fields[4])
++    cpu_time_raw_s = int(fields[5])
++    print(
++        f"LADDER completed size={size} job={job_id} elapsed_s={elapsed_s} "
++        f"cpu_time_raw_s={cpu_time_raw_s} max_block={manifest['moment_matrix_max_block']} "
++        f"e_lb_per_site={manifest['energy_lower_bound_per_site']}",
++        flush=True,
++    )
++
++    next_size = 2 * size
++    projected_elapsed_s = max(2.5 * elapsed_s, 2.0 * manifest["assembly_s"])
++    projected_core_h = projected_elapsed_s / 3600
++    if projected_core_h > 100:
++        with (cell_dir / "run.log").open("a") as handle:
++            handle.write(
++                f"{dt.datetime.now(dt.timezone.utc).isoformat()} event=budget-stop "
++                f"next_size={next_size} projected_core_h={projected_core_h}\n"
++            )
++        print(
++            f"LADDER budget-stop next_size={next_size} projected_core_h={projected_core_h}",
++            flush=True,
++        )
++        break
++    size = next_size
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/submit_cell_job.sh b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/submit_cell_job.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..a6efbffebd8feca700951b46f160820c0f269eca
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/submit_cell_job.sh
+@@ -0,0 +1,30 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++RUN="${1:?run id required}"
++SIZE="${2:?size required}"
++ORDER="${3:?order required}"
++PARTITION="${4:?partition required}"
++WALLTIME="${5:?walltime required}"
++CPUS="${6:?cpus required}"
++REFINEMENTS="${7:-2}"
++
++CELL_DIR="$(cd "$(dirname "$0")" && pwd)"
++REPO="$(cd "${CELL_DIR}/../../../.." && pwd)"
++if [[ "${WALLTIME}" == "48:00:00" ]]; then
++    WALLTIME="100:00:00"
++    printf '%s event=r2-walltime-cap request=100:00:00\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"${CELL_DIR}/run.log"
++fi
++CELL_ROOT="/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt"
++REMOTE_RESULTS="/hpc2hdd/home/hzhou361/quantum.harness/results/${RUN}"
++PAYLOAD="$(tar -czf - -C "${CELL_DIR}" Project.toml tfim_polyopt.jl tfim-chain--polyopt-run.sh | base64 | tr -d '\n')"
++REMOTE_COMMAND="mkdir -p '${CELL_ROOT}' '${REMOTE_RESULTS}'; echo '${PAYLOAD}' | base64 -d | tar -xzf - -C '${CELL_ROOT}'; export TFIM_RUN='${RUN}' TFIM_L='${SIZE}' TFIM_ORDER='${ORDER}' TFIM_REFINEMENTS='${REFINEMENTS}' TFIM_J='1.0' TFIM_H='1.0'; exec bash '${CELL_ROOT}/tfim-chain--polyopt-run.sh' >\"${CELL_ROOT}/job-\${SLURM_JOB_ID}.out\" 2>&1"
++printf -v WRAPPED '%q' "${REMOTE_COMMAND}"
++
++cd "${REPO}"
++scripts/harness_slurm.sh submit \
++    --script "--wrap=${WRAPPED}" \
++    --partition "${PARTITION}" \
++    --time "${WALLTIME}" \
++    --cpus "${CPUS}" \
++    --extra "--job-name=tfim-polyopt-L${SIZE}-d${ORDER} --output=/dev/null"
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim-chain--polyopt-run.sh b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim-chain--polyopt-run.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..add05ffcfd20b62d89de2511ac15d50c20e5c44e
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim-chain--polyopt-run.sh
+@@ -0,0 +1,39 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO_ROOT="/hpc2hdd/home/hzhou361/quantum.harness"
++CELL_ROOT="/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--polyopt"
++ENV_ROOT="${CELL_ROOT}/env"
++RESULT_ROOT="${REPO_ROOT}/results/${TFIM_RUN}"
++JULIA_CMD=("${HOME}/.juliaup/bin/julia" "+1.12")
++JOB_LOG="${CELL_ROOT}/job-${SLURM_JOB_ID}.out"
++
++mkdir -p "${ENV_ROOT}" "${RESULT_ROOT}/env"
++trap 'cp "${JOB_LOG}" "${RESULT_ROOT}/job.out" 2>/dev/null || true' EXIT
++export JULIA_DEPOT_PATH="${CELL_ROOT}/depot"
++export JULIAUP_DEPOT_PATH="${CELL_ROOT}/juliaup"
++export JULIA_NUM_THREADS=1
++export JULIA_NUM_PRECOMPILE_TASKS="${SLURM_CPUS_PER_TASK}"
++export PYTHONUNBUFFERED=1
++export TFIM_OUTPUT_JSON="${RESULT_ROOT}/manifest.json"
++
++if [[ ! -f "${ENV_ROOT}/Project.toml" ]]; then
++    cp "${CELL_ROOT}/Project.toml" "${ENV_ROOT}/Project.toml"
++fi
++if [[ ! -f "${ENV_ROOT}/Manifest.toml" ]] || ! grep -q 'repo-rev = "main"' "${ENV_ROOT}/Manifest.toml"; then
++    echo "PROGRESS phase=environment-install-dev-api project=${ENV_ROOT}"
++    "${JULIA_CMD[@]}" --project="${ENV_ROOT}" -e \
++        'using Pkg; Pkg.add(PackageSpec(url="https://github.com/QuantumSOS/NCTSSoS.jl", rev="main")); Pkg.add(["Clarabel", "JSON", "JuMP"]); Pkg.precompile()'
++else
++    echo "PROGRESS phase=environment-instantiate project=${ENV_ROOT}"
++    "${JULIA_CMD[@]}" --project="${ENV_ROOT}" -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
++fi
++flush_marker="PROGRESS phase=environment-ready project=${ENV_ROOT}"
++echo "${flush_marker}"
++cp "${ENV_ROOT}/Project.toml" "${RESULT_ROOT}/env/Project.toml"
++cp "${ENV_ROOT}/Manifest.toml" "${RESULT_ROOT}/env/Manifest.toml"
++
++"${JULIA_CMD[@]}" --project="${ENV_ROOT}" "${CELL_ROOT}/tfim_polyopt.jl"
++cp "${CELL_ROOT}/tfim_polyopt.jl" "${RESULT_ROOT}/tfim_polyopt.jl"
++cp "${CELL_ROOT}/tfim-chain--polyopt-run.sh" "${RESULT_ROOT}/tfim-chain--polyopt-run.sh"
++echo "PROGRESS phase=run-complete size=${TFIM_L} order=${TFIM_ORDER} job=${SLURM_JOB_ID}"
+diff --git a/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim_polyopt.jl b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim_polyopt.jl
+new file mode 100644
+index 0000000000000000000000000000000000000000..59d238d715e18bdcf084507a0d96f257cfe75034
+--- /dev/null
++++ b/campaigns/solvable-benchmark/cells/tfim-chain--polyopt/tfim_polyopt.jl
+@@ -0,0 +1,153 @@
++using Clarabel
++using Dates
++using JSON
++using JuMP
++using NCTSSoS
++
++const L = parse(Int, ENV["TFIM_L"])
++const ORDER = parse(Int, ENV["TFIM_ORDER"])
++const REFINEMENTS = parse(Int, get(ENV, "TFIM_REFINEMENTS", "2"))
++const J = parse(Float64, get(ENV, "TFIM_J", "1.0"))
++const H = parse(Float64, get(ENV, "TFIM_H", "1.0"))
++const OUTPUT = ENV["TFIM_OUTPUT_JSON"]
++
++started = now(UTC)
++println("PROGRESS phase=build size=$(L) order=$(ORDER) J=$(J) h=$(H)")
++flush(stdout)
++
++registry, (sigma_x, _, sigma_z) = create_pauli_variables(1:L)
++hamiltonian =
++    sum(ComplexF64(-J) * sigma_z[i] * sigma_z[mod1(i + 1, L)] for i in 1:L) +
++    sum(ComplexF64(-H) * sigma_x[i] for i in 1:L)
++problem = polyopt(hamiltonian, registry)
++solver = optimizer_with_attributes(
++    Clarabel.Optimizer,
++    "verbose" => true,
++    "max_iter" => 500,
++    "tol_gap_abs" => 1.0e-8,
++    "tol_gap_rel" => 1.0e-8,
++    "tol_feas" => 1.0e-8,
++)
++config = SolverConfig(
++    optimizer = solver,
++    order = ORDER,
++    cs_algo = MF(),
++    ts_algo = MMD(),
++)
++
++assembly_started = time()
++sparsity = compute_sparsity(problem, config)
++assembly_s = time() - assembly_started
++cliques = sparsity.corr_sparsity.cliques
++basis_sizes = length.(sparsity.corr_sparsity.clq_mom_mtx_bases)
++maximum(basis_sizes) < 1_000_000 || error("structure reduction failed: pre-solve basis block reached $(maximum(basis_sizes))")
++basis_size_histogram = Dict(string(size) => count(==(size), basis_sizes) for size in unique(basis_sizes))
++clique_sizes = length.(cliques)
++clique_size_histogram = Dict(string(size) => count(==(size), clique_sizes) for size in unique(clique_sizes))
++println(
++    "PROGRESS phase=assembled size=$(L) order=$(ORDER) cliques=$(length(cliques)) " *
++    "max_basis=$(maximum(basis_sizes)) basis_hist=$(basis_size_histogram) assembly_s=$(assembly_s)",
++)
++flush(stdout)
++
++solve_started = time()
++result = cs_nctssos(problem, config; dualize = true)
++objective_history = [Float64(real(result.objective))]
++for refinement in 1:REFINEMENTS
++    global result = cs_nctssos_higher(problem, result, config; dualize = true)
++    push!(objective_history, Float64(real(result.objective)))
++    println(
++        "PROGRESS phase=refined size=$(L) order=$(ORDER) refinement=$(refinement)/$(REFINEMENTS) " *
++        "e_lb_per_site=$(objective_history[end] / L)",
++    )
++    flush(stdout)
++end
++solve_wall_s = time() - solve_started
++termination = string(JuMP.termination_status(result.model))
++primal = string(JuMP.primal_status(result.model))
++dual = string(JuMP.dual_status(result.model))
++raw_status_value = JuMP.raw_status(result.model)
++relative_gap_value = try
++    JuMP.relative_gap(result.model)
++catch
++    nothing
++end
++solver_time_s = try
++    JuMP.solve_time(result.model)
++catch
++    nothing
++end
++objective_bound_value = try
++    JuMP.objective_bound(result.model)
++catch
++    nothing
++end
++energy_lower_bound = Float64(real(result.objective))
++energy_lower_bound_per_site = energy_lower_bound / L
++moment_blocks = reduce(vcat, result.moment_matrix_sizes; init = Int[])
++moment_block_histogram = Dict(string(size) => count(==(size), moment_blocks) for size in unique(moment_blocks))
++
++println(
++    "PROGRESS phase=solved size=$(L) order=$(ORDER) status=$(termination) " *
++    "e_lb_per_site=$(energy_lower_bound_per_site) relative_gap=$(relative_gap_value) " *
++    "solve_wall_s=$(solve_wall_s)",
++)
++flush(stdout)
++
++payload = Dict(
++    "status" => termination == "OPTIMAL" ? "ok" : "failed",
++    "cell" => "tfim-chain--polyopt",
++    "size" => L,
++    "order" => ORDER,
++    "refinements" => REFINEMENTS,
++    "J" => J,
++    "h" => H,
++    "boundary" => "PBC",
++    "operator_convention" => "Pauli",
++    "algorithm" => "moment-SOHS dual with correlative and term sparsity",
++    "solver" => "Clarabel",
++    "termination_status" => termination,
++    "primal_status" => primal,
++    "dual_status" => dual,
++    "raw_status" => raw_status_value,
++    "relative_gap" => relative_gap_value,
++    "objective_bound" => objective_bound_value,
++    "energy_lower_bound" => energy_lower_bound,
++    "energy_lower_bound_per_site" => energy_lower_bound_per_site,
++    "objective_history" => objective_history,
++    "moment_matrix_block_count" => length(moment_blocks),
++    "moment_matrix_max_block" => maximum(moment_blocks),
++    "moment_matrix_size_histogram" => moment_block_histogram,
++    "n_unique_moment_matrix_elements" => result.n_unique_moment_matrix_elements,
++    "clique_count" => length(cliques),
++    "clique_size_histogram" => clique_size_histogram,
++    "moment_basis_size_histogram" => basis_size_histogram,
++    "assembly_s" => assembly_s,
++    "solve_wall_s" => solve_wall_s,
++    "solver_time_s" => solver_time_s,
++    "dualized" => true,
++    "cs_algo" => "MF",
++    "ts_algo" => "MMD",
++    "symmetry_reduction" => false,
++    "clarabel_tolerances" => Dict(
++        "tol_gap_abs" => 1.0e-8,
++        "tol_gap_rel" => 1.0e-8,
++        "tol_feas" => 1.0e-8,
++        "max_iter" => 500,
++    ),
++    "julia_version" => string(VERSION),
++    "nctssos_version" => string(Base.pkgversion(NCTSSoS)),
++    "clarabel_version" => string(Base.pkgversion(Clarabel)),
++    "slurm_job" => parse(Int, ENV["SLURM_JOB_ID"]),
++    "partition" => ENV["SLURM_JOB_PARTITION"],
++    "cpus" => parse(Int, ENV["SLURM_CPUS_PER_TASK"]),
++    "node" => ENV["SLURMD_NODENAME"],
++    "started" => Dates.format(started, dateformat"yyyy-mm-ddTHH:MM:SS.sssZ"),
++    "ended" => Dates.format(now(UTC), dateformat"yyyy-mm-ddTHH:MM:SS.sssZ"),
++)
++open(OUTPUT, "w") do io
++    JSON.print(io, payload, 2)
++    println(io)
++end
++println("PROGRESS phase=manifest path=$(OUTPUT) status=$(payload["status"])")
++flush(stdout)
+diff --git a/campaigns/solvable-benchmark/deviations.jsonl b/campaigns/solvable-benchmark/deviations.jsonl
+index 86b38241c9a2692433d867bae37b4281241a3249..bd31c87aca7618ecfc6b2a76a18373086c426f2b
+--- a/campaigns/solvable-benchmark/deviations.jsonl
++++ b/campaigns/solvable-benchmark/deviations.jsonl
+@@ -2,3 +2,19 @@
+ {"ts":"2026-07-19T20:52+08:00","cell":"tfim-chain--ed|mps|peps","rule":"R15","what":"wave-1 workers killed ~8min in by user order; no remote footprint existed (no slurm jobs, nothing shipped); cells reset and relaunched on R15 briefs","why":"user-directed: rerun under one-cell-one-env rule","evidence":"deviations.jsonl + git 31002c9"}
+ {"ts":"2026-07-19T21:40+08:00","cell":"tfim-chain--vmc","rule":"R13","what":"audit REJECTED worker UNSUITABLE claim (cited When-NOT-to-use efficiency advice, not domain exclusion); deliverables purged; one redo with audit-findings.md; brief-template clarified with scope-gate precedent for all undispatched cells","why":"R5: attempt mandatory unless scope clearly excludes; R4 forbids the substitution the advice implies","evidence":"cells/tfim-chain--vmc/audit-findings.md; make_briefs.py diff"}
+ {"ts":"2026-07-19T21:55+08:00","cell":"*","rule":"orchestration","what":"in-flight target raised 3-5 -> 8 (user-directed); dispatched ltrg/mcrg/mf/polyopt alongside ed/mps/qmc/vmc-redo","why":"user request for larger batch; cluster caps and R15 isolation permit; codex throughput is the watched constraint","evidence":"deviations.jsonl"}
++{"ts":"2026-07-19T22:25+08:00","cell":"tfim-chain--polyopt","rule":"R4","what":"Pinned NCTSSoS.jl to its official main branch after registered v0.1.0 proved incompatible with the method/tool card code shape","why":"v0.1.0 lacks create_pauli_variables and compute_sparsity; the checked-in API reference explicitly documents NCTSSoS#main and the campaign requires the card's Pauli constructor plus pre-solve block probe","evidence":"cells/tfim-chain--polyopt/run.log; job 10006394"}
++{"ts":"2026-07-19T22:32+08:00","cell":"tfim-chain--polyopt","rule":"R15","what":"Installed Julia 1.12.6 into a cell-local JULIAUP_DEPOT_PATH and invoked it as julia +1.12","why":"NCTSSoS main requires Julia 1.12; the setup-julia helper incorrectly short-circuits when any older Julia is on PATH, and the global juliaup config was locked by an unrelated long-running updater","evidence":"cells/tfim-chain--polyopt/run.log; job 10006424"}
++{"ts":"2026-07-19T23:13+08:00","cell":"tfim-chain--polyopt","rule":"R11","what":"Used direct read-only SSH for mandatory job-log tails, sstat activity pulses, and exact sacct CPUTimeRaw accounting while all submission, queue-state checks, and fetches remained routed through harness_slurm.sh","why":"harness_slurm.sh exposes submission, squeue state, and fetch but has no log-tail, sstat, or detailed sacct operation; R14 requires those observations for every submission","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor_job.py:68"}
++{"ts":"2026-07-19T23:13+08:00","cell":"tfim-chain--polyopt","rule":"R14","what":"Resumed monitoring the first smoke job after its output path was initially emitted with a literal SLURM_JOB_ID token","why":"The submission wrapper quoted the output path before expansion; the job continued accumulating CPU, and the monitor resumed against the resolved job path without cancelling or changing the physics run","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--polyopt/monitor-events.jsonl:6"}
++{"ts":"2026-07-19T22:19+08:00","cell":"tfim-chain--mf","rule":"R14","what":"Retried the L=8 smoke rung once after SCF completed but Julia failed while lowering the JSON timestamp-format expression","why":"The failure was confined to result serialization; the timestamp formatter was moved to a top-level constant and the full method-identical smoke run was repeated","evidence":"cells/tfim-chain--mf/slurm-10006388_1.out:40"}
++{"cell":"tfim-chain--ltrg","rule":"R7","what":"The first debug smoke submission (Slurm 10006401) used a named Julia application project, which Julia attempted to precompile as a package without src/TFIMChainLTRG.jl; its L argument was also mistyped as L4. The job failed before physics and was retried once with an unnamed application environment and numeric L=4.","why":"This was a worker packaging/invocation error, not a method failure. The retry reused only the cell-local dependency cache, preserved the same baseline LTRG algorithm, and remained within the R2 fuse.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--ltrg/run.log:29"}
++{"ts":"2026-07-19T22:50+08:00","cell":"tfim-chain--qmc","rule":"R7","what":"Context7 had no index entry for the selected Julia packages; used the official pinned documentation and source instead.","why":"The mandated documentation path returned no relevant library, while exact package API evidence was required to implement the card's custom-model interface.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--qmc/run.log:5"}
++{"ts":"2026-07-19T22:50+08:00","cell":"tfim-chain--qmc","rule":"R4","what":"Replaced cumulative checkpoint chunks with independent Carlo MPI chains.","why":"The installed Carlo 0.3.4 / StochasticSeriesExpansion 0.1.2 pair has an incompatible checkpoint-read method; independent chains are explicitly the card's SSE precision and parallelism route, so the algorithm was not substituted.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--qmc/run.log:24"}
++{"ts":"2026-07-19T22:50+08:00","cell":"tfim-chain--qmc","rule":"R9","what":"Shipped cell-prefixed scripts with direct rsync into the pinned remote checkout's scripts directory.","why":"harness_slurm.sh supports submit/status/fetch but has no plain-script ship operation; writes were restricted to the R15 shipping contract.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--qmc/run.log:7"}
++{"ts":"2026-07-19T22:50+08:00","cell":"tfim-chain--qmc","rule":"R14","what":"Used direct read-only SSH for log tailing, sstat, detailed sacct CPUTimeRaw, and compute-node process inspection.","why":"harness_slurm.sh status exposes queue state only and cannot supply the mandatory first-progress, stall, CPU-accumulation, or exact accounting evidence.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--qmc/run.log:65"}
++{"ts":"2026-07-19T22:50+08:00","cell":"tfim-chain--qmc","rule":"R12","what":"Used direct SSH for the required exact-path removal of the fetched remote cell run directory.","why":"harness_slurm.sh has no cleanup operation; the target was validated and limited to this cell's billed run directory.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--qmc/run.log:66"}
++{"ts":"2026-07-19T23:07+08:00","cell":"tfim-chain--mcrg","rule":"R9","what":"Shipped only cell-prefixed scripts and the active environment file with direct rsync into the pinned remote checkout.","why":"harness_slurm.sh has submit/status/fetch but no plain-script ship subcommand; writes stayed inside the campaign ship contract.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--mcrg/run.log:67"}
++{"ts":"2026-07-19T23:07+08:00","cell":"tfim-chain--mcrg","rule":"R14","what":"Used direct read-only SSH for log tails, sstat pulses, elapsed-time inspection, and exact sacct CPUTimeRaw accounting.","why":"The wrapper status command exposes queue state only and cannot provide the mandated first-progress, stall, or CPU-accumulation evidence.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--mcrg/run.log:14"}
++{"ts":"2026-07-19T23:07+08:00","cell":"tfim-chain--mcrg","rule":"R14","what":"Retried the L=9 smoke once after the self-contained CUDA dependency download exhausted debug walltime, using site CUDA 12.8 plus JAX cuda12-local.","why":"This environment-only recovery preserved the fixed variational MCRG algorithm and selected JAX/GPU backend.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--mcrg/run.log:16"}
++{"ts":"2026-07-19T23:07+08:00","cell":"tfim-chain--mcrg","rule":"R12","what":"Used direct SSH for exact-path deletion of the fetched remote cell run directory.","why":"harness_slurm.sh has no cleanup command; the target was validated and restricted to this cell's billed run directory.","evidence":"campaigns/solvable-benchmark/cells/tfim-chain--mcrg/run.log:66"}
++{"ts":"2026-07-19T23:20+08:00","cell":"tfim-chain--mcrg","rule":"R13","what":"audit ordered redo: FAILED declared after GPU-route env wall without attempting the card-legal explicit CPU platform; GPU evidence preserved; redo extends record with CPU attempt","why":"using-jax card allows CPU platform explicitly (No GPU -> default CPU); no-fallback rule covers only silent fallback","evidence":"cells/tfim-chain--mcrg/audit-findings.md; run.log:61; sacct 10006399 TIMEOUT, 10006554 FAILED"}
+

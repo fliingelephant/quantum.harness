@@ -119,3 +119,4 @@
 2026-07-20T07:52:27.061265Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=50/400 beta=0.5 chi_a=141 chi_b=113 discarded=9.981938e-13 logn=[9.624383e-03,2.172072e-02,1.208584e-02]
 2026-07-20T07:58:32.495077Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=100/400 beta=1 chi_a=150 chi_b=150 discarded=1.955657e-10 logn=[1.042831e-02,2.411666e-02,1.366035e-02]
 2026-07-20T08:04:37.750233Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=150/400 beta=1.5 chi_a=150 chi_b=150 discarded=2.654392e-09 logn=[1.057505e-02,2.499416e-02,1.437232e-02]
+2026-07-20T08:10:43.076170Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS tau=0.01 Dc=150 step=200/400 beta=2 chi_a=150 chi_b=150 discarded=1.038362e-08 logn=[1.061054e-02,2.536836e-02,1.469637e-02]

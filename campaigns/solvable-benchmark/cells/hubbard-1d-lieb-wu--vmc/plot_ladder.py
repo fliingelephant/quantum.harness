@@ -16,6 +16,7 @@ energies = np.asarray([run["obs"][0]["value"] for run in runs])
 oracles = np.asarray([run["obs"][0]["oracle"] for run in runs])
 sigmas = np.asarray([run["obs"][0]["sigma"] for run in runs])
 errors = np.asarray([run["obs"][0]["rel_err"] for run in runs])
+passed = np.asarray([run["vmc"]["convergence_passed"] for run in runs])
 
 plt.rcParams.update(
     {
@@ -29,26 +30,48 @@ plt.rcParams.update(
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.8), constrained_layout=True)
 blue = "#0072B2"
 orange = "#E69F00"
+red = "#D55E00"
 
 axes[0].plot(sizes, oracles, "--", color="black", linewidth=1.2, label="Lieb-Wu L→∞")
 axes[0].errorbar(
-    sizes,
-    energies,
-    yerr=sigmas,
+    sizes[passed],
+    energies[passed],
+    yerr=sigmas[passed],
     fmt="o-",
     color=blue,
     markerfacecolor="white",
     capsize=2.5,
     linewidth=1.2,
-    label="RBM VMC (mean ± combined SE)",
+    label="Passed VMC gate",
+)
+axes[0].errorbar(
+    sizes[~passed],
+    energies[~passed],
+    yerr=sigmas[~passed],
+    fmt="x",
+    color=red,
+    capsize=2.5,
+    linewidth=1.2,
+    markersize=6,
+    label="Failed convergence gate",
 )
 axes[0].set_xscale("log", base=2)
+axes[0].set_xticks([6, 12, 24], labels=["6", "12", "24"])
 axes[0].set_xlabel("Chain length L")
 axes[0].set_ylabel("Energy per site")
 axes[0].legend(frameon=False, fontsize=7)
 
-axes[1].plot(sizes, errors, "s-", color=orange, markerfacecolor="white", linewidth=1.2)
+axes[1].plot(
+    sizes[passed],
+    errors[passed],
+    "s-",
+    color=orange,
+    markerfacecolor="white",
+    linewidth=1.2,
+)
+axes[1].plot(sizes[~passed], errors[~passed], "x", color=red, markersize=6)
 axes[1].set_xscale("log", base=2)
+axes[1].set_xticks([6, 12, 24], labels=["6", "12", "24"])
 axes[1].set_yscale("log")
 axes[1].set_xlabel("Chain length L")
 axes[1].set_ylabel("Relative error vs L→∞ oracle")
@@ -59,4 +82,5 @@ for label, axis in zip(("A", "B"), axes):
     axis.spines["right"].set_visible(False)
     axis.grid(axis="y", color="0.9", linewidth=0.6)
 
-fig.savefig(cell_dir / "ladder.png", dpi=300)
+fig.savefig(cell_dir / "ladder.png", dpi=600)
+fig.savefig(cell_dir / "ladder.pdf")

@@ -9,7 +9,7 @@
     "decision": "Method applicability",
     "choice": "Attempt VMC despite the card's 1D efficiency warning",
     "why": "The campaign precedent classifies this as routing advice rather than a domain exclusion, and NetKet can express the Hamiltonian and observable.",
-    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--vmc/brief.md:37"
+    "card_ref": "skills/method-vmc/SKILL.md:45"
   },
   {
     "decision": "Software",

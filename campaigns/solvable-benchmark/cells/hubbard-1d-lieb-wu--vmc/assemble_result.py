@@ -105,6 +105,7 @@ artifacts = [
     "accounting.json",
     "deviations-cell.json",
     "ladder.png",
+    "ladder.pdf",
     "axes-L6.json",
     "axes-L12.json",
     "axes-L24.json",
