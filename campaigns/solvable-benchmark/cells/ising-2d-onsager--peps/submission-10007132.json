@@ -1,0 +1,11 @@
+{
+  "size": 3,
+  "slurm_job": 10007132,
+  "partition": "debug",
+  "walltime_request": "00:30:00",
+  "cpus": 4,
+  "submitted": "2026-07-19T18:15:14Z",
+  "run_id": "ising-2d-onsager--peps-energy-diagnosis",
+  "attempt": "energy-diagnosis",
+  "purpose": "finite-network energy insertion isolation at L=2,3"
+}

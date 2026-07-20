@@ -1,0 +1,279 @@
+PROGRESS stage=diagnostic_env_start env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--peps/env
+Precompiling Pkg...
+    744.3 ms  ✓ nghttp2_jll
+    778.7 ms  ✓ UUIDs
+    964.5 ms  ✓ Logging
+    975.1 ms  ✓ MozillaCACerts_jll
+   1104.5 ms  ✓ NetworkOptions
+    966.9 ms  ✓ MbedTLS_jll
+   1020.9 ms  ✓ Unicode
+    961.9 ms  ✓ Zlib_jll
+   1094.9 ms  ✓ p7zip_jll
+   1013.2 ms  ✓ Base64
+    449.2 ms  ✓ LibSSH2_jll
+    595.4 ms  ✓ Printf
+    568.6 ms  ✓ LibGit2_jll
+   2146.5 ms  ✓ ArgTools
+    666.2 ms  ✓ LibCURL_jll
+   1265.5 ms  ✓ Tar
+   1240.6 ms  ✓ LibCURL
+   2832.5 ms  ✓ Dates
+   3337.2 ms  ✓ Markdown
+   2665.0 ms  ✓ LibGit2
+    487.9 ms  ✓ TOML
+   3630.1 ms  ✓ Downloads
+  51082.5 ms  ✓ Pkg
+  23 dependencies successfully precompiled in 58 seconds
+   Installed ZygoteRules ────────── v0.2.7
+   Installed RealDot ────────────── v0.1.0
+   Installed IRTools ────────────── v0.4.15
+   Installed BlockTensorKit ─────── v0.3.1
+   Installed FiniteDifferences ──── v0.12.33
+   Installed SpecialFunctions ───── v2.7.2
+   Installed CommonSubexpressions ─ v0.3.1
+   Installed DiffRules ──────────── v1.15.1
+   Installed ChainRules ─────────── v1.73.0
+   Installed DiffResults ────────── v1.1.0
+   Installed PEPSKit ────────────── v0.7.0
+   Installed SparseInverseSubset ── v0.1.2
+   Installed GPUArraysCore ──────── v0.2.0
+   Installed MatrixAlgebraKit ───── v0.5.0
+   Installed Richardson ─────────── v1.4.2
+   Installed MPSKitModels ───────── v0.4.6
+   Installed StructArrays ───────── v0.7.3
+   Installed ForwardDiff ────────── v1.3.3
+   Installed TensorKitManifolds ─── v0.7.3
+   Installed QuadGK ─────────────── v2.11.3
+   Installed Zygote ─────────────── v0.7.10
+   Installed TensorKit ──────────── v0.15.3
+   Installed MPSKit ─────────────── v0.13.8
+Precompiling project...
+   2577.1 ms  ✓ Richardson
+   2442.8 ms  ✓ RealDot
+   2448.2 ms  ✓ Requires
+   2494.5 ms  ✓ PCRE2_jll
+   2971.4 ms  ✓ OpenLibm_jll
+   3164.8 ms  ✓ SuiteSparse_jll
+   2857.1 ms  ✓ Mmap
+   2061.3 ms  ✓ ScopedValues
+   3168.2 ms  ✓ CompilerSupportLibraries_jll
+   3587.8 ms  ✓ Serialization
+   3040.0 ms  ✓ CodecZlib
+   2453.3 ms  ✓ CommonSubexpressions
+   1935.3 ms  ✓ DiffResults
+   1644.7 ms  ✓ InverseFunctions → InverseFunctionsDatesExt
+   1606.2 ms  ✓ Scratch
+   1712.2 ms  ✓ Showoff
+   1986.9 ms  ✓ LoggingExtras
+   2741.8 ms  ✓ QuadGK
+   2640.6 ms  ✓ StructUtils
+   2012.7 ms  ✓ DelimitedFiles
+   3578.3 ms  ✓ MbedTLS
+   2912.6 ms  ✓ Preferences
+   2904.9 ms  ✓ ConcurrentUtilities
+   1961.0 ms  ✓ LRUCache → SerializationExt
+   1962.9 ms  ✓ NaNMath
+   2165.5 ms  ✓ Compat
+   2290.3 ms  ✓ GPUArraysCore
+   6448.7 ms  ✓ KrylovKit
+   3396.9 ms  ✓ StructArrays
+   1886.4 ms  ✓ RelocatableFolders
+   1786.7 ms  ✓ StructUtils → StructUtilsTablesExt
+   1763.7 ms  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+   4976.6 ms  ✓ InteractiveUtils
+   1697.0 ms  ✓ JLLWrappers
+   2566.8 ms  ✓ PrecompileTools
+   5328.3 ms  ✓ OptimKit
+   3539.8 ms  ✓ Compat → CompatLinearAlgebraExt
+   2904.2 ms  ✓ StructArrays → StructArraysAdaptExt
+   2866.8 ms  ✓ StructArrays → StructArraysLinearAlgebraExt
+   7272.3 ms  ✓ Distributed
+  10521.3 ms  ✓ MatrixAlgebraKit
+   5975.4 ms  ✓ Accessors
+   2554.3 ms  ✓ EpollShim_jll
+   2897.6 ms  ✓ OpenSSL_jll
+   2812.2 ms  ✓ Graphite2_jll
+   2777.9 ms  ✓ Libmount_jll
+   2382.3 ms  ✓ LLVMOpenMP_jll
+   1657.0 ms  ✓ Bzip2_jll
+   1944.0 ms  ✓ Xorg_libpciaccess_jll
+   2013.4 ms  ✓ Xorg_libXau_jll
+   2176.0 ms  ✓ Xorg_libICE_jll
+   2185.4 ms  ✓ Accessors → StructArraysExt
+   2364.7 ms  ✓ libfdk_aac_jll
+   2320.3 ms  ✓ LAME_jll
+   2322.9 ms  ✓ fzf_jll
+   2221.2 ms  ✓ JpegTurbo_jll
+   5686.2 ms  ✓ IRTools
+   1899.8 ms  ✓ mtdev_jll
+   2313.3 ms  ✓ Ogg_jll
+   2272.1 ms  ✓ Xorg_libXdmcp_jll
+   2119.0 ms  ✓ x265_jll
+   2328.4 ms  ✓ x264_jll
+   4581.5 ms  ✓ ChainRulesCore
+   2439.4 ms  ✓ libaom_jll
+   2206.6 ms  ✓ Xorg_xtrans_jll
+   2452.6 ms  ✓ Zstd_jll
+   2450.3 ms  ✓ Expat_jll
+   2482.3 ms  ✓ Opus_jll
+   2232.8 ms  ✓ libevdev_jll
+   1952.8 ms  ✓ Libffi_jll
+   2381.6 ms  ✓ Libiconv_jll
+  13467.2 ms  ✓ SparseArrays
+   2211.7 ms  ✓ eudev_jll
+   2154.1 ms  ✓ Libuuid_jll
+   2646.2 ms  ✓ OpenSpecFun_jll
+   2760.3 ms  ✓ FriBidi_jll
+  10621.1 ms  ✓ Test
+   7691.5 ms  ✓ OpenSSL
+   3083.3 ms  ✓ libpng_jll
+   2991.7 ms  ✓ Accessors → LinearAlgebraExt
+   2451.9 ms  ✓ Pixman_jll
+   3111.6 ms  ✓ LERC_jll
+   2543.4 ms  ✓ FreeType2_jll
+   2958.4 ms  ✓ XZ_jll
+   1779.2 ms  ✓ AbstractFFTs → AbstractFFTsChainRulesCoreExt
+   2991.1 ms  ✓ Xorg_libSM_jll
+   3098.1 ms  ✓ libdrm_jll
+   3125.4 ms  ✓ libvorbis_jll
+   3562.3 ms  ✓ Ghostscript_jll
+   3156.8 ms  ✓ ZygoteRules
+   2866.7 ms  ✓ MatrixAlgebraKit → MatrixAlgebraKitChainRulesCoreExt
+   7195.7 ms  ✓ RecipesBase
+   3461.2 ms  ✓ KrylovKit → KrylovKitChainRulesCoreExt
+   3384.5 ms  ✓ Dbus_jll
+   2613.4 ms  ✓ Statistics → SparseArraysExt
+   5591.6 ms  ✓ LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+   4137.2 ms  ✓ Wayland_jll
+   9719.2 ms  ✓ TensorOperations
+   6894.3 ms  ✓ Xorg_libxcb_jll
+   3741.1 ms  ✓ SuiteSparse
+   3298.7 ms  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+   5462.5 ms  ✓ GettextRuntime_jll
+   4571.5 ms  ✓ FillArrays → FillArraysSparseArraysExt
+   4062.8 ms  ✓ Adapt → AdaptSparseArraysExt
+   3888.5 ms  ✓ StructArrays → StructArraysSparseArraysExt
+   3188.1 ms  ✓ libinput_jll
+   2578.2 ms  ✓ ExceptionUnwrapping
+   3036.4 ms  ✓ InverseFunctions → InverseFunctionsTestExt
+   2667.4 ms  ✓ Accessors → TestExt
+   2264.4 ms  ✓ SparseInverseSubset
+   2199.4 ms  ✓ Libtiff_jll
+   2514.8 ms  ✓ BangBang
+   2301.2 ms  ✓ TensorOperations → TensorOperationsChainRulesCoreExt
+  29727.6 ms  ✓ StyledStrings
+   2872.7 ms  ✓ Xorg_xcb_util_jll
+   2425.2 ms  ✓ Xorg_libX11_jll
+   2656.7 ms  ✓ Glib_jll
+   6575.6 ms  ✓ AbstractFFTs → AbstractFFTsTestExt
+   2690.6 ms  ✓ BangBang → BangBangChainRulesCoreExt
+   3570.6 ms  ✓ Fontconfig_jll
+   1718.1 ms  ✓ BangBang → BangBangStructArraysExt
+   3017.5 ms  ✓ OhMyThreads
+   2330.8 ms  ✓ BangBang → BangBangTablesExt
+   2007.8 ms  ✓ ColorTypes → StyledStringsExt
+   7523.7 ms  ✓ StatsBase
+   2000.0 ms  ✓ Xorg_xcb_util_renderutil_jll
+   2386.9 ms  ✓ Xorg_xcb_util_keysyms_jll
+   2885.5 ms  ✓ Xorg_xcb_util_image_jll
+   3072.9 ms  ✓ Xorg_xcb_util_wm_jll
+   9119.7 ms  ✓ Latexify
+   2643.1 ms  ✓ Xorg_libXext_jll
+   1997.1 ms  ✓ Xorg_libXfixes_jll
+   2933.3 ms  ✓ Xorg_libXrender_jll
+  20890.8 ms  ✓ ColorSchemes
+   2808.0 ms  ✓ OhMyThreads → MarkdownExt
+   3056.6 ms  ✓ Xorg_libxkbfile_jll
+   2911.6 ms  ✓ Xorg_xcb_util_cursor_jll
+  13036.3 ms  ✓ SpecialFunctions
+   2666.5 ms  ✓ Xorg_libXcursor_jll
+   2939.6 ms  ✓ Xorg_libXinerama_jll
+   3470.4 ms  ✓ Latexify → SparseArraysExt
+   3043.8 ms  ✓ Xorg_libXi_jll
+   3349.0 ms  ✓ Libglvnd_jll
+  23933.2 ms  ✓ StaticArrays
+   2994.2 ms  ✓ libva_jll
+   2958.3 ms  ✓ Xorg_libXrandr_jll
+   2838.2 ms  ✓ Xorg_xkbcomp_jll
+   3303.2 ms  ✓ Cairo_jll
+   1852.2 ms  ✓ ColorVectorSpace → SpecialFunctionsExt
+   1882.6 ms  ✓ DiffRules
+   3096.9 ms  ✓ StaticArrays → StaticArraysStatisticsExt
+   3114.6 ms  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+   3065.2 ms  ✓ FillArrays → FillArraysStaticArraysExt
+   2301.9 ms  ✓ Accessors → StaticArraysExt
+   3246.0 ms  ✓ ConstructionBase → ConstructionBaseStaticArraysExt
+   2705.2 ms  ✓ Adapt → AdaptStaticArraysExt
+   1950.2 ms  ✓ Xorg_xkeyboard_config_jll
+   2804.1 ms  ✓ StructArrays → StructArraysStaticArraysExt
+   2774.5 ms  ✓ BangBang → BangBangStaticArraysExt
+   5968.0 ms  ✓ SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+   2036.6 ms  ✓ xkbcommon_jll
+   2951.2 ms  ✓ HarfBuzz_jll
+   4276.8 ms  ✓ FiniteDifferences
+   2305.6 ms  ✓ Vulkan_Loader_jll
+   2731.6 ms  ✓ libass_jll
+  21219.2 ms  ✓ TensorKitSectors
+   2959.3 ms  ✓ Pango_jll
+  20067.5 ms  ✓ ChainRules
+   5018.3 ms  ✓ Qt6Base_jll
+   4470.5 ms  ✓ FFMPEG_jll
+   4293.2 ms  ✓ libdecor_jll
+  37835.7 ms  ✓ Parsers
+   2097.4 ms  ✓ FFMPEG
+   2250.4 ms  ✓ Qt6ShaderTools_jll
+   2416.9 ms  ✓ Qt6Svg_jll
+   2431.5 ms  ✓ GLFW_jll
+  12875.3 ms  ✓ ForwardDiff
+   2221.6 ms  ✓ GR_jll
+   3076.5 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+   5225.0 ms  ✓ Qt6Declarative_jll
+   8266.0 ms  ✓ JSON
+  25044.7 ms  ✓ PlotUtils
+  15473.3 ms  ✓ TensorKit
+   3987.0 ms  ✓ Qt6Wayland_jll
+   2033.5 ms  ✓ TensorKit → TensorKitChainRulesCoreExt
+   2307.1 ms  ✓ TensorKitManifolds
+   2876.2 ms  ✓ TensorKit → TensorKitFiniteDifferencesExt
+   4750.4 ms  ✓ PlotThemes
+   7349.0 ms  ✓ RecipesPipeline
+  44954.4 ms  ✓ HTTP
+  31429.5 ms  ✓ ArrayLayouts
+   1554.8 ms  ✓ ArrayLayouts → ArrayLayoutsSparseArraysExt
+   2640.8 ms  ✓ BlockArrays
+   3650.5 ms  ✓ GR
+   1109.1 ms  ✓ BlockArrays → BlockArraysAdaptExt
+   2023.5 ms  ✓ BlockTensorKit
+  39801.8 ms  ✓ Zygote
+  16405.4 ms  ✓ MPSKit
+   2264.6 ms  ✓ Zygote → ZygoteColorsExt
+  75853.8 ms  ✓ REPL
+    813.4 ms  ✓ JLFzf
+   1352.1 ms  ✓ UnicodeFun
+  18458.7 ms  ✓ MPSKitModels
+   7579.4 ms  ✓ Pkg → REPLExt
+  13943.9 ms  ✓ PEPSKit
+  56042.8 ms  ✓ Plots
+  206 dependencies successfully precompiled in 176 seconds. 86 already precompiled.
+  1 dependency had output during precompilation:
+┌ TensorOperations
+│  ┌ Info: TensorOperations can optionally be instructed to precompile several functions, which can be used to reduce the time to first execution (TTFX).
+│  │ This is disabled by default as this can take a while on some machines, and is only relevant for contraction-heavy workloads.
+│  │ 
+│  │ To enable or disable precompilation, you can use the following script:
+│  │ 
+│  │ ```julia
+│  │ using TensorOperations, Preferences
+│  │ set_preferences!(TensorOperations, "precompile_workload" => true; force=true)
+│  │ ```
+│  │ 
+│  └ This will create a `LocalPreferences.toml` file next to your current `Project.toml` file to store this setting in a persistent way.
+└  
+PROGRESS stage=diagnostic_env_ready packages=ok
+PROGRESS diagnostic T=1.5 L=2 direct=-1.9436062746716067 documented=-1.9020660937824247 validated=-1.9436062746716083 documented_abs_err=0.04154018088918199 validated_abs_err=1.5543122344752192e-15
+PROGRESS diagnostic T=1.5 L=3 direct=-1.9490145329061423 documented=-1.9046745855801683 validated=-1.9490145329122999 documented_abs_err=0.044339947325974016 validated_abs_err=6.157518939176043e-12
+PROGRESS diagnostic T=2.0 L=2 direct=-1.8008253628497963 documented=-1.7671433820800757 validated=-1.8008253628497992 documented_abs_err=0.03368198076972062 validated_abs_err=2.886579864025407e-15
+PROGRESS diagnostic T=2.0 L=3 direct=-1.7676784658039755 documented=-1.751732171571091 validated=-1.767678465794576 documented_abs_err=0.015946294232884517 validated_abs_err=9.3993701710815e-12
+PROGRESS diagnostic T=3.0 L=2 direct=-1.3999465297051108 documented=-1.4588136730641839 validated=-1.3999465297051166 documented_abs_err=0.05886714335907306 validated_abs_err=5.773159728050814e-15
+PROGRESS diagnostic T=3.0 L=3 direct=-1.1548857999854436 documented=-1.353665565553732 validated=-1.154885799987333 documented_abs_err=0.19877976556828836 validated_abs_err=1.8893775433070914e-12
+PROGRESS stage=diagnostic_complete output=results/ising-2d-onsager--peps-energy-diagnosis/diagnosis.json

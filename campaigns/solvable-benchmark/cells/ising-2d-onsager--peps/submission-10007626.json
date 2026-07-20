@@ -1,0 +1,10 @@
+{
+  "size": 20,
+  "slurm_job": 10007626,
+  "partition": "debug",
+  "walltime_request": "00:30:00",
+  "cpus": 8,
+  "submitted": "2026-07-19T20:59:34Z",
+  "run_id": "ising-2d-onsager--peps-warmstart-smoke-chi20",
+  "attempt": "warmstart-smoke"
+}

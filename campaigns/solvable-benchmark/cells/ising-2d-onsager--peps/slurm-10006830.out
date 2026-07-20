@@ -1,0 +1,31 @@
+Cell selector: 1
+Run spec:   results/ising-2d-onsager--peps-chi20/run_spec.json
+Command:    scripts/ising-2d-onsager--peps_run_peps.sh
+Started:  2026-07-19T16:16:54Z
+PROGRESS stage=env_start chi_env=20 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--peps/env
+PROGRESS stage=env_smoke packages=ok
+PROGRESS stage=env_ready julia=julia version 1.11.6 threads=8
+ERROR: LoadError: MethodError: no method matching Array(::TensorMap{ComplexF64, ComplexSpace, 2, 2, Vector{ComplexF64}})
+The type `Array` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Array(!Matched::StridedViews.StridedView)
+   @ Strided ~/.julia/packages/Strided/Owqd4/src/convert.jl:1
+  Array(!Matched::SparseArrays.AbstractSparseVector)
+   @ SparseArrays ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/SparseArrays/src/sparsevector.jl:1114
+  Array(!Matched::Cholesky)
+   @ LinearAlgebra ~/.julia/juliaup/julia-1.11.6+0.x64.linux.gnu/share/julia/stdlib/v1.11/LinearAlgebra/src/cholesky.jl:501
+  ...
+
+Stacktrace:
+ [1] tiny_network_check(O::TensorMap{ComplexF64, ComplexSpace, 2, 2, Vector{ComplexF64}}, beta::Float64; J::Float64, L::Int64)
+   @ Main ~/quantum.harness/scripts/ising-2d-onsager--peps_peps_ising.jl:47
+ [2] (::var"#11#12")(io::IOStream)
+   @ Main ~/quantum.harness/scripts/ising-2d-onsager--peps_peps_ising.jl:107
+ [3] open(::var"#11#12", ::String, ::Vararg{String}; kwargs::@Kwargs{})
+   @ Base ./io.jl:410
+ [4] open(::Function, ::String, ::String)
+   @ Base ./io.jl:407
+ [5] top-level scope
+   @ ~/quantum.harness/scripts/ising-2d-onsager--peps_peps_ising.jl:92
+in expression starting at /hpc2hdd/home/hzhou361/quantum.harness/scripts/ising-2d-onsager--peps_peps_ising.jl:92

@@ -1,0 +1,37 @@
+{
+  "status": "hard_wall",
+  "cell": "ising-2d-onsager--peps",
+  "size": 80,
+  "route": "fixed-tensor single-layer CTMRG",
+  "software": {
+    "PEPSKit": "0.7.0",
+    "TensorKit": "0.15.3"
+  },
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "partial": true,
+  "observations": [
+    {
+      "chi_env": 80,
+      "T": 1.5,
+      "free_energy": -2.0084431854243046,
+      "oracle_free_energy": -2.008443185424307,
+      "free_energy_rel_err": 1.3266669818879947e-15,
+      "magnetization_abs": 0.9864996026214946,
+      "oracle_magnetization": 0.9864996026214945,
+      "magnetization_rel_err": 1.1254165958859821e-16,
+      "internal_energy_per_site": -1.9056884340868956,
+      "oracle_internal_energy": -1.9511165730783768,
+      "internal_energy_rel_err": 0.023283149565895455,
+      "ctmrg_residual": 1.0984094048e-07,
+      "ctmrg_iterations": 2000,
+      "maxiter_used": 2000,
+      "converged": false,
+      "truncation_error": 0.0,
+      "condition_number": 7.240664374598453e+16,
+      "wall_s": 2152.8301680088043,
+      "tiny_tensor_rel_err": 6.134218054756311e-15,
+      "tiny_tensor_Z": 426.26415367965404,
+      "tiny_spin_Z": 426.26415367965666
+    }
+  ]
+}

@@ -1,0 +1,2784 @@
+{
+  "cell": "ising-2d-onsager--peps",
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "worker_model": "gpt-5.6-sol",
+  "method_route": "fixed-tensor single-layer CTMRG contraction of the infinite classical Ising partition function",
+  "software": "PEPSKit.jl 0.7.0; TensorKit.jl 0.15.3",
+  "status_runtime": "FAILED",
+  "failure": {
+    "stage": "ctmrg-residual-convergence",
+    "evidence": "ctmrg-chi80.log:2002"
+  },
+  "runs": [
+    {
+      "size": 20,
+      "slurm_job": 10006816,
+      "partition": "debug",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "core_h_request": 4.0,
+      "core_h_sacct": 0.5288888888888889,
+      "wall_s": 238,
+      "timeline": {
+        "submitted": "2026-07-19T16:11:08Z",
+        "started": "2026-07-19T16:11:10Z",
+        "ended": "2026-07-19T16:15:08Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:11:11.469356Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:11:08Z"
+        },
+        {
+          "t": "2026-07-19T16:11:13.154864Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:11:13.155219Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:11:14.556998Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start chi_env=20 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--peps/env"
+        },
+        {
+          "t": "2026-07-19T16:11:20.950583Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:11:23.515875Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:00:03|826416K"
+        },
+        {
+          "t": "2026-07-19T16:11:29.911938Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:11:32.887340Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:00:05|826416K"
+        },
+        {
+          "t": "2026-07-19T16:11:39.256965Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:11:41.904856Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:00:10|826416K"
+        },
+        {
+          "t": "2026-07-19T16:11:48.640942Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:11:51.577483Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:00:20|866232K"
+        },
+        {
+          "t": "2026-07-19T16:11:58.153840Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:00.862638Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:00:29|875716K"
+        },
+        {
+          "t": "2026-07-19T16:12:07.362646Z",
+          "event": "queue",
+          "note": "check=7 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:09.937394Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:00:38|1481756K"
+        },
+        {
+          "t": "2026-07-19T16:12:16.345001Z",
+          "event": "queue",
+          "note": "check=8 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:19.014260Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:00:52|2197964K"
+        },
+        {
+          "t": "2026-07-19T16:12:25.345285Z",
+          "event": "queue",
+          "note": "check=9 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:27.931275Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:00:58|2197964K"
+        },
+        {
+          "t": "2026-07-19T16:12:34.480624Z",
+          "event": "queue",
+          "note": "check=10 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:37.463761Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:01:00|2197964K"
+        },
+        {
+          "t": "2026-07-19T16:12:43.888347Z",
+          "event": "queue",
+          "note": "check=11 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:46.396594Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:01:06|3433120K"
+        },
+        {
+          "t": "2026-07-19T16:12:52.629682Z",
+          "event": "queue",
+          "note": "check=12 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:12:55.410941Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:01:32|4109968K"
+        },
+        {
+          "t": "2026-07-19T16:13:01.808665Z",
+          "event": "queue",
+          "note": "check=13 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:13:04.856228Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:01:55|4421836K"
+        },
+        {
+          "t": "2026-07-19T16:13:11.277150Z",
+          "event": "queue",
+          "note": "check=14 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:13:14.185691Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:02:30|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:13:20.573325Z",
+          "event": "queue",
+          "note": "check=15 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:13:23.180664Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:03:03|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:13:29.567582Z",
+          "event": "queue",
+          "note": "check=16 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:13:31.921603Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:03:21|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:13:38.414648Z",
+          "event": "queue",
+          "note": "check=17 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:13:41.002910Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:03:45|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:13:47.360852Z",
+          "event": "queue",
+          "note": "check=18 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:13:49.976605Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:03:54|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:13:56.405233Z",
+          "event": "queue",
+          "note": "check=19 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:13:59.481126Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:03:56|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:14:05.930704Z",
+          "event": "queue",
+          "note": "check=20 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:14:08.833273Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:04:14|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:14:15.362854Z",
+          "event": "queue",
+          "note": "check=21 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:14:17.945249Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:04:26|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:14:24.296600Z",
+          "event": "queue",
+          "note": "check=22 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:14:26.968815Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:04:35|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:14:33.368118Z",
+          "event": "queue",
+          "note": "check=23 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:14:36.553203Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:04:45|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:14:42.914268Z",
+          "event": "queue",
+          "note": "check=24 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:14:45.758100Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:04:54|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:14:52.208443Z",
+          "event": "queue",
+          "note": "check=25 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:14:54.801404Z",
+          "event": "cpu-pulse",
+          "note": "10006816.batch|00:04:55|4815592K"
+        },
+        {
+          "t": "2026-07-19T16:15:01.341723Z",
+          "event": "queue",
+          "note": "check=26 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:15:02.665682Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=8"
+        },
+        {
+          "t": "2026-07-19T16:15:09.092315Z",
+          "event": "queue",
+          "note": "check=27 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006816) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T16:15:10.623685Z",
+          "event": "tail-progress",
+          "note": "        println(\"PROGRESS t=$(Dates.format(now(UTC), dateformat\\\"yyyy-mm-ddTHH:MM:SSZ\\\")) stage=ctmrg_start chi_env=$chi_env T=$temperature maxiter=$maxiter\")"
+        },
+        {
+          "t": "2026-07-19T16:15:10.625039Z",
+          "event": "left-queue",
+          "note": "check=27 scheduler entry left squeue"
+        }
+      ],
+      "obs": [],
+      "failure": {
+        "stage": "julia-1.11-script-parse",
+        "evidence": "slurm-10006816.out"
+      }
+    },
+    {
+      "size": 20,
+      "slurm_job": 10006830,
+      "partition": "debug",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "core_h_request": 4.0,
+      "core_h_sacct": 0.1111111111111111,
+      "wall_s": 50,
+      "timeline": {
+        "submitted": "2026-07-19T16:16:51Z",
+        "started": "2026-07-19T16:16:52Z",
+        "ended": "2026-07-19T16:17:42Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:16:54.033263Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:16:51Z"
+        },
+        {
+          "t": "2026-07-19T16:16:55.373039Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:16:55.373831Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:16:56.922050Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start chi_env=20 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--peps/env"
+        },
+        {
+          "t": "2026-07-19T16:17:03.500776Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:17:04.769613Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=8"
+        },
+        {
+          "t": "2026-07-19T16:17:11.283932Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:17:13.787928Z",
+          "event": "cpu-pulse",
+          "note": "10006830.batch|00:00:10|509480K"
+        },
+        {
+          "t": "2026-07-19T16:17:20.226290Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:17:23.924294Z",
+          "event": "cpu-pulse",
+          "note": "10006830.batch|00:00:21|721268K"
+        },
+        {
+          "t": "2026-07-19T16:17:30.334283Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:17:33.286696Z",
+          "event": "cpu-pulse",
+          "note": "10006830.batch|00:00:31|816200K"
+        },
+        {
+          "t": "2026-07-19T16:17:39.758230Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:17:42.329135Z",
+          "event": "cpu-pulse",
+          "note": "sstat returned no active step"
+        },
+        {
+          "t": "2026-07-19T16:17:48.836489Z",
+          "event": "queue",
+          "note": "check=7 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006830) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T16:17:50.311578Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=8"
+        },
+        {
+          "t": "2026-07-19T16:17:50.311982Z",
+          "event": "left-queue",
+          "note": "check=7 scheduler entry left squeue"
+        }
+      ],
+      "obs": [],
+      "failure": {
+        "stage": "tiny-network-tensormap-conversion",
+        "evidence": "slurm-10006830.out"
+      }
+    },
+    {
+      "size": 20,
+      "slurm_job": 10006840,
+      "partition": "debug",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "core_h_request": 4.0,
+      "core_h_sacct": 0.18666666666666668,
+      "wall_s": 84,
+      "timeline": {
+        "submitted": "2026-07-19T16:19:05Z",
+        "started": "2026-07-19T16:19:07Z",
+        "ended": "2026-07-19T16:20:31Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:19:08.470578Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:19:05Z"
+        },
+        {
+          "t": "2026-07-19T16:19:10.021039Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:19:10.021515Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:19:11.358779Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start chi_env=20 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--peps/env"
+        },
+        {
+          "t": "2026-07-19T16:19:17.821381Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:19:19.193792Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=8"
+        },
+        {
+          "t": "2026-07-19T16:19:25.613420Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:19:28.147986Z",
+          "event": "cpu-pulse",
+          "note": "10006840.batch|00:00:14|570308K"
+        },
+        {
+          "t": "2026-07-19T16:19:34.439728Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:19:37.112087Z",
+          "event": "cpu-pulse",
+          "note": "10006840.batch|00:00:24|721836K"
+        },
+        {
+          "t": "2026-07-19T16:19:43.551069Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:19:46.325461Z",
+          "event": "cpu-pulse",
+          "note": "10006840.batch|00:00:34|817908K"
+        },
+        {
+          "t": "2026-07-19T16:19:52.690607Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:19:55.217649Z",
+          "event": "cpu-pulse",
+          "note": "10006840.batch|00:00:43|831140K"
+        },
+        {
+          "t": "2026-07-19T16:20:01.537077Z",
+          "event": "queue",
+          "note": "check=7 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:20:02.829961Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:19:54Z stage=ctmrg_start chi_env=20 T=1.5 maxiter=500"
+        },
+        {
+          "t": "2026-07-19T16:20:09.197183Z",
+          "event": "queue",
+          "note": "check=8 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:20:12.121300Z",
+          "event": "cpu-pulse",
+          "note": "10006840.batch|00:01:01|932380K"
+        },
+        {
+          "t": "2026-07-19T16:20:18.548870Z",
+          "event": "queue",
+          "note": "check=9 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:20:21.974408Z",
+          "event": "cpu-pulse",
+          "note": "10006840.batch|00:01:11|934332K"
+        },
+        {
+          "t": "2026-07-19T16:20:28.385358Z",
+          "event": "queue",
+          "note": "check=10 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:20:30.889241Z",
+          "event": "cpu-pulse",
+          "note": "10006840.batch|00:01:35|1075024K"
+        },
+        {
+          "t": "2026-07-19T16:20:37.362829Z",
+          "event": "queue",
+          "note": "check=11 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006840) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T16:20:38.797911Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:19:54Z stage=ctmrg_start chi_env=20 T=1.5 maxiter=500"
+        },
+        {
+          "t": "2026-07-19T16:20:38.798427Z",
+          "event": "left-queue",
+          "note": "check=11 scheduler entry left squeue"
+        }
+      ],
+      "obs": [],
+      "failure": {
+        "stage": "pepskit-convergence-adapter",
+        "evidence": "slurm-10006840.out"
+      }
+    },
+    {
+      "size": 20,
+      "slurm_job": 10006851,
+      "partition": "debug",
+      "state": "FAILED",
+      "exit_code": "2:0",
+      "core_h_request": 4.0,
+      "core_h_sacct": 0.29333333333333333,
+      "wall_s": 132,
+      "timeline": {
+        "submitted": "2026-07-19T16:23:56Z",
+        "started": "2026-07-19T16:23:58Z",
+        "ended": "2026-07-19T16:26:10Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:23:59.470576Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:23:56Z"
+        },
+        {
+          "t": "2026-07-19T16:24:00.864558Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:24:00.864932Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:24:02.448704Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start chi_env=20 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--peps/env"
+        },
+        {
+          "t": "2026-07-19T16:24:08.991936Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:24:11.495139Z",
+          "event": "cpu-pulse",
+          "note": "10006851.batch|00:00:01|307684K"
+        },
+        {
+          "t": "2026-07-19T16:24:17.961897Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:24:19.267672Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=8"
+        },
+        {
+          "t": "2026-07-19T16:24:25.783611Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:24:28.230171Z",
+          "event": "cpu-pulse",
+          "note": "10006851.batch|00:00:20|704640K"
+        },
+        {
+          "t": "2026-07-19T16:24:34.620072Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:24:37.632978Z",
+          "event": "cpu-pulse",
+          "note": "10006851.batch|00:00:30|819152K"
+        },
+        {
+          "t": "2026-07-19T16:24:44.091243Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:24:46.563262Z",
+          "event": "cpu-pulse",
+          "note": "10006851.batch|00:00:39|827164K"
+        },
+        {
+          "t": "2026-07-19T16:24:53.397199Z",
+          "event": "queue",
+          "note": "check=7 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:24:54.630673Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:24:49Z stage=ctmrg_start chi_env=20 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:25:01.128854Z",
+          "event": "queue",
+          "note": "check=8 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:25:03.677546Z",
+          "event": "cpu-pulse",
+          "note": "10006851.batch|00:00:57|948004K"
+        },
+        {
+          "t": "2026-07-19T16:25:10.087669Z",
+          "event": "queue",
+          "note": "check=9 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:25:12.963421Z",
+          "event": "cpu-pulse",
+          "note": "10006851.batch|00:01:07|952952K"
+        },
+        {
+          "t": "2026-07-19T16:25:19.293877Z",
+          "event": "queue",
+          "note": "check=10 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:25:20.560207Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:24:49Z stage=ctmrg_start chi_env=20 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:25:26.982680Z",
+          "event": "queue",
+          "note": "check=11 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:25:28.316641Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:25:26Z stage=ctmrg_start chi_env=20 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:25:34.788814Z",
+          "event": "queue",
+          "note": "check=12 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:25:36.135201Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:25:31Z stage=ctmrg_start chi_env=20 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:25:42.576930Z",
+          "event": "queue",
+          "note": "check=13 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:25:44.163129Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:25:31Z stage=ctmrg_start chi_env=20 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:25:50.643627Z",
+          "event": "queue",
+          "note": "check=14 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:25:52.369957Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:25:44Z stage=ctmrg_start chi_env=20 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:25:58.797599Z",
+          "event": "queue",
+          "note": "check=15 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:26:00.283991Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:25:56Z stage=ctmrg_start chi_env=20 T=2.28 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:26:06.915086Z",
+          "event": "queue",
+          "note": "check=16 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:26:08.434534Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:26:06Z stage=curve_complete chi_env=20 output=results/ising-2d-onsager--peps-chi20/cells/cell-0001/observables.tsv"
+        },
+        {
+          "t": "2026-07-19T16:26:14.796137Z",
+          "event": "queue",
+          "note": "check=17 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006851) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T16:26:16.100189Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/ising-2d-onsager--peps-chi20/cells/cell-0001/manifest.json"
+        },
+        {
+          "t": "2026-07-19T16:26:16.100733Z",
+          "event": "left-queue",
+          "note": "check=17 scheduler entry left squeue"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site_T1.5",
+          "value": -1.9056884340868967,
+          "oracle": -1.9511165730783768,
+          "rel_err": 0.023283149565894886,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T1.5",
+          "value": -2.008443185424304,
+          "oracle": -2.008443185424307,
+          "rel_err": 1.5477781455359937e-15,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T1.5",
+          "value": 0.9864996026214952,
+          "oracle": 0.9864996026214945,
+          "rel_err": 6.752499575315893e-16,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2",
+          "value": -1.741450611257331,
+          "oracle": -1.7455645753125533,
+          "rel_err": 0.002356810004858012,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2",
+          "value": -2.0515856253898357,
+          "oracle": -2.0515856253898352,
+          "rel_err": 2.1646145515651013e-16,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2",
+          "value": 0.9113193778774972,
+          "oracle": 0.911319377877496,
+          "rel_err": 1.340084888715971e-15,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2.2",
+          "value": -1.6229590201524149,
+          "oracle": -1.546489144098453,
+          "rel_err": 0.049447405658021026,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2.2",
+          "value": -2.090746104213258,
+          "oracle": -2.0907461042132685,
+          "rel_err": 5.097769171934953e-15,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2.2",
+          "value": 0.784755131404119,
+          "oracle": 0.7847551313839213,
+          "rel_err": 2.5737623836717466e-11,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2.25",
+          "value": -1.578455940480891,
+          "oracle": -1.4631027325870676,
+          "rel_err": 0.07884149576418004,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2.25",
+          "value": -2.1040274490890716,
+          "oracle": -2.1039987259546122,
+          "rel_err": 1.3651688142685902e-05,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2.25",
+          "value": 0.6862191459929726,
+          "oracle": 0.671854026683279,
+          "rel_err": 0.021381310134597962,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2.26918531421302",
+          "value": -1.5537079343381195,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.09863741635382733,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2.26918531421302",
+          "value": -2.1096511359599655,
+          "oracle": -2.1096511446082067,
+          "rel_err": 4.099370294637452e-09,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2.26918531421302",
+          "value": 0.3126689293958526,
+          "oracle": 0.0,
+          "rel_err": null,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2.28",
+          "value": -1.5384945282785216,
+          "oracle": -1.3835827161700132,
+          "rel_err": 0.11196425793560799,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2.28",
+          "value": -2.113044771232051,
+          "oracle": -2.11304477219123,
+          "rel_err": 4.5393215094400185e-10,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2.28",
+          "value": 0.00010091223971880085,
+          "oracle": 0.0,
+          "rel_err": null,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2.3",
+          "value": -1.517535150175732,
+          "oracle": -1.3428663876959324,
+          "rel_err": 0.13007158722580978,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2.3",
+          "value": -2.1196288989675267,
+          "oracle": -2.1196288990010888,
+          "rel_err": 1.5833923594000425e-11,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2.3",
+          "value": 3.9195906927776456e-05,
+          "oracle": 0.0,
+          "rel_err": null,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T3",
+          "value": -1.208821879664638,
+          "oracle": -0.8173095925024205,
+          "rel_err": 0.47902568470228485,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T3",
+          "value": -2.4476481955731635,
+          "oracle": -2.4476481955731644,
+          "rel_err": 3.628701303179483e-16,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T3",
+          "value": 1.471259036180748e-10,
+          "oracle": 0.0,
+          "rel_err": null,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T8",
+          "value": -0.7077651177848561,
+          "oracle": -0.25664737724801434,
+          "rel_err": 1.7577336864849336,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T8",
+          "value": -5.671827585790026,
+          "oracle": -5.671827585790025,
+          "rel_err": 1.5659474944642759e-16,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T8",
+          "value": 7.649850270136413e-17,
+          "oracle": 0.0,
+          "rel_err": null,
+          "sigma": null
+        }
+      ],
+      "ctmrg_grid": [
+        {
+          "T": 1.5,
+          "converged": true,
+          "residual": 8.5256757339e-12,
+          "iterations": 168,
+          "truncation_error": 0.0,
+          "point_wall_s": 35.21944212913513
+        },
+        {
+          "T": 2.0,
+          "converged": true,
+          "residual": 7.4821753259e-09,
+          "iterations": 305,
+          "truncation_error": 0.0,
+          "point_wall_s": 1.9366121292114258
+        },
+        {
+          "T": 2.2,
+          "converged": true,
+          "residual": 9.6298667269e-09,
+          "iterations": 700,
+          "truncation_error": 5.1619136559035675e-08,
+          "point_wall_s": 4.407085180282593
+        },
+        {
+          "T": 2.25,
+          "converged": false,
+          "residual": 0.00045373754718,
+          "iterations": 2000,
+          "truncation_error": 1.8740714794980892e-05,
+          "point_wall_s": 12.986261129379272
+        },
+        {
+          "T": 2.269185314213022,
+          "converged": false,
+          "residual": 1.1234041712e-05,
+          "iterations": 2000,
+          "truncation_error": 7.882985695313587e-05,
+          "point_wall_s": 12.861471176147461
+        },
+        {
+          "T": 2.28,
+          "converged": true,
+          "residual": 9.9858833753e-09,
+          "iterations": 961,
+          "truncation_error": 1.464549164305805e-05,
+          "point_wall_s": 6.081248998641968
+        },
+        {
+          "T": 2.3,
+          "converged": true,
+          "residual": 9.8915306928e-09,
+          "iterations": 422,
+          "truncation_error": 2.824231983775518e-06,
+          "point_wall_s": 2.6498208045959473
+        },
+        {
+          "T": 3.0,
+          "converged": true,
+          "residual": 7.8942121376e-09,
+          "iterations": 133,
+          "truncation_error": 0.0,
+          "point_wall_s": 0.8300471305847168
+        },
+        {
+          "T": 8.0,
+          "converged": true,
+          "residual": 1.381101653e-09,
+          "iterations": 49,
+          "truncation_error": 0.0,
+          "point_wall_s": 0.2789790630340576
+        }
+      ],
+      "tiny_network_max_rel_err": 8.334242053968146e-15,
+      "failure": {
+        "stage": "ctmrg-residual-convergence",
+        "evidence": "manifest-chi20.json"
+      }
+    },
+    {
+      "size": 40,
+      "slurm_job": 10006859,
+      "partition": "i64m512u",
+      "state": "FAILED",
+      "exit_code": "2:0",
+      "core_h_request": 8.0,
+      "core_h_sacct": 6.864444444444445,
+      "wall_s": 3089,
+      "timeline": {
+        "submitted": "2026-07-19T16:28:01Z",
+        "started": "2026-07-19T16:28:03Z",
+        "ended": "2026-07-19T17:19:32Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T16:28:05.094562Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:28:01Z"
+        },
+        {
+          "t": "2026-07-19T16:28:06.486924Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:28:06.487374Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:28:07.965785Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start chi_env=40 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--peps/env"
+        },
+        {
+          "t": "2026-07-19T16:28:24.581051Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:28:27.020229Z",
+          "event": "cpu-pulse",
+          "note": "10006859.batch|00:00:05|387576K"
+        },
+        {
+          "t": "2026-07-19T16:28:43.459203Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:28:44.731327Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=8"
+        },
+        {
+          "t": "2026-07-19T16:29:01.131985Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:29:04.084120Z",
+          "event": "cpu-pulse",
+          "note": "10006859.batch|00:00:28|706160K"
+        },
+        {
+          "t": "2026-07-19T16:29:20.756115Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:29:23.598546Z",
+          "event": "cpu-pulse",
+          "note": "10006859.batch|00:00:48|824020K"
+        },
+        {
+          "t": "2026-07-19T16:29:39.942519Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:29:41.228577Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:29:28Z stage=ctmrg_start chi_env=40 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:29:57.531318Z",
+          "event": "queue",
+          "note": "check=7 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:30:00.135116Z",
+          "event": "cpu-pulse",
+          "note": "10006859.batch|00:01:27|934932K"
+        },
+        {
+          "t": "2026-07-19T16:30:16.499802Z",
+          "event": "queue",
+          "note": "check=8 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:30:17.869278Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:29:28Z stage=ctmrg_start chi_env=40 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:30:34.264170Z",
+          "event": "queue",
+          "note": "check=9 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:30:35.679299Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:29:28Z stage=ctmrg_start chi_env=40 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:30:52.076394Z",
+          "event": "queue",
+          "note": "check=10 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:30:53.423824Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:29:28Z stage=ctmrg_start chi_env=40 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:31:09.836506Z",
+          "event": "queue",
+          "note": "check=11 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:31:11.140371Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:29:28Z stage=ctmrg_start chi_env=40 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:31:27.507626Z",
+          "event": "queue",
+          "note": "check=12 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:31:29.304068Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:29:28Z stage=ctmrg_start chi_env=40 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:31:45.675455Z",
+          "event": "queue",
+          "note": "check=13 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:31:46.940358Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:29:28Z stage=ctmrg_start chi_env=40 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:32:03.447147Z",
+          "event": "queue",
+          "note": "check=14 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:32:04.818585Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:31:58Z stage=ctmrg_start chi_env=40 T=2.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:32:21.264024Z",
+          "event": "queue",
+          "note": "check=15 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:32:22.852279Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:31:58Z stage=ctmrg_start chi_env=40 T=2.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:32:39.210158Z",
+          "event": "queue",
+          "note": "check=16 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:32:40.510117Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:31:58Z stage=ctmrg_start chi_env=40 T=2.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:32:56.958089Z",
+          "event": "queue",
+          "note": "check=17 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:32:58.648463Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:31:58Z stage=ctmrg_start chi_env=40 T=2.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:33:14.994569Z",
+          "event": "queue",
+          "note": "check=18 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:33:16.523573Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:31:58Z stage=ctmrg_start chi_env=40 T=2.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:33:32.858269Z",
+          "event": "queue",
+          "note": "check=19 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:33:34.164277Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:31:58Z stage=ctmrg_start chi_env=40 T=2.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:33:50.544420Z",
+          "event": "queue",
+          "note": "check=20 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:33:51.830855Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:31:58Z stage=ctmrg_start chi_env=40 T=2.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:34:08.206323Z",
+          "event": "queue",
+          "note": "check=21 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:34:09.498112Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:31:58Z stage=ctmrg_start chi_env=40 T=2.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:34:25.891291Z",
+          "event": "queue",
+          "note": "check=22 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:34:27.156498Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:31:58Z stage=ctmrg_start chi_env=40 T=2.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:34:43.561664Z",
+          "event": "queue",
+          "note": "check=23 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:34:44.918200Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:31:58Z stage=ctmrg_start chi_env=40 T=2.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:35:01.407959Z",
+          "event": "queue",
+          "note": "check=24 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:35:02.940585Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:35:19.402558Z",
+          "event": "queue",
+          "note": "check=25 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:35:20.766893Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:35:37.234083Z",
+          "event": "queue",
+          "note": "check=26 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:35:38.742283Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:35:55.213214Z",
+          "event": "queue",
+          "note": "check=27 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:35:56.725543Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:36:13.149638Z",
+          "event": "queue",
+          "note": "check=28 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:36:14.491722Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:36:30.855107Z",
+          "event": "queue",
+          "note": "check=29 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:36:32.121849Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:36:48.531937Z",
+          "event": "queue",
+          "note": "check=30 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:36:49.940092Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:37:06.356358Z",
+          "event": "queue",
+          "note": "check=31 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:37:07.762383Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:37:24.099470Z",
+          "event": "queue",
+          "note": "check=32 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:37:25.429082Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:37:42.055877Z",
+          "event": "queue",
+          "note": "check=33 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:37:43.355157Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:37:59.787710Z",
+          "event": "queue",
+          "note": "check=34 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:38:01.102850Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:38:17.524245Z",
+          "event": "queue",
+          "note": "check=35 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:38:18.855610Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:38:35.400511Z",
+          "event": "queue",
+          "note": "check=36 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:38:36.852720Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:38:53.269450Z",
+          "event": "queue",
+          "note": "check=37 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:38:54.839586Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:39:11.267122Z",
+          "event": "queue",
+          "note": "check=38 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:39:12.560463Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:39:29.178939Z",
+          "event": "queue",
+          "note": "check=39 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:39:30.819490Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:39:47.231024Z",
+          "event": "queue",
+          "note": "check=40 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:39:48.621957Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:40:05.300952Z",
+          "event": "queue",
+          "note": "check=41 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:40:06.740046Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:40:23.182166Z",
+          "event": "queue",
+          "note": "check=42 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:40:24.528667Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:40:40.893628Z",
+          "event": "queue",
+          "note": "check=43 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:40:42.493135Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:40:59.175288Z",
+          "event": "queue",
+          "note": "check=44 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:41:00.894674Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:41:17.229370Z",
+          "event": "queue",
+          "note": "check=45 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:41:18.615334Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:41:35.079945Z",
+          "event": "queue",
+          "note": "check=46 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:41:36.416682Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:41:52.774403Z",
+          "event": "queue",
+          "note": "check=47 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:41:54.053693Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:42:10.395281Z",
+          "event": "queue",
+          "note": "check=48 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:42:11.862461Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:42:28.238447Z",
+          "event": "queue",
+          "note": "check=49 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:42:29.734161Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:42:46.121316Z",
+          "event": "queue",
+          "note": "check=50 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:42:47.481708Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:43:03.915683Z",
+          "event": "queue",
+          "note": "check=51 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:43:05.537495Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:43:21.959586Z",
+          "event": "queue",
+          "note": "check=52 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:43:23.345486Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:43:39.738899Z",
+          "event": "queue",
+          "note": "check=53 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:43:41.132380Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:43:57.577845Z",
+          "event": "queue",
+          "note": "check=54 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:43:58.844600Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:44:15.532396Z",
+          "event": "queue",
+          "note": "check=55 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:44:16.937984Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:35:00Z stage=ctmrg_start chi_env=40 T=2.2 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:44:33.408186Z",
+          "event": "queue",
+          "note": "check=56 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:44:34.785728Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:44:26Z stage=ctmrg_start chi_env=40 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:44:51.237494Z",
+          "event": "queue",
+          "note": "check=57 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:44:52.781777Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:44:26Z stage=ctmrg_start chi_env=40 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:45:09.261479Z",
+          "event": "queue",
+          "note": "check=58 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:45:10.711006Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:44:26Z stage=ctmrg_start chi_env=40 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:45:27.149144Z",
+          "event": "queue",
+          "note": "check=59 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:45:28.744971Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:44:26Z stage=ctmrg_start chi_env=40 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:45:45.145866Z",
+          "event": "queue",
+          "note": "check=60 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:45:46.526542Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:44:26Z stage=ctmrg_start chi_env=40 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:46:02.930433Z",
+          "event": "queue",
+          "note": "check=61 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:46:04.264798Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:44:26Z stage=ctmrg_start chi_env=40 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:46:20.766344Z",
+          "event": "queue",
+          "note": "check=62 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:46:22.071194Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:44:26Z stage=ctmrg_start chi_env=40 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:46:38.712183Z",
+          "event": "queue",
+          "note": "check=63 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:46:40.210058Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:44:26Z stage=ctmrg_start chi_env=40 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:46:56.784834Z",
+          "event": "queue",
+          "note": "check=64 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:46:58.547743Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:44:26Z stage=ctmrg_start chi_env=40 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:47:14.955987Z",
+          "event": "queue",
+          "note": "check=65 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:47:16.208739Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:44:26Z stage=ctmrg_start chi_env=40 T=2.25 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:47:32.704086Z",
+          "event": "queue",
+          "note": "check=66 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:47:34.161226Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:47:50.589536Z",
+          "event": "queue",
+          "note": "check=67 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:47:51.988000Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:48:08.464687Z",
+          "event": "queue",
+          "note": "check=68 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:48:09.959538Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:48:26.327922Z",
+          "event": "queue",
+          "note": "check=69 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:48:27.636559Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:48:44.140620Z",
+          "event": "queue",
+          "note": "check=70 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:48:45.542468Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:49:01.964441Z",
+          "event": "queue",
+          "note": "check=71 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:49:03.526926Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:49:19.974844Z",
+          "event": "queue",
+          "note": "check=72 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:49:21.629380Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:49:38.050867Z",
+          "event": "queue",
+          "note": "check=73 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:49:39.452975Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:49:55.870607Z",
+          "event": "queue",
+          "note": "check=74 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:49:57.572900Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:50:13.912548Z",
+          "event": "queue",
+          "note": "check=75 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:50:15.224662Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:50:31.594648Z",
+          "event": "queue",
+          "note": "check=76 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:50:32.871503Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:50:49.305417Z",
+          "event": "queue",
+          "note": "check=77 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:50:50.712387Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:51:07.215420Z",
+          "event": "queue",
+          "note": "check=78 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:51:08.733648Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:51:25.073317Z",
+          "event": "queue",
+          "note": "check=79 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:51:26.577704Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:51:42.978763Z",
+          "event": "queue",
+          "note": "check=80 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:51:44.235637Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:52:00.618076Z",
+          "event": "queue",
+          "note": "check=81 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:52:01.957522Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:52:18.359955Z",
+          "event": "queue",
+          "note": "check=82 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:52:19.762442Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:52:36.195119Z",
+          "event": "queue",
+          "note": "check=83 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:52:37.525158Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:52:54.214255Z",
+          "event": "queue",
+          "note": "check=84 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:52:55.574381Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:53:12.231781Z",
+          "event": "queue",
+          "note": "check=85 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:53:13.539817Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:53:30.040917Z",
+          "event": "queue",
+          "note": "check=86 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:53:31.419815Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:53:47.863018Z",
+          "event": "queue",
+          "note": "check=87 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:53:49.366914Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:54:05.810353Z",
+          "event": "queue",
+          "note": "check=88 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:54:07.132116Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:54:15.020089Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T16:28:01Z"
+        },
+        {
+          "t": "2026-07-19T16:54:16.425515Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:54:16.426344Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T16:54:18.083878Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:55:19.535331Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:55:21.200593Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:56:22.647892Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:56:23.990111Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:57:25.509671Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:57:27.100139Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:58:28.463429Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:58:29.884325Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T16:59:31.435930Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T16:59:32.860404Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:00:34.202428Z",
+          "event": "queue",
+          "note": "check=7 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:00:35.677065Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:01:36.994640Z",
+          "event": "queue",
+          "note": "check=8 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:01:38.452747Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:02:40.040775Z",
+          "event": "queue",
+          "note": "check=9 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:02:41.716778Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:03:43.214052Z",
+          "event": "queue",
+          "note": "check=10 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:03:44.695768Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:04:46.212359Z",
+          "event": "queue",
+          "note": "check=11 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:04:47.713090Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T16:47:27Z stage=ctmrg_start chi_env=40 T=2.269185314213022 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:05:49.098418Z",
+          "event": "queue",
+          "note": "check=12 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:05:50.471750Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:04:54Z stage=ctmrg_start chi_env=40 T=2.28 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:06:51.915067Z",
+          "event": "queue",
+          "note": "check=13 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:06:53.692289Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:04:54Z stage=ctmrg_start chi_env=40 T=2.28 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:07:54.714885Z",
+          "event": "queue",
+          "note": "check=14 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:07:55.576979Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:04:54Z stage=ctmrg_start chi_env=40 T=2.28 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:08:56.367829Z",
+          "event": "queue",
+          "note": "check=15 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:08:57.166960Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:04:54Z stage=ctmrg_start chi_env=40 T=2.28 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:09:57.914285Z",
+          "event": "queue",
+          "note": "check=16 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:09:58.785863Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:04:54Z stage=ctmrg_start chi_env=40 T=2.28 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:11:00.169870Z",
+          "event": "queue",
+          "note": "check=17 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:11:01.765159Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:04:54Z stage=ctmrg_start chi_env=40 T=2.28 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:12:03.296909Z",
+          "event": "queue",
+          "note": "check=18 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:12:05.320255Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:04:54Z stage=ctmrg_start chi_env=40 T=2.28 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:13:06.733993Z",
+          "event": "queue",
+          "note": "check=19 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:13:08.152285Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:04:54Z stage=ctmrg_start chi_env=40 T=2.28 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:14:09.501923Z",
+          "event": "queue",
+          "note": "check=20 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:14:11.183602Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:13:34Z stage=ctmrg_start chi_env=40 T=2.3 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:15:12.609956Z",
+          "event": "queue",
+          "note": "check=21 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:15:14.159357Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:13:34Z stage=ctmrg_start chi_env=40 T=2.3 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:16:15.868944Z",
+          "event": "queue",
+          "note": "check=22 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:16:17.259101Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:13:34Z stage=ctmrg_start chi_env=40 T=2.3 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:17:18.817268Z",
+          "event": "queue",
+          "note": "check=23 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:17:20.541923Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:13:34Z stage=ctmrg_start chi_env=40 T=2.3 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:18:21.969614Z",
+          "event": "queue",
+          "note": "check=24 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:18:23.258817Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:17:38Z stage=ctmrg_start chi_env=40 T=3.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:19:24.740653Z",
+          "event": "queue",
+          "note": "check=25 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:19:26.428857Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:18:58Z stage=ctmrg_start chi_env=40 T=8.0 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:20:28.017515Z",
+          "event": "queue",
+          "note": "check=26 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006859) reason=None category=None"
+        },
+        {
+          "t": "2026-07-19T17:20:29.508564Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=manifest_ready path=results/ising-2d-onsager--peps-chi40/cells/cell-0001/manifest.json"
+        },
+        {
+          "t": "2026-07-19T17:20:29.508856Z",
+          "event": "left-queue",
+          "note": "check=26 scheduler entry left squeue"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site_T1.5",
+          "value": -1.9056884340868947,
+          "oracle": -1.9511165730783768,
+          "rel_err": 0.02328314956589591,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T1.5",
+          "value": -2.008443185424306,
+          "oracle": -2.008443185424307,
+          "rel_err": 6.633334909439973e-16,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T1.5",
+          "value": 0.9864996026214938,
+          "oracle": 0.9864996026214945,
+          "rel_err": 6.752499575315893e-16,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2",
+          "value": -1.741450611257331,
+          "oracle": -1.7455645753125533,
+          "rel_err": 0.002356810004858012,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2",
+          "value": -2.051585625389832,
+          "oracle": -2.0515856253898352,
+          "rel_err": 1.515230186095571e-15,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2",
+          "value": 0.911319377877497,
+          "oracle": 0.911319377877496,
+          "rel_err": 1.0964330907676127e-15,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2.2",
+          "value": -1.6229590201515496,
+          "oracle": -1.546489144098453,
+          "rel_err": 0.049447405657461495,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2.2",
+          "value": -2.0907461042132662,
+          "oracle": -2.0907461042132685,
+          "rel_err": 1.0620352441531153e-15,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2.2",
+          "value": 0.7847551313839684,
+          "oracle": 0.7847551313839213,
+          "rel_err": 5.998489765984997e-14,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2.25",
+          "value": -1.5784557511275215,
+          "oracle": -1.4631027325870676,
+          "rel_err": 0.07884136634512734,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2.25",
+          "value": -2.1039987259546042,
+          "oracle": -2.1039987259546122,
+          "rel_err": 3.799244590166908e-15,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2.25",
+          "value": 0.6718540267783302,
+          "oracle": 0.671854026683279,
+          "rel_err": 1.4147595365470492e-10,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2.26918531421302",
+          "value": -1.5536252030233666,
+          "oracle": -1.4142135623730951,
+          "rel_err": 0.09857891648014908,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2.26918531421302",
+          "value": -2.1096512157522764,
+          "oracle": -2.1096511446082067,
+          "rel_err": 3.37231441929807e-08,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2.26918531421302",
+          "value": 0.26107785437936665,
+          "oracle": 0.0,
+          "rel_err": null,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2.28",
+          "value": -1.5384947769475257,
+          "oracle": -1.3835827161700132,
+          "rel_err": 0.11196443766393298,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2.28",
+          "value": -2.1130447721886108,
+          "oracle": -2.11304477219123,
+          "rel_err": 1.2395563947182795e-12,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2.28",
+          "value": 0.00015810425426588472,
+          "oracle": 0.0,
+          "rel_err": null,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T2.3",
+          "value": -1.5175351549673177,
+          "oracle": -1.3428663876959324,
+          "rel_err": 0.13007159079398742,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T2.3",
+          "value": -2.119628899001066,
+          "oracle": -2.1196288990010888,
+          "rel_err": 1.0685148571538494e-14,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T2.3",
+          "value": 3.1842577495181683e-06,
+          "oracle": 0.0,
+          "rel_err": null,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T3",
+          "value": -1.2088218796646388,
+          "oracle": -0.8173095925024205,
+          "rel_err": 0.47902568470228596,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T3",
+          "value": -2.4476481955731613,
+          "oracle": -2.4476481955731644,
+          "rel_err": 1.270045456112819e-15,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T3",
+          "value": 8.780633113517716e-12,
+          "oracle": 0.0,
+          "rel_err": null,
+          "sigma": null
+        },
+        {
+          "name": "internal_energy_per_site_T8",
+          "value": -0.7077651177848561,
+          "oracle": -0.25664737724801434,
+          "rel_err": 1.7577336864849336,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T8",
+          "value": -5.671827585790026,
+          "oracle": -5.671827585790025,
+          "rel_err": 1.5659474944642759e-16,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T8",
+          "value": 1.9301406391420717e-11,
+          "oracle": 0.0,
+          "rel_err": null,
+          "sigma": null
+        }
+      ],
+      "ctmrg_grid": [
+        {
+          "T": 1.5,
+          "converged": true,
+          "residual": 5.1798228171e-09,
+          "iterations": 76,
+          "truncation_error": 0.0,
+          "point_wall_s": 149.69221997261047
+        },
+        {
+          "T": 2.0,
+          "converged": true,
+          "residual": 9.1708685622e-09,
+          "iterations": 349,
+          "truncation_error": 0.0,
+          "point_wall_s": 181.7877790927887
+        },
+        {
+          "T": 2.2,
+          "converged": true,
+          "residual": 9.3041236753e-09,
+          "iterations": 1123,
+          "truncation_error": 0.0,
+          "point_wall_s": 566.294095993042
+        },
+        {
+          "T": 2.25,
+          "converged": true,
+          "residual": 9.7534459969e-09,
+          "iterations": 827,
+          "truncation_error": 2.9802322387695074e-08,
+          "point_wall_s": 180.6936399936676
+        },
+        {
+          "T": 2.269185314213022,
+          "converged": false,
+          "residual": 3.1802847258e-05,
+          "iterations": 2000,
+          "truncation_error": 9.733538410762217e-06,
+          "point_wall_s": 1046.42542386055
+        },
+        {
+          "T": 2.28,
+          "converged": true,
+          "residual": 9.9335094302e-09,
+          "iterations": 1104,
+          "truncation_error": 7.377203580433077e-07,
+          "point_wall_s": 520.236879825592
+        },
+        {
+          "T": 2.3,
+          "converged": true,
+          "residual": 9.7651225992e-09,
+          "iterations": 659,
+          "truncation_error": 7.59813117026204e-08,
+          "point_wall_s": 244.36047506332397
+        },
+        {
+          "T": 3.0,
+          "converged": true,
+          "residual": 6.8547275983e-09,
+          "iterations": 203,
+          "truncation_error": 0.0,
+          "point_wall_s": 80.12771797180176
+        },
+        {
+          "T": 8.0,
+          "converged": true,
+          "residual": 5.1489663559e-10,
+          "iterations": 67,
+          "truncation_error": 0.0,
+          "point_wall_s": 28.627863883972168
+        }
+      ],
+      "tiny_network_max_rel_err": 8.334242053968146e-15,
+      "failure": {
+        "stage": "ctmrg-residual-convergence",
+        "evidence": "manifest-chi40.json"
+      }
+    },
+    {
+      "size": 80,
+      "slurm_job": 10006957,
+      "partition": "i64m512u",
+      "state": "CANCELLED by 203727",
+      "exit_code": "0:0",
+      "core_h_request": 64.0,
+      "core_h_sacct": 4.98,
+      "wall_s": 2241,
+      "timeline": {
+        "submitted": "2026-07-19T17:21:46Z",
+        "started": "2026-07-19T17:21:49Z",
+        "ended": "2026-07-19T17:59:10Z"
+      },
+      "pending_reason": null,
+      "monitor_events": [
+        {
+          "t": "2026-07-19T17:21:50.088946Z",
+          "event": "submitted",
+          "note": "submitted_at=2026-07-19T17:21:46Z"
+        },
+        {
+          "t": "2026-07-19T17:21:51.438321Z",
+          "event": "queue",
+          "note": "check=1 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:21:51.438737Z",
+          "event": "PD->R",
+          "note": "check=1 first RUNNING state"
+        },
+        {
+          "t": "2026-07-19T17:21:52.676954Z",
+          "event": "tail-progress",
+          "note": "PROGRESS stage=env_start chi_env=80 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--peps/env"
+        },
+        {
+          "t": "2026-07-19T17:26:54.057513Z",
+          "event": "queue",
+          "note": "check=2 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:26:55.849782Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:22:42Z stage=ctmrg_start chi_env=80 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:31:57.460763Z",
+          "event": "queue",
+          "note": "check=3 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:31:58.727901Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:22:42Z stage=ctmrg_start chi_env=80 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:37:00.165048Z",
+          "event": "queue",
+          "note": "check=4 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:37:01.519911Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:22:42Z stage=ctmrg_start chi_env=80 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:42:03.067043Z",
+          "event": "queue",
+          "note": "check=5 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:42:04.627084Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:22:42Z stage=ctmrg_start chi_env=80 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:47:05.983357Z",
+          "event": "queue",
+          "note": "check=6 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:47:07.398445Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:22:42Z stage=ctmrg_start chi_env=80 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:52:08.815716Z",
+          "event": "queue",
+          "note": "check=7 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:52:10.399620Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:22:42Z stage=ctmrg_start chi_env=80 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:57:11.847453Z",
+          "event": "queue",
+          "note": "check=8 state=RUNNING reason=None category=queued"
+        },
+        {
+          "t": "2026-07-19T17:57:13.263855Z",
+          "event": "tail-progress",
+          "note": "PROGRESS t=2026-07-19T17:22:42Z stage=ctmrg_start chi_env=80 T=1.5 maxiter=2000"
+        },
+        {
+          "t": "2026-07-19T17:59:17Z",
+          "event": "cancel-hard-wall",
+          "note": "direct scancel after native CTMRG cancel at maxiter=2000, residual=1.0984094048e-07 > tol=1e-08"
+        },
+        {
+          "t": "2026-07-19T17:59:22Z",
+          "event": "left-queue",
+          "note": "scheduler entry left squeue after exact-job hard-wall cancellation; sacct state CANCELLED by 203727"
+        }
+      ],
+      "obs": [
+        {
+          "name": "internal_energy_per_site_T1.5",
+          "value": -1.9056884340868956,
+          "oracle": -1.9511165730783768,
+          "rel_err": 0.023283149565895455,
+          "sigma": null
+        },
+        {
+          "name": "free_energy_per_site_T1.5",
+          "value": -2.0084431854243046,
+          "oracle": -2.008443185424307,
+          "rel_err": 1.3266669818879947e-15,
+          "sigma": null
+        },
+        {
+          "name": "magnetization_abs_T1.5",
+          "value": 0.9864996026214946,
+          "oracle": 0.9864996026214945,
+          "rel_err": 1.1254165958859821e-16,
+          "sigma": null
+        }
+      ],
+      "ctmrg_grid": [
+        {
+          "T": 1.5,
+          "converged": false,
+          "residual": 1.0984094048e-07,
+          "iterations": 2000,
+          "truncation_error": 0.0,
+          "point_wall_s": 2152.8301680088043
+        }
+      ],
+      "tiny_network_max_rel_err": 6.134218054756311e-15,
+      "failure": {
+        "stage": "ctmrg-residual-convergence",
+        "evidence": "manifest-chi80.json"
+      }
+    }
+  ],
+  "core_hours_total": 12.964444444444444,
+  "largest_single_run_core_h": 6.864444444444445,
+  "fuse_tripped": false,
+  "ladder_termination": {
+    "last_size": 80,
+    "next_size": 160,
+    "reason": "ctmrg-convergence-hard-wall",
+    "scaling_model": "CTMRG wall proportional to chi_env^3 at fixed grid and iteration cap",
+    "measured_last_core_h_sacct": 4.98,
+    "projected_next_core_h": 39.84,
+    "per_run_core_h_cap": 100.0,
+    "evidence": "sacct.txt"
+  },
+  "deviations": [
+    {
+      "cell": "ising-2d-onsager--peps",
+      "rule": "R9",
+      "what": "Ship only cell-prefixed scripts and each generated run spec with direct rsync into the pinned remote checkout's scripts/results contract.",
+      "why": "harness_slurm.sh supports submit, status, and fetch but has no general ship subcommand.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--peps/run.log:7"
+    },
+    {
+      "cell": "ising-2d-onsager--peps",
+      "rule": "R14",
+      "what": "Use direct read-only SSH for sstat activity pulses and final sacct CPUTimeRaw/timeline accounting while submission, queue checks, and fetching remain routed through harness_slurm.sh.",
+      "why": "The wrapper exposes queue state but no sstat or detailed CPUTimeRaw operation required by R2/R14.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--peps/run.log:8"
+    },
+    {
+      "cell": "ising-2d-onsager--peps",
+      "rule": "R12",
+      "what": "Use direct SSH for exact-path deletion of the fetched remote cell environment and this cell's remote result directories.",
+      "why": "harness_slurm.sh has no cleanup operation; targets are validated and restricted to this cell's billed directories.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--peps/run.log:9"
+    },
+    {
+      "cell": "ising-2d-onsager--peps",
+      "rule": "R14",
+      "what": "Retry the chi_env=20 smoke once after Julia 1.11 rejected a dateformat string macro nested inside interpolation, despite the local Julia 1.12 syntax parse succeeding.",
+      "why": "Hoisting timestamp formatting to a reused function is a Julia-version compatibility correction; tensor construction, CTMRG route, settings, and observables are unchanged.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--peps/slurm-10006816.out:514"
+    },
+    {
+      "cell": "ising-2d-onsager--peps",
+      "rule": "R14",
+      "what": "Retry the chi_env=20 smoke after PEPSKit 0.7.0 rejected Array(TensorMap) in the card-required 2x2 local-tensor verification.",
+      "why": "Materializing the nonsymmetric TensorMap's dense vector storage with its explicit 2x2x2x2 shape corrects only the verification adapter; the PEPSKit network tensor and CTMRG calculation are unchanged.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--peps/slurm-10006830.out:8"
+    },
+    {
+      "cell": "ising-2d-onsager--peps",
+      "rule": "R4",
+      "what": "Capture CTMRG residual and iteration count from PEPSKit 0.7.0's native 'CTMRG conv/cancel' log records instead of the second leading_boundary return value described by the checked-in API reference.",
+      "why": "Installed PEPSKit returns projector truncation diagnostics only; its source confirms convergence residual/iteration are emitted by the unchanged native loop exclusively through IterLog.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--peps/slurm-10006840.out:146"
+    },
+    {
+      "cell": "ising-2d-onsager--peps",
+      "rule": "R11",
+      "what": "Use direct Slurm scancel for exact job 10006957 after the chi_env=80 CTMRG hard wall was evidenced.",
+      "why": "scripts/harness_slurm.sh has submit/status/fetch/classify but no cancel subcommand; continuing later temperatures after the card's maxiter convergence failure would spend compute after R3's legal stop.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--peps/slurm-10006957.out:2009"
+    },
+    {
+      "cell": "ising-2d-onsager--peps",
+      "rule": "R14",
+      "what": "The initial 15-second chi_env=40 monitor cadence produced more than the target 10-50 checks before being widened to 60 seconds.",
+      "why": "The cadence was selected from the short chi_env=20 probe before chi_env=40 exposed a 51-minute critical slowdown; monitoring was rescaled as soon as that runtime geometry was clear, without changing or interrupting the physics job.",
+      "evidence": "campaigns/solvable-benchmark/cells/ising-2d-onsager--peps/monitor-10006859.jsonl:89"
+    }
+  ],
+  "artifacts": [
+    "brief.md",
+    "Project.toml",
+    "Manifest.toml",
+    "choices.json",
+    "deviations-cell.json",
+    "prepare_run.py",
+    "peps_ising.jl",
+    "run_peps.sh",
+    "monitor_job.py",
+    "submit_rung.sh",
+    "assemble_results.py",
+    "plot_ladder.py",
+    "run.log",
+    "monitor-events.jsonl",
+    "sacct.txt",
+    "ladder.png",
+    "ladder.pdf",
+    "worker-report.md",
+    "submission-10006816.json",
+    "monitor-10006816.jsonl",
+    "pending-10006816.txt",
+    "slurm-10006816.out",
+    "submission-10006830.json",
+    "monitor-10006830.jsonl",
+    "pending-10006830.txt",
+    "slurm-10006830.out",
+    "submission-10006840.json",
+    "monitor-10006840.jsonl",
+    "pending-10006840.txt",
+    "slurm-10006840.out",
+    "submission-10006851.json",
+    "monitor-10006851.jsonl",
+    "pending-10006851.txt",
+    "slurm-10006851.out",
+    "submission-10006859.json",
+    "monitor-10006859.jsonl",
+    "pending-10006859.txt",
+    "slurm-10006859.out",
+    "submission-10006957.json",
+    "monitor-10006957.jsonl",
+    "pending-10006957.txt",
+    "slurm-10006957.out",
+    "manifest-chi20.json",
+    "observables-chi20.tsv",
+    "ctmrg-chi20.log",
+    "manifest-chi40.json",
+    "observables-chi40.tsv",
+    "ctmrg-chi40.log",
+    "manifest-chi80.json",
+    "observables-chi80.tsv",
+    "ctmrg-chi80.log"
+  ]
+}

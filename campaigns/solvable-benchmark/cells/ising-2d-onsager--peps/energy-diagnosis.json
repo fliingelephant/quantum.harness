@@ -1,0 +1,71 @@
+{
+  "results": [
+    {
+      "L": 2,
+      "T": 1.5,
+      "direct_u": -1.9436062746716067,
+      "documented_abs_err": 0.04154018088918199,
+      "documented_u": -1.9020660937824247,
+      "factor_equation_residual": 3.1401849173675503e-16,
+      "partition_rel_err": 6.134218054756311e-15,
+      "validated_abs_err": 1.5543122344752192e-15,
+      "validated_u": -1.9436062746716083
+    },
+    {
+      "L": 3,
+      "T": 1.5,
+      "direct_u": -1.9490145329061423,
+      "documented_abs_err": 0.044339947325974016,
+      "documented_u": -1.9046745855801683,
+      "factor_equation_residual": 3.1401849173675503e-16,
+      "partition_rel_err": 2.3051284943242403e-12,
+      "validated_abs_err": 6.157518939176043e-12,
+      "validated_u": -1.9490145329122999
+    },
+    {
+      "L": 2,
+      "T": 2.0,
+      "direct_u": -1.8008253628497963,
+      "documented_abs_err": 0.03368198076972062,
+      "documented_u": -1.7671433820800757,
+      "factor_equation_residual": 3.510833468576701e-16,
+      "partition_rel_err": 2.1099496814745344e-15,
+      "validated_abs_err": 2.886579864025407e-15,
+      "validated_u": -1.8008253628497992
+    },
+    {
+      "L": 3,
+      "T": 2.0,
+      "direct_u": -1.7676784658039755,
+      "documented_abs_err": 0.015946294232884517,
+      "documented_u": -1.751732171571091,
+      "factor_equation_residual": 3.510833468576701e-16,
+      "partition_rel_err": 3.878994973947787e-12,
+      "validated_abs_err": 9.3993701710815e-12,
+      "validated_u": -1.767678465794576
+    },
+    {
+      "L": 2,
+      "T": 3.0,
+      "direct_u": -1.3999465297051108,
+      "documented_abs_err": 0.05886714335907306,
+      "documented_u": -1.4588136730641839,
+      "factor_equation_residual": 2.7194799110210365e-16,
+      "partition_rel_err": 8.334242053968146e-15,
+      "validated_abs_err": 5.773159728050814e-15,
+      "validated_u": -1.3999465297051166
+    },
+    {
+      "L": 3,
+      "T": 3.0,
+      "direct_u": -1.1548857999854436,
+      "documented_abs_err": 0.19877976556828836,
+      "documented_u": -1.353665565553732,
+      "factor_equation_residual": 2.7194799110210365e-16,
+      "partition_rel_err": 1.9405769590058438e-12,
+      "validated_abs_err": 1.8893775433070914e-12,
+      "validated_u": -1.154885799987333
+    }
+  ],
+  "status": "ok"
+}

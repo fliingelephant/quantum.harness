@@ -1,0 +1,10 @@
+{
+  "size": 80,
+  "slurm_job": 10007482,
+  "partition": "i64m512u",
+  "walltime_request": "12:00:00",
+  "cpus": 8,
+  "submitted": "2026-07-19T19:42:06Z",
+  "run_id": "ising-2d-onsager--peps-redo-chi80",
+  "attempt": "redo-cancelled"
+}

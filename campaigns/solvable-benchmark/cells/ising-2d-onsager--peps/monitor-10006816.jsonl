@@ -1,0 +1,57 @@
+{"event": "submitted", "job_id": 10006816, "note": "submitted_at=2026-07-19T16:11:08Z", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:11:11.469356Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=1 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:11:13.154864Z"}
+{"event": "PD->R", "job_id": 10006816, "note": "check=1 first RUNNING state", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:11:13.155219Z"}
+{"bytes": 269, "event": "tail-progress", "job_id": 10006816, "log": "results/ising-2d-onsager--peps-chi20/slurm-10006816.out", "note": "PROGRESS stage=env_start chi_env=20 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--peps/env", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:11:14.556998Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=2 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:11:20.950583Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:00:03|826416K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:11:23.515875Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=3 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:11:29.911938Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:00:05|826416K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:11:32.887340Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=4 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:11:39.256965Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:00:10|826416K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:11:41.904856Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=5 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:11:48.640942Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:00:20|866232K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:11:51.577483Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=6 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:11:58.153840Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:00:29|875716K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:12:00.862638Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=7 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:12:07.362646Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:00:38|1481756K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:12:09.937394Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=8 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:12:16.345001Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:00:52|2197964K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:12:19.014260Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=9 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:12:25.345285Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:00:58|2197964K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:12:27.931275Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=10 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:12:34.480624Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:01:00|2197964K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:12:37.463761Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=11 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:12:43.888347Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:01:06|3433120K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:12:46.396594Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=12 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:12:52.629682Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:01:32|4109968K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:12:55.410941Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=13 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:13:01.808665Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:01:55|4421836K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:13:04.856228Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=14 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:13:11.277150Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:02:30|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:13:14.185691Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=15 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:13:20.573325Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:03:03|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:13:23.180664Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=16 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:13:29.567582Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:03:21|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:13:31.921603Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=17 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:13:38.414648Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:03:45|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:13:41.002910Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=18 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:13:47.360852Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:03:54|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:13:49.976605Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=19 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:13:56.405233Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:03:56|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:13:59.481126Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=20 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:14:05.930704Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:04:14|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:14:08.833273Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=21 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:14:15.362854Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:04:26|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:14:17.945249Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=22 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:14:24.296600Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:04:35|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:14:26.968815Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=23 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:14:33.368118Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:04:45|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:14:36.553203Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=24 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:14:42.914268Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:04:54|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:14:45.758100Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=25 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:14:52.208443Z"}
+{"event": "cpu-pulse", "job_id": 10006816, "note": "10006816.batch|00:04:55|4815592K", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:14:54.801404Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=26 state=RUNNING reason=None category=queued", "pending_reason": "None", "run": "ising-2d-onsager--peps-chi20", "state": "RUNNING", "t": "2026-07-19T16:15:01.341723Z"}
+{"bytes": 19855, "event": "tail-progress", "job_id": 10006816, "log": "results/ising-2d-onsager--peps-chi20/slurm-10006816.out", "note": "PROGRESS stage=env_ready julia=julia version 1.11.6 threads=8", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:15:02.665682Z"}
+{"event": "queue", "job_id": 10006816, "note": "check=27 state=not-in-queue (completed or purged \u2014 use: classify <run> 10006816) reason=None category=None", "pending_reason": null, "run": "ising-2d-onsager--peps-chi20", "state": "not-in-queue (completed or purged \u2014 use: classify <run> 10006816)", "t": "2026-07-19T16:15:09.092315Z"}
+{"bytes": 20450, "event": "tail-progress", "job_id": 10006816, "log": "results/ising-2d-onsager--peps-chi20/slurm-10006816.out", "note": "        println(\"PROGRESS t=$(Dates.format(now(UTC), dateformat\\\"yyyy-mm-ddTHH:MM:SSZ\\\")) stage=ctmrg_start chi_env=$chi_env T=$temperature maxiter=$maxiter\")", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:15:10.623685Z"}
+{"event": "left-queue", "job_id": 10006816, "note": "check=27 scheduler entry left squeue", "run": "ising-2d-onsager--peps-chi20", "t": "2026-07-19T16:15:10.625039Z"}

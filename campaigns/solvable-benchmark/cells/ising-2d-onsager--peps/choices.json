@@ -1,0 +1,98 @@
+[
+  {
+    "decision": "Campaign setup auto-confirmation",
+    "choice": "H = -J sum_<ij> s_i s_j, s_i = +/-1, J = 1, k_B = 1, infinite square lattice represented by a 1x1 unit cell; compare thermodynamic-limit internal energy, free energy, and spontaneous magnetization",
+    "why": "This is the oracle convention and the cell brief pre-authorizes the normally interactive setup confirmation.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:7"
+  },
+  {
+    "decision": "Algorithm route",
+    "choice": "Fixed-tensor single-layer CTMRG environment contraction, not variational PEPS optimization",
+    "why": "The target is an infinite classical partition function and its free energy, magnetization, and internal energy.",
+    "card_ref": "skills/method-peps/SKILL.md:20"
+  },
+  {
+    "decision": "Software",
+    "choice": "PEPSKit.jl with TensorKit.jl, CPU profile",
+    "why": "The PEPS method card assigns PEPSKit to every PEPS/CTMRG route and the stack contract marks CPU as canonical.",
+    "card_ref": "skills/method-peps/SKILL.md:23"
+  },
+  {
+    "decision": "Local tensor and normalization",
+    "choice": "PEPSKit classical-Ising rank-4 tensor built from the eigendecomposition square root of the nearest-neighbour Boltzmann matrix; free energy computed as -log(abs(lambda))/beta in the same script",
+    "why": "Keeping tensor construction and free-energy normalization together prevents the normalization mismatch identified by the method card.",
+    "card_ref": "skills/method-peps/SKILL.md:84"
+  },
+  {
+    "decision": "Environment ladder",
+    "choice": "chi_env = 20 for smoke, then double through 40, 80, 160, ... until the next measured chi^3 projection exceeds 100 core-hours or an evidenced hard wall occurs",
+    "why": "The PEPSKit card starts at 20 and prescribes 20, 40, 80+ near criticality; doubling exposes the steep CTMRG scaling needed for the campaign budget stop.",
+    "card_ref": "skills/using-pepskit/SKILL.md:43"
+  },
+  {
+    "decision": "CTMRG convergence knobs",
+    "choice": "tol = 1e-8 and maxiter cap = 2000 for the critical-region grid; PEPSKit stops each point immediately on tolerance",
+    "why": "The onboarding default is 500, and the method card explicitly requires increasing maxiter near criticality; the first native run needed 168 iterations even at T=1.5 and the installed API reports convergence only through its log, so the 2000 cap applies the remedy without adding iterations to already-converged points.",
+    "card_ref": "skills/using-pepskit/SKILL.md:44"
+  },
+  {
+    "decision": "Temperature grid",
+    "choice": "T = [1.5, 2.0, 2.2, 2.25, Tc, 2.28, 2.3, 3.0, 8.0] with Tc = 2.269185314213022",
+    "why": "This is sparse in the analytic low/high-temperature regimes and dense around the critical region as required for the onboarding curve.",
+    "card_ref": "skills/using-pepskit/SKILL.md:46"
+  },
+  {
+    "decision": "Symmetry-breaking convention",
+    "choice": "Deterministic random CTMRG environment initialization per (chi_env,T), reporting abs(m) below Tc and no explicit field",
+    "why": "Finite-chi ordered-phase magnetization depends on initialization; fixing the seed and reporting the magnitude makes that convention reproducible.",
+    "card_ref": "skills/method-peps/SKILL.md:87"
+  },
+  {
+    "decision": "Verification payload",
+    "choice": "Record residual and iterations at every temperature, compare all points to oracle.py, and contract the 2x2 local tensor network by explicit virtual-bond summation against direct spin enumeration",
+    "why": "These are the PEPS card's residual, exact-curve, analytic-limit, and tiny-network checks.",
+    "card_ref": "skills/method-peps/SKILL.md:95"
+  },
+  {
+    "decision": "Smoke partition",
+    "choice": "debug for chi_env=20 smoke",
+    "why": "The active hpc2 profile defines the free, 30-minute debug partition for code debugging; bootstrap confirmed that it currently exists.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:69"
+  },
+  {
+    "decision": "Production partition",
+    "choice": "i64m512u for every production rung",
+    "why": "The active hpc2 profile identifies i64m512u as the default plain-u CPU pool.",
+    "card_ref": "skills/using-slurm/profiles/hpc2.toml:22"
+  },
+  {
+    "decision": "CPU and walltime requests",
+    "choice": "8 CPU cores; 00:30:00 smoke and adaptive production walltimes capped at 12:00:00 (96 requested core-hours)",
+    "why": "CTMRG is CPU-first and walltime must be extrapolated from a small probe while every request remains below the 100 core-hour ceiling.",
+    "card_ref": "campaigns/solvable-benchmark/cells/ising-2d-onsager--peps/brief.md:57"
+  },
+  {
+    "decision": "Energy insertion convention",
+    "choice": "Replace one outgoing horizontal and vertical bond factor nt by A satisfying transpose(A)*nt = (-J*s*s') .* exp(beta*J*s*s'), then sum the two insertions for energy per site",
+    "why": "The documented elementwise product confuses the virtual eigenspace with the physical spin basis; direct 2x2 and 3x3 enumeration rejects it while the basis-correct insertion agrees to 1e-11 or better.",
+    "card_ref": "skills/method-peps/SKILL.md:89"
+  },
+  {
+    "decision": "Independent energy cross-check",
+    "choice": "At T = 2, add T = 1.999 and 2.001 and evaluate u = f - T*(f(T+0.001)-f(T-0.001))/0.002 from CTMRG free energies",
+    "why": "The oracle defines internal energy through this thermodynamic identity, providing an insertion-independent check from the already validated free-energy path.",
+    "card_ref": ".knowledge/solvable/ising-2d-onsager/ORACLE.md:15"
+  },
+  {
+    "decision": "Residual-capped points",
+    "choice": "Retain and report maxiter-capped environments when their f, |m|, and validated u values are stable; do not treat the residual tolerance alone as a cell hard wall",
+    "why": "The method card requires the residual and iteration count to be recorded for every point, while the audit established that observable convergence and the fixed-point residual must be distinguished in this ordered-phase case.",
+    "card_ref": "skills/method-peps/SKILL.md:95"
+  },
+  {
+    "decision": "chi_env=80 initialization remedy",
+    "choice": "Use deterministic random initialization only at the first temperature, then warm-start each temperature from the preceding CTMRG environment",
+    "why": "The independent-temperature chi_env=80 attempt slowed to 187 iterations per ten minutes at T=2.001; recycling the adjacent-temperature environment applies the card's initialization remedy without changing the tensor, chi, tolerance, or observable.",
+    "card_ref": "skills/using-pepskit/SKILL.md:31"
+  }
+]

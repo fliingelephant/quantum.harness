@@ -1,0 +1,192 @@
+Cell selector: 1
+Run spec:   results/ising-2d-onsager--peps-chi20/run_spec.json
+Command:    scripts/ising-2d-onsager--peps_run_peps.sh
+Started:  2026-07-19T16:19:08Z
+PROGRESS stage=env_start chi_env=20 env=/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--peps/env
+PROGRESS stage=env_smoke packages=ok
+PROGRESS stage=env_ready julia=julia version 1.11.6 threads=8
+PROGRESS t=2026-07-19T16:19:54Z stage=ctmrg_start chi_env=20 T=1.5 maxiter=500
+[ Info: CTMRG init:	obj = -1.266447758980e+00 +4.189611589270e+00im	err = 1.0000e+00
+[ Info: CTMRG   1:	obj = +1.241736361026e+00 -1.440999189716e+00im	err = 2.3674533760e-01	time = 7.47 sec
+[ Info: CTMRG   2:	obj = +2.662420033789e+00 -7.064608747178e+00im	err = 2.4703899510e-01	time = 0.32 sec
+[ Info: CTMRG   3:	obj = +6.193091989555e+00 -3.784713135255e-03im	err = 3.1510544136e-01	time = 0.00 sec
+[ Info: CTMRG   4:	obj = -2.988890093561e+00 +5.382016294855e-01im	err = 1.5401141406e-01	time = 0.00 sec
+[ Info: CTMRG   5:	obj = -4.202067879414e-01 +6.808899311340e-01im	err = 3.2984066934e-01	time = 0.00 sec
+[ Info: CTMRG   6:	obj = -2.292882035921e+00 -4.078545464030e+00im	err = 2.9255903512e-01	time = 0.00 sec
+[ Info: CTMRG   7:	obj = +2.653633586010e+00 +1.513297129456e+00im	err = 2.5275401157e-01	time = 0.00 sec
+[ Info: CTMRG   8:	obj = +4.778971884335e+00 +2.549358566648e+00im	err = 2.5615237852e-01	time = 0.02 sec
+[ Info: CTMRG   9:	obj = +5.648194617262e+00 +8.436640138767e+00im	err = 2.8831617649e-01	time = 0.00 sec
+[ Info: CTMRG  10:	obj = +1.024906214207e+00 +1.953707428787e+00im	err = 3.4993619789e-01	time = 0.00 sec
+[ Info: CTMRG  11:	obj = -3.890709226005e-01 +7.959169881055e+00im	err = 5.4966909674e-01	time = 0.01 sec
+[ Info: CTMRG  12:	obj = +1.100154803027e+01 -5.012030949285e+00im	err = 5.7797502957e-01	time = 0.01 sec
+[ Info: CTMRG  13:	obj = +4.942744536835e+00 +5.322087294776e+00im	err = 4.6551901452e-01	time = 0.01 sec
+[ Info: CTMRG  14:	obj = +1.594672426084e+00 +1.505574525882e+00im	err = 2.6341128931e-01	time = 0.01 sec
+[ Info: CTMRG  15:	obj = +1.244456778638e+00 +7.872117871265e-01im	err = 2.7985816133e-01	time = 0.01 sec
+[ Info: CTMRG  16:	obj = +6.195495826069e+00 -1.395672578909e+00im	err = 3.0506177474e-01	time = 0.01 sec
+[ Info: CTMRG  17:	obj = +5.254592533331e+00 +1.420849155411e-01im	err = 2.7858417358e-01	time = 0.01 sec
+[ Info: CTMRG  18:	obj = +3.450201674714e+00 +1.332170372658e-01im	err = 2.7080182704e-01	time = 0.02 sec
+[ Info: CTMRG  19:	obj = +3.459587922527e+00 -2.066863170995e-01im	err = 2.9732082307e-01	time = 0.01 sec
+[ Info: CTMRG  20:	obj = +3.781061901308e+00 -7.242274171090e-02im	err = 3.3450266888e-01	time = 0.01 sec
+[ Info: CTMRG  21:	obj = +3.835091303817e+00 +5.884855858706e-01im	err = 3.5719609935e-01	time = 0.01 sec
+[ Info: CTMRG  22:	obj = +3.984765737377e+00 -1.036642901589e-01im	err = 2.5341173189e-01	time = 0.01 sec
+[ Info: CTMRG  23:	obj = +3.739313783584e+00 -1.537836229365e-01im	err = 1.7244552926e-01	time = 0.01 sec
+[ Info: CTMRG  24:	obj = +3.711010113017e+00 +2.016652186798e-02im	err = 2.3500273601e-01	time = 0.01 sec
+[ Info: CTMRG  25:	obj = +3.855917951831e+00 -8.730382149391e-02im	err = 2.2809412542e-01	time = 0.01 sec
+[ Info: CTMRG  26:	obj = +3.917791705640e+00 +2.585922033487e-01im	err = 1.6695001079e-01	time = 0.01 sec
+[ Info: CTMRG  27:	obj = +3.676936874012e+00 -4.371789058070e-03im	err = 1.6633561842e-01	time = 0.01 sec
+[ Info: CTMRG  28:	obj = +3.764322574392e+00 -1.853888793193e-01im	err = 2.0610993914e-01	time = 0.01 sec
+[ Info: CTMRG  29:	obj = +4.000463476568e+00 +3.419271855786e-02im	err = 1.4449484066e-01	time = 0.01 sec
+[ Info: CTMRG  30:	obj = +3.730101233602e+00 +1.028986765252e-01im	err = 3.2469284658e-01	time = 0.01 sec
+[ Info: CTMRG  31:	obj = +3.767223264679e+00 -5.828270585510e-02im	err = 2.8586098629e-01	time = 0.01 sec
+[ Info: CTMRG  32:	obj = +3.839190100391e+00 -7.186682204688e-03im	err = 1.6445573745e-01	time = 0.01 sec
+[ Info: CTMRG  33:	obj = +3.794693254614e+00 +2.572394745821e-03im	err = 2.0801664759e-01	time = 0.01 sec
+[ Info: CTMRG  34:	obj = +3.821199818240e+00 -2.548763077616e-02im	err = 1.6282837751e-01	time = 0.01 sec
+[ Info: CTMRG  35:	obj = +3.838119081368e+00 +9.722407118357e-03im	err = 2.2033654614e-01	time = 0.01 sec
+[ Info: CTMRG  36:	obj = +3.805831480839e+00 +1.557531005245e-02im	err = 2.0127592344e-01	time = 0.01 sec
+[ Info: CTMRG  37:	obj = +3.805618425590e+00 -7.559464124651e-03im	err = 2.1779146233e-01	time = 0.01 sec
+[ Info: CTMRG  38:	obj = +3.820385634179e+00 -4.671259262780e-03im	err = 1.6814218634e-01	time = 0.01 sec
+[ Info: CTMRG  39:	obj = +3.816726729420e+00 +3.145271328828e-03im	err = 1.8596963999e-01	time = 0.01 sec
+[ Info: CTMRG  40:	obj = +3.813618343540e+00 +2.206510797243e-05im	err = 1.1688823635e-01	time = 0.01 sec
+[ Info: CTMRG  41:	obj = +3.815738575556e+00 -3.665509762612e-04im	err = 1.1666770439e-01	time = 0.01 sec
+[ Info: CTMRG  42:	obj = +3.814840958570e+00 +7.791835905236e-04im	err = 9.4936983851e-02	time = 0.01 sec
+[ Info: CTMRG  43:	obj = +3.814439596989e+00 -4.836669053144e-04im	err = 8.7049384055e-02	time = 0.01 sec
+[ Info: CTMRG  44:	obj = +3.815585241357e+00 -4.312401809579e-04im	err = 9.3591813791e-02	time = 0.00 sec
+[ Info: CTMRG  45:	obj = +3.815321664663e+00 +4.127801643265e-04im	err = 9.1127007837e-02	time = 0.00 sec
+[ Info: CTMRG  46:	obj = +3.814793829822e+00 +1.022302943661e-04im	err = 8.3390901517e-02	time = 0.01 sec
+[ Info: CTMRG  47:	obj = +3.815061524864e+00 -1.720236709821e-04im	err = 6.2388122618e-02	time = 0.01 sec
+[ Info: CTMRG  48:	obj = +3.815165435195e+00 +1.821813233147e-05im	err = 5.0162314145e-02	time = 0.01 sec
+[ Info: CTMRG  49:	obj = +3.815052482074e+00 +2.600490446458e-05im	err = 9.2364664080e-02	time = 0.01 sec
+[ Info: CTMRG  50:	obj = +3.815087577166e+00 -2.642177983218e-05im	err = 1.0264371342e-01	time = 0.01 sec
+[ Info: CTMRG  51:	obj = +3.815100043970e+00 +1.904862167670e-05im	err = 6.9855182894e-02	time = 0.01 sec
+[ Info: CTMRG  52:	obj = +3.815060721985e+00 +9.817425701573e-06im	err = 4.9580169580e-02	time = 0.01 sec
+[ Info: CTMRG  53:	obj = +3.815078270015e+00 -1.770172932807e-05im	err = 7.6991394273e-02	time = 0.01 sec
+[ Info: CTMRG  54:	obj = +3.815094349689e+00 +1.205175677191e-07im	err = 6.8202586665e-02	time = 0.01 sec
+[ Info: CTMRG  55:	obj = +3.815080070680e+00 +7.533189653054e-06im	err = 6.7447869039e-02	time = 0.01 sec
+[ Info: CTMRG  56:	obj = +3.815078128366e+00 -2.121037238297e-06im	err = 5.9397158842e-02	time = 0.01 sec
+[ Info: CTMRG  57:	obj = +3.815083618870e+00 -1.267580891840e-06im	err = 6.0864219274e-02	time = 0.01 sec
+[ Info: CTMRG  58:	obj = +3.815081773857e+00 +1.159421428275e-06im	err = 8.7367931290e-02	time = 0.01 sec
+[ Info: CTMRG  59:	obj = +3.815081264714e+00 -6.736252011838e-07im	err = 8.7990211816e-02	time = 0.01 sec
+[ Info: CTMRG  60:	obj = +3.815082649319e+00 -1.916915310609e-07im	err = 5.4374295756e-02	time = 0.01 sec
+[ Info: CTMRG  61:	obj = +3.815081816166e+00 +6.597155150774e-07im	err = 2.4429783133e-01	time = 0.01 sec
+[ Info: CTMRG  62:	obj = +3.815081404350e+00 -1.556045204371e-07im	err = 3.4745527142e-01	time = 0.01 sec
+[ Info: CTMRG  63:	obj = +3.815081975463e+00 -3.215391570232e-07im	err = 9.2135041058e-03	time = 0.01 sec
+[ Info: CTMRG  64:	obj = +3.815082090163e+00 +7.637674559236e-08im	err = 7.6686325716e-03	time = 0.00 sec
+[ Info: CTMRG  65:	obj = +3.815081812969e+00 +1.555722292735e-07im	err = 5.9429624978e-03	time = 0.01 sec
+[ Info: CTMRG  66:	obj = +3.815081758292e+00 -3.752293230747e-08im	err = 2.9304404548e-03	time = 0.01 sec
+[ Info: CTMRG  67:	obj = +3.815081892803e+00 -7.526947418397e-08im	err = 2.6768313231e-03	time = 0.00 sec
+[ Info: CTMRG  68:	obj = +3.815081918860e+00 +1.843074673850e-08im	err = 2.4451590098e-03	time = 0.01 sec
+[ Info: CTMRG  69:	obj = +3.815081853589e+00 +3.641621885183e-08im	err = 2.2335274061e-03	time = 0.01 sec
+[ Info: CTMRG  70:	obj = +3.815081841175e+00 -9.051108131357e-09im	err = 2.0402052017e-03	time = 0.00 sec
+[ Info: CTMRG  71:	obj = +3.815081872847e+00 -1.761813668536e-08im	err = 1.8636101611e-03	time = 0.00 sec
+[ Info: CTMRG  72:	obj = +3.815081878759e+00 +4.444016235703e-09im	err = 1.7022963459e-03	time = 0.00 sec
+[ Info: CTMRG  73:	obj = +3.815081863391e+00 +8.523426460939e-09im	err = 1.3705668098e-03	time = 0.00 sec
+[ Info: CTMRG  74:	obj = +3.815081860576e+00 -2.181557487888e-09im	err = 1.0078621173e-03	time = 0.00 sec
+[ Info: CTMRG  75:	obj = +3.815081868033e+00 -4.123421120907e-09im	err = 1.2916092504e-03	time = 0.01 sec
+[ Info: CTMRG  76:	obj = +3.815081869373e+00 +1.070722837327e-09im	err = 1.1850798717e-03	time = 0.01 sec
+[ Info: CTMRG  77:	obj = +3.815081865755e+00 +1.994758341280e-09im	err = 1.0824911467e-03	time = 0.01 sec
+[ Info: CTMRG  78:	obj = +3.815081865117e+00 -5.254228353554e-10im	err = 9.8878235087e-04	time = 0.00 sec
+[ Info: CTMRG  79:	obj = +3.815081866873e+00 -9.649649527106e-10im	err = 9.0318505556e-04	time = 0.00 sec
+[ Info: CTMRG  80:	obj = +3.815081867176e+00 +2.577892733401e-10im	err = 8.2499727971e-04	time = 0.00 sec
+[ Info: CTMRG  81:	obj = +3.815081866324e+00 +4.667900970601e-10im	err = 7.5357775554e-04	time = 0.01 sec
+[ Info: CTMRG  82:	obj = +3.815081866180e+00 -1.264573035281e-10im	err = 6.8834068641e-04	time = 0.01 sec
+[ Info: CTMRG  83:	obj = +3.815081866593e+00 -2.257987011265e-10im	err = 7.7328460321e-02	time = 0.00 sec
+[ Info: CTMRG  84:	obj = +3.815081866662e+00 +6.202171963239e-11im	err = 7.8035395402e-02	time = 0.00 sec
+[ Info: CTMRG  85:	obj = +3.815081866461e+00 +1.092199714187e-10im	err = 1.2106767694e-03	time = 0.00 sec
+[ Info: CTMRG  86:	obj = +3.815081866429e+00 -3.041461440759e-11im	err = 6.1813995937e-02	time = 0.01 sec
+[ Info: CTMRG  87:	obj = +3.815081866526e+00 -5.283060924623e-11im	err = 8.1599321758e-02	time = 0.00 sec
+[ Info: CTMRG  88:	obj = +3.815081866541e+00 +1.490987463041e-11im	err = 3.9980946124e-04	time = 0.01 sec
+[ Info: CTMRG  89:	obj = +3.815081866494e+00 +2.555316339630e-11im	err = 3.6519748023e-04	time = 0.00 sec
+[ Info: CTMRG  90:	obj = +3.815081866487e+00 -7.309908351014e-12im	err = 3.3358186705e-04	time = 0.00 sec
+[ Info: CTMRG  91:	obj = +3.815081866510e+00 -1.235949186707e-11im	err = 3.0470323311e-04	time = 0.00 sec
+[ Info: CTMRG  92:	obj = +3.815081866513e+00 +3.583548253957e-12im	err = 2.7832464246e-04	time = 0.00 sec
+[ Info: CTMRG  93:	obj = +3.815081866502e+00 +5.977629940207e-12im	err = 2.5422966915e-04	time = 0.00 sec
+[ Info: CTMRG  94:	obj = +3.815081866501e+00	err = 2.3222062193e-04	time = 0.01 sec
+[ Info: CTMRG  95:	obj = +3.815081866506e+00	err = 2.1211692273e-04	time = 0.01 sec
+[ Info: CTMRG  96:	obj = +3.815081866507e+00	err = 1.9375362545e-04	time = 0.00 sec
+[ Info: CTMRG  97:	obj = +3.815081866504e+00	err = 1.7698006289e-04	time = 0.00 sec
+[ Info: CTMRG  98:	obj = +3.815081866504e+00	err = 1.6165861083e-04	time = 0.00 sec
+[ Info: CTMRG  99:	obj = +3.815081866505e+00	err = 1.4766355893e-04	time = 0.00 sec
+[ Info: CTMRG 100:	obj = +3.815081866505e+00	err = 1.3488007951e-04	time = 0.00 sec
+[ Info: CTMRG 101:	obj = +3.815081866505e+00	err = 9.3520900420e-05	time = 0.01 sec
+[ Info: CTMRG 102:	obj = +3.815081866505e+00	err = 8.7978929318e-05	time = 0.00 sec
+[ Info: CTMRG 103:	obj = +3.815081866505e+00	err = 1.0279481930e-04	time = 0.00 sec
+[ Info: CTMRG 104:	obj = +3.815081866505e+00	err = 9.3895697203e-05	time = 0.00 sec
+[ Info: CTMRG 105:	obj = +3.815081866505e+00	err = 8.5766986656e-05	time = 0.00 sec
+[ Info: CTMRG 106:	obj = +3.815081866505e+00	err = 7.8341992008e-05	time = 0.00 sec
+[ Info: CTMRG 107:	obj = +3.815081866505e+00	err = 7.1559791513e-05	time = 0.00 sec
+[ Info: CTMRG 108:	obj = +3.815081866505e+00	err = 6.5364737487e-05	time = 0.01 sec
+[ Info: CTMRG 109:	obj = +3.815081866505e+00	err = 5.9705999737e-05	time = 0.00 sec
+[ Info: CTMRG 110:	obj = +3.815081866505e+00	err = 5.4537148501e-05	time = 0.00 sec
+[ Info: CTMRG 111:	obj = +3.815081866505e+00	err = 6.6317377585e-02	time = 0.00 sec
+[ Info: CTMRG 112:	obj = +3.815081866505e+00	err = 1.4204594770e-03	time = 0.00 sec
+[ Info: CTMRG 113:	obj = +3.815081866505e+00	err = 1.8436770545e-04	time = 0.00 sec
+[ Info: CTMRG 114:	obj = +3.815081866505e+00	err = 6.6270967008e-02	time = 0.01 sec
+[ Info: CTMRG 115:	obj = +3.815081866505e+00	err = 6.6785240831e-02	time = 0.00 sec
+[ Info: CTMRG 116:	obj = +3.815081866505e+00	err = 1.5116059371e-04	time = 0.00 sec
+[ Info: CTMRG 117:	obj = +3.815081866505e+00	err = 2.8933663737e-05	time = 0.00 sec
+[ Info: CTMRG 118:	obj = +3.815081866505e+00	err = 2.6428821135e-05	time = 0.00 sec
+[ Info: CTMRG 119:	obj = +3.815081866505e+00	err = 2.4140831276e-05	time = 0.00 sec
+[ Info: CTMRG 120:	obj = +3.815081866505e+00	err = 2.2050917373e-05	time = 0.00 sec
+[ Info: CTMRG 121:	obj = +3.815081866505e+00	err = 2.0141931005e-05	time = 0.01 sec
+[ Info: CTMRG 122:	obj = +3.815081866505e+00	err = 1.8398208865e-05	time = 0.00 sec
+[ Info: CTMRG 123:	obj = +3.815081866505e+00	err = 1.6805443737e-05	time = 0.00 sec
+[ Info: CTMRG 124:	obj = +3.815081866505e+00	err = 1.5350567017e-05	time = 0.00 sec
+[ Info: CTMRG 125:	obj = +3.815081866505e+00	err = 1.4021641474e-05	time = 0.00 sec
+[ Info: CTMRG 126:	obj = +3.815081866505e+00	err = 1.2807763303e-05	time = 0.00 sec
+[ Info: CTMRG 127:	obj = +3.815081866505e+00	err = 1.1698972660e-05	time = 0.01 sec
+[ Info: CTMRG 128:	obj = +3.815081866505e+00	err = 9.8751604265e-06	time = 0.00 sec
+[ Info: CTMRG 129:	obj = +3.815081866505e+00	err = 6.9037854702e-06	time = 0.00 sec
+[ Info: CTMRG 130:	obj = +3.815081866505e+00	err = 8.3755834179e-06	time = 0.00 sec
+[ Info: CTMRG 131:	obj = +3.815081866505e+00	err = 8.1441439843e-06	time = 0.00 sec
+[ Info: CTMRG 132:	obj = +3.815081866505e+00	err = 7.4390909541e-06	time = 0.00 sec
+[ Info: CTMRG 133:	obj = +3.815081866505e+00	err = 6.7950755951e-06	time = 0.00 sec
+[ Info: CTMRG 134:	obj = +3.815081866505e+00	err = 6.2068137716e-06	time = 0.01 sec
+[ Info: CTMRG 135:	obj = +3.815081866505e+00	err = 5.6694788046e-06	time = 0.00 sec
+[ Info: CTMRG 136:	obj = +3.815081866505e+00	err = 5.1786618685e-06	time = 0.00 sec
+[ Info: CTMRG 137:	obj = +3.815081866505e+00	err = 4.7303358175e-06	time = 0.00 sec
+[ Info: CTMRG 138:	obj = +3.815081866505e+00	err = 6.9510681786e-02	time = 0.00 sec
+[ Info: CTMRG 139:	obj = +3.815081866505e+00	err = 6.9735776722e-02	time = 0.00 sec
+[ Info: CTMRG 140:	obj = +3.815081866505e+00	err = 2.4604947783e-03	time = 0.01 sec
+[ Info: CTMRG 141:	obj = +3.815081866505e+00	err = 2.0408141074e-04	time = 0.00 sec
+[ Info: CTMRG 142:	obj = +3.815081866505e+00	err = 7.6517056914e-02	time = 0.00 sec
+[ Info: CTMRG 143:	obj = +3.815081866505e+00	err = 1.8605614011e-05	time = 0.00 sec
+[ Info: CTMRG 144:	obj = +3.815081866505e+00	err = 1.8583487167e-05	time = 0.00 sec
+[ Info: CTMRG 145:	obj = +3.815081866505e+00	err = 1.8583238858e-05	time = 0.00 sec
+[ Info: CTMRG 146:	obj = +3.815081866505e+00	err = 1.8583179395e-05	time = 0.00 sec
+[ Info: CTMRG 147:	obj = +3.815081866505e+00	err = 1.8583122982e-05	time = 0.01 sec
+[ Info: CTMRG 148:	obj = +3.815081866505e+00	err = 1.8583066066e-05	time = 0.00 sec
+[ Info: CTMRG 149:	obj = +3.815081866505e+00	err = 1.8583009234e-05	time = 0.00 sec
+[ Info: CTMRG 150:	obj = +3.815081866505e+00	err = 1.8582953480e-05	time = 0.00 sec
+[ Info: CTMRG 151:	obj = +3.815081866505e+00	err = 1.8582895256e-05	time = 0.00 sec
+[ Info: CTMRG 152:	obj = +3.815081866505e+00	err = 1.8582837528e-05	time = 0.00 sec
+[ Info: CTMRG 153:	obj = +3.815081866505e+00	err = 1.8582779645e-05	time = 0.01 sec
+[ Info: CTMRG 154:	obj = +3.815081866505e+00	err = 1.8582724935e-05	time = 0.00 sec
+[ Info: CTMRG 155:	obj = +3.815081866505e+00	err = 1.8582666014e-05	time = 0.00 sec
+[ Info: CTMRG 156:	obj = +3.815081866505e+00	err = 1.8582609655e-05	time = 0.00 sec
+[ Info: CTMRG 157:	obj = +3.815081866505e+00	err = 1.8582551959e-05	time = 0.00 sec
+[ Info: CTMRG 158:	obj = +3.815081866505e+00	err = 1.8582496106e-05	time = 0.00 sec
+[ Info: CTMRG 159:	obj = +3.815081866505e+00	err = 1.8582436780e-05	time = 0.00 sec
+[ Info: CTMRG 160:	obj = +3.815081866505e+00	err = 1.8582381784e-05	time = 0.01 sec
+[ Info: CTMRG 161:	obj = +3.815081866505e+00	err = 1.8582323532e-05	time = 0.00 sec
+[ Info: CTMRG 162:	obj = +3.815081866505e+00	err = 1.8582266480e-05	time = 0.00 sec
+[ Info: CTMRG 163:	obj = +3.815081866505e+00	err = 1.8582208556e-05	time = 0.00 sec
+[ Info: CTMRG 164:	obj = +3.815081866505e+00	err = 1.8582152114e-05	time = 0.00 sec
+[ Info: CTMRG 165:	obj = +3.815081866505e+00	err = 1.8582093341e-05	time = 0.00 sec
+[ Info: CTMRG 166:	obj = +3.815081866505e+00	err = 2.5476961502e-01	time = 0.01 sec
+[ Info: CTMRG 167:	obj = +3.815081866505e+00	err = 2.9475951440e-01	time = 0.00 sec
+[ Info: CTMRG conv 168:	obj = +3.815081866505e+00	err = 8.5256757339e-12	time = 8.80 sec
+ERROR: LoadError: PEPSKit convergence info has no residual-like field: (:truncation_error, :condition_number, :U, :S, :V, :U_full, :S_full, :V_full)
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:35
+ [2] convergence_metrics(info::@NamedTuple{truncation_error::Float64, condition_number::Float64, U::Array{TensorMap{ComplexF64, ComplexSpace, 2, 1, Vector{ComplexF64}}, 3}, S::Array{DiagonalTensorMap{Float64, ComplexSpace, Vector{Float64}}, 3}, V::Array{TensorMap{ComplexF64, ComplexSpace, 1, 2, Vector{ComplexF64}}, 3}, U_full::Array{TensorMap{ComplexF64, ComplexSpace, 2, 1, Vector{ComplexF64}}, 3}, S_full::Array{DiagonalTensorMap{Float64, ComplexSpace, Vector{Float64}}, 3}, V_full::Array{TensorMap{ComplexF64, ComplexSpace, 1, 2, Vector{ComplexF64}}, 3}})
+   @ Main ~/quantum.harness/scripts/ising-2d-onsager--peps_peps_ising.jl:39
+ [3] (::var"#11#12")(io::IOStream)
+   @ Main ~/quantum.harness/scripts/ising-2d-onsager--peps_peps_ising.jl:115
+ [4] open(::var"#11#12", ::String, ::Vararg{String}; kwargs::@Kwargs{})
+   @ Base ./io.jl:410
+ [5] open(::Function, ::String, ::String)
+   @ Base ./io.jl:407
+ [6] top-level scope
+   @ ~/quantum.harness/scripts/ising-2d-onsager--peps_peps_ising.jl:92
+in expression starting at /hpc2hdd/home/hzhou361/quantum.harness/scripts/ising-2d-onsager--peps_peps_ising.jl:92
