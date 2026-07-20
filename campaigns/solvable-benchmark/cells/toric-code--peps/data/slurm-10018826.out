@@ -1,0 +1,7 @@
+host=gpu3-9 cpus=8 start=2026-07-21T05:52:44+08:00
+PEPSKit 0.8.0 TensorKit 0.16.5 BLAS_threads=8
+toric-code exact D=2 iPEPS + sector-glued env; chi sweep = [512, 1024]
+geometry resolution: star cands = [1.0, 0.0] -> pick 1;  plaq cands = [1.0, 0.0] -> pick 1
+BUG GATE (init env, chi=2, no CTMRG): Av=1.000000000000000 Bp=1.000000000000000 e/qubit=-1.000000000000000 rel_err=0.000e+00
+chi=512   post-CTMRG: Av=1.00000000000000 Bp=1.00000000000000 e=-1.00000000000000 rel=2.220e-16 | init: e=-1.00000000000000 rel=0.000e+00 | iter=-1 293.1s
+slurmstepd: error: *** JOB 10018826 ON gpu3-9 CANCELLED AT 2026-07-21T06:23:12 DUE TO TIME LIMIT ***
