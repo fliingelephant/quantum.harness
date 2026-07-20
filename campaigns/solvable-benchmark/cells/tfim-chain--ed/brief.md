@@ -8,6 +8,12 @@ authorization that overrides any interaction gate a skill card mandates).
 
 - model: `tfim-chain` — oracle: `.knowledge/solvable/tfim-chain/oracle.py` (card: `.knowledge/solvable/tfim-chain/ORACLE.md`, embedded below)
 - method: `ed` — spec: `skills/method-ed/SKILL.md` (embedded below)
+- **Your method assignment is FIXED.** The campaign measures what `ed`
+  itself can achieve on this model. That another method is cheaper, more
+  accurate, or recommended by the card for this regime is expected and
+  irrelevant — cross-method comparison is the matrix's job, not yours. You
+  succeed by faithfully running `ed` to its limit, or by evidencing
+  precisely where and how it fails (R4, R5).
 - working dir: this repo checkout (campaign worktree). Cluster: hpc2, pre-configured —
   submit/monitor/fetch ONLY via `scripts/harness_slurm.sh` (reads the active profile;
   remote repo `/hpc2hdd/home/hzhou361/quantum.harness`, runs under
@@ -28,6 +34,14 @@ timeline / pending_reason / monitor_events per R14.
 1. Read the embedded method card fully. If its scope clearly excludes this
    model, record `status_runtime: "UNSUITABLE"` with the exact quote +
    file:line in `unsuitable`, write the deliverables, stop. Otherwise attempt.
+   Scope-gate precedent (audit ruling, 2026-07-19): UNSUITABLE requires a
+   DOMAIN exclusion — the card defines the method for a domain that excludes
+   this model, or the method cannot express its Hamiltonian/observable. Lines
+   under "When NOT to use"-style sections that are efficiency or routing
+   advice ("method X is cheaper/more accurate here", "ED is exact for small
+   clusters") do NOT qualify: this campaign measures whether THIS method can
+   run (R4 forbids switching methods regardless), so on such advice the
+   attempt is mandatory.
 2. Select software per the method card's own selection rules; read that
    `skills/using-*/SKILL.md` from the repo; record every discretionary choice
    in `choices.json` with a card citation (file:line).
@@ -42,12 +56,28 @@ timeline / pending_reason / monitor_events per R14.
 
 - **R2 budget** — one run ≤ 100 core·h: reject any submission whose
   cores × walltime request could exceed it; verify actuals via
-  `sacct` `CPUTimeRaw`. Cell fuse: cumulative core·h (all runs + retries) ≥ 200
-  → halt cell, record state. Smoke tests target the free `debug` partition if
+  `sacct` `CPUTimeRaw`. **Geometry (amended 2026-07-20, user-directed):
+  prefer wide-and-short. Request the widest core count the kernel's measured
+  smoke scaling supports (up to the 64-core node), walltime from the measured
+  rate plus ~50% margin — e.g. 64c × 1.5h ≈ 96 core·h — and absorb runtime
+  uncertainty with the card's timeout-retry remedy (each retry a deviation
+  entry; the 200 fuse bounds total spend), not with narrow-long walltime
+  headroom. Narrow-long is legal only when measured scaling shows the kernel
+  cannot productively use ≥ 8 cores.** Cell fuse: cumulative core·h (all runs
+  + retries) ≥ 200 → halt cell, record state. Smoke tests target the free `debug` partition if
   bootstrap confirmed it, else minimal i64m512u jobs.
 - **R3 ladder** — climb until the next rung's projection exceeds 100 core·h or
   a hard wall: crash, OOM, or failure of the card's own convergence criteria
-  after applying the card's own remedies. "Converged, stopping early" and any
+  after applying the card's own remedies. **Allocation (amended 2026-07-20,
+  user-directed): SIZE-FIRST. The campaign's primary question is the largest
+  size achievable. Reach the largest rung that passes the card's minimal
+  acceptance criteria before spending budget on refinement (extra depths,
+  seeds, samples, tolerance-polishing) at smaller rungs; refine at the
+  frontier with residual budget. Smoke-measure per-iteration cost; when a
+  card-legal restructuring (kernel fusion/scan, batching, wider cores per
+  measured scaling) materially improves throughput, adopt it and record the
+  choice — a frontier understated by avoidable implementation overhead
+  defeats the Objective.** "Converged, stopping early" and any
   other discretionary give-up are illegal. Under-budget termination requires a
   recorded hard wall.
 - **R4 method fidelity** — the `method-*` SKILL.md is the spec: its algorithm

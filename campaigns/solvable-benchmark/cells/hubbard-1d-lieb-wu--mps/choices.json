@@ -124,5 +124,11 @@
     "choice": "Rerun the identical D=256 calculation with maxiter raised from 500 to 1000; 4 CPUs for 06:00:00 (24.0 core-hours requested)",
     "why": "Attempt 1 reached its iteration cap with bnorm=4.36990392092554e-9; the card says hitting maxiter is not converged and requires raising it.",
     "card_ref": "skills/using-mpskit/SKILL.md:33"
+  },
+  {
+    "decision": "D=256 infrastructure retry",
+    "choice": "Keep maxiter=1000 and the identical VUMPS construction; use 8 CPUs for 12:00:00 (96.0 core-hours requested)",
+    "why": "Attempt 2 was terminated by its six-hour Slurm limit after iteration 980 with bnorm=1.168602e-10; the longer allocation stays below R2 and the extra BLAS threads reduce repeat walltime.",
+    "card_ref": "skills/using-mpskit/SKILL.md:46"
   }
 ]

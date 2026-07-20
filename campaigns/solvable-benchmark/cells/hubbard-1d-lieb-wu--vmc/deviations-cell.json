@@ -1,0 +1,30 @@
+[
+  {
+    "cell": "hubbard-1d-lieb-wu--vmc",
+    "rule": "R14",
+    "what": "The first generated wrapper escaped SLURM_JOB_ID into a literal job-${SLURM_JOB_ID}.out path for jobs 10009004, 10009018, and 10009042; progress was recovered by an immediate SSH tail and the wrapper was corrected before job 10009125.",
+    "why": "The submitted shell payload preserved the variable reference one quoting layer too far, so the normal per-job log name did not exist even though the running process was healthy.",
+    "evidence": "run.log:11"
+  },
+  {
+    "cell": "hubbard-1d-lieb-wu--vmc",
+    "rule": "R14",
+    "what": "Cancelled job 10009042 directly with scancel and retried once with a two-hour request.",
+    "why": "The measured steady rate projected training to the full one-hour request before final sampling, and harness_slurm.sh exposes no cancel subcommand; cancellation conserved budget before the certain walltime overrun.",
+    "evidence": "run.log:73"
+  },
+  {
+    "cell": "hubbard-1d-lieb-wu--vmc",
+    "rule": "R11",
+    "what": "Queried sacct directly over SSH for final job 10011696 after the wrapper's classify command returned NO-SACCT.",
+    "why": "The cell uses a non-array --wrap submission, while classify joins only array-cell records; direct sacct was necessary to satisfy R2 and R14 accounting without changing or resubmitting the completed physics run.",
+    "evidence": "run.log:179"
+  },
+  {
+    "cell": "hubbard-1d-lieb-wu--vmc",
+    "rule": "R11",
+    "what": "Removed the exact remote cell environment and four fetched result directories with direct SSH after read-only target verification.",
+    "why": "R12 requires cleanup, but harness_slurm.sh has no cleanup subcommand; only the explicit cell-owned paths were removed and their absence was verified.",
+    "evidence": "run.log:180"
+  }
+]

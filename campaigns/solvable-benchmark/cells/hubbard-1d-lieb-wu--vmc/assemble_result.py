@@ -52,10 +52,8 @@ for fact in accounting["jobs"]:
         "monitor_events": job_events,
         "obs": [],
     }
-    if fact.get("accepted"):
-        manifest = json.loads(
-            (cell_dir / "runs" / f"L{fact['size']}" / "manifest.json").read_text()
-        )
+    if fact.get("manifest"):
+        manifest = json.loads((cell_dir / fact["manifest"]).read_text())
         aggregate = manifest["aggregate"]
         value = aggregate["energy_per_site"]
         run["obs"] = [
@@ -81,7 +79,7 @@ for fact in accounting["jobs"]:
             run["vmc"]["finite_L6_rel_err"] = abs(
                 value - run["vmc"]["finite_L6_oracle"]
             ) / abs(run["vmc"]["finite_L6_oracle"])
-    else:
+    if not fact.get("accepted"):
         run["failure"] = fact["failure"]
     runs.append(run)
 
@@ -102,15 +100,20 @@ artifacts = [
     "uv.lock",
     "requirements.txt",
     "settings.json",
+    "settings-remedy.json",
     "provenance.json",
     "accounting.json",
     "deviations-cell.json",
     "ladder.png",
+    "axes-L6.json",
+    "axes-L12.json",
+    "axes-L24.json",
+    "axes-L24-remedy.json",
 ]
 artifacts.extend(
-    f"runs/L{fact['size']}/manifest.json"
+    fact["manifest"]
     for fact in accounting["jobs"]
-    if fact.get("accepted")
+    if fact.get("manifest")
 )
 
 result = {

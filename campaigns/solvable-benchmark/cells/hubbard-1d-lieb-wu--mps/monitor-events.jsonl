@@ -63,3 +63,10 @@
 {"size":256,"attempt":2,"t":"2026-07-20T02:07:07Z","event":"PD->R","note":"immediate status check found RUNNING; reason None; no pending interval"}
 {"size":256,"attempt":2,"t":"2026-07-20T02:07:31Z","event":"tail-progress","note":"first flushed bootstrap and construct lines fetched; maxiter=1000 confirmed"}
 {"size":256,"attempt":2,"t":"2026-07-20T02:10:33Z","event":"tail-progress","note":"first VUMPS estimate fetched: bnorm 2.62e-1"}
+{"size":256,"attempt":2,"t":"2026-07-20T03:57:09Z","event":"tail-progress","note":"iteration 300 fetched; bnorm 9.52e-8; scheduler RUNNING"}
+{"size":256,"attempt":2,"t":"2026-07-20T04:26:15Z","event":"tail-progress","note":"iteration 600 fetched; bnorm 1.57e-9; scheduler RUNNING"}
+{"size":256,"attempt":2,"t":"2026-07-20T06:23:47Z","event":"tail-progress","note":"iteration 800 fetched; bnorm 3.28e-10; scheduler RUNNING"}
+{"size":256,"attempt":2,"t":"2026-07-20T08:06:52Z","event":"tail-progress","note":"iteration 980 fetched; bnorm 1.168602e-10; scheduler RUNNING immediately before wall limit"}
+{"size":256,"attempt":2,"t":"2026-07-20T08:08:02Z","event":"cancel-retry","note":"job left queue at six-hour limit before satisfying bnorm; progress log preserved; one R14 infrastructure retry prepared"}
+{"size":256,"attempt":3,"t":"2026-07-20T08:08:25Z","event":"submitted","note":"job 10015132; i64m512u; 8 CPUs; 12:00:00; request 96.0 core-hours; identical maxiter=1000 physics route"}
+{"size":256,"attempt":3,"t":"2026-07-20T08:08:38Z","event":"pending","note":"immediate status PENDING; reason Priority; category queued"}

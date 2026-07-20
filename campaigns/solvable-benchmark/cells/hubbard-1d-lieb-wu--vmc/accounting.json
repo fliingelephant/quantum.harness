@@ -21,7 +21,8 @@
         "started": "2026-07-20T12:40:12+08:00",
         "ended": "2026-07-20T12:43:28+08:00"
       },
-      "accepted": true
+      "accepted": true,
+      "manifest": "runs/L6/manifest.json"
     },
     {
       "size": 12,
@@ -37,7 +38,8 @@
         "started": "2026-07-20T12:46:26+08:00",
         "ended": "2026-07-20T12:59:10+08:00"
       },
-      "accepted": true
+      "accepted": true,
+      "manifest": "runs/L12/manifest.json"
     },
     {
       "size": 24,
@@ -74,6 +76,7 @@
         "ended": "2026-07-20T14:09:13+08:00"
       },
       "accepted": false,
+      "manifest": "runs/L24-baseline/manifest.json",
       "failure": {
         "stage": "baseline VMC convergence",
         "evidence": "runs/L24-baseline/manifest.json:107"
@@ -94,6 +97,7 @@
         "ended": "2026-07-20T16:02:16+08:00"
       },
       "accepted": false,
+      "manifest": "runs/L24-remedy/manifest.json",
       "failure": {
         "stage": "remedied VMC convergence hard wall",
         "evidence": "runs/L24-remedy/manifest.json:108"
