@@ -1,0 +1,9 @@
+PROGRESS stack-smoke [CpuDevice(id=0)] 1.8.0
+Using Python 3.11.15 environment at: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs/.venv
+optax not installed, `optimizer` from jax backend cannot work
+PROGRESS setup {"J": 1.0, "L": 1024, "ansatz_boundary": "open", "backend": "jax", "benchmark_only": false, "boundary": "PBC", "chis": [16], "contractor": "greedy", "cpu_affinity": [30], "depths": [4], "devices": ["cpu:0"], "dtype": "complex128", "gradient_mode": "gradient-free", "h": 1.0, "operator": "Pauli", "optimizer": "Nelder-Mead", "representation": "mps", "seeds": [11]}
+PROGRESS depth-start L=1024 chi=16 depth=4
+E0720 19:37:05.036013  914586 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit__lambda for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************

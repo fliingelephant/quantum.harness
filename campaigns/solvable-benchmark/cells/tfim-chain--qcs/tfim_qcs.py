@@ -127,6 +127,61 @@ records = []
 gradient_check = None
 statevector_check = None
 
+
+def write_manifest(status):
+    """Write manifest.json from the records accumulated so far.
+
+    Called after every completed rung ("partial") and once at the end ("ok")
+    so a walltime kill still leaves the best converged value on disk — the
+    optimizer plateaus long before maxiter, so the last-written partial holds
+    the frontier value even if the wall expires mid-polish.
+    """
+    if not records:
+        return
+    seen_chis = [c for c in chis if any(r["chi"] == c for r in records)]
+    seen_depths = [d for d in depths if any(r["depth"] == d for r in records)]
+    best_r = min(records, key=lambda x: x["energy_per_site"])
+    deepest = [r for r in records if r["chi"] == seen_chis[-1] and r["depth"] == seen_depths[-1]]
+    chi_best = {c: min((r for r in records if r["chi"] == c), key=lambda x: x["energy_per_site"]) for c in seen_chis}
+    chi_shift = None if len(seen_chis) < 2 else abs(chi_best[seen_chis[-1]]["energy_per_site"] - chi_best[seen_chis[-2]]["energy_per_site"])
+    depth_best = {d: min((r for r in records if r["depth"] == d), key=lambda x: x["energy_per_site"]) for d in seen_depths}
+    depth_shift = None if len(seen_depths) < 2 else abs(depth_best[seen_depths[-1]]["energy_per_site"] - depth_best[seen_depths[-2]]["energy_per_site"])
+    manifest = {
+        "status": status,
+        "cell": "tfim-chain--qcs",
+        "run_id": spec["run_id"],
+        "L": L,
+        "J": J,
+        "h": h,
+        "boundary": "PBC",
+        "operator_convention": "Pauli",
+        "method_route": f"VQE with {representation} forward simulation",
+        "ansatz": f"translation-invariant Hamiltonian variational circuit with {ansatz_boundary} entangler layer",
+        "representation": representation,
+        "backend": "jax-cpu",
+        "dtype": "complex128",
+        "contractor": "greedy",
+        "observable": "Pauli-sum energy per site",
+        "gradient": "reverse-mode automatic differentiation" if gradient_mode == "reverse-ad" else "gradient-free (Nelder-Mead) after AD-vs-FD check failed on truncated MPS",
+        "jit_boundary": "full value-and-gradient objective",
+        "optimizer": optimizer_name,
+        "versions": {"python": platform.python_version(), "jax": jax.__version__, "tensorcircuit": getattr(tc, "__version__", "unknown"), "numpy": np.__version__},
+        "devices": [str(x) for x in jax.devices()],
+        "cpu_affinity": sorted(os.sched_getaffinity(0)),
+        "records": records,
+        "best": best_r,
+        "deepest_seed_spread": (max(r["energy_per_site"] for r in deepest) - min(r["energy_per_site"] for r in deepest)) if deepest else None,
+        "last_depth_shift": depth_shift,
+        "last_chi_shift": chi_shift,
+        "gradient_check": gradient_check,
+        "statevector_check": statevector_check,
+        "path_search_s": 0.0,
+        "total_wall_s": time.perf_counter() - started,
+    }
+    (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    return manifest
+
+
 for chi in chis:
     continuation = None
     for depth_index, depth in enumerate(depths):
@@ -280,46 +335,9 @@ for chi in chis:
             depth_runs.append(record)
             records.append(record)
             emit(f"PROGRESS seed-done L={L} chi={chi} depth={depth} seed={seed} e_per_site={record['energy_per_site']:.15g} grad_norm={record['grad_norm']} nit={iterations} success={result_success}")
+            write_manifest("partial")  # incremental salvage-on-timeout write
         continuation = np.asarray(min(depth_runs, key=lambda x: x["energy_per_site"])["angles"])
 
-best = min(records, key=lambda x: x["energy_per_site"])
-deepest = [r for r in records if r["chi"] == chis[-1] and r["depth"] == depths[-1]]
-chi_best = {chi: min((r for r in records if r["chi"] == chi), key=lambda x: x["energy_per_site"]) for chi in chis}
-chi_shift = None if len(chis) < 2 else abs(chi_best[chis[-1]]["energy_per_site"] - chi_best[chis[-2]]["energy_per_site"])
-depth_best = {depth: min((r for r in records if r["depth"] == depth), key=lambda x: x["energy_per_site"]) for depth in depths}
-depth_shift = None if len(depths) < 2 else abs(depth_best[depths[-1]]["energy_per_site"] - depth_best[depths[-2]]["energy_per_site"])
-
-manifest = {
-    "status": "ok",
-    "cell": "tfim-chain--qcs",
-    "run_id": spec["run_id"],
-    "L": L,
-    "J": J,
-    "h": h,
-    "boundary": "PBC",
-    "operator_convention": "Pauli",
-    "method_route": f"VQE with {representation} forward simulation",
-    "ansatz": f"translation-invariant Hamiltonian variational circuit with {ansatz_boundary} entangler layer",
-    "representation": representation,
-    "backend": "jax-cpu",
-    "dtype": "complex128",
-    "contractor": "greedy",
-    "observable": "Pauli-sum energy per site",
-    "gradient": "reverse-mode automatic differentiation" if gradient_mode == "reverse-ad" else "Powell gradient-free after failed MPS AD check",
-    "jit_boundary": "full value-and-gradient objective",
-    "optimizer": optimizer_name,
-    "versions": {"python": platform.python_version(), "jax": jax.__version__, "tensorcircuit": getattr(tc, "__version__", "unknown"), "numpy": np.__version__},
-    "devices": [str(x) for x in jax.devices()],
-    "cpu_affinity": sorted(os.sched_getaffinity(0)),
-    "records": records,
-    "best": best,
-    "deepest_seed_spread": max(r["energy_per_site"] for r in deepest) - min(r["energy_per_site"] for r in deepest),
-    "last_depth_shift": depth_shift,
-    "last_chi_shift": chi_shift,
-    "gradient_check": gradient_check,
-    "statevector_check": statevector_check,
-    "path_search_s": 0.0,
-    "total_wall_s": time.perf_counter() - started,
-}
-(run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+manifest = write_manifest("ok")
+best = manifest["best"]
 emit(f"PROGRESS completed L={L} representation={representation} best_chi={best['chi']} best_depth={best['depth']} e_per_site={best['energy_per_site']:.15g} total_wall_s={manifest['total_wall_s']:.6f}")

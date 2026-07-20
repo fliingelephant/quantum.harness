@@ -1,0 +1,78 @@
+PROGRESS stack-smoke [CpuDevice(id=0)] 1.8.0
+Using Python 3.11.15 environment at: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--qcs/.venv
+optax not installed, `optimizer` from jax backend cannot work
+PROGRESS setup {"J": 1.0, "L": 256, "ansatz_boundary": "open", "backend": "jax", "benchmark_only": false, "boundary": "PBC", "chis": [16], "contractor": "greedy", "cpu_affinity": [29], "depths": [2, 4], "devices": ["cpu:0"], "dtype": "complex128", "gradient_mode": "gradient-free", "h": 1.0, "operator": "Pauli", "optimizer": "Nelder-Mead", "representation": "mps", "seeds": [11]}
+PROGRESS depth-start L=256 chi=16 depth=2
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=1 e_per_site=-1.08980562348494
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=10 e_per_site=-1.12440845466038
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=20 e_per_site=-1.20580666967651
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=30 e_per_site=-1.20630759033492
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=40 e_per_site=-1.20637063948095
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=50 e_per_site=-1.20637505818834
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=60 e_per_site=-1.20637536805118
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=70 e_per_site=-1.20637537603441
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=80 e_per_site=-1.20637537659442
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=90 e_per_site=-1.20637537752159
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=100 e_per_site=-1.20637538252392
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=110 e_per_site=-1.20637543819238
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=120 e_per_site=-1.206376159253
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=130 e_per_site=-1.20637786714181
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=140 e_per_site=-1.20638065737543
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=150 e_per_site=-1.20638329253099
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=160 e_per_site=-1.20638410749124
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=170 e_per_site=-1.20638727318497
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=180 e_per_site=-1.2063899817717
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=190 e_per_site=-1.20639039246202
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=200 e_per_site=-1.20639041041221
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=210 e_per_site=-1.20639041142096
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=220 e_per_site=-1.2063904114647
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=230 e_per_site=-1.20639041146779
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=240 e_per_site=-1.20639041146837
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=250 e_per_site=-1.20639041147098
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=260 e_per_site=-1.20639041148167
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=270 e_per_site=-1.20639041150637
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=280 e_per_site=-1.20639041161354
+PROGRESS optimize L=256 chi=16 depth=2 seed=11 iter=290 e_per_site=-1.20639041209089
+PROGRESS seed-done L=256 chi=16 depth=2 seed=11 e_per_site=-1.20639041445272 grad_norm=None nit=300 success=False
+PROGRESS depth-start L=256 chi=16 depth=4
+E0720 19:08:09.044491  909332 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit__lambda for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E0720 19:12:37.275520  909323 slow_operation_alarm.cc:140] The operation took 6m28.231119131s
+
+********************************
+[Compiling module jit__lambda for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=1 e_per_site=-1.20599421149521
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=10 e_per_site=-1.20617432833948
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=20 e_per_site=-1.20621524344231
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=30 e_per_site=-1.20621524344231
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=40 e_per_site=-1.2062202352327
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=50 e_per_site=-1.20622337887379
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=60 e_per_site=-1.20623140474052
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=70 e_per_site=-1.20623518055796
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=80 e_per_site=-1.2062505088197
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=90 e_per_site=-1.20630531453854
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=100 e_per_site=-1.20636835053583
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=110 e_per_site=-1.20643311447003
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=120 e_per_site=-1.20643984982011
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=130 e_per_site=-1.20644089678951
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=140 e_per_site=-1.20644131751797
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=150 e_per_site=-1.20644160546628
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=160 e_per_site=-1.20644168969445
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=170 e_per_site=-1.20644199856336
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=180 e_per_site=-1.20644215848734
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=190 e_per_site=-1.20644255770422
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=200 e_per_site=-1.20644393771198
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=210 e_per_site=-1.20644704554309
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=220 e_per_site=-1.20645472087819
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=230 e_per_site=-1.20646133958764
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=240 e_per_site=-1.20646485787416
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=250 e_per_site=-1.20647460685166
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=260 e_per_site=-1.20650686734342
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=270 e_per_site=-1.20656797182697
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=280 e_per_site=-1.20672761811046
+PROGRESS optimize L=256 chi=16 depth=4 seed=11 iter=290 e_per_site=-1.20876115539663
+PROGRESS seed-done L=256 chi=16 depth=4 seed=11 e_per_site=-1.21070499746085 grad_norm=None nit=300 success=False
+PROGRESS completed L=256 representation=mps best_chi=16 best_depth=4 e_per_site=-1.21070499746085 total_wall_s=689.207240

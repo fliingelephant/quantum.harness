@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "cell": "tfim-chain--qcs",
+  "run_id": "tfim-chain--qcs-L256",
+  "L": 256,
+  "J": 1.0,
+  "h": 1.0,
+  "boundary": "PBC",
+  "operator_convention": "Pauli",
+  "method_route": "VQE with mps forward simulation",
+  "ansatz": "translation-invariant Hamiltonian variational circuit with open entangler layer",
+  "representation": "mps",
+  "backend": "jax-cpu",
+  "dtype": "complex128",
+  "contractor": "greedy",
+  "observable": "Pauli-sum energy per site",
+  "gradient": "gradient-free (Nelder-Mead) after AD-vs-FD check failed on truncated MPS",
+  "jit_boundary": "full value-and-gradient objective",
+  "optimizer": "Nelder-Mead",
+  "versions": {
+    "python": "3.11.15",
+    "jax": "0.10.2",
+    "tensorcircuit": "1.8.0",
+    "numpy": "2.4.6"
+  },
+  "devices": [
+    "cpu:0"
+  ],
+  "cpu_affinity": [
+    29
+  ],
+  "records": [
+    {
+      "chi": 16,
+      "depth": 4,
+      "seed": 11,
+      "energy_per_site": -1.2615996697650493,
+      "grad_norm": null,
+      "optimizer_success": false,
+      "optimizer_status": 2,
+      "optimizer_message": "Maximum number of iterations has been exceeded.",
+      "iterations": 200,
+      "function_evals": 334,
+      "compile_s": 450.18117002397776,
+      "warm_value_grad_s": 0.11018890794366598,
+      "optimizer_loop_s": 38.671835238114,
+      "angles": [
+        [
+          -0.18237049444842413,
+          -1.4402862073798142
+        ],
+        [
+          -0.41387096884953467,
+          -1.3303452398386493
+        ],
+        [
+          -0.48593260431398577,
+          -1.1530695822667407
+        ],
+        [
+          -0.4106588520410758,
+          -0.4853867848275977
+        ]
+      ]
+    }
+  ],
+  "best": {
+    "chi": 16,
+    "depth": 4,
+    "seed": 11,
+    "energy_per_site": -1.2615996697650493,
+    "grad_norm": null,
+    "optimizer_success": false,
+    "optimizer_status": 2,
+    "optimizer_message": "Maximum number of iterations has been exceeded.",
+    "iterations": 200,
+    "function_evals": 334,
+    "compile_s": 450.18117002397776,
+    "warm_value_grad_s": 0.11018890794366598,
+    "optimizer_loop_s": 38.671835238114,
+    "angles": [
+      [
+        -0.18237049444842413,
+        -1.4402862073798142
+      ],
+      [
+        -0.41387096884953467,
+        -1.3303452398386493
+      ],
+      [
+        -0.48593260431398577,
+        -1.1530695822667407
+      ],
+      [
+        -0.4106588520410758,
+        -0.4853867848275977
+      ]
+    ]
+  },
+  "deepest_seed_spread": 0.0,
+  "last_depth_shift": null,
+  "last_chi_shift": null,
+  "gradient_check": null,
+  "statevector_check": null,
+  "path_search_s": 0.0,
+  "total_wall_s": 489.2963891183026
+}

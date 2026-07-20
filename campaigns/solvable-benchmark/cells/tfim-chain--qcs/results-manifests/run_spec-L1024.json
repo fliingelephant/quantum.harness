@@ -1,0 +1,31 @@
+{
+  "run_id": "tfim-chain--qcs-L1024",
+  "run_dir": "/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--qcs-L1024",
+  "cells": [
+    {
+      "cell_id": "L1024",
+      "params": {
+        "L": 1024,
+        "J": 1.0,
+        "h": 1.0,
+        "representation": "mps",
+        "depths": [
+          4
+        ],
+        "chis": [
+          16
+        ],
+        "seeds": [
+          11
+        ],
+        "maxiter": 200,
+        "progress_every": 10,
+        "benchmark_only": false,
+        "gradient_mode": "gradient-free",
+        "ansatz_boundary": "open",
+        "optimizer": "Nelder-Mead",
+        "warm_manifest": "/hpc2hdd/home/hzhou361/quantum.harness/results/tfim-chain--qcs-warm-L128/manifest.json"
+      }
+    }
+  ]
+}
