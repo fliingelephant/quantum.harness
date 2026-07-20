@@ -121,3 +121,57 @@ update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_h
 2026-07-20T08:37:45.108478Z job=10015199 event=queue-check note=check=1 state=PENDING reason=Priority category=queued
 2026-07-20T08:38:02.589370Z job=10015199 event=queue-check note=check=2 state=PENDING reason=Priority category=queued
 2026-07-20T08:38:20.119275Z job=10015199 event=queue-check note=check=3 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:37.658094Z job=10015199 event=queue-check note=check=4 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:55.533606Z job=10015199 event=queue-check note=check=5 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:13.135814Z job=10015199 event=queue-check note=check=6 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:30.774920Z job=10015199 event=queue-check note=check=7 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:48.523902Z job=10015199 event=queue-check note=check=8 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:05.996771Z job=10015199 event=queue-check note=check=9 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:23.497230Z job=10015199 event=queue-check note=check=10 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:41.093599Z job=10015199 event=queue-check note=check=11 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:58.658411Z job=10015199 event=queue-check note=check=12 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:16.415489Z job=10015199 event=queue-check note=check=13 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:33.856556Z job=10015199 event=queue-check note=check=14 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:51.336351Z job=10015199 event=queue-check note=check=15 state=RUNNING reason=None category=queued
+2026-07-20T08:41:51.336926Z job=10015199 event=PD->R note=check=15 first RUNNING state
+2026-07-20T08:41:52.550330Z job=10015199 event=tail-progress note=PROGRESS depth-start L=32 chi=16 depth=4
+2026-07-20T08:42:10.133295Z job=10015199 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=70 e_per_site=-1.25198642893518
+2026-07-20T08:42:27.678742Z job=10015199 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=250 e_per_site=-1.25584050149323
+2026-07-20T08:42:45.261746Z job=10015199 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=440 e_per_site=-1.255843541922
+2026-07-20T08:43:01.660671Z job=10015199 event=queue-check note=check=19 state=not-in-queue (completed or purged — use: classify <run> 10015199) reason=None category=None
+2026-07-20T08:43:02.844830Z job=10015199 event=tail-progress note=PROGRESS completed L=32 representation=mps best_chi=16 best_depth=4 e_per_site=-1.25584366297913 total_wall_s=70.170545
+2026-07-20T08:43:02.845947Z job=10015199 event=terminal note=check=19 scheduler entry left squeue
+2026-07-20T08:43:04.025316Z job=10015199 event=sacct note=10015199|COMPLETED|0:0|1|75|75|2026-07-20T16:41:37|2026-07-20T16:42:52|
+2026-07-20T08:43:05.333095Z job=10015199 event=fetch note=Transfer starting: 6 files
+./
+manifest.json
+pyproject.toml.remote
+requirements.lock.txt
+run_spec.json
+uv.lock
+
+sent 132 bytes  received 16024 bytes  161560000 bytes/sec
+total size is 50257  speedup is 3.11
+fetched -> results/tfim-chain--qcs-mps-L32-refine/
+hostfile_replace_entries: mkstemp: Operation not permitted
+update_known_hosts: hostfile_replace_entries failed for /Users/zhou/.ssh/known_hosts: Operation not permitted
+2026-07-20T08:43:23.742566Z job=10015212 event=submitted note=submitted_at=2026-07-20T16:46:00Z
+2026-07-20T08:43:25.078870Z job=10015212 event=queue-check note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T08:43:42.709226Z job=10015212 event=queue-check note=check=2 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:00.690086Z job=10015212 event=queue-check note=check=3 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:18.281888Z job=10015212 event=queue-check note=check=4 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:35.812825Z job=10015212 event=queue-check note=check=5 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:53.439014Z job=10015212 event=queue-check note=check=6 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:11.656008Z job=10015212 event=queue-check note=check=7 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:29.201729Z job=10015212 event=queue-check note=check=8 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:46.777695Z job=10015212 event=queue-check note=check=9 state=PENDING reason=Priority category=queued
+2026-07-20T08:46:04.284678Z job=10015212 event=queue-check note=check=10 state=PENDING reason=Priority category=queued
+2026-07-20T08:46:21.945651Z job=10015212 event=queue-check note=check=11 state=PENDING reason=Priority category=queued
+2026-07-20T08:46:39.585461Z job=10015212 event=queue-check note=check=12 state=RUNNING reason=None category=queued
+2026-07-20T08:46:39.586749Z job=10015212 event=PD->R note=check=12 first RUNNING state
+2026-07-20T08:46:40.752876Z job=10015212 event=tail-progress note=PROGRESS stack-smoke [CpuDevice(id=0)] 1.8.0
+2026-07-20T08:46:58.377533Z job=10015212 event=tail-progress note=PROGRESS depth-start L=32 chi=16 depth=4
+2026-07-20T08:47:16.348704Z job=10015212 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=60 e_per_site=-1.25584719996359
+2026-07-20T08:47:33.834722Z job=10015212 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=250 e_per_site=-1.25587235612894
+2026-07-20T08:47:51.519434Z job=10015212 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=440 e_per_site=-1.25587825410858
+2026-07-20T08:48:09.108634Z job=10015212 event=tail-progress note=PROGRESS optimize L=32 chi=16 depth=4 seed=11 iter=630 e_per_site=-1.2558821217284

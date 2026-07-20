@@ -105,14 +105,18 @@ ordering or skipping.
   remote run dir (storage is billed). `bootstrap.json` records the remote root.
 - **R13 audit (lean, amended 2026-07-21, user-directed)** — evidence serves
   the campaign question (runs? largest size? accuracy?), not ceremony.
-  Workers record: `result.json` (runs with sizes, observables vs oracle,
-  sacct job ids and core·h, stopping reason), `choices.json` ONLY for
-  decisions that pick among card alternatives or deviate from a card default
-  (typically ≤8 entries — do not cite the obvious), a worker report of ≤10
-  lines, no plots (synthesis regenerates figures from `result.json`).
+  Workers record only: `result.json` (runs with sizes, observables vs
+  oracle, slurm job ids, core·h, stop reason), a ≤5-line report, scripts,
+  run.log — no choices.json, no plots (synthesis regenerates figures).
   Orchestrator audit: `result.json` parses; sacct cross-check; live oracle
-  spot-check; stopping legality incl. frontier-deflation check; 2–3 citation
-  spot-checks. Fail → one redo with findings appended → else `FAILED(audit)`.
+  spot-check; script-vs-card fidelity glance; stopping legality incl.
+  frontier-deflation check. Fail → one redo with findings appended → else
+  `FAILED(audit)`.
+- **R16 minimal briefs (added 2026-07-21, user-directed)** — the harness
+  skills ARE the worker's spec. Briefs carry only: cell identity, fixed
+  method, oracle path, UNSUITABLE=domain-exclusion rule, cluster access
+  facts, budget, frontier goal, output contract (~30 lines). Campaign rules
+  bind the orchestrator; they are not embedded in worker prompts.
 - **R14 monitoring (lean, amended 2026-07-21, user-directed)** — per
   submission: (1) one immediate queue check, classify any pending reason;
   (2) confirm PD→R within a settle window; (3) tail to the FIRST progress

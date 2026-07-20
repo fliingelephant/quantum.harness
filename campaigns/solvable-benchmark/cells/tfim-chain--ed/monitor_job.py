@@ -12,6 +12,7 @@ parser.add_argument("job_id", type=int)
 parser.add_argument("--interval", type=float, default=10.0)
 parser.add_argument("--max-checks", type=int, default=60)
 parser.add_argument("--submitted", required=True)
+parser.add_argument("--continuation", action="store_true")
 args = parser.parse_args()
 
 repo = pathlib.Path(__file__).resolve().parents[4]
@@ -34,7 +35,7 @@ def record(event, note, **extra):
         handle.write(f"{payload['t']} job={args.job_id} event={event} note={note}\n")
     print(json.dumps(payload, sort_keys=True), flush=True)
 
-record("submitted", f"submitted_at={args.submitted}")
+record("monitoring-resumed" if args.continuation else "submitted", f"submitted_at={args.submitted}")
 for check in range(1, args.max_checks + 1):
     status = subprocess.run(
         [str(repo / "scripts/harness_slurm.sh"), "status", str(args.job_id)],

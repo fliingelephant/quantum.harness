@@ -5,6 +5,7 @@
 2026-07-20 partition probe: debug has 5 idle and 1 mixed nodes; i64m512u has 49 mixed, 48 allocated, 7 planned nodes; selected debug for smoke as authorized by bootstrap B6.
 2026-07-20 smoke job 10009159: RUNNING on first queue check; first live line was env instantiation; ITensors=0.9.30; baseline LTRG completed L=4 beta=0.2 tau=0.1 Dc=8 with energy=0.710518410275673, density=0.999900009999, exit=0; sacct COMPLETED, elapsed=341 s, CPUTimeRaw=341 s, requested=0.5 core-h, actual=0.0947222222222222 core-h.
 2026-07-20 production job 10009399: pending for five checks because nodes were down/drained/reserved, then PD->R on check 6; full L=4 beta=2 tau={0.1,0.05,0.02,0.01} Dc={50,100,150} grid completed with energy_tau0_Dc150=0.235868541529152, density=0.999999999999975, dc_delta=0.000377308566467977, tau_fit_rms_Dc150=0.0000227006728862537; sacct COMPLETED, elapsed=3224 s, CPUTimeRaw=12896 s, requested=16 core-h, actual=3.58222222222222 core-h, MaxRSS=1529988K.
+2026-07-20 production job 10011777: pending Priority for two checks, then PD->R on check 3; full L=8 beta=4 tau={0.1,0.05,0.02,0.01} Dc={50,100,150} grid completed with energy_tau0_Dc150=0.247524544218128, density=0.999999999999918, dc_delta=0.00188923772172195, tau_fit_rms_Dc150=0.0000430196722720596; sacct COMPLETED, elapsed=7193 s, CPUTimeRaw=28772 s, requested=16 core-h, actual=7.99222222222222 core-h, MaxRSS=1571136K. Dc convergence failed the card criterion, so Dc=200 remedy is required before the next size rung.
 2026-07-20T05:24:52.887697Z job=10009159 run=hubbard-ltrg-smoke event=submitted note=submitted_at=2026-07-20T00:00:00Z
 2026-07-20T05:24:54.281263Z job=10009159 run=hubbard-ltrg-smoke event=queue note=check=1 state=RUNNING reason=None category=queued
 2026-07-20T05:24:54.281614Z job=10009159 run=hubbard-ltrg-smoke event=PD->R note=check=1 first RUNNING state
@@ -127,3 +128,9 @@
 2026-07-20T08:38:07.952023Z job=10011777 run=hubbard-ltrg-L8 event=tail-progress note=PROGRESS stage=finished run=hubbard-ltrg-L8 L=8 ended=2026-07-20T08:36:22Z exit_code=0
 2026-07-20T08:38:07.952681Z job=10011777 run=hubbard-ltrg-L8 event=left-queue note=check=42 scheduler entry left squeue
 2026-07-20T08:38:10.630672Z job=10011777 run=hubbard-ltrg-L8 event=sacct note=10011777|COMPLETED|0:0|4|7193|28772|2026-07-20T14:32:59|2026-07-20T14:36:29|2026-07-20T16:36:22|
+2026-07-20T08:40:59.650281Z job=10015206 run=hubbard-ltrg-L8-Dc200 event=submitted note=submitted_at=2026-07-20T08:40:00Z
+2026-07-20T08:41:01.108996Z job=10015206 run=hubbard-ltrg-L8-Dc200 event=queue note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:03.816198Z job=10015206 run=hubbard-ltrg-L8-Dc200 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-20T08:44:03.816524Z job=10015206 run=hubbard-ltrg-L8-Dc200 event=PD->R note=check=2 first RUNNING state
+2026-07-20T08:44:05.014072Z job=10015206 run=hubbard-ltrg-L8-Dc200 event=tail-progress note=PROGRESS tau=0.1 Dc=200 step=5/40 beta=0.5 chi_a=200 chi_b=200 discarded=1.588769e-12 logn=[9.371183e-02,2.138286e-01,1.192478e-01]
+2026-07-20T08:47:07.531198Z job=10015206 run=hubbard-ltrg-L8-Dc200 event=tail-progress note=PROGRESS tau=0.1 Dc=200 step=15/40 beta=1.5 chi_a=200 chi_b=200 discarded=3.312087e-08 logn=[1.063238e-01,2.513212e-01,1.417830e-01]

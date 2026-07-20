@@ -94,5 +94,11 @@
     "choice": "4 CPU cores on i64m512u for 04:00:00 (16 requested core-hours), beta = 4, with the complete tau and Dc grid",
     "why": "The L = 4 rung used 3.5822 core-hours; doubling beta projects about 7.2 core-hours and therefore requires the next ladder rung under R3.",
     "card_ref": "skills/method-ltrg/SKILL.md:76"
+  },
+  {
+    "decision": "L = 8 bond-dimension remedy",
+    "choice": "Run an additional full tau grid at Dc = 200 on 4 CPU cores for 04:00:00 (16 requested core-hours)",
+    "why": "The Dc=150 tau-zero energy differs from Dc=100 by 0.001889, so the observable has not stopped moving; the software card permits 1D bond dimensions through 200 and the method card requires Dc convergence.",
+    "card_ref": "skills/using-itensors/SKILL.md:125"
   }
 ]

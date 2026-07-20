@@ -16,5 +16,14 @@
     "slurm_job": 10009399,
     "partition": "i64m512u",
     "core_h_request": 16.0
+  },
+  {
+    "run_id": "hubbard-ltrg-L8",
+    "kind": "production",
+    "size": 8,
+    "beta": 4.0,
+    "slurm_job": 10011777,
+    "partition": "i64m512u",
+    "core_h_request": 16.0
   }
 ]
