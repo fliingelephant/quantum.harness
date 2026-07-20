@@ -1,0 +1,33 @@
+{
+  "model": "hubbard-1d-lieb-wu", "method": "ltrg",
+  "t": 1, "U": 4, "mu": 2, "cutoff": 1.00e-12,
+  "Ls": [512,8192], "betas": [8.0,12.0,16.0,20.0,24.0], "taus": [0.05,0.025], "Dcs": [100,150],
+  "route": "baseline single-layer linear-cooling LTRG; one cooling to beta_max, checkpoint measurement; L=large is thermodynamic",
+  "tau0": [
+    {"L": 512, "Dc": 100, "beta": 8, "energy_tau0": -0.5710237225798912, "slope_tau2": -0.109539, "fit_rms": 0.000e+00},
+    {"L": 512, "Dc": 100, "beta": 12, "energy_tau0": -0.57702263510630714, "slope_tau2": -0.152362, "fit_rms": 0.000e+00},
+    {"L": 512, "Dc": 100, "beta": 16, "energy_tau0": -0.57819402649097729, "slope_tau2": -0.0984135, "fit_rms": 0.000e+00},
+    {"L": 512, "Dc": 100, "beta": 20, "energy_tau0": -0.57871518563610447, "slope_tau2": -0.00345194, "fit_rms": 0.000e+00},
+    {"L": 512, "Dc": 100, "beta": 24, "energy_tau0": -0.57872875045765759, "slope_tau2": -0.0478014, "fit_rms": 0.000e+00},
+    {"L": 512, "Dc": 150, "beta": 8, "energy_tau0": -0.57517903439429852, "slope_tau2": -0.0537671, "fit_rms": 0.000e+00},
+    {"L": 512, "Dc": 150, "beta": 12, "energy_tau0": -0.5739400766664291, "slope_tau2": 0.0997666, "fit_rms": 0.000e+00},
+    {"L": 512, "Dc": 150, "beta": 16, "energy_tau0": -0.57224488897601211, "slope_tau2": 0.0358854, "fit_rms": 0.000e+00},
+    {"L": 512, "Dc": 150, "beta": 20, "energy_tau0": -0.57255508653953424, "slope_tau2": 0.00823484, "fit_rms": 0.000e+00},
+    {"L": 512, "Dc": 150, "beta": 24, "energy_tau0": -0.57283355601172514, "slope_tau2": -0.00446025, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 100, "beta": 8, "energy_tau0": -0.57102372258062273, "slope_tau2": -0.109539, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 100, "beta": 12, "energy_tau0": -0.57702263510650686, "slope_tau2": -0.152362, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 100, "beta": 16, "energy_tau0": -0.57819402648937746, "slope_tau2": -0.0984135, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 100, "beta": 20, "energy_tau0": -0.57871518563654589, "slope_tau2": -0.00345194, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 100, "beta": 24, "energy_tau0": -0.57872875045827554, "slope_tau2": -0.0478014, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 150, "beta": 8, "energy_tau0": -0.5751790343937202, "slope_tau2": -0.0537671, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 150, "beta": 12, "energy_tau0": -0.57394007666762259, "slope_tau2": 0.0997666, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 150, "beta": 16, "energy_tau0": -0.57224488897656667, "slope_tau2": 0.0358854, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 150, "beta": 20, "energy_tau0": -0.57255508654080656, "slope_tau2": 0.00823484, "fit_rms": 0.000e+00},
+    {"L": 8192, "Dc": 150, "beta": 24, "energy_tau0": -0.57283355601131469, "slope_tau2": -0.00446025, "fit_rms": 0.000e+00}
+  ],
+  "beta_reach": 24,
+  "L_thermo": 8192,
+  "Dc_max": 150,
+  "u_at_beta_reach_tau0": -0.57283355601131469,
+  "e0_betainf_extrap_T2": -0.57199229492782233
+}

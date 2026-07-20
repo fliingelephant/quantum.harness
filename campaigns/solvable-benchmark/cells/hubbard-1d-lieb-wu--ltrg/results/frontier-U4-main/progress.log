@@ -1,0 +1,135 @@
+PROGRESS stage=bootstrap run=frontier-U4-main Ls=512,8192 betas=8,12,16,20,24 taus=0.05,0.025 dcs=100,150 U=4.0 started=2026-07-20T11:32:46Z
+PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/env
+ENV_READY ITensors=0.9.30
+PROGRESS stage=threads cpus=32
+PROGRESS stage=start model=hubbard-1d-lieb-wu method=ltrg-frontier Ls=512,8192 betas=8.0,12.0,16.0,20.0,24.0 taus=0.05,0.025 dcs=100,150 t=1 U=4 mu=2 cutoff=1.00e-12
+PROGRESS stage=cooling-begin tau=0.05 Dc=100 steps=480 beta_max=24
+PROGRESS step tau=0.05 Dc=100 step=1/480 beta=0.05 chi=[15,29] disc=8.866e-13 wall=17.9s
+PROGRESS step tau=0.05 Dc=100 step=24/480 beta=1.2 chi=[100,100] disc=2.048e-07 wall=61.5s
+PROGRESS step tau=0.05 Dc=100 step=48/480 beta=2.4 chi=[100,100] disc=2.192e-06 wall=111.7s
+PROGRESS step tau=0.05 Dc=100 step=72/480 beta=3.6 chi=[100,100] disc=3.534e-06 wall=161.2s
+PROGRESS step tau=0.05 Dc=100 step=96/480 beta=4.8 chi=[100,100] disc=4.166e-06 wall=212.1s
+PROGRESS step tau=0.05 Dc=100 step=120/480 beta=6 chi=[100,100] disc=5.012e-06 wall=262.2s
+PROGRESS step tau=0.05 Dc=100 step=144/480 beta=7.2 chi=[100,100] disc=6.069e-06 wall=312.2s
+PROGRESS point tau=0.05 Dc=100 beta=8 L=512 energy=-0.5712975699 density=1.0000001 e_ab=-0.57216463 e_ba=-0.57043051 chi=[100,100] maxdisc=6.818e-06 wall=346.9s
+PROGRESS point tau=0.05 Dc=100 beta=8 L=8192 energy=-0.5712975699 density=1.0000001 e_ab=-0.57216463 e_ba=-0.57043051 chi=[100,100] maxdisc=6.818e-06 wall=346.9s
+PROGRESS step tau=0.05 Dc=100 step=168/480 beta=8.4 chi=[100,100] disc=7.084e-06 wall=367.3s
+PROGRESS step tau=0.05 Dc=100 step=192/480 beta=9.6 chi=[100,100] disc=7.492e-06 wall=418.7s
+PROGRESS step tau=0.05 Dc=100 step=216/480 beta=10.8 chi=[100,100] disc=7.945e-06 wall=469.3s
+PROGRESS step tau=0.05 Dc=100 step=240/480 beta=12 chi=[100,100] disc=8.190e-06 wall=518.7s
+PROGRESS point tau=0.05 Dc=100 beta=12 L=512 energy=-0.577403539 density=0.99999997 e_ab=-0.57859933 e_ba=-0.57620775 chi=[100,100] maxdisc=8.190e-06 wall=518.7s
+PROGRESS point tau=0.05 Dc=100 beta=12 L=8192 energy=-0.577403539 density=0.99999997 e_ab=-0.57859933 e_ba=-0.57620775 chi=[100,100] maxdisc=8.190e-06 wall=518.7s
+PROGRESS step tau=0.05 Dc=100 step=264/480 beta=13.2 chi=[100,100] disc=8.232e-06 wall=567.6s
+PROGRESS step tau=0.05 Dc=100 step=288/480 beta=14.4 chi=[100,100] disc=8.401e-06 wall=616.6s
+PROGRESS step tau=0.05 Dc=100 step=312/480 beta=15.6 chi=[100,100] disc=8.528e-06 wall=663.6s
+PROGRESS point tau=0.05 Dc=100 beta=16 L=512 energy=-0.5784400601 density=0.99999993 e_ab=-0.57966659 e_ba=-0.57721353 chi=[100,100] maxdisc=8.550e-06 wall=679.8s
+PROGRESS point tau=0.05 Dc=100 beta=16 L=8192 energy=-0.5784400601 density=0.99999993 e_ab=-0.57966659 e_ba=-0.57721353 chi=[100,100] maxdisc=8.550e-06 wall=679.8s
+PROGRESS step tau=0.05 Dc=100 step=336/480 beta=16.8 chi=[100,100] disc=8.554e-06 wall=712.7s
+PROGRESS step tau=0.05 Dc=100 step=360/480 beta=18 chi=[100,100] disc=8.465e-06 wall=762.2s
+PROGRESS step tau=0.05 Dc=100 step=384/480 beta=19.2 chi=[100,100] disc=8.371e-06 wall=811.8s
+PROGRESS point tau=0.05 Dc=100 beta=20 L=512 energy=-0.5787238155 density=0.99999984 e_ab=-0.58082542 e_ba=-0.57662221 chi=[100,100] maxdisc=8.559e-06 wall=844.5s
+PROGRESS point tau=0.05 Dc=100 beta=20 L=8192 energy=-0.5787238155 density=0.99999984 e_ab=-0.58082542 e_ba=-0.57662221 chi=[100,100] maxdisc=8.559e-06 wall=844.5s
+PROGRESS step tau=0.05 Dc=100 step=408/480 beta=20.4 chi=[100,100] disc=8.371e-06 wall=860.9s
+PROGRESS step tau=0.05 Dc=100 step=432/480 beta=21.6 chi=[100,100] disc=8.308e-06 wall=909.7s
+PROGRESS step tau=0.05 Dc=100 step=456/480 beta=22.8 chi=[100,100] disc=8.285e-06 wall=959.3s
+PROGRESS step tau=0.05 Dc=100 step=480/480 beta=24 chi=[100,100] disc=8.307e-06 wall=1007.5s
+PROGRESS point tau=0.05 Dc=100 beta=24 L=512 energy=-0.5788482539 density=1 e_ab=-0.58047718 e_ba=-0.57721933 chi=[100,100] maxdisc=8.559e-06 wall=1007.5s
+PROGRESS point tau=0.05 Dc=100 beta=24 L=8192 energy=-0.5788482539 density=1 e_ab=-0.58047718 e_ba=-0.57721933 chi=[100,100] maxdisc=8.559e-06 wall=1007.5s
+PROGRESS stage=cooling-begin tau=0.025 Dc=100 steps=960 beta_max=24
+PROGRESS step tau=0.025 Dc=100 step=1/960 beta=0.025 chi=[15,15] disc=9.059e-13 wall=0.0s
+PROGRESS step tau=0.025 Dc=100 step=48/960 beta=1.2 chi=[100,100] disc=5.447e-08 wall=77.0s
+PROGRESS step tau=0.025 Dc=100 step=96/960 beta=2.4 chi=[100,100] disc=8.631e-07 wall=176.6s
+PROGRESS step tau=0.025 Dc=100 step=144/960 beta=3.6 chi=[100,100] disc=7.787e-07 wall=279.1s
+PROGRESS step tau=0.025 Dc=100 step=192/960 beta=4.8 chi=[100,100] disc=9.545e-07 wall=380.1s
+PROGRESS step tau=0.025 Dc=100 step=240/960 beta=6 chi=[100,100] disc=1.174e-06 wall=479.4s
+PROGRESS step tau=0.025 Dc=100 step=288/960 beta=7.2 chi=[100,100] disc=1.414e-06 wall=579.4s
+PROGRESS point tau=0.025 Dc=100 beta=8 L=512 energy=-0.5710921844 density=1 e_ab=-0.57152946 e_ba=-0.5706549 chi=[100,100] maxdisc=1.609e-06 wall=645.6s
+PROGRESS point tau=0.025 Dc=100 beta=8 L=8192 energy=-0.5710921844 density=1 e_ab=-0.57152946 e_ba=-0.5706549 chi=[100,100] maxdisc=1.609e-06 wall=645.6s
+PROGRESS step tau=0.025 Dc=100 step=336/960 beta=8.4 chi=[100,100] disc=1.647e-06 wall=679.5s
+PROGRESS step tau=0.025 Dc=100 step=384/960 beta=9.6 chi=[100,100] disc=1.713e-06 wall=779.6s
+PROGRESS step tau=0.025 Dc=100 step=432/960 beta=10.8 chi=[100,100] disc=1.828e-06 wall=878.3s
+PROGRESS step tau=0.025 Dc=100 step=480/960 beta=12 chi=[100,100] disc=1.915e-06 wall=976.3s
+PROGRESS point tau=0.025 Dc=100 beta=12 L=512 energy=-0.5771178611 density=1 e_ab=-0.57746078 e_ba=-0.57677494 chi=[100,100] maxdisc=1.915e-06 wall=976.3s
+PROGRESS point tau=0.025 Dc=100 beta=12 L=8192 energy=-0.5771178611 density=1 e_ab=-0.57746078 e_ba=-0.57677494 chi=[100,100] maxdisc=1.915e-06 wall=976.3s
+PROGRESS step tau=0.025 Dc=100 step=528/960 beta=13.2 chi=[100,100] disc=1.974e-06 wall=1070.8s
+PROGRESS step tau=0.025 Dc=100 step=576/960 beta=14.4 chi=[100,100] disc=2.017e-06 wall=1168.5s
+PROGRESS step tau=0.025 Dc=100 step=624/960 beta=15.6 chi=[100,100] disc=2.038e-06 wall=1266.0s
+PROGRESS point tau=0.025 Dc=100 beta=16 L=512 energy=-0.5782555349 density=0.99999995 e_ab=-0.57826825 e_ba=-0.57824282 chi=[100,100] maxdisc=2.038e-06 wall=1299.7s
+PROGRESS point tau=0.025 Dc=100 beta=16 L=8192 energy=-0.5782555349 density=0.99999995 e_ab=-0.57826825 e_ba=-0.57824282 chi=[100,100] maxdisc=2.038e-06 wall=1299.7s
+PROGRESS step tau=0.025 Dc=100 step=672/960 beta=16.8 chi=[100,100] disc=2.026e-06 wall=1365.7s
+PROGRESS step tau=0.025 Dc=100 step=720/960 beta=18 chi=[100,100] disc=2.015e-06 wall=1466.7s
+PROGRESS step tau=0.025 Dc=100 step=768/960 beta=19.2 chi=[100,100] disc=1.995e-06 wall=1563.8s
+PROGRESS point tau=0.025 Dc=100 beta=20 L=512 energy=-0.5787173431 density=1 e_ab=-0.57882629 e_ba=-0.5786084 chi=[100,100] maxdisc=2.038e-06 wall=1628.9s
+PROGRESS point tau=0.025 Dc=100 beta=20 L=8192 energy=-0.5787173431 density=1 e_ab=-0.57882629 e_ba=-0.5786084 chi=[100,100] maxdisc=2.038e-06 wall=1628.9s
+PROGRESS step tau=0.025 Dc=100 step=816/960 beta=20.4 chi=[100,100] disc=1.969e-06 wall=1663.2s
+PROGRESS step tau=0.025 Dc=100 step=864/960 beta=21.6 chi=[100,100] disc=1.968e-06 wall=1761.7s
+PROGRESS step tau=0.025 Dc=100 step=912/960 beta=22.8 chi=[100,100] disc=1.973e-06 wall=1858.9s
+PROGRESS step tau=0.025 Dc=100 step=960/960 beta=24 chi=[100,100] disc=1.976e-06 wall=1953.9s
+PROGRESS point tau=0.025 Dc=100 beta=24 L=512 energy=-0.5787586263 density=1 e_ab=-0.57902391 e_ba=-0.57849334 chi=[100,100] maxdisc=2.038e-06 wall=1953.9s
+PROGRESS point tau=0.025 Dc=100 beta=24 L=8192 energy=-0.5787586263 density=1 e_ab=-0.57902391 e_ba=-0.57849334 chi=[100,100] maxdisc=2.038e-06 wall=1953.9s
+PROGRESS stage=cooling-begin tau=0.05 Dc=150 steps=480 beta_max=24
+PROGRESS step tau=0.05 Dc=150 step=1/480 beta=0.05 chi=[15,29] disc=8.866e-13 wall=0.0s
+PROGRESS step tau=0.05 Dc=150 step=24/480 beta=1.2 chi=[150,150] disc=1.668e-08 wall=93.5s
+PROGRESS step tau=0.05 Dc=150 step=48/480 beta=2.4 chi=[150,150] disc=4.133e-07 wall=223.7s
+PROGRESS step tau=0.05 Dc=150 step=72/480 beta=3.6 chi=[150,150] disc=1.055e-06 wall=354.9s
+PROGRESS step tau=0.05 Dc=150 step=96/480 beta=4.8 chi=[150,150] disc=1.282e-06 wall=485.4s
+PROGRESS step tau=0.05 Dc=150 step=120/480 beta=6 chi=[150,150] disc=1.492e-06 wall=614.6s
+PROGRESS step tau=0.05 Dc=150 step=144/480 beta=7.2 chi=[150,150] disc=1.854e-06 wall=744.9s
+PROGRESS point tau=0.05 Dc=150 beta=8 L=512 energy=-0.5753134521 density=1 e_ab=-0.57630161 e_ba=-0.5743253 chi=[150,150] maxdisc=2.070e-06 wall=831.8s
+PROGRESS point tau=0.05 Dc=150 beta=8 L=8192 energy=-0.5753134521 density=1 e_ab=-0.57630161 e_ba=-0.5743253 chi=[150,150] maxdisc=2.070e-06 wall=831.8s
+PROGRESS step tau=0.05 Dc=150 step=168/480 beta=8.4 chi=[150,150] disc=2.168e-06 wall=874.7s
+PROGRESS step tau=0.05 Dc=150 step=192/480 beta=9.6 chi=[150,150] disc=2.434e-06 wall=1001.9s
+PROGRESS step tau=0.05 Dc=150 step=216/480 beta=10.8 chi=[150,150] disc=2.726e-06 wall=1129.1s
+PROGRESS step tau=0.05 Dc=150 step=240/480 beta=12 chi=[150,150] disc=2.978e-06 wall=1255.6s
+PROGRESS point tau=0.05 Dc=150 beta=12 L=512 energy=-0.5736906603 density=1 e_ab=-0.57553607 e_ba=-0.57184525 chi=[150,150] maxdisc=2.978e-06 wall=1255.6s
+PROGRESS point tau=0.05 Dc=150 beta=12 L=8192 energy=-0.5736906603 density=1 e_ab=-0.57553607 e_ba=-0.57184525 chi=[150,150] maxdisc=2.978e-06 wall=1255.6s
+PROGRESS step tau=0.05 Dc=150 step=264/480 beta=13.2 chi=[150,150] disc=3.184e-06 wall=1382.1s
+PROGRESS step tau=0.05 Dc=150 step=288/480 beta=14.4 chi=[150,150] disc=3.368e-06 wall=1508.2s
+PROGRESS step tau=0.05 Dc=150 step=312/480 beta=15.6 chi=[150,150] disc=3.535e-06 wall=1632.8s
+PROGRESS point tau=0.05 Dc=150 beta=16 L=512 energy=-0.5721551754 density=1 e_ab=-0.57319503 e_ba=-0.57111532 chi=[150,150] maxdisc=3.586e-06 wall=1675.3s
+PROGRESS point tau=0.05 Dc=150 beta=16 L=8192 energy=-0.5721551754 density=1 e_ab=-0.57319503 e_ba=-0.57111532 chi=[150,150] maxdisc=3.586e-06 wall=1675.3s
+PROGRESS step tau=0.05 Dc=150 step=336/480 beta=16.8 chi=[150,150] disc=3.682e-06 wall=1758.9s
+PROGRESS step tau=0.05 Dc=150 step=360/480 beta=18 chi=[150,150] disc=3.807e-06 wall=1884.6s
+PROGRESS step tau=0.05 Dc=150 step=384/480 beta=19.2 chi=[150,150] disc=3.912e-06 wall=2008.9s
+PROGRESS point tau=0.05 Dc=150 beta=20 L=512 energy=-0.5725344995 density=1 e_ab=-0.57347227 e_ba=-0.57159673 chi=[150,150] maxdisc=3.973e-06 wall=2090.6s
+PROGRESS point tau=0.05 Dc=150 beta=20 L=8192 energy=-0.5725344994 density=1 e_ab=-0.57347227 e_ba=-0.57159673 chi=[150,150] maxdisc=3.973e-06 wall=2090.6s
+PROGRESS step tau=0.05 Dc=150 step=408/480 beta=20.4 chi=[150,150] disc=4.001e-06 wall=2132.4s
+PROGRESS step tau=0.05 Dc=150 step=432/480 beta=21.6 chi=[150,150] disc=4.075e-06 wall=2255.4s
+PROGRESS step tau=0.05 Dc=150 step=456/480 beta=22.8 chi=[150,150] disc=4.137e-06 wall=2379.2s
+PROGRESS step tau=0.05 Dc=150 step=480/480 beta=24 chi=[150,150] disc=4.190e-06 wall=2501.5s
+PROGRESS point tau=0.05 Dc=150 beta=24 L=512 energy=-0.5728447066 density=1 e_ab=-0.57393749 e_ba=-0.57175193 chi=[150,150] maxdisc=4.190e-06 wall=2501.5s
+PROGRESS point tau=0.05 Dc=150 beta=24 L=8192 energy=-0.5728447066 density=1 e_ab=-0.57393749 e_ba=-0.57175193 chi=[150,150] maxdisc=4.190e-06 wall=2501.5s
+PROGRESS stage=cooling-begin tau=0.025 Dc=150 steps=960 beta_max=24
+PROGRESS step tau=0.025 Dc=150 step=1/960 beta=0.025 chi=[15,15] disc=9.059e-13 wall=0.1s
+PROGRESS step tau=0.025 Dc=150 step=48/960 beta=1.2 chi=[150,150] disc=4.393e-09 wall=173.1s
+PROGRESS step tau=0.025 Dc=150 step=96/960 beta=2.4 chi=[150,150] disc=1.122e-07 wall=424.2s
+PROGRESS step tau=0.025 Dc=150 step=144/960 beta=3.6 chi=[150,150] disc=2.659e-07 wall=678.7s
+PROGRESS step tau=0.025 Dc=150 step=192/960 beta=4.8 chi=[150,150] disc=3.261e-07 wall=933.8s
+PROGRESS step tau=0.025 Dc=150 step=240/960 beta=6 chi=[150,150] disc=3.636e-07 wall=1190.7s
+PROGRESS step tau=0.025 Dc=150 step=288/960 beta=7.2 chi=[150,150] disc=4.300e-07 wall=1447.7s
+PROGRESS point tau=0.025 Dc=150 beta=8 L=512 energy=-0.5752126388 density=1 e_ab=-0.57511983 e_ba=-0.57530545 chi=[150,150] maxdisc=4.965e-07 wall=1617.9s
+PROGRESS point tau=0.025 Dc=150 beta=8 L=8192 energy=-0.5752126388 density=1 e_ab=-0.57511983 e_ba=-0.57530545 chi=[150,150] maxdisc=4.965e-07 wall=1617.9s
+PROGRESS step tau=0.025 Dc=150 step=336/960 beta=8.4 chi=[150,150] disc=5.285e-07 wall=1703.6s
+PROGRESS step tau=0.025 Dc=150 step=384/960 beta=9.6 chi=[150,150] disc=6.085e-07 wall=1952.0s
+PROGRESS step tau=0.025 Dc=150 step=432/960 beta=10.8 chi=[150,150] disc=6.608e-07 wall=2199.9s
+PROGRESS step tau=0.025 Dc=150 step=480/960 beta=12 chi=[150,150] disc=7.195e-07 wall=2450.0s
+PROGRESS point tau=0.025 Dc=150 beta=12 L=512 energy=-0.5738777226 density=1 e_ab=-0.57416616 e_ba=-0.57358929 chi=[150,150] maxdisc=7.195e-07 wall=2450.0s
+PROGRESS point tau=0.025 Dc=150 beta=12 L=8192 energy=-0.5738777226 density=1 e_ab=-0.57416616 e_ba=-0.57358929 chi=[150,150] maxdisc=7.195e-07 wall=2450.0s
+PROGRESS step tau=0.025 Dc=150 step=528/960 beta=13.2 chi=[150,150] disc=7.684e-07 wall=2698.4s
+PROGRESS step tau=0.025 Dc=150 step=576/960 beta=14.4 chi=[150,150] disc=8.118e-07 wall=2943.0s
+PROGRESS step tau=0.025 Dc=150 step=624/960 beta=15.6 chi=[150,150] disc=8.512e-07 wall=3188.1s
+PROGRESS point tau=0.025 Dc=150 beta=16 L=512 energy=-0.5722224606 density=1 e_ab=-0.57238423 e_ba=-0.57206069 chi=[150,150] maxdisc=8.633e-07 wall=3268.6s
+PROGRESS point tau=0.025 Dc=150 beta=16 L=8192 energy=-0.5722224606 density=1 e_ab=-0.57238423 e_ba=-0.57206069 chi=[150,150] maxdisc=8.633e-07 wall=3268.6s
+PROGRESS step tau=0.025 Dc=150 step=672/960 beta=16.8 chi=[150,150] disc=8.859e-07 wall=3430.5s
+PROGRESS step tau=0.025 Dc=150 step=720/960 beta=18 chi=[150,150] disc=9.156e-07 wall=3674.8s
+PROGRESS step tau=0.025 Dc=150 step=768/960 beta=19.2 chi=[150,150] disc=9.404e-07 wall=3919.2s
+PROGRESS point tau=0.025 Dc=150 beta=20 L=512 energy=-0.5725499398 density=1 e_ab=-0.57268877 e_ba=-0.57241111 chi=[150,150] maxdisc=9.546e-07 wall=4081.5s
+PROGRESS point tau=0.025 Dc=150 beta=20 L=8192 energy=-0.5725499398 density=1 e_ab=-0.57268877 e_ba=-0.57241111 chi=[150,150] maxdisc=9.546e-07 wall=4081.5s
+PROGRESS step tau=0.025 Dc=150 step=816/960 beta=20.4 chi=[150,150] disc=9.611e-07 wall=4163.0s
+PROGRESS step tau=0.025 Dc=150 step=864/960 beta=21.6 chi=[150,150] disc=9.783e-07 wall=4408.1s
+PROGRESS step tau=0.025 Dc=150 step=912/960 beta=22.8 chi=[150,150] disc=9.926e-07 wall=4653.0s
+PROGRESS step tau=0.025 Dc=150 step=960/960 beta=24 chi=[150,150] disc=1.004e-06 wall=4897.7s
+PROGRESS point tau=0.025 Dc=150 beta=24 L=512 energy=-0.5728363437 density=1 e_ab=-0.57290933 e_ba=-0.57276336 chi=[150,150] maxdisc=1.004e-06 wall=4897.7s
+PROGRESS point tau=0.025 Dc=150 beta=24 L=8192 energy=-0.5728363437 density=1 e_ab=-0.57290933 e_ba=-0.57276336 chi=[150,150] maxdisc=1.004e-06 wall=4897.7s
+FINAL beta_reach=24 L_thermo=8192 Dc_max=150 u_at_reach=-0.572833556011315 e0_T2_extrap=-0.571992294927822 output=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ltrg/runs/frontier-U4-main/rung.json
+PROGRESS stage=finished run=frontier-U4-main ended=2026-07-20T14:25:54Z exit_code=0
