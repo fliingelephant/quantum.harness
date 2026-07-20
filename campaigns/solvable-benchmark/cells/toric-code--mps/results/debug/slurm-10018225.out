@@ -1,0 +1,27 @@
+host=gpu3-9 cpus=16 start=2026-07-21T03:24:29+08:00
+julia=1.11.6 nthreads(julia)=1 BLAS=lbt blas_threads=16
+=== run 1/2 ===
+[W8-exact] geom=cylinder Lx=8 Ly=8 N=120 nterms=120 cap=128 nsweeps<=21 init=plus MPO_maxlink=18
+After sweep 1 energy=-72.80474723086488  maxlinkdim=4 maxerr=1.65E-01 time=19.539
+After sweep 2 energy=-79.49921170762059  maxlinkdim=8 maxerr=4.67E-02 time=0.189
+After sweep 3 energy=-85.81636222666363  maxlinkdim=16 maxerr=5.25E-03 time=0.353
+After sweep 4 energy=-92.93582973857997  maxlinkdim=32 maxerr=1.09E-03 time=1.107
+After sweep 5 energy=-100.01850950927506  maxlinkdim=64 maxerr=7.38E-05 time=3.334
+After sweep 6 energy=-107.31947372519659  maxlinkdim=128 maxerr=2.72E-05 time=11.040
+After sweep 7 energy=-108.43770417020714  maxlinkdim=128 maxerr=1.85E-02 time=12.468
+After sweep 8 energy=-117.97917876798843  maxlinkdim=128 maxerr=2.43E-02 time=12.571
+After sweep 9 energy=-119.9997098317927  maxlinkdim=128 maxerr=3.03E-06 time=14.020
+After sweep 10 energy=-119.99999675877173  maxlinkdim=128 maxerr=6.59E-10 time=14.807
+After sweep 11 energy=-119.99999995185641  maxlinkdim=128 maxerr=9.76E-12 time=15.245
+After sweep 12 energy=-119.99999999928448  maxlinkdim=128 maxerr=1.45E-13 time=15.396
+[W8-exact] DONE wall=130.8s energy=-119.9999999993 E_exact=-120.0 e0=-1.0000000000 rel_err=5.963e-12 var=2.790e-09 maxlink=128 S=4.852030 (ln2*(Ly-1)=4.852030)
+=== run 2/2 ===
+[W9-exact] geom=cylinder Lx=9 Ly=9 N=153 nterms=153 cap=256 nsweeps<=22 init=plus MPO_maxlink=20
+After sweep 1 energy=-90.85604054159589  maxlinkdim=4 maxerr=1.63E-01 time=0.182
+After sweep 2 energy=-97.57321708915723  maxlinkdim=8 maxerr=4.71E-02 time=0.236
+After sweep 3 energy=-105.29496603495106  maxlinkdim=16 maxerr=6.61E-03 time=0.465
+After sweep 4 energy=-112.95534268028669  maxlinkdim=32 maxerr=7.28E-04 time=1.365
+After sweep 5 energy=-120.47429089396768  maxlinkdim=64 maxerr=4.13E-05 time=4.127
+After sweep 6 energy=-128.61709925545136  maxlinkdim=128 maxerr=1.86E-05 time=14.845
+After sweep 7 energy=-137.20515217624458  maxlinkdim=256 maxerr=1.36E-05 time=78.471
+slurmstepd: error: *** JOB 10018225 ON gpu3-9 CANCELLED AT 2026-07-21T03:29:38 ***

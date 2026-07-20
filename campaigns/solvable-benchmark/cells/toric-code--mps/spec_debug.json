@@ -1,0 +1,6 @@
+{
+  "runs": [
+    {"tag": "W8-exact", "geom": "cylinder", "Lx": 8, "Ly": 8, "maxdim": 128, "hold": 15, "cutoff": 1e-12},
+    {"tag": "W9-exact", "geom": "cylinder", "Lx": 9, "Ly": 9, "maxdim": 256, "hold": 15, "cutoff": 1e-12}
+  ]
+}

@@ -1,0 +1,83 @@
+host=gpu3-9 cpus=16 start=2026-07-21T03:03:33+08:00
+julia=1.11.6 nthreads(julia)=1 BLAS=lbt blas_threads=16
+=== run 1/6 ===
+[torus-L2] geom=torus Lx=2 Ly=2 N=8 nterms=8 cap=16 nsweeps=8 MPO_maxlink=10
+After sweep 1 energy=-5.9999917734228845  maxlinkdim=2 maxerr=3.65E-01 time=17.186
+After sweep 2 energy=-8.000000000000002  maxlinkdim=4 maxerr=2.94E-16 time=0.006
+After sweep 3 energy=-7.999999999999992  maxlinkdim=4 maxerr=6.46E-33 time=0.022
+After sweep 4 energy=-7.999999999999996  maxlinkdim=4 maxerr=1.28E-32 time=0.004
+After sweep 5 energy=-8.000000000000002  maxlinkdim=4 maxerr=1.06E-32 time=0.003
+After sweep 6 energy=-8.000000000000002  maxlinkdim=4 maxerr=1.16E-32 time=0.003
+After sweep 7 energy=-7.999999999999991  maxlinkdim=4 maxerr=1.14E-32 time=0.004
+After sweep 8 energy=-7.999999999999995  maxlinkdim=4 maxerr=1.92E-32 time=0.003
+[torus-L2] DONE wall=26.1s energy=-8.0000000000 E_exact=-8.0 e0=-1.0000000000 rel_err=6.661e-16 var=2.842e-14 maxlink=4 S=1.386294 (ln2*(Ly-1)=0.693147)
+=== run 2/6 ===
+[torus-L3] geom=torus Lx=3 Ly=3 N=18 nterms=18 cap=32 nsweeps=9 MPO_maxlink=14
+After sweep 1 energy=-7.896079969314924  maxlinkdim=2 maxerr=4.37E-01 time=0.013
+After sweep 2 energy=-14.999429725867177  maxlinkdim=4 maxerr=1.03E-05 time=0.014
+After sweep 3 energy=-14.999981123915173  maxlinkdim=8 maxerr=7.78E-15 time=0.021
+After sweep 4 energy=-14.999998815791574  maxlinkdim=4 maxerr=1.50E-16 time=0.013
+After sweep 5 energy=-14.999999925916283  maxlinkdim=4 maxerr=9.77E-30 time=0.015
+After sweep 6 energy=-14.999999995368649  maxlinkdim=4 maxerr=3.67E-32 time=0.011
+After sweep 7 energy=-14.999999999710521  maxlinkdim=4 maxerr=1.46E-32 time=0.010
+After sweep 8 energy=-14.999999999981899  maxlinkdim=4 maxerr=3.29E-32 time=0.014
+After sweep 9 energy=-14.999999999998881  maxlinkdim=4 maxerr=2.39E-15 time=0.011
+[torus-L3] DONE wall=0.1s energy=-15.0000000000 E_exact=-18.0 e0=-0.8333333333 rel_err=1.667e-01 var=3.000e+00 maxlink=4 S=1.386294 (ln2*(Ly-1)=1.386294)
+=== run 3/6 ===
+[cyl-W4] geom=cylinder Lx=4 Ly=4 N=28 nterms=28 cap=8 nsweeps=8 MPO_maxlink=10
+After sweep 1 energy=-16.965605677183355  maxlinkdim=2 maxerr=2.11E-01 time=0.232
+After sweep 2 energy=-18.999999881412194  maxlinkdim=4 maxerr=9.56E-13 time=0.134
+After sweep 3 energy=-18.999999999999993  maxlinkdim=4 maxerr=6.19E-14 time=0.017
+After sweep 4 energy=-18.999999999999996  maxlinkdim=4 maxerr=8.80E-32 time=0.015
+After sweep 5 energy=-18.999999999999993  maxlinkdim=4 maxerr=7.09E-32 time=0.024
+After sweep 6 energy=-18.999999999999993  maxlinkdim=4 maxerr=6.49E-32 time=0.013
+After sweep 7 energy=-18.99999999999997  maxlinkdim=4 maxerr=1.72E-31 time=0.014
+After sweep 8 energy=-18.999999999999975  maxlinkdim=4 maxerr=1.41E-31 time=0.020
+[cyl-W4] DONE wall=0.5s energy=-19.0000000000 E_exact=-28.0 e0=-0.6785714286 rel_err=3.214e-01 var=9.000e+00 maxlink=4 S=0.693147 (ln2*(Ly-1)=2.079442)
+=== run 4/6 ===
+[cyl-W6-hd] geom=cylinder Lx=6 Ly=6 N=66 nterms=66 cap=64 nsweeps=11 MPO_maxlink=14
+After sweep 1 energy=-38.01657277458482  maxlinkdim=2 maxerr=2.68E-01 time=0.057
+After sweep 2 energy=-39.99921595842037  maxlinkdim=4 maxerr=9.50E-13 time=0.045
+After sweep 3 energy=-39.999999999999986  maxlinkdim=4 maxerr=3.17E-13 time=0.045
+After sweep 4 energy=-39.999999999999986  maxlinkdim=4 maxerr=4.76E-31 time=0.039
+After sweep 5 energy=-39.99999999999994  maxlinkdim=4 maxerr=2.46E-30 time=0.038
+After sweep 6 energy=-39.999999999999936  maxlinkdim=4 maxerr=6.18E-31 time=0.040
+After sweep 7 energy=-39.99999999999996  maxlinkdim=4 maxerr=1.12E-30 time=0.039
+After sweep 8 energy=-39.99999999999991  maxlinkdim=4 maxerr=7.57E-31 time=0.038
+After sweep 9 energy=-39.99999999999995  maxlinkdim=4 maxerr=1.22E-30 time=0.039
+After sweep 10 energy=-39.99999999999995  maxlinkdim=4 maxerr=9.42E-31 time=0.041
+After sweep 11 energy=-39.99999999999995  maxlinkdim=4 maxerr=8.70E-31 time=0.039
+[cyl-W6-hd] DONE wall=0.5s energy=-40.0000000000 E_exact=-66.0 e0=-0.6060606061 rel_err=3.939e-01 var=2.600e+01 maxlink=4 S=0.693147 (ln2*(Ly-1)=3.465736)
+=== run 5/6 ===
+[cyl-W8] geom=cylinder Lx=8 Ly=8 N=120 nterms=120 cap=128 nsweeps=12 MPO_maxlink=18
+After sweep 1 energy=-62.227260457399254  maxlinkdim=2 maxerr=2.73E-01 time=0.106
+After sweep 2 energy=-64.99990223766446  maxlinkdim=4 maxerr=1.00E-06 time=0.091
+After sweep 3 energy=-64.99999609031599  maxlinkdim=6 maxerr=9.13E-13 time=0.081
+After sweep 4 energy=-64.99999976424375  maxlinkdim=6 maxerr=9.49E-13 time=0.079
+After sweep 5 energy=-64.9999999855059  maxlinkdim=6 maxerr=1.80E-13 time=0.082
+After sweep 6 energy=-64.99999999909616  maxlinkdim=4 maxerr=9.70E-13 time=0.078
+After sweep 7 energy=-64.99999999994589  maxlinkdim=4 maxerr=9.71E-14 time=0.078
+After sweep 8 energy=-64.99999999999525  maxlinkdim=4 maxerr=2.81E-13 time=0.077
+After sweep 9 energy=-64.9999999999998  maxlinkdim=4 maxerr=2.37E-14 time=0.077
+After sweep 10 energy=-64.99999999999991  maxlinkdim=4 maxerr=2.32E-14 time=0.076
+After sweep 11 energy=-64.99999999999989  maxlinkdim=4 maxerr=2.31E-14 time=0.076
+After sweep 12 energy=-64.99999999999977  maxlinkdim=4 maxerr=2.30E-14 time=0.076
+[cyl-W8] DONE wall=1.0s energy=-65.0000000000 E_exact=-120.0 e0=-0.5416666667 rel_err=4.583e-01 var=5.100e+01 maxlink=4 S=-0.000000 (ln2*(Ly-1)=4.852030)
+=== run 6/6 ===
+[cyl-W9] geom=cylinder Lx=9 Ly=9 N=153 nterms=153 cap=256 nsweeps=13 MPO_maxlink=20
+After sweep 1 energy=-70.00273221557231  maxlinkdim=2 maxerr=2.06E-01 time=0.137
+After sweep 2 energy=-76.7190981052465  maxlinkdim=4 maxerr=3.89E-04 time=0.122
+After sweep 3 energy=-79.20284492304079  maxlinkdim=8 maxerr=7.54E-06 time=0.126
+After sweep 4 energy=-80.79231315064781  maxlinkdim=16 maxerr=4.05E-09 time=0.147
+After sweep 5 energy=-80.99665316790131  maxlinkdim=20 maxerr=9.71E-13 time=0.135
+After sweep 6 energy=-80.99803670959423  maxlinkdim=11 maxerr=7.88E-13 time=0.121
+After sweep 7 energy=-80.9985476289266  maxlinkdim=8 maxerr=1.41E-13 time=0.109
+After sweep 8 energy=-80.99886323263695  maxlinkdim=8 maxerr=4.98E-21 time=0.113
+After sweep 9 energy=-80.99908236062234  maxlinkdim=8 maxerr=4.96E-23 time=0.114
+After sweep 10 energy=-80.9992419744716  maxlinkdim=8 maxerr=1.31E-13 time=0.114
+After sweep 11 energy=-80.99936220897632  maxlinkdim=8 maxerr=8.53E-28 time=0.112
+After sweep 12 energy=-80.99945525093136  maxlinkdim=8 maxerr=2.76E-26 time=0.113
+After sweep 13 energy=-80.99952887291894  maxlinkdim=8 maxerr=1.15E-27 time=0.110
+[cyl-W9] DONE wall=1.6s energy=-80.9995288729 E_exact=-153.0 e0=-0.5294086854 rel_err=4.706e-01 var=7.203e+01 maxlink=8 S=0.000822 (ln2*(Ly-1)=5.545177)
+ALL DONE total_wall=49.9s status=check
+end=2026-07-21T03:04:34+08:00

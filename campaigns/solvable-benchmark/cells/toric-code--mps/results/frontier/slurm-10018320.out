@@ -1,0 +1,39 @@
+host=cpu1-75 cpus=64 start=2026-07-21T03:56:30+08:00
+julia=1.11.6 nthreads(julia)=1 BLAS=lbt blas_threads=64
+=== run 1/2 ===
+[W8] geom=cylinder Lx=8 Ly=8 N=120 nterms=120 cap=128 nsweeps<=21 init=plus MPO_maxlink=18
+After sweep 1 energy=-72.80474723086488  maxlinkdim=4 maxerr=1.65E-01 time=19.367
+After sweep 2 energy=-79.49921170762059  maxlinkdim=8 maxerr=4.67E-02 time=0.189
+After sweep 3 energy=-85.81636222666363  maxlinkdim=16 maxerr=5.25E-03 time=0.353
+After sweep 4 energy=-92.93582973857997  maxlinkdim=32 maxerr=1.09E-03 time=1.339
+After sweep 5 energy=-100.01850950915484  maxlinkdim=64 maxerr=7.38E-05 time=5.779
+After sweep 6 energy=-107.31947369921048  maxlinkdim=128 maxerr=2.72E-05 time=16.783
+After sweep 7 energy=-108.43770547349192  maxlinkdim=128 maxerr=1.85E-02 time=18.087
+After sweep 8 energy=-117.97905243139346  maxlinkdim=128 maxerr=2.43E-02 time=19.698
+After sweep 9 energy=-119.99970978041229  maxlinkdim=128 maxerr=3.03E-06 time=17.111
+After sweep 10 energy=-119.99999675655474  maxlinkdim=128 maxerr=6.59E-10 time=17.980
+After sweep 11 energy=-119.99999995180555  maxlinkdim=128 maxerr=9.76E-12 time=21.135
+After sweep 12 energy=-119.99999999928363  maxlinkdim=128 maxerr=1.45E-13 time=18.792
+[W8] DONE wall=167.1s energy=-119.9999999993 E_exact=-120.0 e0=-1.0000000000 rel_err=5.970e-12 var=2.774e-09 maxlink=128 S=4.852030 (ln2*(Ly-1)=4.852030)
+=== run 2/2 ===
+[W9] geom=cylinder Lx=9 Ly=9 N=153 nterms=153 cap=256 nsweeps<=22 init=plus MPO_maxlink=20
+After sweep 1 energy=-90.85604054159589  maxlinkdim=4 maxerr=1.63E-01 time=0.173
+After sweep 2 energy=-97.57321708915723  maxlinkdim=8 maxerr=4.71E-02 time=0.281
+After sweep 3 energy=-105.29496603495106  maxlinkdim=16 maxerr=6.61E-03 time=0.672
+After sweep 4 energy=-112.95534268028669  maxlinkdim=32 maxerr=7.28E-04 time=1.591
+After sweep 5 energy=-120.47429089321645  maxlinkdim=64 maxerr=4.13E-05 time=5.040
+After sweep 6 energy=-128.61710277638477  maxlinkdim=128 maxerr=1.86E-05 time=17.646
+After sweep 7 energy=-137.2522974940888  maxlinkdim=256 maxerr=1.30E-05 time=95.777
+After sweep 8 energy=-138.7411336947196  maxlinkdim=256 maxerr=4.72E-03 time=118.450
+After sweep 9 energy=-138.9413448909314  maxlinkdim=256 maxerr=3.61E-03 time=101.924
+After sweep 10 energy=-139.02080968068125  maxlinkdim=256 maxerr=3.98E-03 time=86.490
+After sweep 11 energy=-139.16021247892655  maxlinkdim=256 maxerr=3.85E-03 time=90.519
+After sweep 12 energy=-148.13429353379772  maxlinkdim=256 maxerr=1.15E-02 time=96.623
+After sweep 13 energy=-152.99750581261415  maxlinkdim=256 maxerr=1.02E-05 time=115.662
+After sweep 14 energy=-152.99995224277257  maxlinkdim=256 maxerr=1.83E-07 time=108.379
+After sweep 15 energy=-152.9999988649866  maxlinkdim=256 maxerr=5.58E-09 time=104.836
+After sweep 16 energy=-152.99999996997323  maxlinkdim=256 maxerr=1.71E-10 time=131.619
+After sweep 17 energy=-152.99999999915516  maxlinkdim=256 maxerr=5.22E-12 time=131.426
+[W9] DONE wall=1207.1s energy=-152.9999999992 E_exact=-153.0 e0=-1.0000000000 rel_err=5.522e-12 var=4.602e-09 maxlink=256 S=5.545177 (ln2*(Ly-1)=5.545177)
+ALL DONE total_wall=1717.7s status=ok
+end=2026-07-21T04:25:26+08:00

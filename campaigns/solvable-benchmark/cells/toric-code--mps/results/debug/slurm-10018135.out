@@ -1,0 +1,33 @@
+host=gpu3-9 cpus=16 start=2026-07-21T03:00:43+08:00
+julia=1.11.6 nthreads(julia)=1 BLAS=lbt blas_threads=16
+=== run 1/6 ===
+Precompiling ITensors...
+   2742.2 ms  ✓ Transducers
+    673.4 ms  ✓ Transducers → TransducersAdaptExt
+    661.2 ms  ✓ Transducers → TransducersReferenceablesExt
+   1582.3 ms  ✓ Transducers → TransducersBlockArraysExt
+   2915.1 ms  ✓ Folds
+   3913.3 ms  ✓ NDTensors
+   5416.5 ms  ✓ ITensors
+   2057.9 ms  ✓ ITensors → ITensorsVectorInterfaceExt
+  8 dependencies successfully precompiled in 24 seconds. 109 already precompiled.
+Precompiling ITensorMPS...
+   4775.2 ms  ✓ ITensorMPS
+   2257.1 ms  ✓ ITensorMPS → ITensorMPSChainRulesCoreExt
+  2 dependencies successfully precompiled in 8 seconds. 120 already precompiled.
+Precompiling StructUtilsTablesExt...
+    432.4 ms  ✓ StructUtils → StructUtilsTablesExt
+  1 dependency successfully precompiled in 0 seconds. 11 already precompiled.
+ERROR: LoadError: MethodError: no method matching run_one(::JSON.Object{String, Any})
+The function `run_one` exists, but no method is defined for this combination of argument types.
+
+Closest candidates are:
+  run_one(!Matched::Dict)
+   @ Main ~/harness-runs/toric-code--mps/toric_dmrg.jl:67
+
+Stacktrace:
+ [1] main()
+   @ Main ~/harness-runs/toric-code--mps/toric_dmrg.jl:166
+ [2] top-level scope
+   @ ~/harness-runs/toric-code--mps/toric_dmrg.jl:186
+in expression starting at /hpc2hdd/home/hzhou361/harness-runs/toric-code--mps/toric_dmrg.jl:186
