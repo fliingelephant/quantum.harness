@@ -1,0 +1,2 @@
+L	mode	Ns	e0	e0_per_site	basis_build_s	matvec_s	solve_s	n_matvec	herm_err	omp_threads
+20	solve	13648	-25.490989686364742	-1.274549484318237	0.13577	0.221831	15.6232	70	9.71445e-17	4

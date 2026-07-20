@@ -1,0 +1,5 @@
+HOST=cpu3-5 SLURM_CPUS=64 START=2026-07-20T11:05:54Z
+=== RUN L=32 threads=64 mode=solve out=probe_L32_t64.tsv ===
+PROGRESS t=2026-07-20T11:05:58Z stage=setup L=32 J=1.0 h=1.0 boundary=PBC sector=k0_reflection+1_spinflip+1 mode=solve omp=64
+PROGRESS t=2026-07-20T11:17:01Z stage=dimension Ns=33588234 approx_2L_over_4L=3.35544e+07 ratio=1.0010 basis_build_s=650.971
+slurmstepd: error: *** JOB 10015884 ON cpu3-5 CANCELLED AT 2026-07-20T19:18:40 ***

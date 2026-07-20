@@ -1,0 +1,53 @@
+{
+  "cell": "tfim-chain--ed",
+  "status": "COMPLETED",
+  "software": "XDiag.jl 0.5.0 (verified L=32, L=34 ground-state runs); QuSpin 0.3.7 omp (L=36 feasibility probe + L=20 cross-check)",
+  "model": "transverse-field Ising chain, H = -J sum_i sigma^z_i sigma^z_{i+1} - h sum_i sigma^x_i, J=h=1 (critical), PBC, Pauli operators",
+  "observable_definition": "e0_per_site = E_ground / L, compared to free-fermion oracle .knowledge/solvable/tfim-chain/oracle.py (tolerance 1e-8)",
+  "method_route": "matrix-free Lanczos ground-state eigenvalue in the symmetry-reduced block",
+  "largest_size": 34,
+  "runs": [
+    {
+      "size": 32,
+      "observable": "e0_per_site",
+      "value": -1.2737510154435057,
+      "oracle": -1.2737510154435072,
+      "rel_err": 1.220263784389623e-15,
+      "slurm_job": 10006341,
+      "core_h": 23.00888888888889,
+      "software": "XDiag.jl 0.5.0",
+      "sector": "translation k=0 (Lanczos)",
+      "provenance": "banked attempt1/ (committed L=32 record); not recomputed this round"
+    },
+    {
+      "size": 34,
+      "observable": "e0_per_site",
+      "value": -1.2736925976658213,
+      "oracle": -1.2736925976675666,
+      "rel_err": 1.3702447497196346e-12,
+      "slurm_job": "10015299_1",
+      "core_h": 37.253333333333334,
+      "software": "XDiag.jl 0.5.0",
+      "sector": "translation k=0 x reflection parity +1 (spin-flip Z2 unresolved); dihedral group order 68; block_dim 252745368",
+      "provenance": "banked salvage from killed round (sacct-verified COMPLETED, 32 cores, 4191 s); fetched from remote manifest and oracle-verified this round",
+      "verification": {
+        "hermiticity_error": 2.45029690981724e-17,
+        "block_dim_vs_burnside": "252745368 == expected (matched)",
+        "abs_diff_vs_oracle": 1.745270594710746e-12,
+        "precision_setting": 1e-12,
+        "note": "rel_err sits at the 1e-12 Lanczos precision floor (critical gap ~1/L slows convergence); 4 orders inside the 1e-8 oracle tolerance"
+      }
+    }
+  ],
+  "frontier_attempt_L36": {
+    "outcome": "infeasible under per-run caps (<=100 core-h AND <=3 h wall)",
+    "target_D": "~4.77e8 (k=0 x reflection +1 x spin-flip Z2 +1)",
+    "xdiag_route": "translation x reflection only (no spin-flip constructor in XDiag PermutationGroup API); D~9.5e8 projects to ~147 core-h from the measured L=34 rate (37.3 core-h x 3.76 D-ratio) and ~4.6 h wall -- exceeds BOTH caps",
+    "quspin_route": "spin_basis_1d(kblock=0, pblock=1, zblock=1, pauli=True) resolves all three symmetries (D~4.77e8), but the QuSpin 0.3.7 basis construction is SERIAL (measured 98% CPU = 1 core, CPU-time == wall-time). Measured basis_build_s=650.97 s for L=32 (D=33588234); build cost ~D so L=36 (~14x D) projects to ~2.6-2.9 h for basis construction ALONE. As a single run this exceeds the caps on every core count: at 64 cores the serial build is ~166 core-h (over 100 core-h); at 1 core the parallel-less solve is unbounded (over 3 h wall). Serial build cannot be parallelized away.",
+    "quspin_bug_gate": "QuSpin L=20 full-symmetry cross-check e0_per_site=-1.274549484318237 vs oracle -1.2745494843182374, rel_err ~3.5e-16 (convention + sector + Hamiltonian correct)",
+    "probe_slurm_job": "10015884 (a128m512u, 64 cores, 12:46, 13.6 core-h, cancelled after serial-build diagnosis)",
+    "conclusion": "neither sanctioned ED tool reaches L=36 under the caps; L=35 is odd (even-L only); bracket cleanly at L=34 (passes) vs L=36 (fails caps)"
+  },
+  "this_round_core_h": 13.6,
+  "stop_reason": "Largest size under per-run caps is L=34 (XDiag, oracle-verified rel_err 1.37e-12). L=36 requires halving D via the spin-flip Z2: XDiag cannot express spin-flip (=> ~147 core-h, over the 100 core-h cap); QuSpin can (zblock) but its serial basis construction alone projects >3 h at L=36, over the walltime cap. Frontier bracketed at L=34."
+}

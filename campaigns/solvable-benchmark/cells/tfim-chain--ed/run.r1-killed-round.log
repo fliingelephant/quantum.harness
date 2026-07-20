@@ -1,0 +1,216 @@
+2026-07-20T08:20:51.556343Z job=10015159 event=submitted note=submitted_at=2026-07-20T08:20:46Z
+2026-07-20T08:20:53.105212Z job=10015159 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T08:20:53.105584Z job=10015159 event=PD->R note=check=1 first RUNNING state
+2026-07-20T08:20:54.392718Z job=10015159 event=tail-progress note=PROGRESS stage=env_start L=8 mode=solve env=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ed/env
+2026-07-20T08:24:18.231878Z job=10015159 event=tail-progress note=PROGRESS t=2026-07-20T08:24:17Z stage=matvec probe=2 repeats=2 matvec_s=0.0096144709999999994
+2026-07-20T08:24:24.720668Z job=10015159 event=queue note=check=28 state=not-in-queue (completed or purged — use: classify <run> 10015159) reason=None category=None
+2026-07-20T08:24:26.239972Z job=10015159 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-reset-L8/cells/L8/manifest.json
+2026-07-20T08:24:26.240208Z job=10015159 event=left-queue note=check=28 scheduler entry left squeue
+2026-07-20T08:25:38.393218Z job=10015175 event=submitted note=submitted_at=2026-07-20T08:25:32Z
+2026-07-20T08:25:39.731315Z job=10015175 event=queue note=check=1 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:25:47.636518Z job=10015175 event=queue note=check=2 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:25:55.424584Z job=10015175 event=queue note=check=3 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:26:03.220797Z job=10015175 event=queue note=check=4 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:26:11.245786Z job=10015175 event=queue note=check=5 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:26:19.121810Z job=10015175 event=queue note=check=6 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:26:26.927016Z job=10015175 event=queue note=check=7 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:26:34.754315Z job=10015175 event=queue note=check=8 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:26:42.649972Z job=10015175 event=queue note=check=9 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:26:50.748864Z job=10015175 event=queue note=check=10 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:26:58.481289Z job=10015175 event=queue note=check=11 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:27:06.346969Z job=10015175 event=queue note=check=12 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:27:14.473201Z job=10015175 event=queue note=check=13 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:27:22.283742Z job=10015175 event=queue note=check=14 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:27:30.366469Z job=10015175 event=queue note=check=15 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:27:38.111598Z job=10015175 event=queue note=check=16 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:27:45.945991Z job=10015175 event=queue note=check=17 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:27:54.020692Z job=10015175 event=queue note=check=18 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:28:01.846461Z job=10015175 event=queue note=check=19 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:28:09.514778Z job=10015175 event=queue note=check=20 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:28:17.309694Z job=10015175 event=queue note=check=21 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:28:25.123667Z job=10015175 event=queue note=check=22 state=PENDING reason=QOSMaxCpuPerUserLimit category=throttle
+2026-07-20T08:28:33.168420Z job=10015175 event=queue note=check=23 state=RUNNING reason=None category=queued
+2026-07-20T08:28:33.168767Z job=10015175 event=PD->R note=check=23 first RUNNING state
+2026-07-20T08:28:34.458228Z job=10015175 event=tail-progress note=PROGRESS t=2026-07-20T08:28:33Z stage=setup L=28 J=1.0 h=1.0 boundary=PBC sector=k0_reflection_even internal_z2=unresolved mode=probe
+2026-07-20T08:29:53.563332Z job=10015175 event=tail-progress note=PROGRESS t=2026-07-20T08:29:51Z stage=operator term_count=56 isreal=true vector_bytes=38448624 solver_memory_estimate_bytes=115345872
+2026-07-20T08:29:59.989861Z job=10015175 event=queue note=check=34 state=not-in-queue (completed or purged — use: classify <run> 10015175) reason=None category=None
+2026-07-20T08:30:01.288153Z job=10015175 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-reset-probe8/cells/L28-t8/manifest.json
+2026-07-20T08:30:01.288798Z job=10015175 event=left-queue note=check=34 scheduler entry left squeue
+2026-07-20T08:30:26.555702Z job=10015184 event=submitted note=submitted_at=2026-07-20T08:30:21Z
+2026-07-20T08:30:27.961975Z job=10015184 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T08:30:27.962396Z job=10015184 event=PD->R note=check=1 first RUNNING state
+2026-07-20T08:30:29.335485Z job=10015184 event=tail-progress note=PROGRESS t=2026-07-20T08:30:23Z stage=setup L=28 J=1.0 h=1.0 boundary=PBC sector=k0_reflection_even internal_z2=unresolved mode=probe
+2026-07-20T08:31:16.620183Z job=10015184 event=tail-progress note=PROGRESS t=2026-07-20T08:31:16Z stage=matvec probe=3 repeats=3 matvec_s=0.61162665500000002
+2026-07-20T08:31:22.997858Z job=10015184 event=queue note=check=8 state=not-in-queue (completed or purged — use: classify <run> 10015184) reason=None category=None
+2026-07-20T08:31:24.333613Z job=10015184 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-reset-probe16/cells/L28-t16/manifest.json
+2026-07-20T08:31:24.334102Z job=10015184 event=left-queue note=check=8 scheduler entry left squeue
+2026-07-20T08:32:23.734299Z job=10015187 event=submitted note=submitted_at=2026-07-20T08:32:17Z
+2026-07-20T08:32:25.116819Z job=10015187 event=queue note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T08:32:32.929513Z job=10015187 event=queue note=check=2 state=PENDING reason=Priority category=queued
+2026-07-20T08:32:40.717443Z job=10015187 event=queue note=check=3 state=PENDING reason=Priority category=queued
+2026-07-20T08:32:48.397201Z job=10015187 event=queue note=check=4 state=PENDING reason=Priority category=queued
+2026-07-20T08:32:56.337993Z job=10015187 event=queue note=check=5 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:04.190250Z job=10015187 event=queue note=check=6 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:12.179826Z job=10015187 event=queue note=check=7 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:20.184354Z job=10015187 event=queue note=check=8 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:27.982187Z job=10015187 event=queue note=check=9 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:35.669015Z job=10015187 event=queue note=check=10 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:43.469643Z job=10015187 event=queue note=check=11 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:51.326169Z job=10015187 event=queue note=check=12 state=PENDING reason=Priority category=queued
+2026-07-20T08:33:59.195771Z job=10015187 event=queue note=check=13 state=PENDING reason=Priority category=queued
+2026-07-20T08:34:06.906209Z job=10015187 event=queue note=check=14 state=PENDING reason=Priority category=queued
+2026-07-20T08:34:14.671504Z job=10015187 event=queue note=check=15 state=PENDING reason=Priority category=queued
+2026-07-20T08:34:22.593062Z job=10015187 event=queue note=check=16 state=PENDING reason=Priority category=queued
+2026-07-20T08:34:30.610019Z job=10015187 event=queue note=check=17 state=PENDING reason=Priority category=queued
+2026-07-20T08:34:38.185302Z job=10015187 event=queue note=check=18 state=PENDING reason=Priority category=queued
+2026-07-20T08:34:45.983046Z job=10015187 event=queue note=check=19 state=PENDING reason=Priority category=queued
+2026-07-20T08:34:53.866619Z job=10015187 event=queue note=check=20 state=PENDING reason=Priority category=queued
+2026-07-20T08:35:01.579186Z job=10015187 event=queue note=check=21 state=PENDING reason=Priority category=queued
+2026-07-20T08:35:09.438083Z job=10015187 event=queue note=check=22 state=PENDING reason=Priority category=queued
+2026-07-20T08:35:17.118096Z job=10015187 event=queue note=check=23 state=PENDING reason=Priority category=queued
+2026-07-20T08:35:24.953211Z job=10015187 event=queue note=check=24 state=PENDING reason=Priority category=queued
+2026-07-20T08:35:32.953260Z job=10015187 event=queue note=check=25 state=PENDING reason=Priority category=queued
+2026-07-20T08:35:40.594888Z job=10015187 event=queue note=check=26 state=PENDING reason=Priority category=queued
+2026-07-20T08:35:48.405810Z job=10015187 event=queue note=check=27 state=PENDING reason=Priority category=queued
+2026-07-20T08:35:56.044080Z job=10015187 event=queue note=check=28 state=PENDING reason=Priority category=queued
+2026-07-20T08:36:03.654598Z job=10015187 event=queue note=check=29 state=PENDING reason=Priority category=queued
+2026-07-20T08:36:11.932429Z job=10015187 event=queue note=check=30 state=PENDING reason=Priority category=queued
+2026-07-20T08:36:19.764941Z job=10015187 event=queue note=check=31 state=PENDING reason=Priority category=queued
+2026-07-20T08:36:27.693737Z job=10015187 event=queue note=check=32 state=PENDING reason=Priority category=queued
+2026-07-20T08:36:35.419227Z job=10015187 event=queue note=check=33 state=PENDING reason=Priority category=queued
+2026-07-20T08:36:43.191549Z job=10015187 event=queue note=check=34 state=PENDING reason=Priority category=queued
+2026-07-20T08:36:51.149909Z job=10015187 event=queue note=check=35 state=PENDING reason=Priority category=queued
+2026-07-20T08:36:58.924786Z job=10015187 event=queue note=check=36 state=PENDING reason=Priority category=queued
+2026-07-20T08:37:06.797902Z job=10015187 event=queue note=check=37 state=PENDING reason=Priority category=queued
+2026-07-20T08:37:14.631433Z job=10015187 event=queue note=check=38 state=PENDING reason=Priority category=queued
+2026-07-20T08:37:22.404830Z job=10015187 event=queue note=check=39 state=PENDING reason=Priority category=queued
+2026-07-20T08:37:30.196494Z job=10015187 event=queue note=check=40 state=PENDING reason=Priority category=queued
+2026-07-20T08:37:37.965989Z job=10015187 event=queue note=check=41 state=PENDING reason=Priority category=queued
+2026-07-20T08:37:45.622053Z job=10015187 event=queue note=check=42 state=PENDING reason=Priority category=queued
+2026-07-20T08:37:53.411953Z job=10015187 event=queue note=check=43 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:01.114808Z job=10015187 event=queue note=check=44 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:08.751109Z job=10015187 event=queue note=check=45 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:16.506407Z job=10015187 event=queue note=check=46 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:24.232123Z job=10015187 event=queue note=check=47 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:31.946439Z job=10015187 event=queue note=check=48 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:39.855385Z job=10015187 event=queue note=check=49 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:47.552086Z job=10015187 event=queue note=check=50 state=PENDING reason=Priority category=queued
+2026-07-20T08:38:55.368528Z job=10015187 event=queue note=check=51 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:03.252795Z job=10015187 event=queue note=check=52 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:11.128983Z job=10015187 event=queue note=check=53 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:18.852957Z job=10015187 event=queue note=check=54 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:26.884602Z job=10015187 event=queue note=check=55 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:34.674392Z job=10015187 event=queue note=check=56 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:42.580567Z job=10015187 event=queue note=check=57 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:50.547032Z job=10015187 event=queue note=check=58 state=PENDING reason=Priority category=queued
+2026-07-20T08:39:58.549570Z job=10015187 event=queue note=check=59 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:06.332730Z job=10015187 event=queue note=check=60 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:14.168792Z job=10015187 event=queue note=check=61 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:22.114378Z job=10015187 event=queue note=check=62 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:29.885760Z job=10015187 event=queue note=check=63 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:37.503594Z job=10015187 event=queue note=check=64 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:45.451938Z job=10015187 event=queue note=check=65 state=PENDING reason=Priority category=queued
+2026-07-20T08:40:53.610642Z job=10015187 event=queue note=check=66 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:01.548962Z job=10015187 event=queue note=check=67 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:09.640374Z job=10015187 event=queue note=check=68 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:17.345328Z job=10015187 event=queue note=check=69 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:25.082614Z job=10015187 event=queue note=check=70 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:32.869734Z job=10015187 event=queue note=check=71 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:40.565917Z job=10015187 event=queue note=check=72 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:48.549379Z job=10015187 event=queue note=check=73 state=PENDING reason=Priority category=queued
+2026-07-20T08:41:56.336185Z job=10015187 event=queue note=check=74 state=PENDING reason=Priority category=queued
+2026-07-20T08:42:04.134894Z job=10015187 event=queue note=check=75 state=PENDING reason=Priority category=queued
+2026-07-20T08:42:11.876369Z job=10015187 event=queue note=check=76 state=PENDING reason=Priority category=queued
+2026-07-20T08:42:19.760880Z job=10015187 event=queue note=check=77 state=PENDING reason=Priority category=queued
+2026-07-20T08:42:27.407072Z job=10015187 event=queue note=check=78 state=PENDING reason=Priority category=queued
+2026-07-20T08:42:35.147796Z job=10015187 event=queue note=check=79 state=PENDING reason=Priority category=queued
+2026-07-20T08:42:42.884717Z job=10015187 event=queue note=check=80 state=PENDING reason=Priority category=queued
+2026-07-20T08:42:50.579929Z job=10015187 event=queue note=check=81 state=PENDING reason=Priority category=queued
+2026-07-20T08:42:58.467543Z job=10015187 event=queue note=check=82 state=PENDING reason=Priority category=queued
+2026-07-20T08:43:06.344658Z job=10015187 event=queue note=check=83 state=PENDING reason=Priority category=queued
+2026-07-20T08:43:14.325920Z job=10015187 event=queue note=check=84 state=PENDING reason=Priority category=queued
+2026-07-20T08:43:22.233958Z job=10015187 event=queue note=check=85 state=PENDING reason=Priority category=queued
+2026-07-20T08:43:30.071197Z job=10015187 event=queue note=check=86 state=PENDING reason=Priority category=queued
+2026-07-20T08:43:37.877881Z job=10015187 event=queue note=check=87 state=PENDING reason=Priority category=queued
+2026-07-20T08:43:45.668751Z job=10015187 event=queue note=check=88 state=PENDING reason=Priority category=queued
+2026-07-20T08:43:53.355054Z job=10015187 event=queue note=check=89 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:01.072900Z job=10015187 event=queue note=check=90 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:09.027186Z job=10015187 event=queue note=check=91 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:16.937303Z job=10015187 event=queue note=check=92 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:24.675691Z job=10015187 event=queue note=check=93 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:32.571942Z job=10015187 event=queue note=check=94 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:40.491187Z job=10015187 event=queue note=check=95 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:48.311320Z job=10015187 event=queue note=check=96 state=PENDING reason=Priority category=queued
+2026-07-20T08:44:56.217584Z job=10015187 event=queue note=check=97 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:04.011847Z job=10015187 event=queue note=check=98 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:11.884240Z job=10015187 event=queue note=check=99 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:19.517713Z job=10015187 event=queue note=check=100 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:27.310340Z job=10015187 event=queue note=check=101 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:35.127281Z job=10015187 event=queue note=check=102 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:42.877742Z job=10015187 event=queue note=check=103 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:50.872119Z job=10015187 event=queue note=check=104 state=PENDING reason=Priority category=queued
+2026-07-20T08:45:58.753761Z job=10015187 event=queue note=check=105 state=PENDING reason=Priority category=queued
+2026-07-20T08:46:06.495143Z job=10015187 event=queue note=check=106 state=PENDING reason=Priority category=queued
+2026-07-20T08:46:14.354214Z job=10015187 event=queue note=check=107 state=PENDING reason=Priority category=queued
+2026-07-20T08:46:22.432946Z job=10015187 event=queue note=check=108 state=PENDING reason=Priority category=queued
+2026-07-20T08:46:30.326792Z job=10015187 event=queue note=check=109 state=PENDING reason=Priority category=queued
+2026-07-20T08:46:38.129202Z job=10015187 event=queue note=check=110 state=PENDING reason=Priority category=queued
+2026-07-20T08:46:45.825185Z job=10015187 event=queue note=check=111 state=PENDING reason=Priority category=queued
+2026-07-20T08:46:53.527173Z job=10015187 event=queue note=check=112 state=PENDING reason=Priority category=queued
+2026-07-20T08:47:01.295959Z job=10015187 event=queue note=check=113 state=PENDING reason=Priority category=queued
+2026-07-20T08:47:09.015613Z job=10015187 event=queue note=check=114 state=PENDING reason=Priority category=queued
+2026-07-20T08:47:17.228113Z job=10015187 event=queue note=check=115 state=PENDING reason=Priority category=queued
+2026-07-20T08:47:24.965813Z job=10015187 event=queue note=check=116 state=PENDING reason=Priority category=queued
+2026-07-20T08:47:32.668477Z job=10015187 event=queue note=check=117 state=PENDING reason=Priority category=queued
+2026-07-20T08:47:40.834235Z job=10015187 event=queue note=check=118 state=PENDING reason=Priority category=queued
+2026-07-20T08:47:48.429802Z job=10015187 event=queue note=check=119 state=PENDING reason=Priority category=queued
+2026-07-20T08:47:56.188167Z job=10015187 event=queue note=check=120 state=PENDING reason=Priority category=queued
+2026-07-20T08:48:02.508728Z job=10015187 event=monitor-window-ended note=job remains in queue after 120 checks; continue monitoring in a new window
+2026-07-20T08:48:16.421791Z job=10015187 event=monitoring-resumed note=submitted_at=2026-07-20T08:32:17Z
+2026-07-20T08:48:17.854212Z job=10015187 event=queue note=check=1 state=PENDING reason=Priority category=queued
+2026-07-20T08:48:50.511838Z job=10015187 event=queue note=check=2 state=PENDING reason=Priority category=queued
+2026-07-20T08:49:23.211702Z job=10015187 event=queue note=check=3 state=PENDING reason=Priority category=queued
+2026-07-20T08:49:57.587390Z job=10015187 event=queue note=check=4 state=PENDING reason=Priority category=queued
+2026-07-20T08:50:30.542651Z job=10015187 event=queue note=check=5 state=PENDING reason=Priority category=queued
+2026-07-20T08:51:03.928815Z job=10015187 event=queue note=check=6 state=PENDING reason=Priority category=queued
+2026-07-20T08:51:36.916871Z job=10015187 event=queue note=check=7 state=PENDING reason=Priority category=queued
+2026-07-20T08:52:09.626991Z job=10015187 event=queue note=check=8 state=PENDING reason=Priority category=queued
+2026-07-20T08:52:42.396591Z job=10015187 event=queue note=check=9 state=PENDING reason=Priority category=queued
+2026-07-20T08:53:15.250688Z job=10015187 event=queue note=check=10 state=PENDING reason=Priority category=queued
+2026-07-20T08:53:48.143293Z job=10015187 event=queue note=check=11 state=PENDING reason=Priority category=queued
+2026-07-20T08:54:21.252084Z job=10015187 event=queue note=check=12 state=PENDING reason=Priority category=queued
+2026-07-20T08:54:54.028578Z job=10015187 event=queue note=check=13 state=PENDING reason=Priority category=queued
+2026-07-20T08:55:48.354978Z job=10015268 event=submitted note=submitted_at=2026-07-20T08:55:43Z
+2026-07-20T08:55:49.875494Z job=10015268 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T08:55:49.876014Z job=10015268 event=PD->R note=check=1 first RUNNING state
+2026-07-20T08:55:51.128310Z job=10015268 event=tail-progress note=PROGRESS stage=env_start L=28 mode=probe env=/hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ed/env
+2026-07-20T08:57:49.035371Z job=10015268 event=tail-progress note=PROGRESS stage=env_ready julia=julia version 1.11.6 threads=32
+2026-07-20T08:57:56.998482Z job=10015268 event=tail-progress note=PROGRESS t=2026-07-20T08:57:50Z stage=setup L=28 J=1.0 h=1.0 boundary=PBC sector=k0_reflection_even internal_z2=unresolved mode=probe
+2026-07-20T08:58:20.378845Z job=10015268 event=tail-progress note=PROGRESS t=2026-07-20T08:58:19Z stage=matvec probe=3 repeats=3 matvec_s=0.57769837400000001
+2026-07-20T08:58:26.799020Z job=10015268 event=queue note=check=21 state=not-in-queue (completed or purged — use: classify <run> 10015268) reason=None category=None
+2026-07-20T08:58:28.237693Z job=10015268 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-reset-probe32/cells/L28-t32/manifest.json
+2026-07-20T08:58:28.238532Z job=10015268 event=left-queue note=check=21 scheduler entry left squeue
+2026-07-20T08:58:54.283703Z job=10015283 event=submitted note=submitted_at=2026-07-20T08:58:45Z
+2026-07-20T08:58:55.713288Z job=10015283 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T08:58:55.713708Z job=10015283 event=PD->R note=check=1 first RUNNING state
+2026-07-20T08:58:57.084546Z job=10015283 event=tail-progress note=PROGRESS t=2026-07-20T08:58:54Z stage=setup L=28 J=1.0 h=1.0 boundary=PBC sector=k0_reflection_even internal_z2=unresolved mode=probe
+2026-07-20T08:59:13.110444Z job=10015283 event=tail-progress note=PROGRESS t=2026-07-20T08:59:12Z stage=matvec probe=2 repeats=3 matvec_s=0.51899852300000004
+2026-07-20T08:59:19.538996Z job=10015283 event=queue note=check=4 state=not-in-queue (completed or purged — use: classify <run> 10015283) reason=None category=None
+2026-07-20T08:59:20.911024Z job=10015283 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-reset-probe64/cells/L28-t64/manifest.json
+2026-07-20T08:59:20.911453Z job=10015283 event=left-queue note=check=4 scheduler entry left squeue
+2026-07-20T09:00:53.605490Z job=10015299 event=submitted note=submitted_at=2026-07-20T09:00:38Z
+2026-07-20T09:00:55.016392Z job=10015299 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T09:00:55.016810Z job=10015299 event=PD->R note=check=1 first RUNNING state
+2026-07-20T09:00:56.344140Z job=10015299 event=tail-progress note=PROGRESS t=2026-07-20T09:00:44Z stage=setup L=34 J=1.0 h=1.0 boundary=PBC sector=k0_reflection_even internal_z2=unresolved mode=solve
+2026-07-20T09:36:45.801381Z job=10015299 event=tail-progress note=PROGRESS t=2026-07-20T09:36:39Z stage=operator term_count=68 isreal=true vector_bytes=2021962944 solver_memory_estimate_bytes=6065888832
+2026-07-20T09:37:48.403391Z job=10015299 event=tail-progress note=PROGRESS t=2026-07-20T09:37:33Z stage=lanczos_start precision=1.0e-12 max_iterations=1000 random_seed=42
+2026-07-20T09:50:20.865925Z job=10015299 event=tail-progress note=Lanczos iteration 36
+2026-07-20T10:01:39.952953Z job=10015299 event=tail-progress note=Lanczos iteration 
+2026-07-20T10:03:41.244107Z job=10015299 event=monitor-window-ended note=job remains in queue after 60 checks; continue monitoring in a new window
+2026-07-20T10:03:48.451042Z job=10015299 event=monitoring-resumed note=submitted_at=2026-07-20T09:00:38Z
+2026-07-20T10:03:49.120302Z job=10015299 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-20T10:03:49.120725Z job=10015299 event=PD->R note=check=1 first RUNNING state
+2026-07-20T10:03:49.654088Z job=10015299 event=tail-progress note=Lanczos iteration 
+2026-07-20T10:10:58.811998Z job=10015299 event=queue note=check=8 state=not-in-queue (completed or purged — use: classify <run> 10015299) reason=None category=None
+2026-07-20T10:10:59.425704Z job=10015299 event=tail-progress note=PROGRESS stage=manifest_ready path=results/tfim-chain--ed-reset-L34/cells/L34/manifest.json
+2026-07-20T10:10:59.426008Z job=10015299 event=left-queue note=check=8 scheduler entry left squeue

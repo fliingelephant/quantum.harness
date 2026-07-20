@@ -1,0 +1,175 @@
+Channels:
+ - weinbe58
+ - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+ - defaults
+Platform: linux-64
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... done
+
+## Package Plan ##
+
+  environment location: /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ed/quspin-env
+
+  added / updated specs:
+    - python=3.9
+    - quspin==0.3.7[build=omp_py39*]
+    - scipy
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    _openmp_mutex-4.5          |           20_gnu          28 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    brotli-python-1.1.0        |   py39hf88036b_3         342 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    bzip2-1.0.8                |       hda65f42_9         254 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    ca-certificates-2026.6.17  |       hbd8a1cb_0         126 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    certifi-2025.8.3           |     pyhd8ed1ab_0         155 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    cffi-1.17.1                |   py39h15c3d72_0         236 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    charset-normalizer-3.4.3   |     pyhd8ed1ab_0          50 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    dill-0.4.0                 |     pyhd8ed1ab_0          89 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    gmp-6.3.0                  |       hac33072_2         449 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    gmpy2-2.2.1                |   py39h7196dd7_0         199 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    h2-4.2.0                   |     pyhd8ed1ab_0          53 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    hpack-4.1.0                |     pyhd8ed1ab_0          30 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    hyperframe-6.1.0           |     pyhd8ed1ab_0          17 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    idna-3.11                  |     pyhf9edf01_1          58 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    joblib-1.5.1               |     pyhd8ed1ab_0         219 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    ld_impl_linux-64-2.46.1    |default_hbd61a6d_102         728 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libblas-3.9.0              |20_linux64_openblas          14 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libcblas-3.9.0             |20_linux64_openblas          14 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libexpat-2.8.1             |       hecca717_1          76 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libffi-3.7.0               |       h3435931_0          66 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libgcc-15.2.0              |      he0feb66_19        1017 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libgcc-ng-15.2.0           |      h69a702a_19          27 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libgfortran-15.2.0         |      h69a702a_19          27 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libgfortran-ng-15.2.0      |      h69a702a_19          27 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libgfortran5-15.2.0        |      h68bc16d_19         2.4 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libgomp-15.2.0             |      he0feb66_19         590 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    liblapack-3.9.0            |20_linux64_openblas          14 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libllvm11-11.1.0           |       he0ac6c6_5        28.8 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    liblzma-5.8.3              |       hb03c661_0         111 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libnsl-2.0.1               |       hb9d3cd8_1          33 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libopenblas-0.3.25         |pthreads_h413a1c8_0         5.3 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libsqlite-3.53.3           |       h0c1763c_0         940 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libstdcxx-15.2.0           |      h934c35e_19         5.6 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libstdcxx-ng-15.2.0        |      hdf11a46_19          27 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libuuid-2.42.2             |       h5347b49_0          39 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libxcrypt-4.4.36           |       hd590300_1          98 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    libzlib-1.3.2              |       h25fd6f3_2          62 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    llvmlite-0.39.1            |   py39h7d9a04d_1         2.5 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    mpc-1.4.0                  |       he0a73b1_0          98 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    mpfr-4.2.2                 |       he0a73b1_0         713 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    ncurses-6.6                |       hdb14827_0         897 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    nomkl-1.0                  |       h5ca1d4c_0           4 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    numba-0.56.4               |   py39h61ddf18_0         3.5 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    numexpr-2.10.0             | py39he85e4be_100         132 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    numpy-1.21.5               |   py39h18676bf_1         6.1 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    openssl-3.6.3              |       h35e630c_0         3.0 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    packaging-26.2             |     pyhc364b38_0          89 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    pip-25.2                   |     pyh8b19718_0         1.1 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    platformdirs-4.3.8         |     pyhe01879c_0          23 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    pooch-1.8.2                |     pyhd8ed1ab_3          54 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    pycparser-2.22             |     pyh29332c3_1         108 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    pysocks-1.7.1              |     pyha55dd90_7          21 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    python-3.9.23              |hc30ae73_0_cpython        22.6 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    python_abi-3.9             |           8_cp39           7 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    quspin-0.3.7               |omp_py39h9ae0b41_0        20.4 MB  weinbe58
+    readline-8.3               |       h853b02a_0         337 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    requests-2.32.5            |     pyhd8ed1ab_0          58 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    scipy-1.10.1               |   py39h7360e5f_0        23.5 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    setuptools-80.9.0          |     pyhff2d567_0         731 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    six-1.17.0                 |     pyhe01879c_1          18 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    tk-8.6.13                  | noxft_hd70dff1_3         3.4 MB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    tzdata-2026c               |       h151e31d_0         116 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    urllib3-2.5.0              |     pyhd8ed1ab_0          99 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    wheel-0.45.1               |     pyhd8ed1ab_1          61 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    zstandard-0.23.0           |   py39hd399759_3         466 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    zstd-1.5.7                 |       hb78ec9c_6         587 KB  https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+    ------------------------------------------------------------
+                                           Total:       138.8 MB
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      anaconda/cloud/conda-forge/linux-64::_openmp_mutex-4.5-20_gnu 
+  brotli-python      anaconda/cloud/conda-forge/linux-64::brotli-python-1.1.0-py39hf88036b_3 
+  bzip2              anaconda/cloud/conda-forge/linux-64::bzip2-1.0.8-hda65f42_9 
+  ca-certificates    anaconda/cloud/conda-forge/noarch::ca-certificates-2026.6.17-hbd8a1cb_0 
+  certifi            anaconda/cloud/conda-forge/noarch::certifi-2025.8.3-pyhd8ed1ab_0 
+  cffi               anaconda/cloud/conda-forge/linux-64::cffi-1.17.1-py39h15c3d72_0 
+  charset-normalizer anaconda/cloud/conda-forge/noarch::charset-normalizer-3.4.3-pyhd8ed1ab_0 
+  dill               anaconda/cloud/conda-forge/noarch::dill-0.4.0-pyhd8ed1ab_0 
+  gmp                anaconda/cloud/conda-forge/linux-64::gmp-6.3.0-hac33072_2 
+  gmpy2              anaconda/cloud/conda-forge/linux-64::gmpy2-2.2.1-py39h7196dd7_0 
+  h2                 anaconda/cloud/conda-forge/noarch::h2-4.2.0-pyhd8ed1ab_0 
+  hpack              anaconda/cloud/conda-forge/noarch::hpack-4.1.0-pyhd8ed1ab_0 
+  hyperframe         anaconda/cloud/conda-forge/noarch::hyperframe-6.1.0-pyhd8ed1ab_0 
+  idna               anaconda/cloud/conda-forge/noarch::idna-3.11-pyhf9edf01_1 
+  joblib             anaconda/cloud/conda-forge/noarch::joblib-1.5.1-pyhd8ed1ab_0 
+  ld_impl_linux-64   anaconda/cloud/conda-forge/linux-64::ld_impl_linux-64-2.46.1-default_hbd61a6d_102 
+  libblas            anaconda/cloud/conda-forge/linux-64::libblas-3.9.0-20_linux64_openblas 
+  libcblas           anaconda/cloud/conda-forge/linux-64::libcblas-3.9.0-20_linux64_openblas 
+  libexpat           anaconda/cloud/conda-forge/linux-64::libexpat-2.8.1-hecca717_1 
+  libffi             anaconda/cloud/conda-forge/linux-64::libffi-3.7.0-h3435931_0 
+  libgcc             anaconda/cloud/conda-forge/linux-64::libgcc-15.2.0-he0feb66_19 
+  libgcc-ng          anaconda/cloud/conda-forge/linux-64::libgcc-ng-15.2.0-h69a702a_19 
+  libgfortran        anaconda/cloud/conda-forge/linux-64::libgfortran-15.2.0-h69a702a_19 
+  libgfortran-ng     anaconda/cloud/conda-forge/linux-64::libgfortran-ng-15.2.0-h69a702a_19 
+  libgfortran5       anaconda/cloud/conda-forge/linux-64::libgfortran5-15.2.0-h68bc16d_19 
+  libgomp            anaconda/cloud/conda-forge/linux-64::libgomp-15.2.0-he0feb66_19 
+  liblapack          anaconda/cloud/conda-forge/linux-64::liblapack-3.9.0-20_linux64_openblas 
+  libllvm11          anaconda/cloud/conda-forge/linux-64::libllvm11-11.1.0-he0ac6c6_5 
+  liblzma            anaconda/cloud/conda-forge/linux-64::liblzma-5.8.3-hb03c661_0 
+  libnsl             anaconda/cloud/conda-forge/linux-64::libnsl-2.0.1-hb9d3cd8_1 
+  libopenblas        anaconda/cloud/conda-forge/linux-64::libopenblas-0.3.25-pthreads_h413a1c8_0 
+  libsqlite          anaconda/cloud/conda-forge/linux-64::libsqlite-3.53.3-h0c1763c_0 
+  libstdcxx          anaconda/cloud/conda-forge/linux-64::libstdcxx-15.2.0-h934c35e_19 
+  libstdcxx-ng       anaconda/cloud/conda-forge/linux-64::libstdcxx-ng-15.2.0-hdf11a46_19 
+  libuuid            anaconda/cloud/conda-forge/linux-64::libuuid-2.42.2-h5347b49_0 
+  libxcrypt          anaconda/cloud/conda-forge/linux-64::libxcrypt-4.4.36-hd590300_1 
+  libzlib            anaconda/cloud/conda-forge/linux-64::libzlib-1.3.2-h25fd6f3_2 
+  llvmlite           anaconda/cloud/conda-forge/linux-64::llvmlite-0.39.1-py39h7d9a04d_1 
+  mpc                anaconda/cloud/conda-forge/linux-64::mpc-1.4.0-he0a73b1_0 
+  mpfr               anaconda/cloud/conda-forge/linux-64::mpfr-4.2.2-he0a73b1_0 
+  ncurses            anaconda/cloud/conda-forge/linux-64::ncurses-6.6-hdb14827_0 
+  nomkl              anaconda/cloud/conda-forge/noarch::nomkl-1.0-h5ca1d4c_0 
+  numba              anaconda/cloud/conda-forge/linux-64::numba-0.56.4-py39h61ddf18_0 
+  numexpr            anaconda/cloud/conda-forge/linux-64::numexpr-2.10.0-py39he85e4be_100 
+  numpy              anaconda/cloud/conda-forge/linux-64::numpy-1.21.5-py39h18676bf_1 
+  openssl            anaconda/cloud/conda-forge/linux-64::openssl-3.6.3-h35e630c_0 
+  packaging          anaconda/cloud/conda-forge/noarch::packaging-26.2-pyhc364b38_0 
+  pip                anaconda/cloud/conda-forge/noarch::pip-25.2-pyh8b19718_0 
+  platformdirs       anaconda/cloud/conda-forge/noarch::platformdirs-4.3.8-pyhe01879c_0 
+  pooch              anaconda/cloud/conda-forge/noarch::pooch-1.8.2-pyhd8ed1ab_3 
+  pycparser          anaconda/cloud/conda-forge/noarch::pycparser-2.22-pyh29332c3_1 
+  pysocks            anaconda/cloud/conda-forge/noarch::pysocks-1.7.1-pyha55dd90_7 
+  python             anaconda/cloud/conda-forge/linux-64::python-3.9.23-hc30ae73_0_cpython 
+  python_abi         anaconda/cloud/conda-forge/noarch::python_abi-3.9-8_cp39 
+  quspin             weinbe58/linux-64::quspin-0.3.7-omp_py39h9ae0b41_0 
+  readline           anaconda/cloud/conda-forge/linux-64::readline-8.3-h853b02a_0 
+  requests           anaconda/cloud/conda-forge/noarch::requests-2.32.5-pyhd8ed1ab_0 
+  scipy              anaconda/cloud/conda-forge/linux-64::scipy-1.10.1-py39h7360e5f_0 
+  setuptools         anaconda/cloud/conda-forge/noarch::setuptools-80.9.0-pyhff2d567_0 
+  six                anaconda/cloud/conda-forge/noarch::six-1.17.0-pyhe01879c_1 
+  tk                 anaconda/cloud/conda-forge/linux-64::tk-8.6.13-noxft_hd70dff1_3 
+  tzdata             anaconda/cloud/conda-forge/noarch::tzdata-2026c-h151e31d_0 
+  urllib3            anaconda/cloud/conda-forge/noarch::urllib3-2.5.0-pyhd8ed1ab_0 
+  wheel              anaconda/cloud/conda-forge/noarch::wheel-0.45.1-pyhd8ed1ab_1 
+  zstandard          anaconda/cloud/conda-forge/linux-64::zstandard-0.23.0-py39hd399759_3 
+  zstd               anaconda/cloud/conda-forge/linux-64::zstd-1.5.7-hb78ec9c_6 
+
+
+
+Downloading and Extracting Packages: ...working... done
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+#
+# To activate this environment, use
+#
+#     $ conda activate /hpc2hdd/home/hzhou361/harness-runs/tfim-chain--ed/quspin-env
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
