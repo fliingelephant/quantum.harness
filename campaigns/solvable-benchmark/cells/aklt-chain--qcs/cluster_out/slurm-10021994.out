@@ -1,0 +1,34 @@
+=== node cpu1-75 Tue Jul 21 14:32:23 CST 2026 nproc=16 ===
+--- (1) statevector bug-gate vs oracle (L=8, PBC) ---
+optax not installed, `optimizer` from jax backend cannot work
+=== AKLT qcs bug-gate, L=8 (PBC statevector) ===
+embedded state norm = 0.999999999999999  (expect 1)
+
+(A) qubit-circuit vs qutrit-exact (machine precision expected):
+  E_total      tc=-5.333333333333  ref=-5.333333333333  |d|=8.88e-16
+  e0_per_site  tc=-0.666666666667  oracle=-0.666666666667  rel=9.99e-16
+  szsz_r1      tc=-0.444850700792  ref=-0.444850700792  |d|=5.55e-17
+  szsz_r2      tc=0.149908592322  ref=0.149908592322  |d|=2.50e-16
+  string(0,4)   tc=-0.444850700792  ref=-0.444850700792  |d|=1.67e-16
+
+(B) finite-L vs oracle infinite-chain anchors (converge ~3^-L):
+  szsz_r1      finite=-0.444850700792  oracle_inf=-0.444444444444  |d|=4.06e-04
+  szsz_r2      finite=0.149908592322  oracle_inf=0.148148148148  |d|=1.76e-03
+  string       finite=-0.444850700792  oracle_inf=-0.444444444444  |d|=4.06e-04
+
+BUG-GATE PASS
+--- (2) MPSCircuit numpy cross-check ladder (e0/szsz/string vs oracle) ---
+[    0.0s] starting L=16 workers=8
+  L=16: e0/site=-0.666666666667 rel=3.33e-16 | szsz_r1 rel=1.86e-07 string rel=1.86e-07 | build=0.0s energy=0.3s obs=0.1s
+  wrote val_frontier.json (1 rungs)
+[    0.3s] starting L=64 workers=8
+  L=64: e0/site=-0.666666666667 rel=2.16e-15 | szsz_r1 rel=2.25e-15 string rel=2.00e-15 | build=0.0s energy=0.5s obs=0.2s
+  wrote val_frontier.json (2 rungs)
+[    1.1s] starting L=256 workers=8
+  L=256: e0/site=-0.666666666667 rel=5.16e-15 | szsz_r1 rel=4.12e-15 string rel=4.75e-15 | build=0.0s energy=2.2s obs=0.3s
+  wrote val_frontier.json (3 rungs)
+[    3.6s] starting L=1024 workers=8
+  L=1024: e0/site=-0.666666666667 rel=6.49e-15 | szsz_r1 rel=3.87e-15 string rel=4.50e-15 | build=0.0s energy=16.1s obs=0.8s
+  wrote val_frontier.json (4 rungs)
+DONE
+=== DONE Tue Jul 21 14:33:05 CST 2026 ===

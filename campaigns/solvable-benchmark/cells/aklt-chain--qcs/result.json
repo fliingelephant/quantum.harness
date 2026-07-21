@@ -1,0 +1,39 @@
+{
+  "status": "COMPLETED",
+  "software": "tensorcircuit-ng 1.8.0 (MPSCircuit, numpy backend, complex128; jax backend for the L=8 statevector bug gate)",
+  "encoding": "spin-1 -> 2 qubits/site (Schwinger triplet subspace); exact AKLT chi=2 MPS loaded as a 2L-qubit MPSCircuit; all observables evaluated as Pauli-sum expectations (34-string bond Hamiltonian, S^z S^z, string order via -Z_a Z_b)",
+  "runs": [
+    {"size": 4096, "observable": "e0_per_site", "value": -0.666666666666668, "oracle": -0.6666666666666666, "rel_err": 1.9984014443252818e-15, "slurm_job": 10022081, "core_h": 2.1556},
+    {"size": 4096, "observable": "szsz_r1", "value": -0.44444444444444625, "oracle": -0.4444444444444444, "rel_err": 4.121702978920894e-15, "slurm_job": 10022081, "core_h": 2.1556},
+    {"size": 4096, "observable": "szsz_r2", "value": 0.1481481481481488, "oracle": 0.14814814814814814, "rel_err": 4.496403249731884e-15, "slurm_job": 10022081, "core_h": 2.1556},
+    {"size": 4096, "observable": "string_order", "value": -0.44444444444444653, "oracle": -0.4444444444444444, "rel_err": 4.746203430272544e-15, "slurm_job": 10022081, "core_h": 2.1556},
+    {"size": 8192, "observable": "e0_per_site", "value": -0.6666666666666696, "oracle": -0.6666666666666666, "rel_err": 4.496403249731884e-15, "slurm_job": 10022081, "core_h": 2.1556},
+    {"size": 8192, "observable": "szsz_r1", "value": -0.4444444444444463, "oracle": -0.4444444444444444, "rel_err": 4.246603069191224e-15, "slurm_job": 10022081, "core_h": 2.1556},
+    {"size": 8192, "observable": "szsz_r2", "value": 0.1481481481481487, "oracle": 0.14814814814814814, "rel_err": 3.747002708109903e-15, "slurm_job": 10022081, "core_h": 2.1556},
+    {"size": 8192, "observable": "string_order", "value": -0.4444444444444471, "oracle": -0.4444444444444444, "rel_err": 5.995204332975845e-15, "slurm_job": 10022081, "core_h": 2.1556},
+    {"size": 13312, "observable": "e0_per_site", "value": -0.6666666666666587, "oracle": -0.6666666666666666, "rel_err": 1.1823875212257917e-14, "slurm_job": 10022179, "core_h": 3.8911},
+    {"size": 13312, "observable": "szsz_r1", "value": -0.4444444444444463, "oracle": -0.4444444444444444, "rel_err": 4.246603069191224e-15, "slurm_job": 10022179, "core_h": 3.8911},
+    {"size": 13312, "observable": "szsz_r2", "value": 0.1481481481481487, "oracle": 0.14814814814814814, "rel_err": 3.747002708109903e-15, "slurm_job": 10022179, "core_h": 3.8911},
+    {"size": 13312, "observable": "string_order", "value": -0.4444444444444471, "oracle": -0.4444444444444444, "rel_err": 5.995204332975845e-15, "slurm_job": 10022179, "core_h": 3.8911},
+    {"size": 16384, "observable": "e0_per_site", "value": -0.6666666666666744, "oracle": -0.6666666666666666, "rel_err": 1.1657341758564144e-14, "slurm_job": 10023219, "core_h": 6.8111},
+    {"size": 16384, "observable": "szsz_r1", "value": -0.44444444444444614, "oracle": -0.4444444444444444, "rel_err": 3.8719027983802334e-15, "slurm_job": 10023219, "core_h": 6.8111},
+    {"size": 16384, "observable": "szsz_r2", "value": 0.1481481481481488, "oracle": 0.14814814814814814, "rel_err": 4.496403249731884e-15, "slurm_job": 10023219, "core_h": 6.8111},
+    {"size": 16384, "observable": "string_order", "value": -0.4444444444444464, "oracle": -0.4444444444444444, "rel_err": 4.496403249731884e-15, "slurm_job": 10023219, "core_h": 6.8111}
+  ],
+  "accounting_note": "core_h on each run entry is the TOTAL core.h of the slurm job that produced it (job-level provenance, repeated across that job's entries; do not sum over entries). The authoritative per-submission ledger is 'accounting' below, exact from sacct (Elapsed x AllocCPUS).",
+  "accounting": [
+    {"slurm_job": 10021994, "script": "run_val.sbatch", "partition": "debug", "cpus": 16, "elapsed": "00:00:42", "state": "COMPLETED", "core_h": 0.1867, "what": "L=8 statevector bug gate PASS + numpy ladder L=16..1024 all machine-exact"},
+    {"slurm_job": 10022021, "script": "run_frontier.sbatch", "partition": "a128m512u", "cpus": 32, "elapsed": "00:00:00", "state": "CANCELLED", "core_h": 0.0, "what": "cancelled while pending (est-start +2 days)"},
+    {"slurm_job": 10022081, "script": "run_frontier_debug.sbatch", "partition": "debug", "cpus": 16, "elapsed": "00:08:05", "state": "COMPLETED", "core_h": 2.1556, "what": "frontier ladder: banked L=4096, L=8192"},
+    {"slurm_job": 10022121, "script": "run_frontier.sbatch", "partition": "i64m512u", "cpus": 24, "elapsed": "00:00:00", "state": "CANCELLED", "core_h": 0.0, "what": "cancelled while pending (Priority-blocked)"},
+    {"slurm_job": 10022122, "script": "run_frontier.sbatch", "partition": "i64m512r", "cpus": 24, "elapsed": "00:00:00", "state": "CANCELLED", "core_h": 0.0, "what": "cancelled while pending (Priority-blocked)"},
+    {"slurm_job": 10022129, "script": "run_frontier.sbatch", "partition": "i64m512u", "cpus": 16, "elapsed": "00:00:00", "state": "CANCELLED", "core_h": 0.0, "what": "cancelled while pending (Priority-blocked)"},
+    {"slurm_job": 10022133, "script": "run_frontier_1h.sbatch", "partition": "i64m512u", "cpus": 16, "elapsed": "00:00:00", "state": "CANCELLED", "core_h": 0.0, "what": "1h backfill variant, cancelled while pending"},
+    {"slurm_job": 10022159, "script": "run_frontier_debug.sbatch", "partition": "debug", "cpus": 16, "elapsed": "00:00:29", "state": "CANCELLED", "core_h": 0.1289, "what": "16c debug attempt, cancelled 29s in; replaced by 8c single-rung job under the contended 16-CPU/user debug QOS"},
+    {"slurm_job": 10022179, "script": "run_frontier_debug.sbatch", "partition": "debug", "cpus": 8, "elapsed": "00:29:11", "state": "COMPLETED", "core_h": 3.8911, "what": "single rung L=13312 (26624 qubits), energy sweep 1727s of the 30-min debug wall"},
+    {"slurm_job": 10022389, "script": "run_frontier_push.sbatch", "partition": "i64m512u", "cpus": 16, "elapsed": "00:00:00", "state": "CANCELLED", "core_h": 0.0, "what": "16c 3h push ladder; Priority-pending >2h (16-core fragments never materialized under shared-account priority), cancelled before start"},
+    {"slurm_job": 10023219, "script": "run_frontier_push8.sbatch", "partition": "i64m512u", "cpus": 8, "elapsed": "00:51:05", "state": "COMPLETED", "core_h": 6.8111, "what": "8c re-shape of the push: banked L=16384 (energy sweep 3035s); predictive stop correctly refused L=26624 (predicted 6789s vs 9900s in-script budget, node 39% over timing model)"}
+  ],
+  "total_core_h": 13.17,
+  "stop_reason": "Accuracy is machine-limited at every size (AKLT ground state is the exact chi=2 MPS; all four observables reproduce the oracle to ~1e-15..1e-14 rel), so the frontier is purely computational. Final frontier L=16384 spin-1 sites = 32768 qubits, completing the 4096->8192->16384 doubling ladder. Stopped by scheduling and wall geometry, not budget (13.17 of 200 core.h used): the extensive Pauli-sum energy sweep is super-linear (O(L^1.65), expectation_ps re-canonicalizes per bond call); the responsive debug partition caps at 30 min (saturated at L=13312/8 workers), 16-core 3h jobs never scheduled on the wide partitions (Priority-starved >2h under the shared account), and the one 8-core 3h slot that did run banked L=16384 and then correctly stopped before L=26624 when the node's measured rate predicted a budget overrun. Submissions tally: 11 total - 4 completed (10021994, 10022081, 10022179, 10023219) and 7 cancelled (10022021, 10022121, 10022122, 10022129, 10022133, 10022389 before start at 0 core.s; 10022159 after 29 s = 464 core.s = 0.1289 core.h). Worst rel_err across all rungs 1.1824e-14 (e0_per_site at L=13312); frontier L=16384 e0 rel_err 1.1657e-14."
+}

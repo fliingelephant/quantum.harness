@@ -1,0 +1,7 @@
+=== node cpu1-9 Tue Jul 21 18:22:33 CST 2026 cores=8 ===
+[    0.0s] starting L=16384 workers=8
+  L=16384: e0/site=-0.666666666667 rel=1.17e-14 | szsz_r1 rel=3.87e-15 string rel=4.50e-15 | build=0.8s energy=3035.4s obs=11.1s
+  wrote frontier_push_manifest.json (1 rungs)
+[ 3047.3s] STOP before L=26624: predicted 6789s would overrun budget 9900.0s
+DONE
+=== DONE Tue Jul 21 19:13:37 CST 2026 ===

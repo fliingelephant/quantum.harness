@@ -1,0 +1,10 @@
+=== node gpu3-9 Tue Jul 21 14:40:26 CST 2026 nproc=1 ===
+[    0.0s] starting L=4096 workers=16
+  L=4096: e0/site=-0.666666666667 rel=2.00e-15 | szsz_r1 rel=4.12e-15 string rel=4.75e-15 | build=0.3s energy=93.8s obs=2.8s
+  wrote frontier_debug_manifest.json (1 rungs)
+[   96.9s] starting L=8192 workers=16
+  L=8192: e0/site=-0.666666666667 rel=4.50e-15 | szsz_r1 rel=4.25e-15 string rel=6.00e-15 | build=0.4s energy=348.7s obs=5.5s
+  wrote frontier_debug_manifest.json (2 rungs)
+[  451.5s] STOP before L=16384: predicted 1113s would overrun budget 1450.0s
+DONE
+=== DONE Tue Jul 21 14:48:31 CST 2026 ===
