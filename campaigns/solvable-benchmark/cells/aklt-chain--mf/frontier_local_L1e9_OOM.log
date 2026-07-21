@@ -1,0 +1,1 @@
+setup L=1000000000 dtype=complex64 chunk=1000000 threads=8 seed=neel n_chunks=1000 state_bytes/site=48 peak_after_alloc_GB=4.54
