@@ -1,0 +1,34 @@
+PROGRESS dbg6d start 2026-07-21T00:37:39Z host=cpu3-18 cpus=16
+[L=6] n_qubits=72  jax devices=[CpuDevice(id=0)]  x64=True
+[L=6] n_parameters=293  ansatz=RBMSymm(alpha=2,complex,|T|=36)  sampler=local n_chains=16 n_samples=4096 seeds=[9, 10, 11, 12, 13, 14, 15, 16]
+[L=6,s9] it=    0  e/qubit=-0.000425  rel_err=9.996e-01  var=4.931e+01  s/it=nan  gbest_e/q=+inf
+[L=6,s9] ABORT at it=22: exact excited eigenstate trap (e/qubit=-0.166667, var=2.5e-21)
+Stopping early because of :  Legacy callback <function run_vmc.<locals>.cb at 0x7f0284481080> requested to stop the run.
+[L=6,s9] seed done (exact-trap e/q=-0.1667): best e/qubit=None  global best e/qubit=+inf (seed -1)
+[L=6,s10] it=    0  e/qubit=+0.001441  rel_err=1.001e+00  var=5.922e+01  s/it=nan  gbest_e/q=+inf
+[L=6,s10] it=   25  e/qubit=-0.495768  rel_err=5.042e-01  var=2.884e+00  s/it=4.812  gbest_e/q=+inf
+[L=6,s10] ABORT at it=36: exact excited eigenstate trap (e/qubit=-0.500000, var=2.0e-28)
+Stopping early because of :  Legacy callback <function run_vmc.<locals>.cb at 0x7f0284480c20> requested to stop the run.
+[L=6,s10] seed done (exact-trap e/q=-0.5000): best e/qubit=None  global best e/qubit=+inf (seed -1)
+[L=6,s11] it=    0  e/qubit=+0.008568  rel_err=1.009e+00  var=3.482e+02  s/it=nan  gbest_e/q=+inf
+[L=6,s11] it=   25  e/qubit=-0.499944  rel_err=5.001e-01  var=1.561e-02  s/it=4.950  gbest_e/q=+inf
+[L=6,s11] it=   50  e/qubit=-0.499999  rel_err=5.000e-01  var=5.355e-08  s/it=4.546  gbest_e/q=-0.499999
+[L=6,s11] it=   75  e/qubit=-0.499986  rel_err=5.000e-01  var=3.905e-03  s/it=4.641  gbest_e/q=-0.500000
+[L=6,s11] ABORT at it=100: not in GS basin (e/qubit=-0.499959 > -0.8)
+Stopping early because of :  Legacy callback <function run_vmc.<locals>.cb at 0x7f02500700e0> requested to stop the run.
+[L=6,s11] seed done (no-escape-by-100 e/q=-0.5000): best e/qubit=-0.4999996281450961  global best e/qubit=-0.500000 (seed 11)
+[L=6,s12] it=    0  e/qubit=+0.475341  rel_err=1.475e+00  var=3.844e+01  s/it=nan  gbest_e/q=-0.500000
+[L=6,s12] it=   25  e/qubit=-0.628447  rel_err=3.716e-01  var=4.662e-01  s/it=4.940  gbest_e/q=-0.500000
+[L=6,s12] it=   50  e/qubit=-0.644417  rel_err=3.556e-01  var=6.572e-02  s/it=4.753  gbest_e/q=-0.644417
+[L=6,s12] it=   75  e/qubit=-0.645009  rel_err=3.550e-01  var=5.589e-02  s/it=4.728  gbest_e/q=-0.645009
+[L=6,s12] ABORT at it=100: not in GS basin (e/qubit=-0.649404 > -0.8)
+Stopping early because of :  Legacy callback <function run_vmc.<locals>.cb at 0x7f0250070b80> requested to stop the run.
+[L=6,s12] seed done (no-escape-by-100 e/q=-0.6494): best e/qubit=-0.649379652025699  global best e/qubit=-0.649380 (seed 12)
+[L=6,s13] it=    0  e/qubit=+0.389954  rel_err=1.390e+00  var=7.478e+01  s/it=nan  gbest_e/q=-0.649380
+[L=6,s13] it=   25  e/qubit=-0.472195  rel_err=5.278e-01  var=2.803e+01  s/it=4.801  gbest_e/q=-0.649380
+[L=6,s13] ABORT at it=50: exact excited eigenstate trap (e/qubit=-0.500000, var=1.5e-47)
+Stopping early because of :  Legacy callback <function run_vmc.<locals>.cb at 0x7f02500714e0> requested to stop the run.
+[L=6,s13] seed done (exact-trap e/q=-0.5000): best e/qubit=None  global best e/qubit=-0.649380 (seed 12)
+[L=6,s14] it=    0  e/qubit=-0.117026  rel_err=8.830e-01  var=3.140e+01  s/it=nan  gbest_e/q=-0.649380
+[L=6,s14] it=   25  e/qubit=-0.499919  rel_err=5.001e-01  var=2.340e-02  s/it=4.772  gbest_e/q=-0.649380
+slurmstepd: error: *** JOB 10019567 ON cpu3-18 CANCELLED AT 2026-07-21T09:06:43 DUE TO TIME LIMIT ***

@@ -1,0 +1,3 @@
+[L=5] n_qubits=50  jax devices=[CpuDevice(id=0)]  x64=True
+[L=5] n_parameters=205  ansatz=RBMSymm(alpha=2,complex,|T|=25)  sampler=local n_chains=16 n_samples=4096 seeds=[0]
+[L=5,s0] it=    0  e/qubit=-0.043231  rel_err=9.568e-01  var=4.566e+01  s/it=nan  gbest_e/q=+inf

@@ -1,0 +1,73 @@
+PROGRESS bigmem start 2026-07-20T22:42:08Z host=bigmem-4 cpus=8
+PROGRESS bigmem L=5 start 2026-07-20T22:42:08Z
+[L=5] n_qubits=50  jax devices=[CpuDevice(id=0)]  x64=True
+[L=5] n_parameters=205  ansatz=RBMSymm(alpha=2,complex,|T|=25)  sampler=local n_chains=16 n_samples=4096 seeds=[0, 1, 2]
+[L=5,s0] it=    0  e/qubit=-0.043231  rel_err=9.568e-01  var=4.566e+01  s/it=nan  gbest_e/q=+inf
+[L=5,s0] it=   25  e/qubit=-0.736902  rel_err=2.631e-01  var=5.704e-01  s/it=4.452  gbest_e/q=+inf
+[L=5,s0] it=   50  e/qubit=-0.737103  rel_err=2.629e-01  var=3.409e-02  s/it=3.375  gbest_e/q=-0.737103
+[L=5,s0] it=   75  e/qubit=-0.738891  rel_err=2.611e-01  var=2.005e-02  s/it=3.427  gbest_e/q=-0.738933
+[L=5,s0] it=  100  e/qubit=-0.736870  rel_err=2.631e-01  var=1.877e-02  s/it=3.410  gbest_e/q=-0.739308
+[L=5,s0] it=  125  e/qubit=-0.731457  rel_err=2.685e-01  var=7.644e-01  s/it=3.379  gbest_e/q=-0.739308
+[L=5,s0] it=  150  e/qubit=-0.734287  rel_err=2.657e-01  var=9.260e-01  s/it=3.312  gbest_e/q=-0.739308
+[L=5,s0] it=  175  e/qubit=-0.739793  rel_err=2.602e-01  var=2.152e-01  s/it=3.407  gbest_e/q=-0.739829
+[L=5,s0] it=  200  e/qubit=-0.739367  rel_err=2.606e-01  var=1.128e-01  s/it=3.377  gbest_e/q=-0.739829
+[L=5,s0] it=  225  e/qubit=-0.738366  rel_err=2.616e-01  var=1.043e-02  s/it=3.312  gbest_e/q=-0.739829
+[L=5,s0] it=  250  e/qubit=-0.738038  rel_err=2.620e-01  var=7.912e-03  s/it=3.393  gbest_e/q=-0.739829
+[L=5,s0] it=  275  e/qubit=-0.737930  rel_err=2.621e-01  var=7.495e-03  s/it=3.543  gbest_e/q=-0.739829
+[L=5,s0] it=  300  e/qubit=-0.737952  rel_err=2.620e-01  var=6.155e-03  s/it=3.353  gbest_e/q=-0.739829
+[L=5,s0] it=  325  e/qubit=-0.737969  rel_err=2.620e-01  var=5.325e-03  s/it=3.260  gbest_e/q=-0.739829
+[L=5,s0] it=  350  e/qubit=-0.737949  rel_err=2.621e-01  var=4.823e-03  s/it=3.355  gbest_e/q=-0.739829
+[L=5,s0] it=  375  e/qubit=-0.738246  rel_err=2.618e-01  var=3.700e-02  s/it=3.338  gbest_e/q=-0.739829
+[L=5,s0] it=  400  e/qubit=-0.736976  rel_err=2.630e-01  var=1.900e-02  s/it=3.251  gbest_e/q=-0.739829
+[L=5,s0] it=  425  e/qubit=-0.736350  rel_err=2.637e-01  var=2.564e-02  s/it=3.367  gbest_e/q=-0.739829
+[L=5,s0] it=  449  e/qubit=-0.734520  rel_err=2.655e-01  var=1.987e-02  s/it=3.461  gbest_e/q=-0.739829
+[L=5,s0] seed done: best e/qubit=-0.7398291617603634  global best e/qubit=-0.739829 (seed 0)
+[L=5,s1] it=    0  e/qubit=-0.039104  rel_err=9.609e-01  var=5.109e+01  s/it=nan  gbest_e/q=-0.739829
+[L=5,s1] it=   25  e/qubit=-0.969449  rel_err=3.055e-02  var=3.682e+00  s/it=5.029  gbest_e/q=-0.739829
+[L=5,s1] it=   50  e/qubit=-0.968206  rel_err=3.179e-02  var=4.086e-01  s/it=3.591  gbest_e/q=-0.739829
+[L=5,s1] it=   75  e/qubit=-0.987031  rel_err=1.297e-02  var=5.877e-01  s/it=3.543  gbest_e/q=-0.989861
+[L=5,s1] it=  100  e/qubit=-0.982776  rel_err=1.722e-02  var=5.144e-01  s/it=3.349  gbest_e/q=-0.989861
+[L=5,s1] it=  125  e/qubit=-0.978887  rel_err=2.111e-02  var=1.871e+00  s/it=3.369  gbest_e/q=-0.989861
+[L=5,s1] it=  150  e/qubit=-0.975295  rel_err=2.471e-02  var=3.726e-03  s/it=3.577  gbest_e/q=-0.989861
+[L=5,s1] it=  175  e/qubit=-0.948718  rel_err=5.128e-02  var=5.978e-07  s/it=3.455  gbest_e/q=-0.989861
+[L=5,s1] it=  200  e/qubit=-0.951671  rel_err=4.833e-02  var=1.783e-04  s/it=3.811  gbest_e/q=-0.989861
+[L=5,s1] it=  225  e/qubit=-0.951788  rel_err=4.821e-02  var=5.424e-05  s/it=3.816  gbest_e/q=-0.989861
+[L=5,s1] it=  250  e/qubit=-0.951098  rel_err=4.890e-02  var=9.794e-01  s/it=3.515  gbest_e/q=-0.989861
+[L=5,s1] it=  275  e/qubit=-0.956105  rel_err=4.390e-02  var=1.565e-02  s/it=3.826  gbest_e/q=-0.989861
+[L=5,s1] it=  300  e/qubit=-0.971730  rel_err=2.827e-02  var=8.077e-03  s/it=3.570  gbest_e/q=-0.989861
+[L=5,s1] it=  325  e/qubit=-0.970011  rel_err=2.999e-02  var=2.160e-02  s/it=3.816  gbest_e/q=-0.989861
+[L=5,s1] it=  350  e/qubit=-0.971735  rel_err=2.827e-02  var=1.589e-01  s/it=3.818  gbest_e/q=-0.989861
+[L=5,s1] it=  375  e/qubit=-0.983504  rel_err=1.650e-02  var=9.414e-02  s/it=3.809  gbest_e/q=-0.989861
+[L=5,s1] it=  400  e/qubit=-0.979564  rel_err=2.044e-02  var=3.333e-02  s/it=3.705  gbest_e/q=-0.989861
+[L=5,s1] it=  425  e/qubit=-0.980222  rel_err=1.978e-02  var=2.199e-04  s/it=3.618  gbest_e/q=-0.989861
+[L=5,s1] it=  449  e/qubit=-0.987403  rel_err=1.260e-02  var=7.839e-01  s/it=3.777  gbest_e/q=-0.989861
+[L=5,s1] seed done: best e/qubit=-0.989861316004069  global best e/qubit=-0.989861 (seed 1)
+[L=5,s2] it=    0  e/qubit=-0.451977  rel_err=5.480e-01  var=1.407e+01  s/it=nan  gbest_e/q=-0.989861
+[L=5,s2] it=   25  e/qubit=-0.425195  rel_err=5.748e-01  var=6.063e+01  s/it=3.573  gbest_e/q=-0.989861
+[L=5,s2] it=   50  e/qubit=-0.440000  rel_err=5.600e-01  var=3.900e+01  s/it=3.597  gbest_e/q=-0.989861
+[L=5,s2] it=   75  e/qubit=-0.444980  rel_err=5.550e-01  var=3.346e+01  s/it=3.705  gbest_e/q=-0.989861
+[L=5,s2] it=  100  e/qubit=-0.456781  rel_err=5.432e-01  var=2.043e+01  s/it=3.554  gbest_e/q=-0.989861
+[L=5,s2] it=  125  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.430  gbest_e/q=-0.989861
+[L=5,s2] it=  150  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.458  gbest_e/q=-0.989861
+[L=5,s2] it=  175  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.585  gbest_e/q=-0.989861
+[L=5,s2] it=  200  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.525  gbest_e/q=-0.989861
+[L=5,s2] it=  225  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.524  gbest_e/q=-0.989861
+[L=5,s2] it=  250  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.449  gbest_e/q=-0.989861
+[L=5,s2] it=  275  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.665  gbest_e/q=-0.989861
+[L=5,s2] it=  300  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.615  gbest_e/q=-0.989861
+[L=5,s2] it=  325  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.630  gbest_e/q=-0.989861
+[L=5,s2] it=  350  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.276  gbest_e/q=-0.989861
+[L=5,s2] it=  375  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.373  gbest_e/q=-0.989861
+[L=5,s2] it=  400  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.382  gbest_e/q=-0.989861
+[L=5,s2] it=  425  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.357  gbest_e/q=-0.989861
+[L=5,s2] it=  449  e/qubit=+0.285000  rel_err=1.285e+00  var=8.438e+00  s/it=3.218  gbest_e/q=-0.989861
+[L=5,s2] seed done: best e/qubit=None  global best e/qubit=-0.989861 (seed 1)
+[L=5] restored global best from seed 1 it=69 (train e/qubit=-0.989861)
+RESULT {"L": 5, "n_qubits": 50, "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMSymm(alpha=2,complex,|T|=25)", "n_parameters": 205, "sampler": "local", "n_chains": 16, "n_samples": 4096, "n_samples_final": 16384, "n_iter": 450, "lr": 0.06, "diag_shift": 0.01, "seed": 0, "n_seeds": 3, "per_seed": [{"seed": 0, "best_e_per_qubit": -0.7398291617603634}, {"seed": 1, "best_e_per_qubit": -0.989861316004069}, {"seed": 2, "best_e_per_qubit": null}], "best_seed": 1, "observable": "e0_per_qubit (variational)", "value": -0.9647444673795575, "oracle": -1.0, "rel_err": 0.03525553262044241, "rel_err_signed": 0.03525553262044241, "e_total": -48.23722336897788, "e0_analytic": -50.0, "variance": 19.365902387194087, "variance_per_qubit2": 0.007746360954877634, "error_of_mean": 0.19407380337087476, "R_hat": 1.4099196058141994, "tau_corr": 15.43257748445823, "best_train_rel_err": 0.010138683995930932, "best_step": 69, "lr_final": 0.006, "holomorphic": true, "compile_s": 3.591344118118286, "wall_total_s": 4831.533015012741, "per_iter_s": 3.484539747238159}
+[L=5] wrote bigmem_L5.json
+PROGRESS bigmem L=5 done 2026-07-21T00:03:14Z
+PROGRESS bigmem L=6 start 2026-07-21T00:03:14Z
+[L=6] n_qubits=72  jax devices=[CpuDevice(id=0)]  x64=True
+[L=6] n_parameters=293  ansatz=RBMSymm(alpha=2,complex,|T|=36)  sampler=local n_chains=16 n_samples=4096 seeds=[0, 1, 2]
+[L=6,s0] it=    0  e/qubit=+0.100814  rel_err=1.101e+00  var=5.466e+01  s/it=nan  gbest_e/q=+inf
+slurmstepd: error: *** JOB 10019102 ON bigmem-4 CANCELLED AT 2026-07-21T08:07:58 ***

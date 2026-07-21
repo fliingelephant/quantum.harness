@@ -1,0 +1,20 @@
+PROGRESS gpu-frontier start 2026-07-20T22:01:54Z host=gpu3-9 gres=0
+NVIDIA A40, 49140 MiB
+DEVICES [CudaDevice(id=0)]
+PROGRESS gpu-frontier L=5 start 2026-07-20T22:01:55Z
+[L=5] n_qubits=50  jax devices=[CpuDevice(id=0)]  x64=True
+[L=5] n_parameters=205  ansatz=RBMSymm(alpha=2,complex,|T|=25)  sampler=local n_chains=1024 n_samples=4096 seeds=[0, 1, 2]
+[L=5,s0] it=    0  e/qubit=-0.043199  rel_err=9.568e-01  var=4.717e+01  s/it=nan  gbest_e/q=+inf
+[L=5,s0] it=   25  e/qubit=-0.115625  rel_err=8.844e-01  var=5.687e+00  s/it=3.923  gbest_e/q=+inf
+[L=5,s0] it=   50  e/qubit=-0.351502  rel_err=6.485e-01  var=5.681e+04  s/it=2.919  gbest_e/q=+inf
+[L=5,s0] it=   75  e/qubit=-0.084922  rel_err=9.151e-01  var=3.879e+01  s/it=5.899  gbest_e/q=+inf
+[L=5,s0] it=  100  e/qubit=-0.084922  rel_err=9.151e-01  var=3.879e+01  s/it=5.924  gbest_e/q=+inf
+[L=5,s0] it=  125  e/qubit=-0.084922  rel_err=9.151e-01  var=3.879e+01  s/it=5.921  gbest_e/q=+inf
+[L=5,s0] it=  150  e/qubit=-0.084922  rel_err=9.151e-01  var=3.879e+01  s/it=5.947  gbest_e/q=+inf
+[L=5,s0] it=  175  e/qubit=-0.084922  rel_err=9.151e-01  var=3.879e+01  s/it=5.987  gbest_e/q=+inf
+[L=5,s0] it=  200  e/qubit=-0.084922  rel_err=9.151e-01  var=3.879e+01  s/it=5.951  gbest_e/q=+inf
+[L=5,s0] it=  225  e/qubit=-0.084922  rel_err=9.151e-01  var=3.879e+01  s/it=5.933  gbest_e/q=+inf
+[L=5,s0] it=  250  e/qubit=-0.084922  rel_err=9.151e-01  var=3.879e+01  s/it=5.899  gbest_e/q=+inf
+[L=5,s0] it=  275  e/qubit=-0.084922  rel_err=9.151e-01  var=3.879e+01  s/it=5.861  gbest_e/q=+inf
+[L=5,s0] it=  300  e/qubit=-0.084922  rel_err=9.151e-01  var=3.879e+01  s/it=5.867  gbest_e/q=+inf
+slurmstepd: error: *** JOB 10018955 ON gpu3-9 CANCELLED AT 2026-07-21T06:31:12 DUE TO TIME LIMIT ***

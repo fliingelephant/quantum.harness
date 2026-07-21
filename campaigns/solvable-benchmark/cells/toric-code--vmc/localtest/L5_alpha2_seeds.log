@@ -1,0 +1,16 @@
+=== L=5 alpha=2 seed=0 ===
+[L=5] it=    0  e/qubit=-0.045359  rel_err=9.546e-01  var=4.546e+01  sigma=1.22e-01  s/it=nan  best_e/q=+inf
+[L=5] it=   40  e/qubit=-0.735246  rel_err=2.648e-01  var=8.512e-01  sigma=4.03e-02  s/it=0.939  best_e/q=+inf
+[L=5] it=   80  e/qubit=-0.732595  rel_err=2.674e-01  var=5.383e-01  sigma=3.24e-02  s/it=0.805  best_e/q=-0.732641
+[L=5] it=  120  e/qubit=-0.737525  rel_err=2.625e-01  var=7.277e-02  sigma=1.09e-02  s/it=0.965  best_e/q=-0.739425
+[L=5] it=  160  e/qubit=-0.738943  rel_err=2.611e-01  var=5.073e-02  sigma=9.95e-03  s/it=0.966  best_e/q=-0.739425
+[L=5] it=  199  e/qubit=-0.738449  rel_err=2.616e-01  var=7.883e-02  sigma=1.24e-02  s/it=0.984  best_e/q=-0.739426
+[L=5] restored best params from it=195 (train e/qubit=-0.739426)
+=== L=5 alpha=2 seed=1 ===
+[L=5,s1] it=    0  e/qubit=-0.038834  rel_err=9.612e-01  var=5.287e+01  s/it=nan  gbest_e/q=+inf
+[L=5,s1] it=   40  e/qubit=-0.891998  rel_err=1.080e-01  var=2.721e+01  s/it=1.042  gbest_e/q=+inf
+[L=5,s1] it=   80  e/qubit=-0.360000  rel_err=6.400e-01  var=1.610e+02  s/it=0.836  gbest_e/q=+inf
+[L=5,s1] it=  120  e/qubit=-0.360000  rel_err=6.400e-01  var=1.610e+02  s/it=0.780  gbest_e/q=+inf
+[L=5,s1] it=  160  e/qubit=-0.360000  rel_err=6.400e-01  var=1.610e+02  s/it=0.718  gbest_e/q=+inf
+[L=5,s1] it=  199  e/qubit=-0.360000  rel_err=6.400e-01  var=1.610e+02  s/it=0.716  gbest_e/q=+inf
+[L=5,s1] seed done: best e/qubit=None  global best e/qubit=+inf (seed -1)

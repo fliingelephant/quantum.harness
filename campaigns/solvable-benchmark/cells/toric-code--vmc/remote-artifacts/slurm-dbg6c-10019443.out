@@ -1,0 +1,8 @@
+PROGRESS dbg6c start 2026-07-21T00:33:14Z host=cpu1-75 cpus=16
+[L=6] n_qubits=72  jax devices=[CpuDevice(id=0)]  x64=True
+[L=6] n_parameters=293  ansatz=RBMSymm(alpha=2,complex,|T|=36)  sampler=local n_chains=16 n_samples=4096 seeds=[7, 8]
+[L=6,s7] it=    0  e/qubit=-0.052208  rel_err=9.478e-01  var=5.087e+01  s/it=nan  gbest_e/q=+inf
+[L=6,s7] it=   25  e/qubit=-0.500000  rel_err=5.000e-01  var=8.927e-20  s/it=3.158  gbest_e/q=+inf
+[L=6,s7] it=   50  e/qubit=-0.500000  rel_err=5.000e-01  var=6.872e-21  s/it=3.129  gbest_e/q=-0.500000
+[L=6,s7] it=   75  e/qubit=-0.500000  rel_err=5.000e-01  var=2.156e-22  s/it=3.125  gbest_e/q=-0.500000
+slurmstepd: error: *** JOB 10019443 ON cpu1-75 CANCELLED AT 2026-07-21T08:37:37 ***

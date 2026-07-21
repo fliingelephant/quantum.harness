@@ -1,0 +1,9 @@
+PROGRESS gpu-frontier start 2026-07-20T21:58:10Z host=gpu3-9 gres=0
+NVIDIA A40, 49140 MiB
+DEVICES [CudaDevice(id=0)]
+PROGRESS gpu-frontier L=5 start 2026-07-20T21:58:25Z
+[L=5] n_qubits=50  jax devices=[CpuDevice(id=0)]  x64=True
+[L=5] n_parameters=205  ansatz=RBMSymm(alpha=2,complex,|T|=25)  sampler=local n_chains=16 n_samples=4096 seeds=[0, 1, 2]
+[L=5,s0] it=    0  e/qubit=-0.043231  rel_err=9.568e-01  var=4.566e+01  s/it=nan  gbest_e/q=+inf
+[L=5,s0] it=   25  e/qubit=-0.737936  rel_err=2.621e-01  var=2.480e-02  s/it=4.586  gbest_e/q=+inf
+slurmstepd: error: *** JOB 10018936 ON gpu3-9 CANCELLED AT 2026-07-21T06:01:52 ***

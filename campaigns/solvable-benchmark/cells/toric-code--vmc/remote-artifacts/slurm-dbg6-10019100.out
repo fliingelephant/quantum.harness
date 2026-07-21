@@ -1,0 +1,29 @@
+PROGRESS dbg6 start 2026-07-20T23:05:13Z host=cpu1-75 cpus=16
+[L=6] n_qubits=72  jax devices=[CpuDevice(id=0)]  x64=True
+[L=6] n_parameters=293  ansatz=RBMSymm(alpha=2,complex,|T|=36)  sampler=local n_chains=16 n_samples=4096 seeds=[0, 1]
+[L=6,s0] it=    0  e/qubit=+0.100814  rel_err=1.101e+00  var=5.466e+01  s/it=nan  gbest_e/q=+inf
+[L=6,s0] it=   25  e/qubit=-0.500000  rel_err=5.000e-01  var=1.262e-27  s/it=3.200  gbest_e/q=+inf
+[L=6,s0] it=   50  e/qubit=-0.499986  rel_err=5.000e-01  var=3.905e-03  s/it=3.174  gbest_e/q=-0.499986
+[L=6,s0] it=   75  e/qubit=-0.500000  rel_err=5.000e-01  var=5.995e-29  s/it=3.173  gbest_e/q=-0.500000
+[L=6,s0] it=  100  e/qubit=-0.500000  rel_err=5.000e-01  var=2.019e-28  s/it=3.170  gbest_e/q=-0.500000
+[L=6,s0] it=  125  e/qubit=-0.499973  rel_err=5.000e-01  var=7.809e-03  s/it=3.171  gbest_e/q=-0.500000
+[L=6,s0] it=  150  e/qubit=-0.500000  rel_err=5.000e-01  var=5.049e-29  s/it=3.165  gbest_e/q=-0.500000
+[L=6,s0] it=  175  e/qubit=-0.499986  rel_err=5.000e-01  var=3.907e-03  s/it=3.164  gbest_e/q=-0.500000
+[L=6,s0] it=  200  e/qubit=-0.500000  rel_err=5.000e-01  var=1.893e-29  s/it=3.167  gbest_e/q=-0.500000
+[L=6,s0] it=  225  e/qubit=-0.500000  rel_err=5.000e-01  var=4.389e-27  s/it=3.180  gbest_e/q=-0.500000
+[L=6,s0] it=  250  e/qubit=-0.500000  rel_err=5.000e-01  var=1.177e-27  s/it=3.160  gbest_e/q=-0.500000
+[L=6,s0] it=  275  e/qubit=-0.500000  rel_err=5.000e-01  var=3.231e-27  s/it=3.165  gbest_e/q=-0.500000
+[L=6,s0] it=  300  e/qubit=-0.500000  rel_err=5.000e-01  var=1.470e-27  s/it=3.162  gbest_e/q=-0.500000
+[L=6,s0] it=  325  e/qubit=-0.500000  rel_err=5.000e-01  var=3.042e-27  s/it=3.165  gbest_e/q=-0.500000
+[L=6,s0] it=  350  e/qubit=-0.500000  rel_err=5.000e-01  var=1.823e-26  s/it=3.163  gbest_e/q=-0.500000
+[L=6,s0] it=  375  e/qubit=-0.500000  rel_err=5.000e-01  var=9.469e-27  s/it=3.161  gbest_e/q=-0.500000
+[L=6,s0] it=  399  e/qubit=-0.500000  rel_err=5.000e-01  var=1.581e-26  s/it=3.163  gbest_e/q=-0.500000
+[L=6,s0] seed done: best e/qubit=-0.5000000312742624  global best e/qubit=-0.500000 (seed 0)
+[L=6,s1] it=    0  e/qubit=-0.372676  rel_err=6.273e-01  var=8.886e+01  s/it=nan  gbest_e/q=-0.500000
+[L=6,s1] it=   25  e/qubit=-0.500000  rel_err=5.000e-01  var=2.840e-68  s/it=3.267  gbest_e/q=-0.500000
+[L=6,s1] it=   50  e/qubit=-0.500000  rel_err=5.000e-01  var=5.796e-70  s/it=3.089  gbest_e/q=-0.500000
+[L=6,s1] it=   75  e/qubit=-0.500000  rel_err=5.000e-01  var=3.625e-69  s/it=3.089  gbest_e/q=-0.500000
+[L=6,s1] it=  100  e/qubit=-0.500000  rel_err=5.000e-01  var=3.625e-69  s/it=3.087  gbest_e/q=-0.500000
+[L=6,s1] it=  125  e/qubit=-0.500000  rel_err=5.000e-01  var=3.625e-69  s/it=3.085  gbest_e/q=-0.500000
+[L=6,s1] it=  150  e/qubit=-0.500000  rel_err=5.000e-01  var=4.811e-72  s/it=3.086  gbest_e/q=-0.500000
+slurmstepd: error: *** JOB 10019100 ON cpu1-75 CANCELLED AT 2026-07-21T07:34:42 DUE TO TIME LIMIT ***
