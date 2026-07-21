@@ -1,0 +1,90 @@
+# kicked-ising-floquet × mcrg — run.log
+# Worker: autonomous solvable-benchmark cell. Verdict: UNSUITABLE. 0 runs, 0 core·h.
+
+[read] brief.md — method FIXED = mcrg; oracle = kicked-ising-floquet/oracle.py;
+       UNSUITABLE only with a verbatim method-card file:line proving a DOMAIN
+       exclusion or observable-inexpressibility; efficiency/routing ≠ unsuitable
+       (brief.md:11-13). Explicit warning: the self-dual kicked Ising model has
+       "known critical/RG structure in parameter space" — check whether the brief
+       targets anything MCRG-expressible before gating.
+
+[read] skills/method-mcrg/SKILL.md — MCRG output space fixed by the card:
+       :3  "real-space block-spin RG on lattice spin models, extracting
+            renormalized coupling constants and critical exponents from the
+            eigenvalues of the RG Jacobian"
+       :10 "MCRG computes the critical behavior of a classical spin model"
+       :13 "Target. The renormalized couplings K′, and the critical exponents"
+       :44 "renormalized coupling constants of lattice models at/near a critical
+            fixed point"
+       :68 "MCRG fits only when the target is critical-point data (exponents or
+            renormalized couplings), or a quantum model mapped to classical."
+       Worked-examples table (:48-56): 2D/3D Ising, anisotropic/tricritical/dilute
+       Ising, 2D/3D RFIM, random TFIM chain — all EQUILIBRIUM classical or
+       quantum-ground-state models; no Floquet, no real-time dynamics, no SFF.
+
+[run]  cd .knowledge/solvable && uv run python kicked-ising-floquet/oracle.py \
+         --L 8 --nreal 48 --tmax 5 --seed 7
+       twoway_UF_residual = 3.834e-15   (code-correctness anchor: two U_F
+                                         assemblies agree to 1e-12; NOT a
+                                         physics observable to reproduce)
+       sff_selfdual_t1..5 = 0.730, 1.805, 4.270, 3.739, 10.064
+       sff_control_t1..5  = 6.297, 3.643, 8.375, 6.538, 9.161
+       -> ONLY scored physics observable is the disorder-averaged spectral form
+          factor K(t) = <|tr U_F^t[h]|^2>_h (ORACLE.md:13,15; exact TL benchmark
+          K(t)→2t-1, t odd t≤5, ORACLE.md:19). Oracle Benchmarks table
+          (ORACLE.md:34-39) lists ONLY SFF / RMT-comparison quantities — no
+          exponent, no coupling anywhere.
+
+[read] banked sibling MCRG cells (visible in checkout):
+       aklt-chain--mcrg, lmg--mcrg, toric-code--mcrg, hubbard-1d-lieb-wu--mcrg
+         -> all UNSUITABLE, two-pronged: SKILL.md:68 observable-inexpressibility
+            + an independent domain exclusion; all cite ising-2d-onsager--mcrg as
+            the home-turf COMPLETED fit.
+       tfim-chain--mcrg -> COMPLETED (status_runtime). DECISIVE precedent: a
+            QUANTUM Ising model deemed SUITABLE via the :68 quantum→classical
+            clause — Suzuki-Trotter maps the TFIM chain to a 2D anisotropic
+            classical Ising model (equilibrium Boltzmann weight, critical fixed
+            point); MCRG extracted y_thermal=1.12, y_magnetic=1.87 from the
+            RG-Jacobian. => cannot gate this cell merely for being "quantum";
+            must test the actual scored observable.
+
+[analysis] Genuine suitability test on THIS cell's scored observable (not by habit):
+       * K(t) = <|tr U_F^t|^2>_h is a spectral-statistics observable — the
+         squared trace of the t-th power of a UNITARY Floquet operator, a
+         two-point correlation of the quasi-energy (eigenphase) spectrum.
+         Neither a renormalized coupling nor a critical exponent
+         -> disjoint from MCRG output space -> no (value,oracle,rel_err) triple.
+       * Brief's warning addressed: the self-dual point |J|=|b|=π/4 has RG
+         structure in the (J,b) plane, and the model DOES have a lattice (1D
+         chain, PBC) — so the lmg "no-lattice" exclusion is NOT invoked. But the
+         oracle scores NONE of that structure (no exponent/coupling), only K(t).
+         Same logic as lmg--mcrg: a model having critical structure does not make
+         an inexpressible scored observable expressible. The self-dual signature
+         K(t)=2t-1 is a random-matrix (COE) fingerprint (ORACLE.md:9,21), not a
+         Wilson-Fisher fixed-point eigenvalue MCRG's Jacobian reads off.
+       * tfim rescue does NOT transfer: the Suzuki-Trotter map is IMAGINARY-TIME
+         (thermal/ground-state) → equilibrium classical lattice e^{-H_cl}. The
+         Floquet SFF is REAL-TIME; BKP's space transfer matrix is unitary, not a
+         positive e^{-H} to Monte-Carlo sample. :68's classical-lattice
+         precondition is unmet; MCRG's Details step 4 ("Metropolis on σ with
+         weight e^{-H}e^{-V}") has no object to run on.
+
+[verdict] UNSUITABLE — observable-inexpressibility (primary, SKILL.md:68),
+       reinforced by an independent equilibrium-vs-real-time-dynamics domain
+       mismatch. Not efficiency/routing (brief.md:11-13). Gate fired before any
+       variant/tool/software selection, JAX env setup, or Slurm submission.
+
+[artifact] scope_gate.py — reproduces the oracle-scored quantities and prints
+       the ruling. Verified to run:
+         cd .knowledge/solvable && uv run python \
+           ../../campaigns/solvable-benchmark/cells/kicked-ising-floquet--mcrg/scope_gate.py
+
+[compute] NONE. scripts/harness_slurm.sh not invoked. No Slurm submissions
+       (sacct: none for this cell). No remote workdir created under
+       /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--mcrg/ (nothing
+       to delete). No process deviations → no deviations.jsonl entry.
+       core_hours_total = 0.0, largest_single_run_core_h = 0.0, fuse not tripped.
+
+[factual-contention] none. The tfim-chain--mcrg suitability precedent was
+       examined and explicitly distinguished (imaginary-time equilibrium map vs
+       real-time unitary contour); the ruling is robust to that precedent.
