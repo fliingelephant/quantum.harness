@@ -1,0 +1,41 @@
+{
+  "status": "UNSUITABLE",
+  "cell": "lmg--mcrg",
+  "model": "Lipkin-Meshkov-Glick",
+  "method": "mcrg",
+  "software": "none (MCRG, method-mcrg/SKILL.md) — not run",
+  "method_route": "none (scope-gated before variant/tool/software selection)",
+  "runs": [],
+  "core_hours_total": 0.0,
+  "largest_single_run_core_h": 0.0,
+  "unsuitable": {
+    "primary_ground": "observable-inexpressibility",
+    "card_ref": "skills/method-mcrg/SKILL.md:68",
+    "quote": "MCRG fits only when the target is critical-point data (exponents or renormalized couplings), or a quantum model mapped to classical.",
+    "reinforcing_refs": [
+      {"ref": "skills/method-mcrg/SKILL.md:13", "quote": "Target. The renormalized couplings K', and the critical exponents"},
+      {"ref": "skills/method-mcrg/SKILL.md:44", "quote": "renormalized coupling constants of lattice models at/near a critical fixed point"},
+      {"ref": "skills/method-mcrg/SKILL.md:10", "quote": "MCRG computes the critical behavior of a classical spin model"}
+    ],
+    "second_ground": "domain-exclusion (no lattice for real-space block-spin RG)",
+    "domain_card_ref": "skills/method-mcrg/SKILL.md:3",
+    "domain_quote": "real-space block-spin RG on lattice spin models",
+    "domain_reinforcing_refs": [
+      {"ref": "skills/method-mcrg/SKILL.md:10", "quote": "coarsening the lattice and tracking how the model's interactions change"},
+      {"ref": "skills/method-mcrg/SKILL.md:12", "quote": "Group the spins into blocks (e.g. 3x3), replace each block by one coarse spin via a fixed rule (usually majority vote)"},
+      {"ref": "skills/method-mcrg/SKILL.md:44", "quote": "renormalized coupling constants of lattice models at/near a critical fixed point"}
+    ]
+  },
+  "oracle_reference": {
+    "note": "Values an MCRG route would have to reproduce; documented from oracle.py --N 100 --h 0.5, not attempted.",
+    "benchmark_observable": "ground-state energy per spin (ORACLE.md:37-38; e0_thermodynamic = -0.3125 at h=0.5,J=1), reproduced by lmg--ed",
+    "e0_per_spin_N100": -0.3131789918192032,
+    "e0_thermodynamic": -0.3125,
+    "sx_order_thermo": 0.4330127018922193,
+    "gap": 0.0,
+    "phase": "broken",
+    "params": {"N": 100, "J": 1.0, "h": 0.5}
+  },
+  "stop_reason": "UNSUITABLE on two independent grounds; gate fired before any route/tool/software selection, env setup, or Slurm submission. (1) OBSERVABLE. The LMG benchmark observable is the ground-state energy per spin e0 (ORACLE.md:37-38, e0_thermodynamic=-0.3125 at h=0.5,J=1 — exactly what lmg--ed reproduced), with the order parameter <S_x>/N=sqrt(3)/4 (ORACLE.md:40) and the gap as the other oracle quantities. MCRG's output space is {renormalized couplings K', critical exponents from RG-Jacobian eigenvalues via y=ln(lambda)/ln(b)} and it never forms a ground-state energy, order parameter, or gap; the sets are disjoint, so no (value, oracle, rel_err) triple exists. Exact scope, skills/method-mcrg/SKILL.md:68: 'MCRG fits only when the target is critical-point data (exponents or renormalized couplings), or a quantum model mapped to classical.' (reinforced :13, :44, :10). (2) DOMAIN. LMG H=-(J/N)S_x^2 - h S_z is all-to-all / infinite-range collective spin with 1/N Kac scaling (ORACLE.md:7,9,13): the complete graph K_N, permutation-symmetric (S_N), zero spatial dimension and NO lattice geometry. MCRG is 'real-space block-spin RG on lattice spin models' (skills/method-mcrg/SKILL.md:3) whose block map groups spatial neighbours ('blocks (e.g. 3x3) ... majority vote', :12) and whose exponents come from a spatial-rescaling Jacobian (lambda=b^y, :44); with no lattice there is no block map tau, no rescaling factor b, and no short-range coupling flow, so the construction is undefined. The 'quantum model mapped to classical' clause (:68) does not rescue it: the Trotter/Suzuki mapping of LMG yields a (0+1)-D fully-connected classical model (a single collective spin plus imaginary time), still not a d>=1 real-space lattice to block. NOTE (adversarial): unlike aklt-chain--mcrg and hubbard-1d-lieb-wu--mcrg (gapped -> no critical fixed point), LMG DOES have a second-order QPT at h=J, and the oracle even exposes a critical-gap exponent ~= -1/3 (ORACLE.md:41); this does not restore suitability, because (a) that -1/3 is a finite-size gap-vs-N scaling exponent, not a coupling-space RG-Jacobian eigenvalue MCRG produces, and (b) MCRG still cannot be constructed on a geometry-free collective Hamiltonian (ground 2), so even a critical exponent is unreachable. Neither ground is efficiency or routing advice (brief.md:11-13). Consistent with aklt-chain--mcrg and hubbard-1d-lieb-wu--mcrg (same method, UNSUITABLE) and lmg--peps (same model, UNSUITABLE by the identical no-lattice domain exclusion); the home-domain COMPLETED fit is ising-2d-onsager--mcrg (a classical model AT its critical point whose oracle IS critical-point data). Zero runs, zero core-hours, no remote dir created (nothing to delete), no deviations.",
+  "deviations": []
+}
