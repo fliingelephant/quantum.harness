@@ -1,0 +1,69 @@
+lmg--ltrg worker run log
+=========================
+base_commit: 99b5b120c9f583c9df9cd0c8ba17dfeb7ca7d944   branch: cell/lmg--ltrg
+worktree:    /Users/zhou/workflow/qh-cells/lmg--ltrg
+
+STEP 1 — read brief + cards.
+  brief.md: method FIXED = ltrg; UNSUITABLE only on a method-card DOMAIN exclusion or
+  observable-inexpressibility with a verbatim file:line quote; efficiency/routing advice
+  -> must attempt. Model conventions + oracle at .knowledge/solvable/lmg/.
+  Model (ORACLE.md / oracle.py): H = -(J/N) S_x^2 - h S_z, S_a = (1/2)Σ_i σ^a_i (TOTAL
+  spin). S_x^2 = (1/4)Σ_{i,j} σ_i^x σ_j^x = ALL-TO-ALL / infinite-range (complete graph
+  K_N, 1/N Kac scaling). No spatial lattice, no dimension d, no nearest-neighbour bond.
+  _full_ed() confirms it: Sx = sum(sx) over ALL sites, H = -(J/N)(Sx@Sx) - h*Sz.
+
+STEP 2 — run the oracle myself (brief-required). PASS, clean:
+  cd .knowledge/solvable && uv run python lmg/oracle.py --N 100 --h 0.5
+    e0_per_spin=-0.3131789918192032  e0_thermodynamic=-0.3125  gap=0.0
+    sx_order_thermo=0.4330127018922193  phase=broken
+  Thermodynamic closed form -J/4 - h^2/(4J) = -5/16 = -0.3125.
+
+STEP 3 — banked-evidence calibration (siblings visible in checkout).
+  lmg--ed      COMPLETED  N=1e9 via collective SU(2) block (O(N) tridiagonal).
+  lmg--peps    UNSUITABLE "LMG is all-to-all / infinite-range ... NO lattice geometry;
+               method-peps is for 2D lattice problems built from local tensors" (PEPS and
+               LTRG are sibling LOCAL-tensor-network methods -> same exclusion).
+  aklt-chain--ltrg  COMPLETED  reached e0 via beta->large, rel_err ~1.8e-8 (1D LOCAL).
+  tfim-chain--ltrg / hubbard-1d--ltrg / toric-code--ltrg / ising-2d--ltrg  all genuine
+               LOCAL lattices. Discriminator across the method column is LOCALITY.
+
+STEP 4 — adversarial full re-scan of the fixed method card (SKILL.md + methodology.md).
+  Grepped lattice|local|all-to-all|infinite-range|nearest.neighbor|do not use|route
+  elsewhere across skills/method-ltrg/. Findings:
+   - SKILL.md:8   LTRG "map a d-dimensional quantum lattice model to a (d+1)-dim classical
+                  tensor network by Trotter-Suzuki decomposition" (method DEFINITION).
+   - SKILL.md:20  scope "low-dimensional quantum lattice models — 1D/quasi-1D chains and
+                  2D lattices".
+   - SKILL.md:120 algorithm step 1 "Split the LOCAL quantum Hamiltonian ...".
+   - methodology.md:58-59  "Take a 1D Hamiltonian of nearest-neighbour terms, H = Σ_i
+                  h_{i,i+1}"; :60 even/odd bond split with terms commuting within each
+                  group; :75-80 the ELEMENTARY object is the two-site gate
+                  v = <σ1σ4|exp(-τ h_{i,i+1})|σ2σ3>; :40-42 Trotter needs a sum of LOCAL
+                  terms.
+  No long-range / all-to-all / mean-field support anywhere in card or methodology.
+
+STEP 5 — ruling. The barrier is STRUCTURAL, not efficiency:
+  * LMG has no nearest-neighbour bond term h_{i,i+1} (all pairs couple equally), so
+    LTRG's single elementary tensor exp(-τ h_{i,i+1}) cannot be constructed.
+  * K_N admits no even/odd commuting bond two-colouring for N>=3, so the H = H1+H2
+    Trotter split (methodology.md:60) does not exist.
+  * Hence no (d+1) local transfer network to contract layer-by-layer, no spatial boundary
+    to SVD-truncate to Dc. There is no card-legal BASELINE-LTRG construction at any N.
+  Steelmanned attempts, all rejected as non-LTRG / method substitution:
+   (a) direct thermal ED of the j=N/2 collective block reaches e0 -> that is lmg--ed, not
+       LTRG (no network, no SVD, no Dc); (b) represent S_x^2 as a bond-3 MPO and cool it
+       -> that is an MPO-global-exponential VARIANT (SETTN/XTRG, card Frontier :78-103),
+       not the FIXED baseline ltrg, and still targets LOCAL lattices; a permutation-
+       symmetric site-basis state needs Dc growing with N, defeating the method premise.
+  Observable is NOT the problem: e0 is a legal LTRG target via beta->large (SKILL.md:139;
+  aklt-chain--ltrg did exactly this). The excluded thing is the MODEL (all-to-all), so
+  this is a DOMAIN exclusion, cleanly inside the brief's UNSUITABLE criterion.
+
+STEP 6 — deliverables. status=UNSUITABLE, software=none, runs=[]. Wrote scope_gate.py
+  (reproduces ruling + prints oracle reference; verified to run), result.json,
+  worker-report.md, this run.log. No Slurm submission, no remote workdir created (nothing
+  to delete), no deviations.jsonl entry (zero compute, zero process deviation), no git
+  commit. sacct: no jobs under this cell.
+
+FACTUAL-CONTENTION CHECK: none. Oracle self-consistent; brief and card agree; the
+  exclusion is unambiguous and matches the lmg--peps precedent.
