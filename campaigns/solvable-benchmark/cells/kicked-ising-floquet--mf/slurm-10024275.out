@@ -1,0 +1,91 @@
+host=bigmem-4 cores=64 start=2026-07-21T21:19:03+08:00
+=== MF SFF: cores=64  tmax=5  nsamp_g=2.00e+10  nreal_prod=1.00e+07 ===
+[A] g(t) exact quadrature ...
+    g(1) = 1.0000000000
+    g(2) = 1.5000000000
+    g(3) = 2.5000000000
+    g(4) = 2.3750000000
+    g(5) = 1.6250000000
+[A] g(t) parallel MC (N=2.00e+10) ...
+  [g-MC] worker 1/64 done  N=3.125e+08  elapsed=41.5s
+  [g-MC] worker 2/64 done  N=6.250e+08  elapsed=53.1s
+  [g-MC] worker 3/64 done  N=9.375e+08  elapsed=53.1s
+  [g-MC] worker 4/64 done  N=1.250e+09  elapsed=53.1s
+  [g-MC] worker 5/64 done  N=1.562e+09  elapsed=53.1s
+  [g-MC] worker 6/64 done  N=1.875e+09  elapsed=53.1s
+  [g-MC] worker 7/64 done  N=2.188e+09  elapsed=53.1s
+  [g-MC] worker 8/64 done  N=2.500e+09  elapsed=53.1s
+  [g-MC] worker 9/64 done  N=2.812e+09  elapsed=53.1s
+  [g-MC] worker 10/64 done  N=3.125e+09  elapsed=53.1s
+  [g-MC] worker 11/64 done  N=3.438e+09  elapsed=53.1s
+  [g-MC] worker 12/64 done  N=3.750e+09  elapsed=53.1s
+  [g-MC] worker 13/64 done  N=4.062e+09  elapsed=53.1s
+  [g-MC] worker 14/64 done  N=4.375e+09  elapsed=53.1s
+  [g-MC] worker 15/64 done  N=4.688e+09  elapsed=53.1s
+  [g-MC] worker 16/64 done  N=5.000e+09  elapsed=53.1s
+  [g-MC] worker 17/64 done  N=5.312e+09  elapsed=53.1s
+  [g-MC] worker 18/64 done  N=5.625e+09  elapsed=53.1s
+  [g-MC] worker 19/64 done  N=5.938e+09  elapsed=53.1s
+  [g-MC] worker 20/64 done  N=6.250e+09  elapsed=53.1s
+  [g-MC] worker 21/64 done  N=6.562e+09  elapsed=53.1s
+  [g-MC] worker 22/64 done  N=6.875e+09  elapsed=53.1s
+  [g-MC] worker 23/64 done  N=7.188e+09  elapsed=53.1s
+  [g-MC] worker 24/64 done  N=7.500e+09  elapsed=53.1s
+  [g-MC] worker 25/64 done  N=7.812e+09  elapsed=53.1s
+  [g-MC] worker 26/64 done  N=8.125e+09  elapsed=53.1s
+  [g-MC] worker 27/64 done  N=8.438e+09  elapsed=53.1s
+  [g-MC] worker 28/64 done  N=8.750e+09  elapsed=53.1s
+  [g-MC] worker 29/64 done  N=9.062e+09  elapsed=54.1s
+  [g-MC] worker 30/64 done  N=9.375e+09  elapsed=54.1s
+  [g-MC] worker 31/64 done  N=9.688e+09  elapsed=54.1s
+  [g-MC] worker 32/64 done  N=1.000e+10  elapsed=54.1s
+  [g-MC] worker 33/64 done  N=1.031e+10  elapsed=54.1s
+  [g-MC] worker 34/64 done  N=1.062e+10  elapsed=54.1s
+  [g-MC] worker 35/64 done  N=1.094e+10  elapsed=54.1s
+  [g-MC] worker 36/64 done  N=1.125e+10  elapsed=54.1s
+  [g-MC] worker 37/64 done  N=1.156e+10  elapsed=54.1s
+  [g-MC] worker 38/64 done  N=1.188e+10  elapsed=54.1s
+  [g-MC] worker 39/64 done  N=1.219e+10  elapsed=54.1s
+  [g-MC] worker 40/64 done  N=1.250e+10  elapsed=54.1s
+  [g-MC] worker 41/64 done  N=1.281e+10  elapsed=54.1s
+  [g-MC] worker 42/64 done  N=1.312e+10  elapsed=54.1s
+  [g-MC] worker 43/64 done  N=1.344e+10  elapsed=54.1s
+  [g-MC] worker 44/64 done  N=1.375e+10  elapsed=54.1s
+  [g-MC] worker 45/64 done  N=1.406e+10  elapsed=54.1s
+  [g-MC] worker 46/64 done  N=1.438e+10  elapsed=54.1s
+  [g-MC] worker 47/64 done  N=1.469e+10  elapsed=54.1s
+  [g-MC] worker 48/64 done  N=1.500e+10  elapsed=54.1s
+  [g-MC] worker 49/64 done  N=1.531e+10  elapsed=54.1s
+  [g-MC] worker 50/64 done  N=1.562e+10  elapsed=54.1s
+  [g-MC] worker 51/64 done  N=1.594e+10  elapsed=54.1s
+  [g-MC] worker 52/64 done  N=1.625e+10  elapsed=54.1s
+  [g-MC] worker 53/64 done  N=1.656e+10  elapsed=54.1s
+  [g-MC] worker 54/64 done  N=1.688e+10  elapsed=54.1s
+  [g-MC] worker 55/64 done  N=1.719e+10  elapsed=54.1s
+  [g-MC] worker 56/64 done  N=1.750e+10  elapsed=54.1s
+  [g-MC] worker 57/64 done  N=1.781e+10  elapsed=54.1s
+  [g-MC] worker 58/64 done  N=1.812e+10  elapsed=54.1s
+  [g-MC] worker 59/64 done  N=1.844e+10  elapsed=54.1s
+  [g-MC] worker 60/64 done  N=1.875e+10  elapsed=54.1s
+  [g-MC] worker 61/64 done  N=1.906e+10  elapsed=54.1s
+  [g-MC] worker 62/64 done  N=1.938e+10  elapsed=54.1s
+  [g-MC] worker 63/64 done  N=1.969e+10  elapsed=54.1s
+  [g-MC] worker 64/64 done  N=2.000e+10  elapsed=54.1s
+[A] manifest written (part A) -> /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--mf/manifest.json
+[B] direct product-form MC across L ...
+    L=   8 neff=1.00e+07  t1:mc/gL=0.999  t3:mc/gL=0.999  t5:mc/gL=1.001  [manifest updated]
+    L=  10 neff=1.00e+07  t1:mc/gL=1.000  t3:mc/gL=0.999  t5:mc/gL=1.004  [manifest updated]
+    L=  14 neff=1.00e+07  t1:mc/gL=0.998  t3:mc/gL=0.998  t5:mc/gL=0.995  [manifest updated]
+    L=  20 neff=1.00e+07  t1:mc/gL=0.989  t3:mc/gL=0.999  t5:mc/gL=0.980  [manifest updated]
+    L=  28 neff=1.00e+07  t1:mc/gL=0.917  t3:mc/gL=1.006  t5:mc/gL=1.223  [manifest updated]
+    L=  40 neff=1.00e+07  t1:mc/gL=0.841  t3:mc/gL=1.020  t5:mc/gL=3.784  [manifest updated]
+    L=  56 neff=1.00e+07  t1:mc/gL=0.155  t3:mc/gL=1.013  t5:mc/gL=0.246  [manifest updated]
+    L=  80 neff=1.00e+07  t1:mc/gL=0.021  t3:mc/gL=0.763  t5:mc/gL=0.001  [manifest updated]
+    L= 100 neff=1.00e+07  t1:mc/gL=0.000  t3:mc/gL=0.567  t5:mc/gL=0.000  [manifest updated]
+=== done in 81.6s -> /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--mf/manifest.json ===
+
+--- SUMMARY: K^mf(t)=g(t)^L vs exact SFF (2t-1) ---
+  L=8:  t1: K^mf=0.9999999999999991/exact1  t3: K^mf=1525.8789062500066/exact5  t5: K^mf=48.6213398575786/exact9
+  L=10:  t1: K^mf=0.9999999999999989/exact1  t3: K^mf=9536.743164062551/exact5  t5: K^mf=128.3907255614187/exact9
+  L=512:  t1: K^mf=0.9999999999999432/exact1  t3: K^mf=5.562684646269521e+203/exact5  t5: K^mf=9.055721155631536e+107/exact9
+end=2026-07-21T21:20:25+08:00

@@ -1,0 +1,153 @@
+# kicked-ising-floquet x mf — run log
+
+Worker for benchmark cell kicked-ising-floquet--mf (solvable-model campaign).
+Method FIXED = mf (Weiss mean field). Model = self-dual kicked Ising Floquet.
+
+## 1. Model, observable, oracle
+
+Oracle: `.knowledge/solvable/kicked-ising-floquet/` (ORACLE.md + oracle.py).
+  U_F = e^{-iH_K} e^{-iH_I}, PBC,  H_I = J Σ sz_j sz_{j+1} + Σ h_j sz_j,
+  H_K = b Σ sx_j,  self-dual point J = b = π/4,  h_j ~ U(-π,π) quenched disorder.
+The SOLE solvable observable is the disorder-averaged SPECTRAL FORM FACTOR
+  K(t) = < |tr U_F^t[h]|^2 >_h  ->  2t-1 (odd t<=5), 2t (odd t>=7)   [Bertini-Kos-Prosen 2018].
+This is a spectral statistic of the FULL 2^L many-body quasi-energy spectrum at
+infinite temperature (the trace weights all 2^L states equally). Its physical
+content is the COE/RMT ramp = correlations between many-body levels.
+
+Oracle run (local, validation of reference values), L=8, nreal=48, seed 7:
+  twoway_UF_residual = 3.8e-15 (self-check OK)
+  sff_selfdual t1..t5 = 0.730, 1.805, 4.270, 3.739, 10.064  (finite-sample est. of 2t-1)
+ORACLE.md benchmark table: L=8/400real -> K(1,3,5)=1.01,5.30,8.06; L=10/80real -> 0.94,4.52,8.50.
+
+## 2. Suitability decision — COMPLETED (not UNSUITABLE)
+
+UNSUITABLE requires a verbatim card quote proving domain exclusion or observable
+inexpressibility. The method-mf card (skills/method-mf/SKILL.md) has NO such quote:
+  - line 29 (Scope, "Use this card for"): "Mean-field decoupling of spin models
+    (Weiss mean-field theory)." The kicked Ising IS a spin model.
+  - "Do not use this card for" (lines 34-38) lists only DMFT and DFT (method
+    families) — NOT spectral statistics / the SFF.
+A Weiss-mean-field route to the SFF therefore EXISTS and is in-scope. The brief
+mandates: "if any mean-field-expressible route exists (e.g. self-consistent
+dynamics), you must attempt it"; "an honest large-deviation from the exact oracle
+is a valid COMPLETED result." Precedent: all closed --mf siblings (aklt 0.50,
+hubbard 0.18, toric 0.50, lmg exact) COMPLETED with honest intrinsic biases.
+=> COMPLETED with an honest, characterized deviation. (Detailed note in section 4.)
+
+## 3. Mean-field route + local bug gate
+
+Weiss-decouple the Ising bond: sz_j sz_{j+1} -> m_j sz_{j+1}+sz_j m_{j+1}-m_j m_{j+1},
+m_j = <sz_j>. The SFF is an INFINITE-TEMPERATURE trace, so the self-consistent
+order parameter m_j = tr(sz_j)/tr(I) = 0. The decoupled Floquet operator is a
+PRODUCT: U_F^mf = ⊗_j u_j, u_j = e^{-i b sx} e^{-i h_j sz}. Each u_j in SU(2) =>
+tr(u_j^t) = 2 cos(alpha_j t), cos alpha_j = cos(b) cos(h_j). Hence
+  K^mf(t) = < Π_j 4 cos^2(alpha_j t) >_h = g(t)^L,   g(t) = <4 cos^2(alpha t)>_h.
+For b=π/4, g(t) is EXACT RATIONAL: g = 1, 3/2, 5/2, 19/8, 13/8 (t=1..5).
+
+Local bug gate (scratchpad proto_mf_sff.py, .knowledge/solvable venv), L=8, 400 real:
+  - full 2^L operator trace tr(U_F^mf)^t  ==  product-form Π_j 4cos^2  (identical),
+    both fluctuate around analytic g(t)^L. Factorization verified 3 ways.
+  K^mf/exact:  t1: 1.00/1 (MATCH),  t3: 1526/5 (~305x),  t5: 48.6/9 (~5.4x)  at L=8.
+NOTE: local runs above are PROTOTYPE / bug-gating only; the benchmark compute
+runs on the cluster (section 5). Oracle was also run locally to read reference
+values. No local benchmark "run" is claimed (no deviations.jsonl entry needed).
+
+## 4. The honest deviation (the scientific result)
+
+K^mf(t) = g(t)^L:
+  - t=1: g(1)=1 exactly -> K^mf(1)=1 for ALL L, matching exact SFF 2*1-1=1. Mean
+    field is EXACT at the trivial short-time point, at arbitrary size.
+  - t>=2: g(t)!=1 -> K^mf(t) DIVERGES exponentially in L (g(t)>2 for t=3,4 -> even
+    overshoots the plateau N=2^L; -> 2^L for large t). The exact SFF is
+    L-INDEPENDENT (2t-1). So mean field has NO thermodynamic limit for the SFF and
+    the deviation GROWS without bound with L. Root cause: mean field factorizes the
+    many-body operator into a product spectrum, discarding exactly the many-body
+    level correlations that ARE the RMT ramp. Catastrophic on the physical ramp;
+    correct only at t=1 and (asymptotically, as the plateau height N) at large t.
+
+## 5. Cluster runs (hpc2, via scripts/harness_slurm.sh)
+
+Compute script: campaigns/.../kicked-ising-floquet--mf/mf_sff.py (numpy only, parallel).
+Sbatch wrapper: campaigns/.../kicked-ising-floquet--mf/run_mf_sff.sbatch.
+Remote workdir: /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--mf/
+  cell-private venv: uv venv --python /usr/bin/python3 --system-site-packages (numpy 1.24.4).
+Since K^mf=g(t)^L factorizes (single-site quantity ^L), there is no many-body
+compute frontier. The genuine size frontier is the DIRECT-PRODUCT-MC crossover:
+the largest L at which a naive disorder Monte Carlo of <Π_j 4cos^2> still recovers
+g(t)^L before the log-normal tail / variance explosion takes over. The job spends
+its budget pushing that crossover (high nreal) + nailing g(t) to high precision.
+
+precheck: ssh_ok true, repo /hpc2hdd/home/hzhou361/quantum.harness OK.
+probe-partitions: i64m512u (Low tier, 41 mix nodes free cores) chosen — 64c single
+  node, low mem; no need for a128/bigmem. Default + cheapest.
+SUBMIT #1 (harness_slurm.sh submit --script <wrapper> --partition i64m512u --time 01:00:00 --cpus 64):
+  job_id 10024218  partition i64m512u  cpus 64  -> PENDING (Priority). i64m512u
+  saturated by the campaign (63 alloc nodes full, no fully-free 64-core node; 37
+  queued). CANCELLED 10024218 before it ran (scancel; 0 CPUTimeRaw, never started).
+SUBMIT #2 (resubmit to the one idle Low-tier node found live via sinfo):
+  probe: i96m3tu had 1 fully-idle 96-core node (Low tier, plain-u). Resubmitted there.
+  job_id 10024236  partition i96m3tu  walltime 01:00:00  cpus 64
+  -> RUNNING immediately on node bigmem-4. Startup log healthy: exact g(t)=
+     1,1.5,2.5,2.375,1.625 printed; parallel g-MC (6e10) underway. Est wall ~25 min.
+  Accounting: 10024218 = cancelled/never-ran (0 core-h).
+
+MID-RUN INTERVENTION on 10024236: at 6.5 min only 2 of 9 crossover-L values were
+done. Root cause: 64 processes doing arccos on large (rows x L) 2D arrays saturate
+the bigmem node's memory bandwidth (~34 s/chunk vs <1 s expected) -> extrapolated
+~3.6 h for part B, which would TIMEOUT at the 1 h cap AND (manifest was written only
+at the end) lose ALL output. CANCELLED 10024236 to stop the waste.
+  sacct 10024236: State CANCELLED, Elapsed 00:07:10, CPUTimeRAW 27520 s = 7.644 core-h
+  (ran 430 s x 64 cores). RECORDED against the 200 core-h cell fuse.
+FIXES to mf_sff.py before resubmit (first-principles, not a patch):
+  (i) cache-friendly product chunks (rows*L ~ 2e6, was 2e7) -> avoids the memory-
+      bandwidth wall; (ii) nreal_prod 5e8 -> 1e7 (crossover L shifts only
+      logarithmically with sample count, so the finding is preserved); (iii) Lprod
+      capped at 100 (MC has already collapsed well before then); (iv) INCREMENTAL
+      manifest writes -- dumped after part A and after every crossover-L, so a
+      kill/timeout can never lose the essential K^mf=g^L result (CLAUDE.md per-cell
+      incremental-write discipline).
+SUBMIT #3 (resubmit fixed script to the same idle Low-tier node):
+  probe: i96m3tu still had 1 idle 96-core node. job_id 10024275  partition i96m3tu
+  node bigmem-4  cpus 64  walltime 00:40:00  -> RUNNING immediately.
+  COMPLETED in 81.6 s (Elapsed 00:01:22). manifest.json fetched (rsync) to cell dir.
+
+## 6. Results (from fetched manifest.json + slurm-10024275.out)
+
+g(t) exact quadrature = 1, 3/2, 5/2, 19/8, 13/8; g_mc (2e10 samples) agrees to
+err ~1e-5. K^mf(t)=g(t)^L:
+  L=8 : t1=1.0000 (exact 1), t3=1525.88 (exact 5), t5=48.621 (exact 9)
+  L=10: t1=1.0000,           t3=9536.74,           t5=128.39
+  L=760 (largest, float frontier): t1=1.0000 (rel_err ~1e-13), t3=2.72e302, t5=1.77e160
+Crossover (direct product MC, nreal=1e7) mc/gL: L<=20 ~1.0; L28 t1=0.917; L40
+  t1=0.841,t5=3.78; L56 t1=0.155; L100 t1~0,t3=0.567 -> MC-estimability frontier
+  ~L=20-28 (t3 with the largest g holds to ~L=56); beyond it the analytic
+  factorization g^L is required (log-normal tail / variance explosion).
+
+## 7. Accounting (sacct-exact CPUTimeRAW, auditor cross-check)
+
+  10024218  CANCELLED  Elapsed 00:00:00  CPUTimeRAW      0 s  -> 0.0000 core-h (never ran)
+  10024236  CANCELLED  Elapsed 00:07:10  CPUTimeRAW  27520 s  -> 7.6444 core-h (ran then cancelled)
+  10024275  COMPLETED  Elapsed 00:01:22  CPUTimeRAW   5248 s  -> 1.4578 core-h (the real run)
+  TOTAL cell = 32768 s = 9.1022 core-h  (per-run cap 100: max 7.64 OK; cell fuse 200: OK)
+
+## 8. Cleanup
+Remote workdir /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--mf/ deleted
+after verifying manifest.json + slurm log were fetched to the cell dir.
+
+## 9. Audit record fixes (coordinator audit, 2026-07-21)
+(1) result.json L=760,t=3: replaced the hand-rounded "2.7175e302 / 5.435e301" (not
+derivable from any artifact; manifest has value:null via the log10K>=300 guard) with
+value:null + rel_err:null matching the manifest, plus clearly-labeled analytic-
+extrapolation fields recomputed EXACTLY as float(Fraction(5,2)**760) =
+2.7189836167304094e302 (rel_err 5.4379672334608185e301), consistent with the
+manifest's run-produced log10 = 302.4344065907487 to ~12 digits; deviations.jsonl
+wording reconciled. (2) The Weiss-decoupling quote sits at method-mf SKILL.md:29,
+not :30 — corrected in all five records (result.json x2, run.log, worker-report.md,
+mf_sff.py docstring). No other physics values changed.
+
+## Note on factual contention
+None. Oracle self-test passes; oracle reference values reproduced. The only
+subtlety is that mean field TRIVIALIZES this observable (factorizes the many-body
+trace to a single-site quantity ^L), so "largest size" carries no compute frontier
+and the deviation diverges with L -- reported honestly as the intrinsic bias.
+FINAL: status COMPLETED.
