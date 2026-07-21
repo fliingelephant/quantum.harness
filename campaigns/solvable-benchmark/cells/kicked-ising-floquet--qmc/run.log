@@ -1,0 +1,137 @@
+# kicked-ising-floquet × qmc — run.log
+
+Worker investigation record. Verdict: UNSUITABLE (observable-inexpressibility +
+explicit domain exclusion). Zero QMC compute; no slurm submission; no remote
+workdir created. The only local execution was the reference oracle, which the
+brief instructs ("run it yourself and validate against it").
+
+================================================================================
+1. SCORED OBSERVABLE (from the model card + oracle)
+================================================================================
+
+Model: self-dual kicked-Ising Floquet, U_F = e^{-iH_K} e^{-iH_I}, PBC, with
+  H_I = J Σ σ^z σ^z + Σ h_j σ^z   (Ising + i.i.d. longitudinal disorder h_j),
+  H_K = b Σ σ^x                    (transverse kick),   self-dual |J|=|b|=π/4.
+
+Scored quantity = the disorder-averaged real-time SPECTRAL FORM FACTOR
+(.knowledge/solvable/kicked-ising-floquet/ORACLE.md:13-21, oracle.py:19-32):
+
+    K(t) = ⟨ | tr U_F^t[h] |^2 ⟩_h ,   integer Floquet time t = 1..tmax.
+
+Oracle output keys: sff_selfdual_t{1..5}, sff_control_t{1..5} (oracle.py:143-155).
+BKP thermodynamic-limit target: K(t) → 2t−1 (t odd, ≤5), 2t (t odd, ≥7)
+[Bertini–Kos–Prosen, PRL 121, 264101 (2018)].
+
+Oracle mechanics (oracle.py:114-140): build U_F = kick · diag(e^{-iE_z}),
+take its eigenphases E = e^{i·angle(eigvals(U_F))}, form Σ_n E_n^t, square the
+modulus, average over disorder. This is EXACT DIAGONALIZATION of a UNITARY and a
+spectral statistic of its eigenphases (COE level statistics) — NOT a Monte Carlo
+thermal average.
+
+================================================================================
+2. ORACLE VALIDATION RUN (local reference, sanctioned by the brief)
+================================================================================
+
+$ cd .knowledge/solvable && uv run python kicked-ising-floquet/oracle.py
+  twoway_UF_residual = 3.834139181812232e-15     # U_F assembly self-consistent
+  sff_selfdual_t1 = 0.7304170452747974           # BKP band around 2t−1 = 1
+  sff_control_t1  = 6.296992531119901            # b=π/5 control leaves the band
+  sff_selfdual_t2 = 1.8052064888073878
+  sff_control_t2  = 3.643277770436681
+  sff_selfdual_t3 = 4.269674511857976            # band around 2t−1 = 5
+  sff_control_t3  = 8.37460992942065
+  sff_selfdual_t4 = 3.7385191813814598
+  sff_control_t4  = 10.06444880162905
+  sff_selfdual_t5 = 10.06444880162905
+  sff_control_t5  = 9.160860490353024
+Oracle reproduces the BKP odd-t ramp (K(1)≈0.73→1, K(3)≈4.27→5) at L=8, nreal=48.
+Observable confirmed = real-time SFF, exactly as read from the card.
+
+================================================================================
+3. METHOD-CARD SCAN (method-qmc + all tool skills it selects)
+================================================================================
+
+Full re-read of skills/method-qmc/SKILL.md (254 lines) + adversarial grep across
+skills/method-qmc, skills/using-sse, skills/using-cpmc-lab for
+"real-time|floquet|form factor|spectral form|unitary trace|periodically driven".
+
+Every method-qmc route samples one of two static objects, never a real-time one:
+  - SSE:  Z = Tr e^{−βH} operator-string expansion; finite-T ⟨O⟩ in a fixed basis
+          (SKILL.md:229); ground states via β→large (SKILL.md:12,32).
+  - CPMC/AFQMC: imaginary-time ground-state projection / grand-canonical path
+          integral of a Hamiltonian (SKILL.md:230).
+  - DMC:  fixed-node ground state of plane-wave solids (SKILL.md:14).
+Details header (SKILL.md:211): "Stochastic sampling of a quantum partition
+function or ground-state projection." No route produces tr U_F^t.
+
+The ONLY hits for real-time / Floquet in the whole tree:
+  - SKILL.md:38 (the domain exclusion, quoted below).
+  - "structure factor" = a STATIC thermal observable S(q) (SKILL.md:32,
+    qmc-methodology.md:206), i.e. ⟨|m(q)|²⟩ — NOT the spectral form factor K(t).
+No estimator anywhere for a trace of powers of a real-time unitary.
+
+================================================================================
+4. RULING — UNSUITABLE, two independent grounds
+================================================================================
+
+GROUND A — OBSERVABLE-INEXPRESSIBILITY (primary; the accepted toric-code--qmc
+structure). The only method-qmc route applicable to a quantum-spin model is SSE.
+SSE measures only thermal expectation values ⟨O⟩ = Tr(O e^{−βH})/Z; its observable
+set is verbatim:
+  "It computes finite-`T` observables: energy, magnetization, uniform/staggered
+   susceptibility, Binder ratios, specific heat, correlation functions."
+   — skills/using-sse/references/sse-api.md:18-19
+  "finite-temperature observables (susceptibility, magnetization, structure
+   factor, stiffness, energy, Binder ratios)" — skills/method-qmc/SKILL.md:32
+None of these is K(t) = ⟨|tr U_F^t|²⟩. There is no estimator for a trace of powers
+of a real-time unitary. Deeper: the kicked-Ising Floquet system is defined by a
+UNITARY U_F, not a Hamiltonian with a spectrum bounded below — it has neither a
+Gibbs partition function Z = Tr e^{−βH} nor a ground state for QMC to sample, so
+there is nothing for SSE (Z), CPMC (ground state), or DMC (ground state) to target.
+The SFF is a spectral statistic of eigenphases of U_F on the unit circle, which the
+oracle obtains by diagonalizing U_F (§1-2 above). CPMC/AFQMC and DMC are further
+excluded by domain — "single-band repulsive Hubbard ground state"
+(SKILL.md:31) and "plane-wave solids, using Quantum ESPRESSO orbitals"
+(SKILL.md:14) — neither is a disordered quantum-spin Floquet model.
+
+GROUND B — DOMAIN EXCLUSION (verbatim, file:line):
+  "- Real-time dynamics, generic unconstrained determinant QMC, or continuous-time
+   impurity QMC → out of scope for this card." — skills/method-qmc/SKILL.md:38
+K(t) = ⟨|tr U_F^t|²⟩ is a real-time observable: t is integer real (Floquet) time
+and U_F^t is the t-fold real-time propagator. Any stochastic route to |tr U_F^t|²
+(sampling ⟨n|U_F^t|n⟩ over basis states) is precisely "real-time dynamics" and
+"generic unconstrained determinant QMC" — both clauses of SKILL.md:38 exclude it.
+
+WHY THIS IS NOT THE REJECTED tfim-chain--vmc PRECEDENT (deviations.jsonl,
+2026-07-19T21:40, R13): that claim cited "When-NOT-to-use" EFFICIENCY advice while
+the observable (a ground-state energy/order parameter) was fully expressible by the
+method. Here the observable is genuinely INEXPRESSIBLE (Ground A) AND the exclusion
+line is a SCOPE statement — "out of scope for this card" — not "another method is
+cheaper/better." Contrast the sibling efficiency line at SKILL.md:39 ("A 1D/quasi-1D
+ground state → /method-mps (DMRG) is usually cheaper and near-exact"), which IS the
+efficiency form and would not justify UNSUITABLE. SKILL.md:38 is categorically
+different: it removes real-time dynamics from the card's domain.
+
+WHY THIS IS NOT THE aklt-chain--qmc PATH (COMPLETED-with-sign-wall): AKLT's scored
+observable was the ground-state energy per site — a genuine thermal ⟨O⟩ reachable by
+SSE β→large projection, so it was expressible → attempt → sign wall → COMPLETED.
+The kicked-Ising SFF is neither a thermal ⟨O⟩ nor a ground-state quantity; there is
+no β→large limit that yields it and no thermal estimator to write. The blocker is
+UPSTREAM of any sign problem — this is NOT a sign-problem argument (which the brief
+correctly flags as folklore → attempt), it is inexpressibility + scope exclusion.
+
+================================================================================
+5. ACCOUNTING
+================================================================================
+
+QMC slurm submissions: NONE. Remote workdir
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qmc/: NOT created (nothing
+to delete). core·h consumed on the cell budget: 0.00 (of 200 cap). sacct: nothing to
+reconcile (zero submissions). No deviations.jsonl entry: the only local execution was
+the sanctioned reference oracle (brief line 10), not a QMC compute job, so the
+raw-sbatch/local-execution deviation category does not apply — mirrors the
+toric-code--qmc UNSUITABLE cell (0 core·h, no deviation entry, no script).
+
+No runnable QMC script is produced because no compute path exists: the observable is
+inexpressible by every route (Ground A) and real-time dynamics is out of card scope
+(Ground B). Producing a script would imply an attemptable computation; there is none.
