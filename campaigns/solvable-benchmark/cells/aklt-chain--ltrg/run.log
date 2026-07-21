@@ -1,0 +1,102 @@
+# aklt-chain × ltrg — worker run log
+#
+# Oracle (exact, VBS ground state):  e0_per_site = -2/3,  <S^z_i S^z_{i+1}> = -4/9,
+#   string_order = -4/9,  numerical Haldane gap (L=8 PBC ED) = 0.6997.
+#   Convention: H = sum_bond [ S_i.S_j + (1/3)(S_i.S_j)^2 ], J=1, PBC. (oracle.py)
+#   NB: the brief's parenthetical "1/2(S.S)+1/6(S.S)^2+1/3" is the pure-projector
+#   form (E=0); it equals 1/2*(oracle H)+1/3 per bond. The ORACLE is authoritative:
+#   I use H = S.S + (1/3)(S.S)^2 so u(beta->inf) compares directly to -2/3.
+#
+# Method: baseline single-layer linear-cooling LTRG (Li et al. PRL 2011), q=3 spin-1,
+#   density-operator MPO rho ~ e^{-beta H}, symmetric Trotter (half-full-half),
+#   iTEBD 2-site unit cell, SVD-truncate operator bond to Dc (ITensors.jl svd).
+#   Spatial trace = binary-exponentiated transfer matrix -> u(beta), f(beta),
+#   <S^z S^z> are L-independent at large L (thermodynamic); finite L = L-site PBC ring.
+#   Cost ~ beta_warmup * Dc^3 (deep-beta tail is FREE: chi collapses to VBS rank ~4).
+# Ground-state target from beta->large: AKLT is GAPPED (Delta~0.70), so
+#   u(beta)-e0 ~ e^{-beta*Delta} (exponential) -> beta~30-40 saturates e0; the exact
+#   chi=2 VBS means the thermal MPO stays low-rank -> NO truncation-drift wall.
+#
+# UNSUITABLE check: method-ltrg card is a finite-T tensor-network method; the GS
+#   energy is legitimately reachable as beta->inf (card lists "beta -> large ->
+#   ground-state energy e0" as a verification limit). Observable expressible.
+#   -> NOT unsuitable; attempt. (No domain-exclusion quote applies.)
+
+## Local validation (no cluster time)
+2026-07-21 bond_check.jl: AKLT bond eigenvalues = {-2/3 (x4), 4/3 (x5)} exactly
+  (= 2 P2 - 2/3), S.S = {-2,-1x3,+1x5}. Hamiltonian construction VERIFIED.
+2026-07-21 ed_thermal_ref.py (uses oracle aklt_H): exact finite-T u(beta),f(beta)
+  for L=6,8 PBC. L=8: u(2)=-0.5199655, u(4)=-0.6380101, u(8)=-0.6654428,
+  u(16)=-0.6666630 -> -2/3 (residual 3.7e-6 at beta=16, exp. convergence).
+2026-07-21 local ITensors 0.9.30 (== remote): aklt_ltrg.jl end-to-end dry run.
+  ENGINE BUG GATE PASS: LTRG(L=8) vs ED(L=8) at beta=2 = 8.6e-6 (Trotter-limited).
+  THERMODYNAMIC (L=1024, Dc=60, tau=0.05, beta=16): u=-0.666664 rel_err 4.07e-6,
+  szsz=-0.444440 (4.4e-6) -> TWO independent oracle anchors matched.
+  chi(beta): 60 -> 36 (beta 8->16) as thermal MPO collapses to VBS (chi^2=4).
+  Note: finite-L=8 LTRG drifts from ED(L=8) at large beta (subleading transfer-
+  matrix eigenvalues are truncation-sensitive); thermodynamic trace (leading
+  eigenvalue) is robust -> the frontier reports the thermodynamic limit.
+
+## Cluster (hpc2)
+2026-07-21 Queue reality: i64m512r (brief-endorsed) estimates ~2-DAY start
+  (user jtang163 flooded the 12-node pool + campaign siblings floor my fairshare);
+  i64m512u & long_cpu also "N/A (Priority)"; a128m512u full. DEVIATION from brief's
+  i64m512r suggestion -> use the FREE `debug` partition (near-instant once my own
+  16-CPU debug budget frees from a sibling job; 30-min cap fits AKLT's cheap runs).
+2026-07-21 Local L-doubling ladder (same code/ITensors 0.9.30): L=2^20 vs 2^30
+  agree to 9.8e-8 (STABLE); 2^40 drifts 1e-4 (e_ba bond estimate corrupts, e_ab
+  fine -> |e_ab-e_ba| asymmetry is the blind gate); 2^60 overflows (~1e137).
+  Binary-exponentiation precision ceiling == tfim precedent's broken 2^40.
+  -> headline L = 2^30 (largest verified-stable); evidence: Lladder_local_grid.csv.
+
+## VALIDATION run (cluster): job 10020813, debug, 16c, 10:45 = 2.87 core.h, COMPLETED
+  ENV_READY ITensors=0.9.30 (== local dev env). Grid: L={8,2^20} beta={2,4,8,16}
+  tau={0.1,0.05} Dc={60,120}. Fetched -> results/aklt-ltrg-val/.
+  BUG GATE PASS: LTRG(L=8,beta=2,tau=0.05,Dc=60) = -0.5199743 vs ED -0.5199655
+  -> 8.8e-6 abs (Trotter-limited; tau=0.1 error 1.9e-4 ~ 0.02*tau^2, consistent).
+  Cluster == local to ~2e-9 (BLAS ordering noise).
+  THERMODYNAMIC: L=2^20 Dc=120 tau->0: u=-0.666663939 (rel_err 4.09e-6),
+  szsz=-0.444443974 (4.4e-6). Residual is THERMAL: Dc-independent (60 vs 120
+  agree 5e-9), decays e^{-0.76 beta} (matches gap 0.70) -> deeper beta kills it.
+  TWO-SIDED BRACKET: u(beta) -> -2/3 from above, f(beta) -> -2/3 from below
+  (f(16)=-0.66666648): e0 pinned inside [f,u], exponentially tight.
+  FRUSTRATION-FREE BONUS (confirmed): each AKLT bond term has the VBS as exact
+  eigenstate -> the Trotter product is EXACT on the GS component; Trotter error
+  only rides the e^{-beta*Delta} tail -> plateau clean, tau->0 a formality.
+  Rates (16c): Dc=120 warmup 0.93 s/step, tail ~0.02 s/step (chi 120->60 by
+  beta=16, collapsing toward VBS rank ~4) -> deep-beta cooling is nearly free.
+  Caveat: finite-L=8 rows at Dc=120,beta>=8 polluted by subleading-transfer-
+  eigenvalue gauge noise (~1e-3 at beta=16) -> bug gate valid at beta<=4;
+  thermodynamic (leading-eigenvalue) trace unaffected.
+
+## FRONTIER launch (debug, beta_max=256 for f1-f3 / 48 for f4, Ls={8,2^20,2^30}):
+  f1=10020942 Dc=60  taus={0.1,0.05,0.025} 8c   (running)
+  f2=10020943 Dc=120 taus={0.1,0.05}       8c   (running, concurrent w/ f1)
+  f3=10020944 Dc=120 tau=0.025             8c   (CANCELLED pre-start: projected
+     ~28 min at 8c vs 30-min debug kill, single cooling = total loss on timeout;
+     resubmitted as f3=10021018 SAME config at 16c, ~20 min, zero loss)
+  f4=10020945 Dc=180 tau=0.05              16c  (queued, runs alone)
+  Checkpoints beta={8,16,24,32,40,48,64,96,128,192,256} (f4: to 48).
+  Rationale: gapped chain saturates e0 by beta~40 (e^{-0.7*40}~7e-13); beta=256
+  demonstrates NO truncation wall (vs hubbard's beta~32 wall) on the ~free tail.
+
+## FRONTIER results (fetched 2026-07-21)
+  f1 10020942 COMPLETED 27:22x8c=3.65 core.h: Dc=60 3-tau beta=256 full grid.
+  f2 10020943 TIMEOUT   30:25x8c=4.06: tau=0.1 full grid + tau=0.05 checkpoints
+     to beta=192 recovered from PROGRESS lines (parse_progress.py, by design).
+  f3 10021018 TIMEOUT   30:28x16c=8.12: tau=0.025 checkpoints to beta=96
+     recovered (killed at beta=115 mid-cooling).
+  f4 10020945 COMPLETED 8:00x16c=2.13: Dc=180 tau=0.05 beta=48 full grid.
+  Merged: merged_grid.csv (204 rows; 17-digit grid rows preferred, 12-digit
+  PROGRESS recovery only for the killed coolings).
+
+## FINAL numbers (assemble_result.py, pre-registered blind gate)
+  Blind gate |e_ab-e_ba|<1e-8 at (2^30, Dc=120, tau=0.025): NO beta passes
+  (2^30 doubling-noise floor is 2e-8..2e-7) -> pre-registered fallback = max
+  recovered beta = 96. DISCLOSED: the gate itself measures the doubling floor.
+  HEADLINE  L=2^30, beta=96, Dc=120, tau->0: e0=-0.666666679  rel_err 1.79e-8
+  ANCHOR    L=2^20 (doubling-free), same point: e0 rel_err 1.75e-11 (method floor)
+  szsz -0.4444444124 (7.2e-8); f -0.666666679 (1.8e-8); beta-reach 256 (Dc=60,
+  disc ~3e-30, chi frozen 36 -> NO truncation wall; hubbard walled at beta~32);
+  Dc-convergence 1.6e-11 (60/120/180 at 2^20); ladder 2^20<->2^30: 1.2e-8.
+  TOTAL 20.83 / 200 core.h. Remote cell dir + results deleted after final fetch.

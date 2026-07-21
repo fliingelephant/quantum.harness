@@ -1,0 +1,47 @@
+PROGRESS stage=bootstrap run=aklt-ltrg-f4 Ls=8,1048576,1073741824 betas=8,16,24,32,40,48 taus=0.05 dcs=180 cutoff=1e-12 started=2026-07-21T04:30:15Z
+PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--ltrg/env
+ENV_READY ITensors=0.9.30
+PROGRESS stage=threads cpus=16
+PROGRESS stage=start model=aklt-chain method=ltrg Ls=8,1048576,1073741824 betas=8.0,16.0,24.0,32.0,40.0,48.0 taus=0.05 dcs=180 cutoff=1.00e-12
+PROGRESS stage=cooling-begin tau=0.05 Dc=180 steps=960 beta_max=48
+PROGRESS step tau=0.05 Dc=180 step=1/960 beta=0.05 chi=[9,20] disc=8.172e-13 wall=15.3s
+PROGRESS step tau=0.05 Dc=180 step=48/960 beta=2.4 chi=[180,180] disc=1.930e-11 wall=95.2s
+PROGRESS step tau=0.05 Dc=180 step=96/960 beta=4.8 chi=[180,171] disc=2.054e-12 wall=200.6s
+PROGRESS step tau=0.05 Dc=180 step=144/960 beta=7.2 chi=[143,143] disc=1.988e-13 wall=281.1s
+PROGRESS point tau=0.05 Dc=180 beta=8 L=8 energy=-0.665342674544 szsz=-0.4444701431 f=-0.666836393777 e_ab=-0.6653439468 e_ba=-0.6653414022 chi=[143,139] maxdisc=2.957e-11 wall=303.0s
+PROGRESS point tau=0.05 Dc=180 beta=8 L=1048576 energy=-0.66546684341 szsz=-0.4440614557 f=-0.666863117643 e_ab=-0.6654687437 e_ba=-0.6654649432 chi=[143,139] maxdisc=2.957e-11 wall=303.0s
+PROGRESS point tau=0.05 Dc=180 beta=8 L=1073741824 energy=-0.665467282439 szsz=-0.4440617486 f=-0.666863117643 e_ab=-0.6654687438 e_ba=-0.6654658211 chi=[143,139] maxdisc=2.957e-11 wall=303.0s
+PROGRESS step tau=0.05 Dc=180 step=192/960 beta=9.6 chi=[108,91] disc=5.606e-13 wall=337.0s
+PROGRESS step tau=0.05 Dc=180 step=240/960 beta=12 chi=[69,69] disc=9.636e-13 wall=364.6s
+PROGRESS step tau=0.05 Dc=180 step=288/960 beta=14.4 chi=[36,40] disc=9.690e-13 wall=378.6s
+PROGRESS point tau=0.05 Dc=180 beta=16 L=8 energy=-0.659318939191 szsz=-0.4427505037 f=-0.667366259274 e_ab=-0.6619070222 e_ba=-0.6567308562 chi=[36,38] maxdisc=2.957e-11 wall=382.5s
+PROGRESS point tau=0.05 Dc=180 beta=16 L=1048576 energy=-0.666663907812 szsz=-0.4444435712 f=-0.666666928697 e_ab=-0.6666639541 e_ba=-0.6666638615 chi=[36,38] maxdisc=2.957e-11 wall=382.5s
+PROGRESS point tau=0.05 Dc=180 beta=16 L=1073741824 energy=-0.666663960889 szsz=-0.4444436066 f=-0.666666928697 e_ab=-0.6666639541 e_ba=-0.6666639676 chi=[36,38] maxdisc=2.957e-11 wall=382.5s
+PROGRESS step tau=0.05 Dc=180 step=336/960 beta=16.8 chi=[36,38] disc=2.990e-15 wall=384.5s
+PROGRESS step tau=0.05 Dc=180 step=384/960 beta=19.2 chi=[36,38] disc=8.220e-17 wall=390.3s
+PROGRESS step tau=0.05 Dc=180 step=432/960 beta=21.6 chi=[36,38] disc=2.211e-18 wall=395.9s
+PROGRESS step tau=0.05 Dc=180 step=480/960 beta=24 chi=[36,38] disc=5.990e-20 wall=401.5s
+PROGRESS point tau=0.05 Dc=180 beta=24 L=8 energy=-0.666663966379 szsz=-0.4465151396 f=-0.666929112686 e_ab=-0.6666641235 e_ba=-0.6666638093 chi=[36,38] maxdisc=2.957e-11 wall=401.5s
+PROGRESS point tau=0.05 Dc=180 beta=24 L=1048576 energy=-0.666666660632 szsz=-0.4444441612 f=-0.66666668253 e_ab=-0.6666666602 e_ba=-0.666666661 chi=[36,38] maxdisc=2.957e-11 wall=401.5s
+PROGRESS point tau=0.05 Dc=180 beta=24 L=1073741824 energy=-0.666666858645 szsz=-0.4444442933 f=-0.66666668253 e_ab=-0.6666666602 e_ba=-0.6666670571 chi=[36,38] maxdisc=2.957e-11 wall=401.5s
+PROGRESS step tau=0.05 Dc=180 step=528/960 beta=26.4 chi=[36,38] disc=1.632e-21 wall=407.0s
+PROGRESS step tau=0.05 Dc=180 step=576/960 beta=28.8 chi=[36,38] disc=4.468e-23 wall=412.5s
+PROGRESS step tau=0.05 Dc=180 step=624/960 beta=31.2 chi=[36,38] disc=1.226e-24 wall=417.9s
+PROGRESS point tau=0.05 Dc=180 beta=32 L=8 energy=-0.666666664849 szsz=-0.4465164205 f=-0.666863405725 e_ab=-0.6666666641 e_ba=-0.6666666656 chi=[36,38] maxdisc=2.957e-11 wall=419.7s
+PROGRESS point tau=0.05 Dc=180 beta=32 L=1048576 energy=-0.6666666666 szsz=-0.4444441622 f=-0.666666678299 e_ab=-0.6666666667 e_ba=-0.6666666665 chi=[36,38] maxdisc=2.957e-11 wall=419.7s
+PROGRESS point tau=0.05 Dc=180 beta=32 L=1073741824 energy=-0.666666612791 szsz=-0.4444441263 f=-0.666666678299 e_ab=-0.6666666667 e_ba=-0.6666665589 chi=[36,38] maxdisc=2.957e-11 wall=419.7s
+PROGRESS step tau=0.05 Dc=180 step=672/960 beta=33.6 chi=[36,38] disc=3.374e-26 wall=423.3s
+PROGRESS step tau=0.05 Dc=180 step=720/960 beta=36 chi=[36,38] disc=9.323e-28 wall=428.6s
+PROGRESS step tau=0.05 Dc=180 step=768/960 beta=38.4 chi=[36,38] disc=2.699e-29 wall=433.9s
+PROGRESS point tau=0.05 Dc=180 beta=40 L=8 energy=-0.66666666668 szsz=-0.4465164211 f=-0.666824057859 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[36,38] maxdisc=2.957e-11 wall=437.5s
+PROGRESS point tau=0.05 Dc=180 beta=40 L=1048576 energy=-0.666666666641 szsz=-0.4444441622 f=-0.666666675972 e_ab=-0.6666666667 e_ba=-0.6666666666 chi=[36,38] maxdisc=2.957e-11 wall=437.5s
+PROGRESS point tau=0.05 Dc=180 beta=40 L=1073741824 energy=-0.666666640561 szsz=-0.4444441448 f=-0.666666675972 e_ab=-0.6666666667 e_ba=-0.6666666145 chi=[36,38] maxdisc=2.957e-11 wall=437.5s
+PROGRESS step tau=0.05 Dc=180 step=816/960 beta=40.8 chi=[36,38] disc=3.532e-30 wall=439.3s
+PROGRESS step tau=0.05 Dc=180 step=864/960 beta=43.2 chi=[36,38] disc=8.229e-30 wall=444.6s
+PROGRESS step tau=0.05 Dc=180 step=912/960 beta=45.6 chi=[36,38] disc=2.607e-30 wall=449.9s
+PROGRESS step tau=0.05 Dc=180 step=960/960 beta=48 chi=[36,38] disc=8.565e-30 wall=455.2s
+PROGRESS point tau=0.05 Dc=180 beta=48 L=8 energy=-0.666666666678 szsz=-0.4465164211 f=-0.666797825993 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[36,38] maxdisc=2.957e-11 wall=455.2s
+PROGRESS point tau=0.05 Dc=180 beta=48 L=1048576 energy=-0.666666666642 szsz=-0.4444441622 f=-0.666666674421 e_ab=-0.6666666667 e_ba=-0.6666666666 chi=[36,38] maxdisc=2.957e-11 wall=455.2s
+PROGRESS point tau=0.05 Dc=180 beta=48 L=1073741824 energy=-0.666666641544 szsz=-0.4444441455 f=-0.666666674421 e_ab=-0.6666666667 e_ba=-0.6666666164 chi=[36,38] maxdisc=2.957e-11 wall=455.2s
+FINAL beta_reach=48 L_thermo=1073741824 Dc_max=180 energy=-0.666666641544243 rel_err=3.7684e-08 szsz=-0.444444145467 output=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--ltrg/runs/aklt-ltrg-f4/rung.json
+PROGRESS stage=finished run=aklt-ltrg-f4 ended=2026-07-21T04:38:14Z exit_code=0
