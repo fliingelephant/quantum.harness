@@ -1,0 +1,16 @@
+=== lmg-mf frontier start 2026-07-21T10:06:43Z on cpu2-30 cpus=1 ===
+[lmg--mf] N=25,000,000,000 J=1.0 h=0.5  (broken phase)
+[mf] single-site Weiss SCF: e_MF=-0.312500000000000  m_x=0.433012701892219  m_z=0.250000000000000  seed=broken iters=1
+[mf] explicit real-space SCF (stream) over 25,000,000,000 spins: e_MF=-0.312500000000000  m_x=0.433012701892 m_z=0.250000000000 iters=25  (599.5s)
+    [sturm] step 10  e0 in [-0.312890625000000, -0.312304687500000]
+    [sturm] step 20  e0 in [-0.312500381469727, -0.312499809265137]
+    [sturm] step 30  e0 in [-0.312500000372529, -0.312499999813735]
+    [sturm] step 40  e0 in [-0.312500000003092, -0.312500000002547]
+    [sturm] step 50  e0 in [-0.312500000002680, -0.312500000002679]
+[ref] Sturm e0_per_spin(25,000,000,000) = -0.312500000002680   (7434.5s)
+[bench] e0:   MF=-0.312500000000000  oracle=-0.312500000002680  rel_err=8.574652e-12
+[bench] <Sx>/N (order param):  MF=0.433012701892219  oracle=0.433012701892219  rel_err=0.000e+00
+[bench] precision: |e0_sturm - fit(-0.3125-0.0669873/N)| = 1.11e-16  (must be << |corr|=2.68e-12)
+[out] wrote m_front.json
+[done] wall=8035.2s
+=== lmg-mf frontier done 2026-07-21T12:20:40Z ===

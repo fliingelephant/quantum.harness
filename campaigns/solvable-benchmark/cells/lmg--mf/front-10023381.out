@@ -1,0 +1,4 @@
+=== lmg-mf frontier start 2026-07-21T10:02:25Z on cpu2-30 cpus=1 ===
+[lmg--mf] N=25,000,000,000 J=1.0 h=0.5  (broken phase)
+[mf] single-site Weiss SCF: e_MF=-0.312500000000000  m_x=0.433012701892219  m_z=0.250000000000000  seed=broken iters=1
+slurmstepd: error: *** JOB 10023381 ON cpu2-30 CANCELLED AT 2026-07-21T18:05:30 ***

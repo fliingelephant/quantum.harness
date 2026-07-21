@@ -1,0 +1,35 @@
+{
+  "cell": "lmg--mf",
+  "N": 1000000,
+  "J": 1.0,
+  "h": 0.5,
+  "phase": "broken",
+  "method": "mean field (Weiss self-consistent field)",
+  "e_mf": -0.3125,
+  "mx_mf": 0.4330127018922193,
+  "mz_mf": 0.25,
+  "mf_seed": "broken",
+  "mf_iters": 1,
+  "e0_oracle": -0.31250006698738747,
+  "oracle_source": "exact j=N/2 collective-block lowest eigenvalue (matrix-free Sturm bisection)",
+  "rel_err_e0": 2.1435959395508082e-07,
+  "sx_order_mf": 0.4330127018922193,
+  "sx_order_oracle": 0.4330127018922193,
+  "rel_err_sx_order": 0.0,
+  "sturm_seconds": 0.29775142669677734,
+  "wall_seconds": 4.063421010971069,
+  "explicit_scf": {
+    "e": -0.3124999999999997,
+    "mx": 0.4330127091774507,
+    "mz": 0.24999998738160845,
+    "iters": 11,
+    "N": 1000000
+  },
+  "cross_check": {
+    "e0_eigh": -0.3125000669873874,
+    "abs_diff_sturm_vs_eigh": 5.551115123125783e-17
+  },
+  "host": "cpu2-3",
+  "python": "3.12.13",
+  "numpy": "2.4.6"
+}

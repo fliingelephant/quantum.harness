@@ -1,0 +1,42 @@
+=== lmg-mf smoke start 2026-07-21T09:53:02Z on cpu2-3 cpus=2 ===
+[lmg--mf] N=1,000,000 J=1.0 h=0.5  (broken phase)
+[mf] single-site Weiss SCF: e_MF=-0.312500000000000  m_x=0.433012701892219  m_z=0.250000000000000  seed=broken iters=1
+[mf] explicit real-space SCF over 1,000,000 spins: e_MF=-0.312500000000000  m_x=0.433012709177 m_z=0.249999987382 iters=11  (0.2s)
+    [sturm] step 10  e0 in [-0.312890625000000, -0.312304687500000]
+    [sturm] step 20  e0 in [-0.312500381469727, -0.312499809265137]
+    [sturm] step 30  e0 in [-0.312500067427754, -0.312500066868961]
+    [sturm] step 40  e0 in [-0.312500066987923, -0.312500066987377]
+    [sturm] step 50  e0 in [-0.312500066987388, -0.312500066987387]
+[ref] Sturm e0_per_spin(1,000,000) = -0.312500066987387   (0.3s)
+[ref] eigh_tridiagonal cross-check: e0=-0.312500066987387  |sturm-eigh|=5.55e-17
+[bench] e0:   MF=-0.312500000000000  oracle=-0.312500066987387  rel_err=2.143596e-07
+[bench] <Sx>/N (order param):  MF=0.433012701892219  oracle=0.433012701892219  rel_err=0.000e+00
+[out] wrote m_1e6.json
+[done] wall=4.1s
+[lmg--mf] N=100,000,000 J=1.0 h=0.5  (broken phase)
+[mf] single-site Weiss SCF: e_MF=-0.312500000000000  m_x=0.433012701892219  m_z=0.250000000000000  seed=broken iters=1
+[mf] explicit real-space SCF over 100,000,000 spins: e_MF=-0.312500000000000  m_x=0.433012709177 m_z=0.249999987382 iters=11  (21.6s)
+    [sturm] step 10  e0 in [-0.312890625000000, -0.312304687500000]
+    [sturm] step 20  e0 in [-0.312500381469727, -0.312499809265137]
+    [sturm] step 30  e0 in [-0.312500000931323, -0.312500000372529]
+    [sturm] step 40  e0 in [-0.312500000669934, -0.312500000669388]
+    [sturm] step 50  e0 in [-0.312500000669873, -0.312500000669873]
+[ref] Sturm e0_per_spin(100,000,000) = -0.312500000669873   (29.9s)
+[ref] eigh_tridiagonal cross-check: e0=-0.312500000669873  |sturm-eigh|=2.22e-16
+[bench] e0:   MF=-0.312500000000000  oracle=-0.312500000669873  rel_err=2.143593e-09
+[bench] <Sx>/N (order param):  MF=0.433012701892219  oracle=0.433012701892219  rel_err=0.000e+00
+[out] wrote m_1e8.json
+[done] wall=130.0s
+[lmg--mf] N=1,000,000,000 J=1.0 h=0.5  (broken phase)
+[mf] single-site Weiss SCF: e_MF=-0.312500000000000  m_x=0.433012701892219  m_z=0.250000000000000  seed=broken iters=1
+    [sturm] step 10  e0 in [-0.312890625000000, -0.312304687500000]
+    [sturm] step 20  e0 in [-0.312500381469727, -0.312499809265137]
+    [sturm] step 30  e0 in [-0.312500000372529, -0.312499999813735]
+    [sturm] step 40  e0 in [-0.312500000067484, -0.312500000066939]
+    [sturm] step 50  e0 in [-0.312500000066988, -0.312500000066987]
+[ref] Sturm e0_per_spin(1,000,000,000) = -0.312500000066988   (295.0s)
+[bench] e0:   MF=-0.312500000000000  oracle=-0.312500000066988  rel_err=2.143601e-10
+[bench] <Sx>/N (order param):  MF=0.433012701892219  oracle=0.433012701892219  rel_err=0.000e+00
+[out] wrote m_1e9.json
+[done] wall=295.1s
+=== lmg-mf smoke done 2026-07-21T10:00:26Z ===
