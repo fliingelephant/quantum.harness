@@ -1,0 +1,2 @@
+L	momentum	parity	block_dim	expected_dim	matvec_s	julia_threads	omp_threads	vector_bytes	solver_memory_estimate_bytes
+18	0	0	131328068	131328068	10.311197105	8	8	1050624544	3151873632

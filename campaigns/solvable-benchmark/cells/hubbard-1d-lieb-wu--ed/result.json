@@ -1,0 +1,927 @@
+{
+  "artifacts": [
+    "brief.md",
+    "reset-directive.md",
+    "choices.json",
+    "result.json",
+    "worker-report.md",
+    "run.log",
+    "monitor-events.jsonl",
+    "accounting.tsv",
+    "sacct-close.psv",
+    "salvage-validation.tsv",
+    "l16-observables.tsv",
+    "l20-observables.tsv",
+    "scale-8.tsv",
+    "scale-16.tsv",
+    "scale-32.tsv",
+    "scale-64.tsv",
+    "close_sacct.sh",
+    "hubbard_ed_symmetry.jl",
+    "hubbard-1d-lieb-wu--ed_run.sh",
+    "submit_rung.sh",
+    "monitor_job.py",
+    "assemble_close_result.py",
+    "plot_ladder.py",
+    "ladder.png",
+    "collect_accounting.sh",
+    "cleanup_remote.sh",
+    "cleanup-evidence.json",
+    "Project.toml",
+    "salvage/",
+    "attempt2/",
+    "submission-10015168.json",
+    "submission-10015182.json",
+    "submission-10023456.json",
+    "submission-10024039.json",
+    "submission-10024040.json",
+    "submission-10024059.json"
+  ],
+  "base_commit": "e9fea1c13a3ea1fc841b20691f5003fbecfec7ea",
+  "cell": "hubbard-1d-lieb-wu--ed",
+  "core_hours_total": 158.46777777777777,
+  "deviations": [
+    {
+      "cell": "hubbard-1d-lieb-wu--ed",
+      "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/run-attempt1.log:10",
+      "rule": "R8/R7",
+      "what": "Context7 failed on all three permitted XDiag documentation-resolution attempts; used the canonical in-repo XDiag tool card and API reference as the documentation of record.",
+      "why": "The audit redo identifies the documentation outage as an interaction-gate fork and explicitly requires this recorded fallback; no method, Hamiltonian, or solver route changed."
+    },
+    {
+      "cell": "hubbard-1d-lieb-wu--ed",
+      "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/run.log:63",
+      "rule": "R4/R7",
+      "what": "Removed the documented backend argument from Electron(L,nup,ndn) after installed XDiag v0.5.0 rejected both the keyword form and the in-repo reference's positional signature.",
+      "why": "The installed Electron constructor exposes only the three-argument fixed-charge form; using it preserves XDiag's package basis, fixed sector, Hamiltonian, and Lanczos route."
+    },
+    {
+      "cell": "hubbard-1d-lieb-wu--ed",
+      "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/monitor-events.jsonl:44",
+      "rule": "R14/R7",
+      "what": "The first monitor version emitted a false stall event for completed retry job 10007938 after the scheduler entry had disappeared and the manifest was already fetched; the heartbeat parser was corrected before production rungs.",
+      "why": "It compared an old zero-tick environment heartbeat after completion instead of evaluating only new heartbeats while RUNNING; no physics retry or cancellation followed from the false event."
+    },
+    {
+      "cell": "hubbard-1d-lieb-wu--ed",
+      "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/monitor-events.jsonl:271",
+      "rule": "R14/R7",
+      "what": "The 4.71-hour L=18 run used 57 queue checks, marginally above R14's approximate 10-50-check target.",
+      "why": "The 5-minute cadence was retained through a run that lasted longer than its rate projection so each interval had fresh CPU and output evidence; no checks were blind waits."
+    },
+    {
+      "cell": "hubbard-1d-lieb-wu--ed",
+      "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/run.log:159",
+      "rule": "R14/R7",
+      "what": "Monitoring of pending scale-probe job 10023456 lapsed for ~2 h when the worker session was cut by an API session limit; the job never started (sacct CPUTimeRAW=0) and was cancelled on resume after a node census showed its 64-core request could not be satisfied on i64m512u.",
+      "why": "Infrastructure interruption of the worker itself, not a fire-and-forget choice; queue history is fully reconstructable from sacct and the submission record, and no compute ran unmonitored."
+    },
+    {
+      "cell": "hubbard-1d-lieb-wu--ed",
+      "evidence": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/monitor-events.jsonl (last 10024059 event t=2026-07-21T13:33:06Z) + results/hubbard-1d-lieb-wu--ed-L20/slurm-10024059_1.out",
+      "rule": "R14/R7",
+      "what": "The L=20 production monitor process was killed at 13:33:06Z, 11 minutes before job 10024059 ended (13:44:21Z), leaving the final stretch without live pulses; completion was confirmed post-hoc from the flushed slurm log (lanczos_done, residual, target_complete, manifest_ready) and sacct.",
+      "why": "Background-task interruption on the worker host, not a fire-and-forget choice; monitor pulses cover 56 of 66.7 run minutes and the in-log 30 s heartbeats plus milestone lines cover the gap."
+    }
+  ],
+  "failure": null,
+  "fuse_tripped": false,
+  "l22_projection": {
+    "arithmetic": "measured L=20 anchor (job 10024059): 20.127 s/matvec at 64c on D=8.534e8, 192 effective matvecs; D22/D20 = 13.25 -> matvec 266.7 s; >=192 eff matvecs -> >=51,200 s = 14.2 h wall at 64c = ~910 core-h, over both the 100 core-h and 3 h caps; momentum-only 3-vector 543 GB > 500G node; L=24 parity 3-vector 3.66 TB > any node",
+    "block_dim": 11309934110,
+    "sector": "k=0 parity=+1 (L=22 == 2 mod 4)"
+  },
+  "l22_projection_core_h": 910.0,
+  "largest_single_run_core_h": 75.37333333333333,
+  "method_route": "matrix-free Lanczos ground-state eigenpair in fixed (N_up,N_down); translation momentum + reflection parity resolved for the frontier rung",
+  "runs": [
+    {
+      "core_h_request": 0.6666666666666666,
+      "core_h_sacct": 0.1111111111111111,
+      "exit_code": "1:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007933,
+          "note": "submitted_at=2026-07-19T23:49:19Z",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:49:26.503751Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007933,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:49:27.932690Z"
+        },
+        {
+          "bytes": 96,
+          "event": "tail-progress",
+          "job_id": 10007933,
+          "log": "results/hubbard-1d-lieb-wu--ed-L6/slurm-10007933_1.out",
+          "note": "PROGRESS stage=env_start L=6 env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ed/env",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:49:29.432709Z"
+        },
+        {
+          "bytes": 3306,
+          "event": "tail-progress",
+          "job_id": 10007933,
+          "log": "results/hubbard-1d-lieb-wu--ed-L6/slurm-10007933_1.out",
+          "note": "PROGRESS stage=julia_failed L=6 exit=1",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:41.286148Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007933,
+          "note": "check=27 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:52:48.952415Z"
+        },
+        {
+          "event": "salvaged",
+          "note": "pre-reset attempt-2 run; full monitor trace archived at attempt2/result.json runs[0] and attempt2/monitor-events.jsonl",
+          "t": "2026-07-20T07:52:41+08:00"
+        }
+      ],
+      "obs": [],
+      "partition": "debug",
+      "pending_reason": null,
+      "route_tag": "u1",
+      "size": 6,
+      "slurm_job": 10007933,
+      "state": "FAILED",
+      "timeline": {
+        "ended": "2026-07-20T07:52:41+08:00",
+        "started": "2026-07-20T07:49:21+08:00",
+        "submitted": "2026-07-20T07:49:20+08:00"
+      },
+      "wall_s": 200
+    },
+    {
+      "core_h_request": 0.16666666666666666,
+      "core_h_sacct": 0.01888888888888889,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007938,
+          "note": "submitted_at=2026-07-19T23:53:24Z",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:53:32.273493Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007938,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:53:33.702146Z"
+        },
+        {
+          "bytes": 660,
+          "event": "tail-progress",
+          "job_id": 10007938,
+          "log": "results/hubbard-1d-lieb-wu--ed-L6/slurm-10007938_1.out",
+          "note": "PROGRESS t=2026-07-19T23:53:34Z stage=probe matvec_s=0.000213169 hermiticity_error=1.1102230246251565e-16",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:53:34.945547Z"
+        },
+        {
+          "bytes": 14814,
+          "event": "tail-progress",
+          "job_id": 10007938,
+          "log": "results/hubbard-1d-lieb-wu--ed-L6/slurm-10007938_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L6/cells/L6/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L6",
+          "t": "2026-07-19T23:54:05.967760Z"
+        },
+        {
+          "event": "salvaged",
+          "note": "pre-reset attempt-2 run; full monitor trace archived at attempt2/result.json runs[1] and attempt2/monitor-events.jsonl",
+          "t": "2026-07-20T07:54:01+08:00"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.06574818028197668,
+          "sigma": null,
+          "value": -0.6114510298121066
+        },
+        {
+          "name": "e0_per_site_finite_L6_crosscheck",
+          "oracle": -0.6114510298121615,
+          "rel_err": 8.969650019778556e-14,
+          "sigma": null,
+          "value": -0.6114510298121066
+        }
+      ],
+      "partition": "debug",
+      "pending_reason": null,
+      "route_tag": "u1",
+      "size": 6,
+      "slurm_job": 10007938,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T07:54:01+08:00",
+        "started": "2026-07-20T07:53:27+08:00",
+        "submitted": "2026-07-20T07:53:26+08:00"
+      },
+      "wall_s": 34
+    },
+    {
+      "core_h_request": 0.6666666666666666,
+      "core_h_sacct": 0.04,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007941,
+          "note": "submitted_at=2026-07-19T23:54:39Z",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:54:47.683976Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007941,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:54:48.981463Z"
+        },
+        {
+          "bytes": 244,
+          "event": "tail-progress",
+          "job_id": 10007941,
+          "log": "results/hubbard-1d-lieb-wu--ed-L10/slurm-10007941_1.out",
+          "note": "PROGRESS stage=heartbeat L=10 pid=3644226 cpu_ticks=0 rss_kb=380",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:54:50.215324Z"
+        },
+        {
+          "bytes": 23362,
+          "event": "tail-progress",
+          "job_id": 10007941,
+          "log": "results/hubbard-1d-lieb-wu--ed-L10/slurm-10007941_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L10/cells/L10/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:55:21.399340Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007941,
+          "note": "check=5 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L10",
+          "t": "2026-07-19T23:55:21.399634Z"
+        },
+        {
+          "event": "salvaged",
+          "note": "pre-reset attempt-2 run; full monitor trace archived at attempt2/result.json runs[2] and attempt2/monitor-events.jsonl",
+          "t": "2026-07-20T07:55:17+08:00"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.016911973173014183,
+          "sigma": null,
+          "value": -0.5834322635769236
+        }
+      ],
+      "partition": "i64m512u",
+      "pending_reason": null,
+      "route_tag": "u1",
+      "size": 10,
+      "slurm_job": 10007941,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T07:55:17+08:00",
+        "started": "2026-07-20T07:54:41+08:00",
+        "submitted": "2026-07-20T07:54:41+08:00"
+      },
+      "wall_s": 36
+    },
+    {
+      "core_h_request": 4.0,
+      "core_h_sacct": 0.08,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007943,
+          "note": "submitted_at=2026-07-19T23:55:44Z",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:55:51.576214Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007943,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:55:52.903311Z"
+        },
+        {
+          "bytes": 245,
+          "event": "tail-progress",
+          "job_id": 10007943,
+          "log": "results/hubbard-1d-lieb-wu--ed-L12/slurm-10007943_1.out",
+          "note": "PROGRESS stage=heartbeat L=12 pid=1271514 cpu_ticks=0 rss_kb=1416",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:55:54.098141Z"
+        },
+        {
+          "bytes": 30378,
+          "event": "tail-progress",
+          "job_id": 10007943,
+          "log": "results/hubbard-1d-lieb-wu--ed-L12/slurm-10007943_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L12/cells/L12/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:56:32.340431Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007943,
+          "note": "check=4 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L12",
+          "t": "2026-07-19T23:56:32.340844Z"
+        },
+        {
+          "event": "salvaged",
+          "note": "pre-reset attempt-2 run; full monitor trace archived at attempt2/result.json runs[3] and attempt2/monitor-events.jsonl",
+          "t": "2026-07-20T07:56:21+08:00"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.0051710134927121015,
+          "sigma": null,
+          "value": -0.5766961302010226
+        }
+      ],
+      "partition": "i64m512u",
+      "pending_reason": null,
+      "route_tag": "u1",
+      "size": 12,
+      "slurm_job": 10007943,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T07:56:21+08:00",
+        "started": "2026-07-20T07:55:45+08:00",
+        "submitted": "2026-07-20T07:55:45+08:00"
+      },
+      "wall_s": 36
+    },
+    {
+      "core_h_request": 16.0,
+      "core_h_sacct": 0.4266666666666667,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007946,
+          "note": "submitted_at=2026-07-19T23:56:49Z",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:56:56.385468Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007946,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:56:57.777918Z"
+        },
+        {
+          "bytes": 446,
+          "event": "tail-progress",
+          "job_id": 10007946,
+          "log": "results/hubbard-1d-lieb-wu--ed-L14/slurm-10007946_1.out",
+          "note": "PROGRESS t=2026-07-19T23:56:59Z stage=dimension block_dim=11778624 expected_dim=11778624",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:56:59.194412Z"
+        },
+        {
+          "bytes": 34577,
+          "event": "tail-progress",
+          "job_id": 10007946,
+          "log": "results/hubbard-1d-lieb-wu--ed-L14/slurm-10007946_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L14/cells/L14/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:58:28.572325Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007946,
+          "note": "check=6 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L14",
+          "t": "2026-07-19T23:58:28.572614Z"
+        },
+        {
+          "event": "salvaged",
+          "note": "pre-reset attempt-2 run; full monitor trace archived at attempt2/result.json runs[4] and attempt2/monitor-events.jsonl",
+          "t": "2026-07-20T07:58:26+08:00"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.006989103277479621,
+          "sigma": null,
+          "value": -0.5777392217040199
+        }
+      ],
+      "partition": "i64m512u",
+      "pending_reason": null,
+      "route_tag": "u1",
+      "size": 14,
+      "slurm_job": 10007946,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T07:58:26+08:00",
+        "started": "2026-07-20T07:56:50+08:00",
+        "submitted": "2026-07-20T07:56:50+08:00"
+      },
+      "wall_s": 96
+    },
+    {
+      "core_h_request": 16.0,
+      "core_h_sacct": 4.96,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007952,
+          "note": "submitted_at=2026-07-19T23:58:50Z",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-19T23:58:59.238963Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007952,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "state": "RUNNING",
+          "t": "2026-07-19T23:59:00.671627Z"
+        },
+        {
+          "bytes": 585,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS t=2026-07-19T23:58:59Z stage=operator term_count=17 isreal=true vector_bytes=1325095200 solver_memory_estimate_bytes=3975285600",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-19T23:59:01.940705Z"
+        },
+        {
+          "bytes": 42943,
+          "event": "tail-progress",
+          "job_id": 10007952,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16/slurm-10007952_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L16/cells/L16/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:17:34.368236Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007952,
+          "note": "check=35 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L16",
+          "t": "2026-07-20T00:17:34.368609Z"
+        },
+        {
+          "event": "salvaged",
+          "note": "pre-reset attempt-2 run; full monitor trace archived at attempt2/result.json runs[5] and attempt2/monitor-events.jsonl",
+          "t": "2026-07-20T08:17:28+08:00"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.003786746803350047,
+          "sigma": null,
+          "value": -0.575901935748332
+        }
+      ],
+      "partition": "i64m512u",
+      "pending_reason": null,
+      "route_tag": "u1",
+      "size": 16,
+      "slurm_job": 10007952,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T08:17:28+08:00",
+        "started": "2026-07-20T07:58:52+08:00",
+        "submitted": "2026-07-20T07:58:51+08:00"
+      },
+      "wall_s": 1116
+    },
+    {
+      "core_h_request": 96.0,
+      "core_h_sacct": 75.37333333333333,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10007982,
+          "note": "submitted_at=2026-07-20T00:18:09Z",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:18:19.249734Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10007982,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "state": "RUNNING",
+          "t": "2026-07-20T00:18:20.587847Z"
+        },
+        {
+          "bytes": 589,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS t=2026-07-20T00:18:20Z stage=operator term_count=19 isreal=true vector_bytes=18911235200 solver_memory_estimate_bytes=56733705600",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T00:18:21.803992Z"
+        },
+        {
+          "bytes": 87453,
+          "event": "tail-progress",
+          "job_id": 10007982,
+          "log": "results/hubbard-1d-lieb-wu--ed-L18/slurm-10007982_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L18/cells/L18/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T05:00:53.337673Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10007982,
+          "note": "check=57 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L18",
+          "t": "2026-07-20T05:00:53.338150Z"
+        },
+        {
+          "event": "salvaged",
+          "note": "pre-reset attempt-2 run; full monitor trace archived at attempt2/result.json runs[6] and attempt2/monitor-events.jsonl",
+          "t": "2026-07-20T13:00:50+08:00"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.003786277154202124,
+          "sigma": null,
+          "value": -0.5759016662968233
+        }
+      ],
+      "partition": "i64m512u",
+      "pending_reason": null,
+      "route_tag": "u1",
+      "size": 18,
+      "slurm_job": 10007982,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T13:00:50+08:00",
+        "started": "2026-07-20T08:18:11+08:00",
+        "submitted": "2026-07-20T08:18:10+08:00"
+      },
+      "wall_s": 16959
+    },
+    {
+      "core_h_request": 8.0,
+      "core_h_sacct": 1.0933333333333333,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "salvaged",
+          "note": "pre-reset attempt-3 validation; monitor trace at run.log lines 1-18: submitted, QOS throttle x3, PD->R 08:24:35, dimension L=14 tails, manifest_ready 08:28:27, one false stall event after completion (same parser artifact as attempt-2 deviation monitor-events.jsonl:44)",
+          "t": "2026-07-20T08:22:55Z"
+        }
+      ],
+      "note": "symmetry-resolved code validation: all momentum sectors at L=6,10,12,14 reconstruct C(L,L/2)^2; ground momentum k=0 (L=6,10,14) / k=pi (L=12); parity +1; energies match accepted U(1) values to <=4e-13 abs",
+      "obs": [
+        {
+          "name": "e0_per_site_L6_symmetry_vs_accepted_u1",
+          "oracle": -0.6114510298121066,
+          "rel_err": 4.902440294211392e-14,
+          "sigma": null,
+          "value": -0.6114510298121366
+        },
+        {
+          "name": "e0_per_site_L10_symmetry_vs_accepted_u1",
+          "oracle": -0.5834322635769236,
+          "rel_err": 3.784901408161992e-13,
+          "sigma": null,
+          "value": -0.5834322635771444
+        },
+        {
+          "name": "e0_per_site_L12_symmetry_vs_accepted_u1",
+          "oracle": -0.5766961302010226,
+          "rel_err": 6.897790515510004e-13,
+          "sigma": null,
+          "value": -0.5766961302014204
+        },
+        {
+          "name": "e0_per_site_L14_symmetry_vs_accepted_u1",
+          "oracle": -0.5777392217040199,
+          "rel_err": 1.6833812437090942e-13,
+          "sigma": null,
+          "value": -0.5777392217041172
+        }
+      ],
+      "partition": "debug",
+      "pending_reason": "QOSMaxCpuPerUserLimit (throttle, ~2 min)",
+      "route_tag": "sym-validate",
+      "size": 14,
+      "slurm_job": 10015168,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-20T16:28:26",
+        "started": "2026-07-20T16:24:20",
+        "submitted": "2026-07-20T16:22:45"
+      },
+      "wall_s": 246
+    },
+    {
+      "core_h_request": 16.0,
+      "core_h_sacct": 0.0,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "cancel",
+          "note": "attempt-3 L=18 scale probe on i64m512u: never started (PENDING reason=Priority ~1.7 h, monitor trace run.log lines 19-128); cancelled at campaign reset",
+          "t": "2026-07-20T18:13:42"
+        }
+      ],
+      "obs": [],
+      "partition": "i64m512u",
+      "pending_reason": "Priority",
+      "route_tag": "scale-cancelled",
+      "size": 18,
+      "slurm_job": 10015182,
+      "state": "CANCELLED by 203727",
+      "timeline": {
+        "ended": "2026-07-20T18:13:42",
+        "started": "None",
+        "submitted": "2026-07-20T16:29:18"
+      },
+      "wall_s": 0
+    },
+    {
+      "core_h_request": 16.0,
+      "core_h_sacct": 0.0,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "cancel",
+          "note": "close-pass scale probe resubmission on i64m512u: PENDING reason=Priority ~2 h; node census showed zero i64m512u nodes with >=64 free CPUs; scancel and resubmitted to a128m512u as 10024039 (queue navigation)",
+          "t": "2026-07-21T20:26:54"
+        }
+      ],
+      "obs": [],
+      "partition": "i64m512u",
+      "pending_reason": "Priority",
+      "route_tag": "scale-cancelled",
+      "size": 18,
+      "slurm_job": 10023456,
+      "state": "CANCELLED by 203727",
+      "timeline": {
+        "ended": "2026-07-21T20:26:54",
+        "started": "None",
+        "submitted": "2026-07-21T18:19:25"
+      },
+      "wall_s": 0
+    },
+    {
+      "core_h_request": 16.0,
+      "core_h_sacct": 4.888888888888889,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10024039,
+          "note": "submitted_at=2026-07-21T12:27:11Z",
+          "run": "hubbard-1d-lieb-wu--ed-scale18",
+          "t": "2026-07-21T12:27:33.012671Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10024039,
+          "note": "check=2 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-scale18",
+          "state": "RUNNING",
+          "t": "2026-07-21T12:27:55.036140Z"
+        },
+        {
+          "bytes": 92,
+          "event": "tail-progress",
+          "job_id": 10024039,
+          "log": "results/hubbard-1d-lieb-wu--ed-scale18/slurm-10024039_1.out",
+          "note": "PROGRESS stage=env_start env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ed/env",
+          "run": "hubbard-1d-lieb-wu--ed-scale18",
+          "t": "2026-07-21T12:27:55.590817Z"
+        },
+        {
+          "bytes": 3919,
+          "event": "tail-progress",
+          "job_id": 10024039,
+          "log": "results/hubbard-1d-lieb-wu--ed-scale18/slurm-10024039_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-scale18/cells/scale/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-scale18",
+          "t": "2026-07-21T12:32:12.139910Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10024039,
+          "note": "check=15 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-scale18",
+          "t": "2026-07-21T12:32:33.312926Z"
+        }
+      ],
+      "note": "thread-scaling probe on the L=18 k=0 momentum-only block (D=131,328,068): matvec 10.311/6.007/3.663/2.659 s at 8/16/32/64 threads",
+      "obs": [],
+      "partition": "a128m512u",
+      "pending_reason": null,
+      "route_tag": "scale",
+      "scaling": [
+        {
+          "block_dim": 131328068,
+          "matvec_s": 10.311197105,
+          "threads": 8
+        },
+        {
+          "block_dim": 131328068,
+          "matvec_s": 6.006591832,
+          "threads": 16
+        },
+        {
+          "block_dim": 131328068,
+          "matvec_s": 3.663300232,
+          "threads": 32
+        },
+        {
+          "block_dim": 131328068,
+          "matvec_s": 2.658961805,
+          "threads": 64
+        }
+      ],
+      "size": 18,
+      "slurm_job": 10024039,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-21T20:32:12",
+        "started": "2026-07-21T20:27:37",
+        "submitted": "2026-07-21T20:27:12"
+      },
+      "wall_s": 275
+    },
+    {
+      "core_h_request": 8.0,
+      "core_h_sacct": 0.29333333333333333,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "job_id": 10024040,
+          "note": "submitted_at=2026-07-21T12:27:15Z",
+          "run": "hubbard-1d-lieb-wu--ed-L16sym",
+          "t": "2026-07-21T12:27:40.172716Z"
+        },
+        {
+          "event": "PD->R",
+          "job_id": 10024040,
+          "note": "check=1 first RUNNING state",
+          "run": "hubbard-1d-lieb-wu--ed-L16sym",
+          "state": "RUNNING",
+          "t": "2026-07-21T12:27:40.821084Z"
+        },
+        {
+          "bytes": 713,
+          "event": "tail-progress",
+          "job_id": 10024040,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16sym/slurm-10024040_1.out",
+          "note": "PROGRESS t=2026-07-21T12:27:29Z stage=lanczos_start precision=1.0e-12 max_iterations=1000 random_seed=42",
+          "run": "hubbard-1d-lieb-wu--ed-L16sym",
+          "t": "2026-07-21T12:27:41.471967Z"
+        },
+        {
+          "bytes": 22780,
+          "event": "tail-progress",
+          "job_id": 10024040,
+          "log": "results/hubbard-1d-lieb-wu--ed-L16sym/slurm-10024040_1.out",
+          "note": "PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L16sym/cells/L16/manifest.json",
+          "run": "hubbard-1d-lieb-wu--ed-L16sym",
+          "t": "2026-07-21T12:28:24.146341Z"
+        },
+        {
+          "event": "left-queue",
+          "job_id": 10024040,
+          "note": "check=3 scheduler entry left squeue",
+          "run": "hubbard-1d-lieb-wu--ed-L16sym",
+          "t": "2026-07-21T12:28:24.146828Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.003786746803745775,
+          "sigma": null,
+          "value": -0.5759019357485591
+        },
+        {
+          "name": "e0_per_site_L16_accepted_u1_crosscheck",
+          "oracle": -0.575901935748332,
+          "rel_err": 3.942348418065759e-13,
+          "sigma": null,
+          "value": -0.5759019357485591
+        }
+      ],
+      "partition": "debug",
+      "pending_reason": null,
+      "route_tag": "sym",
+      "sector": {
+        "block_dim": 5177534,
+        "hermiticity_error": 1.3010426069826053e-16,
+        "momentum": 8,
+        "parity": 1,
+        "residual": 7.821619368707775e-06
+      },
+      "size": 16,
+      "slurm_job": 10024040,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-21T20:28:22",
+        "started": "2026-07-21T20:27:16",
+        "submitted": "2026-07-21T20:27:15"
+      },
+      "wall_s": 66
+    },
+    {
+      "core_h_request": 74.66666666666667,
+      "core_h_sacct": 71.18222222222222,
+      "e0_total": -11.505034661684936,
+      "exit_code": "0:0",
+      "monitor_events": [
+        {
+          "event": "submitted",
+          "note": "submitted_at=2026-07-21T12:33:14Z",
+          "t": "2026-07-21T12:33:39.486218Z"
+        },
+        {
+          "event": "PD->R",
+          "note": "check=5 first RUNNING state",
+          "t": "2026-07-21T12:37:46.158592Z"
+        }
+      ],
+      "obs": [
+        {
+          "name": "e0_per_site",
+          "oracle": -0.5737293678984545,
+          "rel_err": 0.0026534552194332544,
+          "sigma": null,
+          "value": -0.5752517330842468
+        }
+      ],
+      "partition": "a128m512u",
+      "pending_reason": "Priority (backfill wait)",
+      "route_tag": "sym",
+      "sector": {
+        "block_dim": 853386956,
+        "expected_dim": 853386956,
+        "hermiticity_error": 5.990217002982412e-17,
+        "julia_threads": 64,
+        "matvec_s": 20.127057244,
+        "momentum": 10,
+        "parity": 1,
+        "residual": 1.0878786608266672e-05,
+        "solve_wall_s": 3864.251114015
+      },
+      "size": 20,
+      "slurm_job": 10024059,
+      "state": "COMPLETED",
+      "timeline": {
+        "ended": "2026-07-21T21:44:21",
+        "started": "2026-07-21T20:37:37",
+        "submitted": "2026-07-21T20:33:14"
+      },
+      "wall_s": 4004
+    }
+  ],
+  "software": "XDiag.jl v0.5.0",
+  "status_runtime": "COMPLETED",
+  "unsuitable": null,
+  "worker_model": "gpt-5.6-sol (attempts 1-3); claude-fable-5 (close pass)",
+  "worktree_commit_close_pass": "a471eeed10507b207bd85aa049f1a7ea2e067817"
+}
