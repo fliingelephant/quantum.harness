@@ -1,0 +1,60 @@
+{
+  "algebra": "Pauli",
+  "assembly_s": 7.319285154342651,
+  "blas_threads": 8,
+  "boundary": "PBC×PBC (torus)",
+  "cell": "toric-code--polyopt",
+  "clarabel_version": "0.11.1",
+  "clique_count": 14,
+  "clique_size_histogram": {
+    "7": 6,
+    "8": 6,
+    "9": 2
+  },
+  "cpus": "8",
+  "cs_algo": "MF",
+  "dual_status": "FEASIBLE_POINT",
+  "e0_lb_per_qubit": -0.9999999998898047,
+  "ended": "2026-07-21T02:12:14.480Z",
+  "ham_build_s": 1.4966418743133545,
+  "julia_threads": 1,
+  "julia_version": "1.12.6",
+  "model": "2D toric code, L×L square torus, H = -Σ A_v - Σ B_p, PBC×PBC",
+  "moment_basis_size_histogram": {
+    "29": 6,
+    "37": 6,
+    "46": 2
+  },
+  "moment_matrix_block_count": 434,
+  "moment_matrix_block_histogram": {
+    "1": 380,
+    "2": 54
+  },
+  "moment_matrix_max_block": 2,
+  "n_unique_moment_matrix_elements": 19,
+  "nctssos_version": "0.1.0",
+  "node": "gpu3-9",
+  "objective_history": [
+    -17.999999998016484
+  ],
+  "objective_total": -17.999999998016484,
+  "observable": "e0 = E/(2L²) ground-state energy per qubit (certified lower bound)",
+  "oracle_e0_per_qubit": -1.0,
+  "order": 2,
+  "partition": "debug",
+  "primal_status": "FEASIBLE_POINT",
+  "qubits": 18,
+  "raw_status": "SOLVED",
+  "refinements": 0,
+  "rel_err": 1.1019529733147237e-10,
+  "relative_gap": null,
+  "size": 3,
+  "slurm_job": "10018816",
+  "solve_wall_s": 30.544338941574097,
+  "solver": "Clarabel",
+  "solver_time_s": 1.624266506,
+  "started": "2026-07-21T02:11:33.390Z",
+  "termination_status": "OPTIMAL",
+  "ts_algo": "MMD",
+  "valid_bound": true
+}

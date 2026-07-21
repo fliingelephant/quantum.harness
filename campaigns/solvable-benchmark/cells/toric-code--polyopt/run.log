@@ -1,0 +1,67 @@
+# toric-code × polyopt — run log
+#
+# Method: /method-polyopt -> /using-nctssos (Pauli algebra, moment-SOHS/NPA hierarchy, Clarabel SDP).
+# Observable: e0 = E/(2L^2) ground-state energy per qubit, certified LOWER bound.
+# Oracle: analytic e0 = -1 (frustration-free commuting-stabilizer ground state saturates every
+#         A_v=+1, B_p=+1; E0 = -(#stars+#plaq) = -(L^2+L^2) = -2L^2; per qubit -2L^2/2L^2 = -1).
+#         gsd/gap (oracle.py) are size-independent topological/spectral constants, not a single SDP
+#         energy bound; the energy per qubit is the polyopt-expressible observable (brief-sanctioned).
+# Physics: each stabilizer W is a Hermitian Pauli word with W^2=I (||W||=1); 1-W = 1/2 (1-W)^2 is a
+#         single Hermitian square, so H-E0 = sum(1-A_v)+sum(1-B_p) is a sum of Hermitian squares at
+#         order 2. Frustration-free => the loosest per-term operator-norm bound already equals E0, so
+#         the CS/TS sparse route that was VACUOUS for tfim (-2.0 vs -1.273) is EXACT here. rel_err ->
+#         solver residual at any size. Frontier is set by SDP assembly/solve time, not bound quality.
+# Compute: hpc2, submit via scripts/harness_slurm.sh; cell-local Julia 1.12.6 + NCTSSoS#main + Clarabel.
+#          Remote cell dir /hpc2hdd/home/hzhou361/harness-runs/toric-code--polyopt/ (deleted after fetch).
+#          Caps: <=100 core-h/run, <=3h wall/run, <=200 core-h total.
+2026-07-20T20:52:07Z event=setup remote_cell_dir_created julia=1.12.6(tuna) driver=toric_polyopt.jl geom_verified=L2..5(all4,commute)
+2026-07-20T20:52:24Z event=submit run=toric-val-d2 job=10018678 partition=debug cpus=8 wall=30m L=3,6,10 order=2 cs=MF ts=MMD
+2026-07-20T20:54:10Z event=cancel job=10018678 reason=debug-QOS-16core-per-user-saturated-by-other-cells resubmit=i64m512u-short
+2026-07-20T20:54:20Z event=submit run=toric-val-d2 job=10018696 partition=i64m512u cpus=8 wall=30m L=3,6,10 order=2
+2026-07-20T21:29:19Z event=job-done job=10018696 outcome=BUG all-sizes UndefVarError k (Julia top-level for-loop scoping); env-install OK; fix=comprehension build; retry as toric-val2-d2 L=3,6,10,16,24,32
+2026-07-20T21:29:30Z event=submit run=toric-val2-d2 job=10018812 partition=debug cpus=8 wall=30m L=3,6,10,16,24,32 order=2 (fixed driver; validation+rate probe)
+2026-07-20T21:30:18Z event=cancel job=10018812 reason=debug-QOS-still-saturated-by-sibling-workers
+2026-07-20T21:30:35Z event=submit run=toric-val2-d2 job=10018816 partition=i64m512u cpus=8 wall=30m L=3,6,10,16,24,32 order=2 (fixed driver; validation+rate probe); parked awaiting completion
+# --- validation gate + rate probe (job 10018816, debug via coordinator, 0.90 core-h) ---
+# L=3,6,10,16,24,32 (n=18..2048) ALL OPTIMAL: e0_lb/qubit = -0.9999999998902, rel_err ~ 1.10e-10,
+# valid_bound=true at every size; post-TS max moment block = 2 at every size (the predicted 2x2
+# [[1,<W>],[<W>,1]] minors) -> the order-2 sparse hierarchy is EXACT for the commuting-stabilizer
+# toric code; rel_err is size-independent (solver residual), frontier is pure cost scaling.
+# Rates (floors: asm 7.2s julia-load, solve 30s JIT): asm ~ n^2.04, solve ~ n^1.57 (stable pairwise);
+# MaxRSS 3.1 GB. Projection: L=112 (n=25088) ~1.7h (43% margin; robust to exponent drift to ~2.3);
+# L=128 ~2.8h (no margin). FRONTIER = L=112, one size/job, 8 cpus (serial phases; <=24 core-h).
+2026-07-21T02:22:07Z event=frontier-decision L=112 n=25088 partition=i64m512r reason='u ~26h backlog (coordinator), debug 30min cap; r has capacity+short queues (coordinator green-light; deviation from default recorded)'
+2026-07-21T02:22:16Z event=submit run=toric-frontier-L112 job=10020262 partition=i64m512r cpus=8 wall=3h L=112 order=2 est=1.7h(measured-exp)
+# --- L=112 frontier attempt 1 (job 10020262, i64m512r, 3h wall, 24.0 core-h): TIMEOUT ---
+# Actuals: ham 1.7s; assembly (compute_sparsity) 5557s = 92.6 min (exp drifted to n^2.20 from L=32;
+# max clique basis 101026 ~ n^1.06; cliques 25084); then ~86 min inside cs_nctssos WITHOUT reaching
+# solved. DIAGNOSIS: cs_nctssos recomputes sparsity internally -> the driver paid the 92-min assembly
+# twice (hubbard-pattern bug; tfim cell had the fix: kernel fusion via NCTSSoS.moment_relax+solve_sdp
+# on the probe output). No manifest written (all-or-nothing per size). FIX: fused driver.
+# RETRY LADDER "3,80,112": L=3 fused-path smoke (API-mismatch fuse, ~40s, re-validates vs oracle
+# instance n=18); L=80 (n=12800) banks at high confidence (asm extrapolates from ACTUAL 5557s:
+# 5557*(12800/25088)^2.2 ~ 21 min; robust to solve-exponent drift); L=112 retry in remaining wall
+# (~1.9h needed at measured rates; incremental manifests -> wall-kill loses only the 112).
+2026-07-21T05:28:11Z event=job-done job=10020262 outcome=TIMEOUT core_h=24.0 assembly_s=5557 diagnosis=double-assembly-in-cs_nctssos fix=kernel-fusion
+2026-07-21T05:28:29Z event=submit run=toric-frontier2 job=10021525 partition=i64m512r cpus=8 wall=3h L=3,80,112 order=2 fused-driver
+# --- fused ladder attempt 1 (job 10021525, i64m512r, 1:52:09, 14.95 core-h): ALL SIZES FAILED ---
+# FieldError: my ts_blocks diagnostics comprehension treated cliques_term_sparsities as flat; it is
+# Vector{Vector{TermSparsity}} (per clique, one per moment/localizing matrix). Failure fired BEFORE
+# moment_relax (fused path itself never reached); wrapper's per-size || catch swallowed the rc and
+# burned L=80 (1199s) + L=112 (5476s) assembly on the same bug. FIXES: (1) flatten two levels;
+# (2) fail-fast break in the sbatch size loop; (3) MANDATORY local L=3 end-to-end smoke before
+# submission — run on local Julia 1.12.6: OPTIMAL, e0_lb/qubit=-0.9999999998898, rel_err 1.10e-10,
+# identical to the cluster's un-fused L=3 to 1e-14. Assembly rates reconfirmed: L=80 1199s, L=112 5476s.
+2026-07-21T07:30:19Z event=job-done job=10021525 outcome=CODE-BUG(FieldError diag comprehension) core_h=14.95 fix=flatten+failfast+local-smoke-verified
+2026-07-21T07:30:34Z event=submit run=toric-frontier3 job=10022395 partition=i64m512r cpus=8 wall=3h L=3,80,112 order=2 fused-driver locally-verified
+# --- fused ladder attempt 2 (job 10022395, i64m512r, 1:57:42, 15.69 core-h): ALL OPTIMAL ---
+# L=3:   e0_lb/qubit=-0.9999999998898047 rel_err=1.102e-10 (fused == un-fused 10018816 to 1e-14)
+# L=80:  e0_lb/qubit=-0.9999999998903256 rel_err=1.097e-10 asm=1149.3s relax=14.1s solve=237.6s
+# L=112: e0_lb/qubit=-0.9999999998901005 rel_err=1.099e-10 asm=5016.0s relax=30.7s solve=545.0s
+#        (n=25088 qubits, 25084 cliques, 4.86M TS blocks all <=2x2, MaxRSS 45.9 GB, node cpu2-15)
+# FRONTIER = L=112. L=128 projects ~3.0-3.4h > 3h wall (assembly ~n^2.2 serial dominates).
+# Accounting (sacct-exact): 10018678 0.0 (cancelled-pending) + 10018696 0.6178 + 10018812 0.0
+# (cancelled-pending) + 10018816 0.9044 + 10020262 24.0089 + 10021525 14.9533 + 10022395 15.6933
+# = 56.178 core-h total. Finalized: result.json (8 completed runs + 5 accounted submissions),
+# worker-report.md, ladder.png/pdf. Remote harness-runs/toric-code--polyopt + results/toric-* deleted.
+2026-07-21T09:37:50Z event=finalize status=COMPLETED frontier=L112 n=25088 rel_err=1.099e-10 total_core_h=56.178
