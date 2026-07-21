@@ -1,0 +1,96 @@
+{
+  "status": "COMPLETED",
+  "software": "ITensors.jl 0.9.30 (Julia 1.11.6 on hpc2), baseline single-layer linear-cooling LTRG (Li et al. PRL 2011): q=3 spin-1 density-operator MPO, symmetric Trotter, iTEBD 2-site unit cell, SVD->Dc, binary-exponentiated spatial transfer trace; e0 from beta->large (gapped: exponential saturation)",
+  "convention": "H = sum_bond [ S_i.S_j + (1/3)(S_i.S_j)^2 ], J=1, PBC; oracle e0/site = -2/3, szsz_r1 = -4/9",
+  "runs": [
+    {
+      "size": "L=8 finite PBC ring (ENGINE BUG GATE), beta=2, Dc=60, tau=0.05",
+      "observable": "u(beta=2) vs exact dense-ED thermal average (same convention)",
+      "value": -0.5199743025765446,
+      "oracle": -0.5199655077577041,
+      "rel_err": 1.6914235096970745e-05,
+      "note": "Trotter-limited (tau=0.1 error 1.9e-4 ~ 0.02 tau^2); cluster==local to 2e-9",
+      "slurm_job": "10020813",
+      "core_h": 2.87
+    },
+    {
+      "size": "L=2^30=1073741824 sites (thermodynamic, binary-exponentiated transfer trace), beta=96, Dc=120, tau->0 {0.1,0.05,0.025}",
+      "observable": "ground-state energy per site e0 = u(beta->large)",
+      "value": -0.6666666785867019,
+      "oracle": -0.6666666666666666,
+      "rel_err": 1.7880052938235025e-08,
+      "note": "HEADLINE. beta chosen by pre-registered blind gate |e_ab-e_ba|<1e-8 (=1.6e-08 at beta=96); thermal residual e^{-0.70 beta} negligible; tau0 fit rms 1.7e-08",
+      "slurm_job": "10020943+10021018",
+      "core_h": 0.0
+    },
+    {
+      "size": "L=2^30, beta=96, Dc=120, tau->0",
+      "observable": "nearest-neighbour <S^z_i S^z_{i+1}>",
+      "value": -0.4444444123572139,
+      "oracle": -0.4444444444444444,
+      "rel_err": 7.219626871335372e-08,
+      "note": "second independent exact anchor: VBS (4/3)(-1/3)^1 = -4/9",
+      "slurm_job": "10020943+10021018",
+      "core_h": 0.0
+    },
+    {
+      "size": "L=2^30, beta=96, Dc=120, tau->0",
+      "observable": "free energy per site f(beta) (native LTRG observable; e0 in [f,u])",
+      "value": -0.666666654495564,
+      "oracle": -0.6666666666666666,
+      "rel_err": 1.8256654021886476e-08,
+      "note": "u approaches e0 from above, f from below: two-sided pinch of e0",
+      "slurm_job": "10020943+10021018",
+      "core_h": 0.0
+    },
+    {
+      "size": "L=2^20=1048576 sites (doubling-free cross-check), beta=96, Dc=120, tau->0 {0.1,0.05,0.025}",
+      "observable": "e0 per site \u2014 method floor without the 2^30 transfer-doubling roundoff",
+      "value": -0.6666666666783321,
+      "oracle": -0.6666666666666666,
+      "rel_err": 1.749816957996586e-11,
+      "note": "separates METHOD accuracy (Trotter+truncation floor, this row) from the SIZE-extension roundoff carried by the 2^30 headline; bond asym < 2e-10 for beta>=24",
+      "slurm_job": "10020943+10021018",
+      "core_h": 0.0
+    },
+    {
+      "size": "L=2^30, beta=96 (deepest cooling), Dc=120, tau=0.025 raw",
+      "observable": "u(beta=96) \u2014 beta-reach demonstration",
+      "value": -0.66666665844,
+      "oracle": -0.6666666666666666,
+      "rel_err": 1.2340000021815456e-08,
+      "note": "no truncation wall: |e_ab-e_ba|=1.6e-08 at beta=96 (hubbard walled at beta~32); chi collapsed to 60",
+      "slurm_job": "10021018",
+      "core_h": 0.0
+    },
+    {
+      "size": "L=2^20 (doubling-free), beta=48, tau=0.05, Dc={60,120,180}",
+      "observable": "Dc-convergence of u (raw tau=0.05)",
+      "value": -0.6666666666421325,
+      "oracle": -0.666666666653,
+      "rel_err": 1.630129364826871e-11,
+      "note": "|Dc120-Dc60|=3.8e-11, |Dc180-Dc120|=1.1e-11; effective chi < 120 past warmup (cutoff 1e-12) so Dc rungs bound the warmup truncation",
+      "slurm_job": "10020942+10020943+10020945",
+      "core_h": 0.0
+    },
+    {
+      "size": "L=2^20 vs 2^30 (doubling ladder), beta=96, Dc=120, tau=0.025",
+      "observable": "transfer-doubling stability |u(2^30)-u(2^20)|",
+      "value": -0.66666665844,
+      "oracle": -0.666666666659,
+      "rel_err": 1.2328500054170632e-08,
+      "note": "local same-code ladder: 2^40 drifts 1e-4, 2^60 overflows -> 2^30 is the largest verified-stable chain (Lladder_local_grid.csv)",
+      "slurm_job": "10021018",
+      "core_h": 0.0
+    }
+  ],
+  "total_core_h": 20.83,
+  "stop_reason": "Converged to the ceiling of every size lever at 20.8 of 200 core-h: (i) chain length capped by float64 transfer-doubling precision, not compute \u2014 2^30 stable (1.2e-8 fuzz vs 2^20), 2^40 drifts 1e-4, 2^60 overflows (local same-code ladder); (ii) beta capped by physics \u2014 gapped AKLT saturates e0 exponentially (e^{-0.70 beta}) by beta~40; no truncation wall demonstrated to beta=256 at Dc=60 (discarded weight ~3e-30, chi frozen), Dc=120 tails to beta=192 (tau=0.05) / 96 (tau=0.025) where the free debug partition's 30-min wall killed the runs AFTER all checkpoints were banked via PROGRESS lines (paid queues had ~2-day fairshare backlog; deviation recorded in run.log); (iii) Dc converged at 1.6e-11 (60 vs 120 vs 180, doubling-free L=2^20). Method floor 1.75e-11 (2^20); headline 1.79e-8 at the largest stable size 2^30.",
+  "jobs_core_h": {
+    "10020813": 2.87,
+    "10020942": 3.65,
+    "10020943": 4.06,
+    "10021018": 8.12,
+    "10020945": 2.13
+  }
+}

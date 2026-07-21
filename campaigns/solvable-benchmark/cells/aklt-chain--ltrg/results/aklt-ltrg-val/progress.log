@@ -1,0 +1,387 @@
+PROGRESS stage=bootstrap run=aklt-ltrg-val Ls=8,1048576 betas=2,4,8,16 taus=0.1,0.05 dcs=60,120 cutoff=1e-12 started=2026-07-21T03:41:44Z
+PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--ltrg/env
+  Installing known registries into `~/harness-runs/aklt-chain--ltrg/depot`
+       Added `General` registry to ~/harness-runs/aklt-chain--ltrg/depot/registries
+    Updating registry at `~/harness-runs/aklt-chain--ltrg/depot/registries/General.toml`
+   Installed Adapt ─────────────────────── v4.7.0
+   Installed ArgCheck ──────────────────── v2.5.0
+   Installed Zeros ─────────────────────── v0.5.0
+   Installed Functors ──────────────────── v0.5.2
+   Installed Accessors ─────────────────── v0.1.45
+   Installed EllipsisNotation ──────────── v1.10.3
+   Installed Preferences ───────────────── v1.5.2
+   Installed Transducers ───────────────── v0.4.85
+   Installed TableTraits ───────────────── v1.0.1
+   Installed DataAPI ───────────────────── v1.16.0
+   Installed Tables ────────────────────── v1.13.0
+   Installed SplitApplyCombine ─────────── v1.3.0
+   Installed Referenceables ────────────── v0.1.3
+   Installed InlineStrings ─────────────── v1.4.5
+   Installed Dictionaries ──────────────── v0.4.6
+   Installed Setfield ──────────────────── v1.1.2
+   Installed TypeParameterAccessors ────── v0.4.23
+   Installed TimerOutputs ──────────────── v0.5.29
+   Installed IteratorInterfaceExtensions ─ v1.0.0
+   Installed Baselet ───────────────────── v0.1.1
+   Installed StaticArraysCore ──────────── v1.4.4
+   Installed PrecompileTools ───────────── v1.2.1
+   Installed ConstructionBase ──────────── v1.6.0
+   Installed BlockArrays ───────────────── v1.9.5
+   Installed StaticArrays ──────────────── v1.9.18
+   Installed MicroCollections ──────────── v0.2.0
+   Installed DataValueInterfaces ───────── v1.0.0
+   Installed DefineSingletons ──────────── v0.1.2
+   Installed ITensors ──────────────────── v0.9.30
+   Installed OrderedCollections ────────── v2.0.1
+   Installed ExternalDocstrings ────────── v0.1.1
+   Installed InitialValues ─────────────── v0.3.1
+   Installed Indexing ──────────────────── v1.1.1
+   Installed ChainRulesCore ────────────── v1.26.1
+   Installed VectorInterface ───────────── v0.6.0
+   Installed NDTensors ─────────────────── v0.4.28
+   Installed IsApprox ──────────────────── v2.0.1
+   Installed BitIntegers ───────────────── v0.3.7
+   Installed SplittablesBase ───────────── v0.1.15
+   Installed Requires ──────────────────── v1.3.1
+   Installed StridedViews ──────────────── v0.5.2
+   Installed HalfIntegers ──────────────── v1.6.0
+   Installed MacroTools ────────────────── v0.5.16
+   Installed Compat ────────────────────── v4.18.1
+   Installed CompositionsBase ──────────── v0.1.2
+   Installed ExprTools ─────────────────── v0.1.10
+   Installed SerializedElementArrays ───── v0.1.0
+   Installed FillArrays ────────────────── v1.16.0
+   Installed Strided ───────────────────── v2.6.3
+   Installed BangBang ──────────────────── v0.4.9
+   Installed InverseFunctions ──────────── v0.1.17
+   Installed DocStringExtensions ───────── v0.9.5
+   Installed ThreadedScans ─────────────── v0.1.0
+   Installed SimpleTraits ──────────────── v0.9.6
+   Installed TupleTools ────────────────── v1.6.0
+   Installed ArrayLayouts ──────────────── v1.12.2
+   Installed Folds ─────────────────────── v0.2.10
+    Updating `~/harness-runs/aklt-chain--ltrg/env/Project.toml`
+  [9136182c] + ITensors v0.9.30
+    Updating `~/harness-runs/aklt-chain--ltrg/env/Manifest.toml`
+  [7d9f7c33] + Accessors v0.1.45
+  [79e6a3ab] + Adapt v4.7.0
+  [dce04be8] + ArgCheck v2.5.0
+  [4c555306] + ArrayLayouts v1.12.2
+  [198e06fe] + BangBang v0.4.9
+  [9718e550] + Baselet v0.1.1
+  [c3b6d118] + BitIntegers v0.3.7
+  [8e7c35d0] + BlockArrays v1.9.5
+  [d360d2e6] + ChainRulesCore v1.26.1
+  [34da2185] + Compat v4.18.1
+  [a33af91c] + CompositionsBase v0.1.2
+  [187b0558] + ConstructionBase v1.6.0
+  [9a962f9c] + DataAPI v1.16.0
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [244e2a9f] + DefineSingletons v0.1.2
+  [85a47980] + Dictionaries v0.4.6
+  [ffbed154] + DocStringExtensions v0.9.5
+  [da5c29d0] + EllipsisNotation v1.10.3
+  [e2ba6199] + ExprTools v0.1.10
+  [e189563c] + ExternalDocstrings v0.1.1
+  [1a297f60] + FillArrays v1.16.0
+  [41a02a25] + Folds v0.2.10
+  [d9f16b24] + Functors v0.5.2
+  [f0d1745a] + HalfIntegers v1.6.0
+  [9136182c] + ITensors v0.9.30
+  [313cdc1a] + Indexing v1.1.1
+  [22cec73e] + InitialValues v0.3.1
+  [842dd82b] + InlineStrings v1.4.5
+  [3587e190] + InverseFunctions v0.1.17
+  [28f27b66] + IsApprox v2.0.1
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [1914dd2f] + MacroTools v0.5.16
+  [128add7d] + MicroCollections v0.2.0
+  [23ae76d9] + NDTensors v0.4.28
+  [bac558e1] + OrderedCollections v2.0.1
+⌅ [aea7be01] + PrecompileTools v1.2.1
+  [21216c6a] + Preferences v1.5.2
+  [42d2dcc6] + Referenceables v0.1.3
+  [ae029012] + Requires v1.3.1
+  [d3ce8812] + SerializedElementArrays v0.1.0
+  [efcf1570] + Setfield v1.1.2
+  [699a6c99] + SimpleTraits v0.9.6
+  [03a91e81] + SplitApplyCombine v1.3.0
+  [171d559e] + SplittablesBase v0.1.15
+  [90137ffa] + StaticArrays v1.9.18
+  [1e83bf80] + StaticArraysCore v1.4.4
+  [5e0ebb24] + Strided v2.6.3
+  [4db3bf67] + StridedViews v0.5.2
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.13.0
+  [24d252fe] + ThreadedScans v0.1.0
+  [a759f4b9] + TimerOutputs v0.5.29
+  [28d57a85] + Transducers v0.4.85
+  [9d95972d] + TupleTools v1.6.0
+  [7e5a90cf] + TypeParameterAccessors v0.4.23
+  [409d34a3] + VectorInterface v0.6.0
+  [bd1ec220] + Zeros v0.5.0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [f43a241f] + Downloads v1.6.0
+  [7b1f6079] + FileWatching v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [b27032c2] + LibCURL v0.6.4
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.11.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [ca575930] + NetworkOptions v1.2.0
+  [44cfe95a] + Pkg v1.11.0
+  [de0858da] + Printf v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.1.1+0
+  [deac9b47] + LibCURL_jll v8.6.0+0
+  [e37daf67] + LibGit2_jll v1.7.2+0
+  [29816b5a] + LibSSH2_jll v1.11.0+1
+  [c8ffd9c3] + MbedTLS_jll v2.28.6+0
+  [14a3606d] + MozillaCACerts_jll v2023.12.12
+  [4536629a] + OpenBLAS_jll v0.3.27+1
+  [bea87d4a] + SuiteSparse_jll v7.7.0+0
+  [83775a58] + Zlib_jll v1.2.13+1
+  [8e850b90] + libblastrampoline_jll v5.11.0+0
+  [8e850ede] + nghttp2_jll v1.59.0+0
+  [3f19e933] + p7zip_jll v17.4.0+2
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+Precompiling project...
+    405.1 ms  ✓ DataValueInterfaces
+    411.4 ms  ✓ ExternalDocstrings
+    457.7 ms  ✓ Unicode
+    460.6 ms  ✓ DefineSingletons
+    450.0 ms  ✓ Zlib_jll
+    507.1 ms  ✓ ExprTools
+    524.2 ms  ✓ InverseFunctions
+    557.4 ms  ✓ HalfIntegers
+    551.9 ms  ✓ ConstructionBase
+    592.6 ms  ✓ Zeros
+    628.9 ms  ✓ VectorInterface
+    644.8 ms  ✓ OrderedCollections
+    635.5 ms  ✓ DocStringExtensions
+    703.9 ms  ✓ Serialization
+    745.2 ms  ✓ InlineStrings
+    361.2 ms  ✓ IteratorInterfaceExtensions
+    416.6 ms  ✓ DataAPI
+    445.6 ms  ✓ ArgCheck
+    498.1 ms  ✓ Adapt
+    413.6 ms  ✓ CompositionsBase
+    521.3 ms  ✓ CompilerSupportLibraries_jll
+    507.9 ms  ✓ Future
+    513.3 ms  ✓ Indexing
+    453.3 ms  ✓ StaticArraysCore
+    628.5 ms  ✓ SuiteSparse_jll
+   1200.8 ms  ✓ FillArrays
+    697.0 ms  ✓ BitIntegers
+    467.5 ms  ✓ TupleTools
+    511.9 ms  ✓ Requires
+    621.9 ms  ✓ Compat
+    425.8 ms  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+    582.8 ms  ✓ InverseFunctions → InverseFunctionsDatesExt
+    918.1 ms  ✓ InitialValues
+    395.8 ms  ✓ TableTraits
+    472.8 ms  ✓ Zeros → ZerosRandomExt
+    465.0 ms  ✓ SerializedElementArrays
+    449.2 ms  ✓ Referenceables
+    841.1 ms  ✓ Preferences
+    441.9 ms  ✓ CompositionsBase → CompositionsBaseInverseFunctionsExt
+    423.0 ms  ✓ Compat → CompatLinearAlgebraExt
+   1239.2 ms  ✓ Baselet
+   1393.7 ms  ✓ InteractiveUtils
+    861.6 ms  ✓ ThreadedScans
+    483.9 ms  ✓ PrecompileTools
+    937.2 ms  ✓ Tables
+   1170.3 ms  ✓ Dictionaries
+    781.1 ms  ✓ Functors
+   2278.2 ms  ✓ MacroTools
+   2206.3 ms  ✓ TimerOutputs
+   2031.1 ms  ✓ Distributed
+    521.1 ms  ✓ IsApprox
+    722.9 ms  ✓ SplitApplyCombine
+   1438.1 ms  ✓ ChainRulesCore
+    777.2 ms  ✓ SimpleTraits
+    457.3 ms  ✓ VectorInterface → VectorInterfaceChainRulesCoreExt
+   1187.4 ms  ✓ Setfield
+   2043.0 ms  ✓ EllipsisNotation
+   1015.1 ms  ✓ TypeParameterAccessors
+   2190.9 ms  ✓ Accessors
+   3104.0 ms  ✓ Test
+    489.6 ms  ✓ TypeParameterAccessors → TypeParameterAccessorsFillArraysExt
+    547.1 ms  ✓ Accessors → LinearAlgebraExt
+    594.9 ms  ✓ InverseFunctions → InverseFunctionsTestExt
+    612.4 ms  ✓ Accessors → TestExt
+   1004.3 ms  ✓ SplittablesBase
+   4675.8 ms  ✓ SparseArrays
+    833.0 ms  ✓ BangBang
+   4271.6 ms  ✓ StridedViews
+    594.2 ms  ✓ Adapt → AdaptSparseArraysExt
+    619.4 ms  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+    644.9 ms  ✓ FillArrays → FillArraysSparseArraysExt
+    554.0 ms  ✓ BangBang → BangBangTablesExt
+    490.0 ms  ✓ StridedViews → StridedViewsAdaptExt
+    580.6 ms  ✓ BangBang → BangBangChainRulesCoreExt
+    543.4 ms  ✓ TypeParameterAccessors → TypeParameterAccessorsStridedViewsExt
+    731.0 ms  ✓ MicroCollections
+   6871.9 ms  ✓ StaticArrays
+   2546.3 ms  ✓ Transducers
+    615.0 ms  ✓ Adapt → AdaptStaticArraysExt
+    633.0 ms  ✓ VectorInterface → VectorInterfaceStaticArraysExt
+    654.9 ms  ✓ ConstructionBase → ConstructionBaseStaticArraysExt
+    653.4 ms  ✓ FillArrays → FillArraysStaticArraysExt
+    679.0 ms  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+    711.6 ms  ✓ Accessors → StaticArraysExt
+    721.9 ms  ✓ BangBang → BangBangStaticArraysExt
+    663.1 ms  ✓ Transducers → TransducersReferenceablesExt
+    666.9 ms  ✓ Transducers → TransducersAdaptExt
+   2847.8 ms  ✓ Folds
+  14201.9 ms  ✓ Strided
+  15114.5 ms  ✓ ArrayLayouts
+   1122.2 ms  ✓ ArrayLayouts → ArrayLayoutsSparseArraysExt
+   2279.4 ms  ✓ BlockArrays
+   1081.0 ms  ✓ BlockArrays → BlockArraysAdaptExt
+   1400.3 ms  ✓ Transducers → TransducersBlockArraysExt
+   3786.9 ms  ✓ NDTensors
+   5226.3 ms  ✓ ITensors
+   1888.7 ms  ✓ ITensors → ITensorsVectorInterfaceExt
+  97 dependencies successfully precompiled in 40 seconds. 21 already precompiled.
+ENV_READY ITensors=0.9.30
+PROGRESS stage=threads cpus=16
+PROGRESS stage=start model=aklt-chain method=ltrg Ls=8,1048576 betas=2.0,4.0,8.0,16.0 taus=0.1,0.05 dcs=60,120 cutoff=1.00e-12
+PROGRESS stage=cooling-begin tau=0.1 Dc=60 steps=160 beta_max=16
+PROGRESS step tau=0.1 Dc=60 step=1/160 beta=0.1 chi=[9,48] disc=9.608e-13 wall=15.3s
+PROGRESS step tau=0.1 Dc=60 step=8/160 beta=0.8 chi=[60,60] disc=1.831e-08 wall=18.2s
+PROGRESS step tau=0.1 Dc=60 step=16/160 beta=1.6 chi=[60,60] disc=5.943e-08 wall=21.0s
+PROGRESS point tau=0.1 Dc=60 beta=2 L=8 energy=-0.519775377642 szsz=-0.3802585541 f=-0.756996051249 e_ab=-0.5204625641 e_ba=-0.5190881912 chi=[60,60] maxdisc=6.010e-08 wall=22.4s
+PROGRESS point tau=0.1 Dc=60 beta=2 L=1048576 energy=-0.519861147396 szsz=-0.3791749483 f=-0.756621322751 e_ab=-0.5205379661 e_ba=-0.5191843287 chi=[60,60] maxdisc=6.010e-08 wall=22.4s
+PROGRESS step tau=0.1 Dc=60 step=24/160 beta=2.4 chi=[60,60] disc=3.205e-08 wall=25.4s
+PROGRESS step tau=0.1 Dc=60 step=32/160 beta=3.2 chi=[60,60] disc=8.316e-09 wall=28.2s
+PROGRESS step tau=0.1 Dc=60 step=40/160 beta=4 chi=[60,60] disc=7.032e-09 wall=31.0s
+PROGRESS point tau=0.1 Dc=60 beta=4 L=8 energy=-0.637790476875 szsz=-0.4339019414 f=-0.675703353242 e_ab=-0.6379615781 e_ba=-0.6376193757 chi=[60,60] maxdisc=6.010e-08 wall=31.0s
+PROGRESS point tau=0.1 Dc=60 beta=4 L=1048576 energy=-0.637864984029 szsz=-0.4330021778 f=-0.675629012167 e_ab=-0.6380304979 e_ba=-0.6376994702 chi=[60,60] maxdisc=6.010e-08 wall=31.0s
+PROGRESS step tau=0.1 Dc=60 step=48/160 beta=4.8 chi=[60,60] disc=1.954e-09 wall=33.9s
+PROGRESS step tau=0.1 Dc=60 step=56/160 beta=5.6 chi=[60,60] disc=7.585e-10 wall=36.7s
+PROGRESS step tau=0.1 Dc=60 step=64/160 beta=6.4 chi=[60,60] disc=3.144e-10 wall=39.5s
+PROGRESS step tau=0.1 Dc=60 step=72/160 beta=7.2 chi=[60,60] disc=1.223e-10 wall=42.1s
+PROGRESS step tau=0.1 Dc=60 step=80/160 beta=8 chi=[60,60] disc=3.885e-11 wall=44.9s
+PROGRESS point tau=0.1 Dc=60 beta=8 L=8 energy=-0.665303814626 szsz=-0.4445167283 f=-0.667050714177 e_ab=-0.6652776889 e_ba=-0.6653299404 chi=[60,60] maxdisc=6.010e-08 wall=44.9s
+PROGRESS point tau=0.1 Dc=60 beta=8 L=1048576 energy=-0.66545795682 szsz=-0.444053879 f=-0.666863691167 e_ab=-0.665461074 e_ba=-0.6654548396 chi=[60,60] maxdisc=6.010e-08 wall=44.9s
+PROGRESS step tau=0.1 Dc=60 step=88/160 beta=8.8 chi=[60,60] disc=1.174e-11 wall=47.8s
+PROGRESS step tau=0.1 Dc=60 step=96/160 beta=9.6 chi=[60,60] disc=4.531e-12 wall=50.6s
+PROGRESS step tau=0.1 Dc=60 step=104/160 beta=10.4 chi=[60,60] disc=1.775e-12 wall=53.3s
+PROGRESS step tau=0.1 Dc=60 step=112/160 beta=11.2 chi=[60,52] disc=8.003e-13 wall=56.1s
+PROGRESS step tau=0.1 Dc=60 step=120/160 beta=12 chi=[52,52] disc=3.501e-13 wall=58.3s
+PROGRESS step tau=0.1 Dc=60 step=128/160 beta=12.8 chi=[50,49] disc=9.338e-13 wall=60.2s
+PROGRESS step tau=0.1 Dc=60 step=136/160 beta=13.6 chi=[49,48] disc=9.992e-13 wall=61.9s
+PROGRESS step tau=0.1 Dc=60 step=144/160 beta=14.4 chi=[44,42] disc=7.979e-13 wall=63.4s
+PROGRESS step tau=0.1 Dc=60 step=152/160 beta=15.2 chi=[36,36] disc=1.468e-13 wall=64.6s
+PROGRESS step tau=0.1 Dc=60 step=160/160 beta=16 chi=[36,36] disc=4.257e-14 wall=65.5s
+PROGRESS point tau=0.1 Dc=60 beta=16 L=8 energy=-0.666669289873 szsz=-0.4449225098 f=-0.666888863607 e_ab=-0.6666718417 e_ba=-0.666666738 chi=[36,36] maxdisc=6.010e-08 wall=65.5s
+PROGRESS point tau=0.1 Dc=60 beta=16 L=1048576 energy=-0.666663810774 szsz=-0.4444391643 f=-0.666666424963 e_ab=-0.6666638444 e_ba=-0.6666637772 chi=[36,36] maxdisc=6.010e-08 wall=65.5s
+PROGRESS stage=cooling-begin tau=0.05 Dc=60 steps=320 beta_max=16
+PROGRESS step tau=0.05 Dc=60 step=1/320 beta=0.05 chi=[9,20] disc=8.172e-13 wall=0.0s
+PROGRESS step tau=0.05 Dc=60 step=16/320 beta=0.8 chi=[60,60] disc=4.960e-09 wall=4.7s
+PROGRESS step tau=0.05 Dc=60 step=32/320 beta=1.6 chi=[60,60] disc=1.490e-08 wall=10.4s
+PROGRESS point tau=0.05 Dc=60 beta=2 L=8 energy=-0.519974302577 szsz=-0.3803651402 f=-0.756824543276 e_ab=-0.5201462808 e_ba=-0.5198023244 chi=[60,60] maxdisc=1.493e-08 wall=13.3s
+PROGRESS point tau=0.05 Dc=60 beta=2 L=1048576 energy=-0.520050695544 szsz=-0.3792821671 f=-0.756452504981 e_ab=-0.5202195371 e_ba=-0.519881854 chi=[60,60] maxdisc=1.493e-08 wall=13.3s
+PROGRESS step tau=0.05 Dc=60 step=48/320 beta=2.4 chi=[60,60] disc=7.411e-09 wall=16.1s
+PROGRESS step tau=0.05 Dc=60 step=64/320 beta=3.2 chi=[60,60] disc=1.997e-09 wall=21.6s
+PROGRESS step tau=0.05 Dc=60 step=80/320 beta=4 chi=[60,60] disc=1.750e-09 wall=27.0s
+PROGRESS point tau=0.05 Dc=60 beta=4 L=8 energy=-0.637945694384 szsz=-0.4339749286 f=-0.675660988553 e_ab=-0.6379908629 e_ba=-0.6379005258 chi=[60,60] maxdisc=1.493e-08 wall=27.0s
+PROGRESS point tau=0.05 Dc=60 beta=4 L=1048576 energy=-0.638023110219 szsz=-0.4330880272 f=-0.675587050202 e_ab=-0.6380711621 e_ba=-0.6379750583 chi=[60,60] maxdisc=1.493e-08 wall=27.0s
+PROGRESS step tau=0.05 Dc=60 step=96/320 beta=4.8 chi=[60,60] disc=4.882e-10 wall=32.8s
+PROGRESS step tau=0.05 Dc=60 step=112/320 beta=5.6 chi=[60,60] disc=1.740e-10 wall=38.3s
+PROGRESS step tau=0.05 Dc=60 step=128/320 beta=6.4 chi=[60,60] disc=6.851e-11 wall=43.9s
+PROGRESS step tau=0.05 Dc=60 step=144/320 beta=7.2 chi=[60,60] disc=2.468e-11 wall=49.5s
+PROGRESS step tau=0.05 Dc=60 step=160/320 beta=8 chi=[60,60] disc=8.676e-12 wall=55.0s
+PROGRESS point tau=0.05 Dc=60 beta=8 L=8 energy=-0.665261993896 szsz=-0.4444716976 f=-0.667054866289 e_ab=-0.6652493893 e_ba=-0.6652745985 chi=[60,60] maxdisc=1.493e-08 wall=55.0s
+PROGRESS point tau=0.05 Dc=60 beta=8 L=1048576 energy=-0.665467315155 szsz=-0.4440567971 f=-0.666861949853 e_ab=-0.6654649634 e_ba=-0.6654696669 chi=[60,60] maxdisc=1.493e-08 wall=55.0s
+PROGRESS step tau=0.05 Dc=60 step=176/320 beta=8.8 chi=[60,60] disc=2.422e-12 wall=60.4s
+PROGRESS step tau=0.05 Dc=60 step=192/320 beta=9.6 chi=[60,60] disc=9.186e-13 wall=66.0s
+PROGRESS step tau=0.05 Dc=60 step=208/320 beta=10.4 chi=[60,60] disc=3.640e-13 wall=71.5s
+PROGRESS step tau=0.05 Dc=60 step=224/320 beta=11.2 chi=[52,52] disc=2.127e-13 wall=76.2s
+PROGRESS step tau=0.05 Dc=60 step=240/320 beta=12 chi=[52,52] disc=7.309e-14 wall=80.1s
+PROGRESS step tau=0.05 Dc=60 step=256/320 beta=12.8 chi=[49,49] disc=6.579e-14 wall=83.8s
+PROGRESS step tau=0.05 Dc=60 step=272/320 beta=13.6 chi=[47,46] disc=9.299e-13 wall=87.3s
+PROGRESS step tau=0.05 Dc=60 step=288/320 beta=14.4 chi=[39,36] disc=9.333e-13 wall=90.2s
+PROGRESS step tau=0.05 Dc=60 step=304/320 beta=15.2 chi=[36,36] disc=3.253e-14 wall=92.1s
+PROGRESS step tau=0.05 Dc=60 step=320/320 beta=16 chi=[36,36] disc=9.545e-15 wall=93.9s
+PROGRESS point tau=0.05 Dc=60 beta=16 L=8 energy=-0.666674549195 szsz=-0.4448631683 f=-0.666888350559 e_ab=-0.6666753872 e_ba=-0.6666737112 chi=[36,36] maxdisc=1.493e-08 wall=93.9s
+PROGRESS point tau=0.05 Dc=60 beta=16 L=1048576 energy=-0.66666391829 szsz=-0.4444400515 f=-0.666666483068 e_ab=-0.6666639291 e_ba=-0.6666639075 chi=[36,36] maxdisc=1.493e-08 wall=93.9s
+PROGRESS stage=cooling-begin tau=0.1 Dc=120 steps=160 beta_max=16
+PROGRESS step tau=0.1 Dc=120 step=1/160 beta=0.1 chi=[9,48] disc=9.608e-13 wall=0.0s
+PROGRESS step tau=0.1 Dc=120 step=8/160 beta=0.8 chi=[120,120] disc=3.502e-11 wall=5.4s
+PROGRESS step tau=0.1 Dc=120 step=16/160 beta=1.6 chi=[120,120] disc=7.982e-10 wall=13.4s
+PROGRESS point tau=0.1 Dc=120 beta=2 L=8 energy=-0.519727699772 szsz=-0.380228143 f=-0.756991080306 e_ab=-0.5204152509 e_ba=-0.5190401486 chi=[120,120] maxdisc=8.544e-10 wall=17.4s
+PROGRESS point tau=0.1 Dc=120 beta=2 L=1048576 energy=-0.519857682371 szsz=-0.3791714129 f=-0.75662191064 e_ab=-0.5205357312 e_ba=-0.5191796335 chi=[120,120] maxdisc=8.544e-10 wall=17.4s
+PROGRESS step tau=0.1 Dc=120 step=24/160 beta=2.4 chi=[120,120] disc=7.910e-10 wall=21.4s
+PROGRESS step tau=0.1 Dc=120 step=32/160 beta=3.2 chi=[120,120] disc=4.540e-10 wall=29.1s
+PROGRESS step tau=0.1 Dc=120 step=40/160 beta=4 chi=[120,120] disc=1.476e-10 wall=37.0s
+PROGRESS point tau=0.1 Dc=120 beta=4 L=8 energy=-0.637784269995 szsz=-0.4339244851 f=-0.675695557916 e_ab=-0.637952693 e_ba=-0.6376158469 chi=[120,120] maxdisc=9.005e-10 wall=37.0s
+PROGRESS point tau=0.1 Dc=120 beta=4 L=1048576 energy=-0.637948244879 szsz=-0.4330509651 f=-0.675634349283 e_ab=-0.6381163732 e_ba=-0.6377801165 chi=[120,120] maxdisc=9.005e-10 wall=37.0s
+PROGRESS step tau=0.1 Dc=120 step=48/160 beta=4.8 chi=[120,120] disc=5.124e-11 wall=45.1s
+PROGRESS step tau=0.1 Dc=120 step=56/160 beta=5.6 chi=[120,120] disc=2.062e-11 wall=53.0s
+PROGRESS step tau=0.1 Dc=120 step=64/160 beta=6.4 chi=[120,120] disc=8.721e-12 wall=60.6s
+PROGRESS step tau=0.1 Dc=120 step=72/160 beta=7.2 chi=[120,120] disc=3.587e-12 wall=68.5s
+PROGRESS step tau=0.1 Dc=120 step=80/160 beta=8 chi=[120,116] disc=1.463e-12 wall=76.3s
+PROGRESS point tau=0.1 Dc=120 beta=8 L=8 energy=-0.665457597065 szsz=-0.4445281943 f=-0.666908364186 e_ab=-0.6654732746 e_ba=-0.6654419195 chi=[120,116] maxdisc=9.005e-10 wall=76.3s
+PROGRESS point tau=0.1 Dc=120 beta=8 L=1048576 energy=-0.665455181771 szsz=-0.4440579269 f=-0.666864809225 e_ab=-0.6654629061 e_ba=-0.6654474574 chi=[120,116] maxdisc=9.005e-10 wall=76.3s
+PROGRESS step tau=0.1 Dc=120 step=88/160 beta=8.8 chi=[116,108] disc=9.891e-13 wall=84.1s
+PROGRESS step tau=0.1 Dc=120 step=96/160 beta=9.6 chi=[105,97] disc=8.725e-13 wall=90.7s
+PROGRESS step tau=0.1 Dc=120 step=104/160 beta=10.4 chi=[94,82] disc=8.896e-13 wall=96.3s
+PROGRESS step tau=0.1 Dc=120 step=112/160 beta=11.2 chi=[82,74] disc=8.217e-13 wall=101.0s
+PROGRESS step tau=0.1 Dc=120 step=120/160 beta=12 chi=[76,70] disc=9.049e-13 wall=105.0s
+PROGRESS step tau=0.1 Dc=120 step=128/160 beta=12.8 chi=[73,65] disc=1.916e-13 wall=108.6s
+PROGRESS step tau=0.1 Dc=120 step=136/160 beta=13.6 chi=[68,59] disc=9.728e-13 wall=112.0s
+PROGRESS step tau=0.1 Dc=120 step=144/160 beta=14.4 chi=[63,54] disc=8.923e-13 wall=114.8s
+PROGRESS step tau=0.1 Dc=120 step=152/160 beta=15.2 chi=[60,52] disc=1.371e-13 wall=117.3s
+PROGRESS step tau=0.1 Dc=120 step=160/160 beta=16 chi=[60,52] disc=4.277e-14 wall=119.7s
+PROGRESS point tau=0.1 Dc=120 beta=16 L=8 energy=-0.665179055465 szsz=-0.4441217922 f=-0.667002126574 e_ab=-0.6654113361 e_ba=-0.6649467749 chi=[60,52] maxdisc=9.005e-10 wall=119.7s
+PROGRESS point tau=0.1 Dc=120 beta=16 L=1048576 energy=-0.666663835161 szsz=-0.444444227 f=-0.666666818895 e_ab=-0.6666638633 e_ba=-0.666663807 chi=[60,52] maxdisc=9.005e-10 wall=119.7s
+PROGRESS stage=cooling-begin tau=0.05 Dc=120 steps=320 beta_max=16
+PROGRESS step tau=0.05 Dc=120 step=1/320 beta=0.05 chi=[9,20] disc=8.172e-13 wall=0.0s
+PROGRESS step tau=0.05 Dc=120 step=16/320 beta=0.8 chi=[120,120] disc=1.064e-11 wall=10.1s
+PROGRESS step tau=0.05 Dc=120 step=32/320 beta=1.6 chi=[120,120] disc=2.654e-10 wall=26.0s
+PROGRESS point tau=0.05 Dc=120 beta=2 L=8 energy=-0.519924946505 szsz=-0.3803351316 f=-0.756818763926 e_ab=-0.5200957175 e_ba=-0.5197541755 chi=[120,120] maxdisc=2.693e-10 wall=33.8s
+PROGRESS point tau=0.05 Dc=120 beta=2 L=1048576 energy=-0.520048445734 szsz=-0.3792800377 f=-0.756452855764 e_ab=-0.520217249 e_ba=-0.5198796424 chi=[120,120] maxdisc=2.693e-10 wall=33.8s
+PROGRESS step tau=0.05 Dc=120 step=48/320 beta=2.4 chi=[120,120] disc=1.890e-10 wall=41.6s
+PROGRESS step tau=0.05 Dc=120 step=64/320 beta=3.2 chi=[120,120] disc=1.441e-10 wall=56.9s
+PROGRESS step tau=0.05 Dc=120 step=80/320 beta=4 chi=[120,120] disc=3.556e-11 wall=72.8s
+PROGRESS point tau=0.05 Dc=120 beta=4 L=8 energy=-0.637908877905 szsz=-0.4339819853 f=-0.675656581976 e_ab=-0.6379503883 e_ba=-0.6378673675 chi=[120,120] maxdisc=2.770e-10 wall=72.8s
+PROGRESS point tau=0.05 Dc=120 beta=4 L=1048576 energy=-0.638076731358 szsz=-0.4331095554 f=-0.675592607848 e_ab=-0.6381184616 e_ba=-0.6380350011 chi=[120,120] maxdisc=2.770e-10 wall=72.8s
+PROGRESS step tau=0.05 Dc=120 step=96/320 beta=4.8 chi=[120,120] disc=1.226e-11 wall=88.6s
+PROGRESS step tau=0.05 Dc=120 step=112/320 beta=5.6 chi=[120,120] disc=4.802e-12 wall=103.8s
+PROGRESS step tau=0.05 Dc=120 step=128/320 beta=6.4 chi=[120,120] disc=2.035e-12 wall=119.3s
+PROGRESS step tau=0.05 Dc=120 step=144/320 beta=7.2 chi=[120,118] disc=9.920e-13 wall=134.7s
+PROGRESS step tau=0.05 Dc=120 step=160/320 beta=8 chi=[116,117] disc=3.616e-13 wall=149.7s
+PROGRESS point tau=0.05 Dc=120 beta=8 L=8 energy=-0.665428214637 szsz=-0.4445128092 f=-0.666918349573 e_ab=-0.6654391531 e_ba=-0.6654172762 chi=[116,117] maxdisc=2.770e-10 wall=149.7s
+PROGRESS point tau=0.05 Dc=120 beta=8 L=1048576 energy=-0.665466927022 szsz=-0.4440619465 f=-0.666862931221 e_ab=-0.6654687845 e_ba=-0.6654650695 chi=[116,117] maxdisc=2.770e-10 wall=149.7s
+PROGRESS step tau=0.05 Dc=120 step=176/320 beta=8.8 chi=[106,107] disc=9.042e-13 wall=163.5s
+PROGRESS step tau=0.05 Dc=120 step=192/320 beta=9.6 chi=[95,90] disc=7.365e-13 wall=175.6s
+PROGRESS step tau=0.05 Dc=120 step=208/320 beta=10.4 chi=[84,84] disc=9.984e-13 wall=185.8s
+PROGRESS step tau=0.05 Dc=120 step=224/320 beta=11.2 chi=[76,74] disc=1.416e-13 wall=194.4s
+PROGRESS step tau=0.05 Dc=120 step=240/320 beta=12 chi=[74,71] disc=9.739e-13 wall=202.4s
+PROGRESS step tau=0.05 Dc=120 step=256/320 beta=12.8 chi=[73,69] disc=9.413e-13 wall=210.2s
+PROGRESS step tau=0.05 Dc=120 step=272/320 beta=13.6 chi=[68,62] disc=8.650e-13 wall=217.3s
+PROGRESS step tau=0.05 Dc=120 step=288/320 beta=14.4 chi=[61,58] disc=9.046e-13 wall=223.3s
+PROGRESS step tau=0.05 Dc=120 step=304/320 beta=15.2 chi=[60,58] disc=3.134e-14 wall=228.5s
+PROGRESS step tau=0.05 Dc=120 step=320/320 beta=16 chi=[60,58] disc=9.829e-15 wall=233.8s
+PROGRESS point tau=0.05 Dc=120 beta=16 L=8 energy=-0.66533480492 szsz=-0.4440859013 f=-0.666818519573 e_ab=-0.6651179112 e_ba=-0.6655516987 chi=[60,58] maxdisc=2.770e-10 wall=233.8s
+PROGRESS point tau=0.05 Dc=120 beta=16 L=1048576 energy=-0.66666391331 szsz=-0.4444440376 f=-0.666666828109 e_ab=-0.6666639259 e_ba=-0.6666639007 chi=[60,58] maxdisc=2.770e-10 wall=233.8s
+FINAL beta_reach=16 L_thermo=1048576 Dc_max=120 energy=-0.666663939359942 rel_err=4.0910e-06 szsz=-0.444443974475 output=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--ltrg/runs/aklt-ltrg-val/rung.json
+PROGRESS stage=finished run=aklt-ltrg-val ended=2026-07-21T03:52:28Z exit_code=0

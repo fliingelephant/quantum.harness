@@ -1,0 +1,109 @@
+PROGRESS stage=bootstrap run=aklt-ltrg-f2 Ls=8,1048576,1073741824 betas=8,16,24,32,40,48,64,96,128,192,256 taus=0.1,0.05 dcs=120 cutoff=1e-12 started=2026-07-21T03:59:48Z
+PROGRESS stage=env-instantiate project=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--ltrg/env
+ENV_READY ITensors=0.9.30
+PROGRESS stage=threads cpus=8
+PROGRESS stage=start model=aklt-chain method=ltrg Ls=8,1048576,1073741824 betas=8.0,16.0,24.0,32.0,40.0,48.0,64.0,96.0,128.0,192.0,256.0 taus=0.1,0.05 dcs=120 cutoff=1.00e-12
+PROGRESS stage=cooling-begin tau=0.1 Dc=120 steps=2560 beta_max=256
+PROGRESS step tau=0.1 Dc=120 step=1/2560 beta=0.1 chi=[9,48] disc=9.608e-13 wall=15.4s
+PROGRESS point tau=0.1 Dc=120 beta=8 L=8 energy=-0.66542547231 szsz=-0.4445171262 f=-0.666912698774 e_ab=-0.6654471854 e_ba=-0.6654037592 chi=[120,116] maxdisc=9.005e-10 wall=93.3s
+PROGRESS point tau=0.1 Dc=120 beta=8 L=1048576 energy=-0.665455170262 szsz=-0.444057926 f=-0.666864809887 e_ab=-0.665462873 e_ba=-0.6654474675 chi=[120,116] maxdisc=9.005e-10 wall=93.3s
+PROGRESS point tau=0.1 Dc=120 beta=8 L=1073741824 energy=-0.665455011949 szsz=-0.4440578203 f=-0.666864809887 e_ab=-0.6654628729 e_ba=-0.665447151 chi=[120,116] maxdisc=9.005e-10 wall=93.3s
+PROGRESS step tau=0.1 Dc=120 step=128/2560 beta=12.8 chi=[73,69] disc=1.934e-13 wall=124.8s
+PROGRESS point tau=0.1 Dc=120 beta=16 L=8 energy=-0.665155995034 szsz=-0.4441508106 f=-0.667006251533 e_ab=-0.6652410441 e_ba=-0.665070946 chi=[60,54] maxdisc=9.005e-10 wall=133.9s
+PROGRESS point tau=0.1 Dc=120 beta=16 L=1048576 energy=-0.666663836749 szsz=-0.4444442271 f=-0.66666681915 e_ab=-0.6666638634 e_ba=-0.6666638101 chi=[60,54] maxdisc=9.005e-10 wall=133.9s
+PROGRESS point tau=0.1 Dc=120 beta=16 L=1073741824 energy=-0.666663799038 szsz=-0.4444442019 f=-0.66666681915 e_ab=-0.6666638634 e_ba=-0.6666637347 chi=[60,54] maxdisc=9.005e-10 wall=133.9s
+PROGRESS point tau=0.1 Dc=120 beta=24 L=8 energy=-0.666666278942 szsz=-0.444771489 f=-0.666862277936 e_ab=-0.6666662534 e_ba=-0.6666663045 chi=[60,54] maxdisc=9.005e-10 wall=152.2s
+PROGRESS point tau=0.1 Dc=120 beta=24 L=1048576 energy=-0.666666660283 szsz=-0.4444448496 f=-0.66666660745 e_ab=-0.6666666603 e_ba=-0.6666666602 chi=[60,54] maxdisc=9.005e-10 wall=152.2s
+PROGRESS point tau=0.1 Dc=120 beta=24 L=1073741824 energy=-0.666666584517 szsz=-0.4444447991 f=-0.66666660745 e_ab=-0.6666666603 e_ba=-0.6666665087 chi=[60,54] maxdisc=9.005e-10 wall=152.2s
+PROGRESS step tau=0.1 Dc=120 step=256/2560 beta=25.6 chi=[60,54] disc=2.446e-20 wall=155.7s
+PROGRESS point tau=0.1 Dc=120 beta=32 L=8 energy=-0.666666666334 szsz=-0.4447716403 f=-0.66681336145 e_ab=-0.6666666663 e_ba=-0.6666666664 chi=[60,54] maxdisc=9.005e-10 wall=169.7s
+PROGRESS point tau=0.1 Dc=120 beta=32 L=1048576 energy=-0.666666666596 szsz=-0.4444448508 f=-0.666666621982 e_ab=-0.6666666667 e_ba=-0.6666666665 chi=[60,54] maxdisc=9.005e-10 wall=169.7s
+PROGRESS point tau=0.1 Dc=120 beta=32 L=1073741824 energy=-0.666666609945 szsz=-0.444444813 f=-0.666666621982 e_ab=-0.6666666667 e_ba=-0.6666665532 chi=[60,54] maxdisc=9.005e-10 wall=169.7s
+PROGRESS step tau=0.1 Dc=120 step=384/2560 beta=38.4 chi=[60,54] disc=1.253e-28 wall=183.6s
+PROGRESS point tau=0.1 Dc=120 beta=40 L=8 energy=-0.666666666668 szsz=-0.4447716405 f=-0.666784022484 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,54] maxdisc=9.005e-10 wall=187.1s
+PROGRESS point tau=0.1 Dc=120 beta=40 L=1048576 energy=-0.666666666498 szsz=-0.4444448507 f=-0.666666630919 e_ab=-0.6666666667 e_ba=-0.6666666663 chi=[60,54] maxdisc=9.005e-10 wall=187.1s
+PROGRESS point tau=0.1 Dc=120 beta=40 L=1073741824 energy=-0.666666493686 szsz=-0.4444447355 f=-0.666666630919 e_ab=-0.6666666667 e_ba=-0.6666663207 chi=[60,54] maxdisc=9.005e-10 wall=187.1s
+PROGRESS point tau=0.1 Dc=120 beta=48 L=8 energy=-0.666666666665 szsz=-0.4447716405 f=-0.666764463181 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,54] maxdisc=9.005e-10 wall=204.2s
+PROGRESS point tau=0.1 Dc=120 beta=48 L=1048576 energy=-0.66666666668 szsz=-0.4444448509 f=-0.666666636877 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,54] maxdisc=9.005e-10 wall=204.2s
+PROGRESS point tau=0.1 Dc=120 beta=48 L=1073741824 energy=-0.666666680388 szsz=-0.44444486 f=-0.666666636877 e_ab=-0.6666666667 e_ba=-0.6666666941 chi=[60,54] maxdisc=9.005e-10 wall=204.2s
+PROGRESS step tau=0.1 Dc=120 step=512/2560 beta=51.2 chi=[60,54] disc=3.237e-30 wall=211.1s
+PROGRESS step tau=0.1 Dc=120 step=640/2560 beta=64 chi=[60,54] disc=3.439e-30 wall=238.8s
+PROGRESS point tau=0.1 Dc=120 beta=64 L=8 energy=-0.666666666664 szsz=-0.4447716405 f=-0.666740014053 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,54] maxdisc=9.005e-10 wall=238.8s
+PROGRESS point tau=0.1 Dc=120 beta=64 L=1048576 energy=-0.666666666677 szsz=-0.4444448509 f=-0.666666644324 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,54] maxdisc=9.005e-10 wall=238.8s
+PROGRESS point tau=0.1 Dc=120 beta=64 L=1073741824 energy=-0.666666676907 szsz=-0.4444448577 f=-0.666666644324 e_ab=-0.6666666667 e_ba=-0.6666666871 chi=[60,54] maxdisc=9.005e-10 wall=238.8s
+PROGRESS step tau=0.1 Dc=120 step=768/2560 beta=76.8 chi=[60,54] disc=4.371e-30 wall=266.5s
+PROGRESS step tau=0.1 Dc=120 step=896/2560 beta=89.6 chi=[60,54] disc=3.704e-30 wall=294.5s
+PROGRESS point tau=0.1 Dc=120 beta=96 L=8 energy=-0.666666666665 szsz=-0.4447716405 f=-0.666715564924 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,54] maxdisc=9.005e-10 wall=308.3s
+PROGRESS point tau=0.1 Dc=120 beta=96 L=1048576 energy=-0.666666666651 szsz=-0.4444448508 f=-0.666666651772 e_ab=-0.6666666667 e_ba=-0.6666666666 chi=[60,54] maxdisc=9.005e-10 wall=308.3s
+PROGRESS point tau=0.1 Dc=120 beta=96 L=1073741824 energy=-0.66666665063 szsz=-0.4444448402 f=-0.666666651772 e_ab=-0.6666666667 e_ba=-0.6666666346 chi=[60,54] maxdisc=9.005e-10 wall=308.3s
+PROGRESS step tau=0.1 Dc=120 step=1024/2560 beta=102.4 chi=[60,54] disc=3.876e-30 wall=322.1s
+PROGRESS step tau=0.1 Dc=120 step=1152/2560 beta=115.2 chi=[60,54] disc=3.386e-30 wall=349.6s
+PROGRESS step tau=0.1 Dc=120 step=1280/2560 beta=128 chi=[60,54] disc=3.562e-30 wall=377.0s
+PROGRESS point tau=0.1 Dc=120 beta=128 L=8 energy=-0.666666666667 szsz=-0.4447716405 f=-0.66670334036 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,54] maxdisc=9.005e-10 wall=377.0s
+PROGRESS point tau=0.1 Dc=120 beta=128 L=1048576 energy=-0.666666666592 szsz=-0.4444448508 f=-0.666666655495 e_ab=-0.6666666667 e_ba=-0.6666666665 chi=[60,54] maxdisc=9.005e-10 wall=377.0s
+PROGRESS point tau=0.1 Dc=120 beta=128 L=1073741824 energy=-0.666666590317 szsz=-0.4444447999 f=-0.666666655495 e_ab=-0.6666666667 e_ba=-0.666666514 chi=[60,54] maxdisc=9.005e-10 wall=377.0s
+PROGRESS step tau=0.1 Dc=120 step=1408/2560 beta=140.8 chi=[60,54] disc=3.874e-30 wall=404.7s
+PROGRESS step tau=0.1 Dc=120 step=1536/2560 beta=153.6 chi=[60,54] disc=3.498e-30 wall=432.3s
+PROGRESS step tau=0.1 Dc=120 step=1664/2560 beta=166.4 chi=[60,54] disc=3.000e-30 wall=459.9s
+PROGRESS step tau=0.1 Dc=120 step=1792/2560 beta=179.2 chi=[60,54] disc=2.637e-30 wall=487.8s
+PROGRESS step tau=0.1 Dc=120 step=1920/2560 beta=192 chi=[60,54] disc=2.829e-30 wall=515.8s
+PROGRESS point tau=0.1 Dc=120 beta=192 L=8 energy=-0.666666666667 szsz=-0.4447716405 f=-0.666691115795 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,54] maxdisc=9.005e-10 wall=515.8s
+PROGRESS point tau=0.1 Dc=120 beta=192 L=1048576 energy=-0.666666666676 szsz=-0.4444448509 f=-0.666666659219 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,54] maxdisc=9.005e-10 wall=515.8s
+PROGRESS point tau=0.1 Dc=120 beta=192 L=1073741824 energy=-0.666666676019 szsz=-0.4444448571 f=-0.666666659219 e_ab=-0.6666666667 e_ba=-0.6666666854 chi=[60,54] maxdisc=9.005e-10 wall=515.8s
+PROGRESS step tau=0.1 Dc=120 step=2048/2560 beta=204.8 chi=[60,54] disc=2.416e-30 wall=543.8s
+PROGRESS step tau=0.1 Dc=120 step=2176/2560 beta=217.6 chi=[60,54] disc=3.032e-30 wall=571.6s
+PROGRESS step tau=0.1 Dc=120 step=2304/2560 beta=230.4 chi=[60,54] disc=3.732e-30 wall=599.7s
+PROGRESS step tau=0.1 Dc=120 step=2432/2560 beta=243.2 chi=[60,54] disc=3.413e-30 wall=627.6s
+PROGRESS step tau=0.1 Dc=120 step=2560/2560 beta=256 chi=[60,54] disc=4.306e-30 wall=654.8s
+PROGRESS point tau=0.1 Dc=120 beta=256 L=8 energy=-0.666666666667 szsz=-0.4447716405 f=-0.666685003513 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,54] maxdisc=9.005e-10 wall=654.8s
+PROGRESS point tau=0.1 Dc=120 beta=256 L=1048576 energy=-0.666666666646 szsz=-0.4444448508 f=-0.666666661081 e_ab=-0.6666666667 e_ba=-0.6666666666 chi=[60,54] maxdisc=9.005e-10 wall=654.8s
+PROGRESS point tau=0.1 Dc=120 beta=256 L=1073741824 energy=-0.666666645712 szsz=-0.4444448369 f=-0.666666661081 e_ab=-0.6666666667 e_ba=-0.6666666248 chi=[60,54] maxdisc=9.005e-10 wall=654.8s
+PROGRESS stage=cooling-begin tau=0.05 Dc=120 steps=5120 beta_max=256
+PROGRESS step tau=0.05 Dc=120 step=1/5120 beta=0.05 chi=[9,20] disc=8.172e-13 wall=0.0s
+PROGRESS point tau=0.05 Dc=120 beta=8 L=8 energy=-0.66542815734 szsz=-0.4445127695 f=-0.666918391692 e_ab=-0.6654386062 e_ba=-0.6654177085 chi=[116,117] maxdisc=2.770e-10 wall=149.9s
+PROGRESS point tau=0.05 Dc=120 beta=8 L=1048576 energy=-0.665466927661 szsz=-0.4440619467 f=-0.666862931219 e_ab=-0.6654687856 e_ba=-0.6654650697 chi=[116,117] maxdisc=2.770e-10 wall=149.9s
+PROGRESS point tau=0.05 Dc=120 beta=8 L=1073741824 energy=-0.665466714082 szsz=-0.4440618041 f=-0.666862931219 e_ab=-0.6654687857 e_ba=-0.6654646425 chi=[116,117] maxdisc=2.770e-10 wall=149.9s
+PROGRESS step tau=0.05 Dc=120 step=256/5120 beta=12.8 chi=[73,69] disc=9.414e-13 wall=205.7s
+PROGRESS point tau=0.05 Dc=120 beta=16 L=8 energy=-0.66533529231 szsz=-0.4440864623 f=-0.666818030706 e_ab=-0.6651180181 e_ba=-0.6655525665 chi=[60,58] maxdisc=2.770e-10 wall=224.0s
+PROGRESS point tau=0.05 Dc=120 beta=16 L=1048576 energy=-0.666663913277 szsz=-0.4444440381 f=-0.666666828102 e_ab=-0.6666639258 e_ba=-0.6666639007 chi=[60,58] maxdisc=2.770e-10 wall=224.0s
+PROGRESS point tau=0.05 Dc=120 beta=16 L=1073741824 energy=-0.66666384292 szsz=-0.4444439912 f=-0.666666828102 e_ab=-0.6666639258 e_ba=-0.66666376 chi=[60,58] maxdisc=2.770e-10 wall=224.0s
+PROGRESS point tau=0.05 Dc=120 beta=24 L=8 energy=-0.666666271592 szsz=-0.444643797 f=-0.666739618997 e_ab=-0.6666662056 e_ba=-0.6666663376 chi=[60,58] maxdisc=2.770e-10 wall=262.1s
+PROGRESS point tau=0.05 Dc=120 beta=24 L=1048576 energy=-0.66666666074 szsz=-0.4444446718 f=-0.666666617765 e_ab=-0.6666666607 e_ba=-0.6666666608 chi=[60,58] maxdisc=2.770e-10 wall=262.1s
+PROGRESS point tau=0.05 Dc=120 beta=24 L=1073741824 energy=-0.666666706056 szsz=-0.444444702 f=-0.666666617765 e_ab=-0.6666666607 e_ba=-0.6666667514 chi=[60,58] maxdisc=2.770e-10 wall=262.1s
+PROGRESS step tau=0.05 Dc=120 step=512/5120 beta=25.6 chi=[60,58] disc=5.305e-21 wall=269.6s
+PROGRESS point tau=0.05 Dc=120 beta=32 L=8 energy=-0.666666666353 szsz=-0.4446439616 f=-0.666721367248 e_ab=-0.6666666663 e_ba=-0.6666666664 chi=[60,58] maxdisc=2.770e-10 wall=298.9s
+PROGRESS point tau=0.05 Dc=120 beta=32 L=1048576 energy=-0.666666666682 szsz=-0.4444446729 f=-0.666666629732 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,58] maxdisc=2.770e-10 wall=298.9s
+PROGRESS point tau=0.05 Dc=120 beta=32 L=1073741824 energy=-0.666666696947 szsz=-0.444444693 f=-0.666666629732 e_ab=-0.6666666667 e_ba=-0.6666667272 chi=[60,58] maxdisc=2.770e-10 wall=298.9s
+PROGRESS step tau=0.05 Dc=120 step=768/5120 beta=38.4 chi=[60,58] disc=2.769e-29 wall=327.6s
+PROGRESS point tau=0.05 Dc=120 beta=40 L=8 energy=-0.66666666667 szsz=-0.4446439617 f=-0.666710427122 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,58] maxdisc=2.770e-10 wall=335.0s
+PROGRESS point tau=0.05 Dc=120 beta=40 L=1048576 energy=-0.666666666663 szsz=-0.4444446728 f=-0.666666637119 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,58] maxdisc=2.770e-10 wall=335.0s
+PROGRESS point tau=0.05 Dc=120 beta=40 L=1073741824 energy=-0.666666663413 szsz=-0.4444446707 f=-0.666666637119 e_ab=-0.6666666667 e_ba=-0.6666666602 chi=[60,58] maxdisc=2.770e-10 wall=335.0s
+PROGRESS point tau=0.05 Dc=120 beta=48 L=8 energy=-0.666666666669 szsz=-0.4446439617 f=-0.666703133713 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,58] maxdisc=2.770e-10 wall=370.9s
+PROGRESS point tau=0.05 Dc=120 beta=48 L=1048576 energy=-0.666666666653 szsz=-0.4444446728 f=-0.666666642043 e_ab=-0.6666666667 e_ba=-0.6666666666 chi=[60,58] maxdisc=2.770e-10 wall=370.9s
+PROGRESS point tau=0.05 Dc=120 beta=48 L=1073741824 energy=-0.666666653086 szsz=-0.4444446638 f=-0.666666642043 e_ab=-0.6666666667 e_ba=-0.6666666395 chi=[60,58] maxdisc=2.770e-10 wall=370.9s
+PROGRESS step tau=0.05 Dc=120 step=1024/5120 beta=51.2 chi=[60,58] disc=3.470e-30 wall=385.7s
+PROGRESS step tau=0.05 Dc=120 step=1280/5120 beta=64 chi=[60,58] disc=1.004e-29 wall=443.4s
+PROGRESS point tau=0.05 Dc=120 beta=64 L=8 energy=-0.666666666667 szsz=-0.4446439617 f=-0.666694016952 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,58] maxdisc=2.770e-10 wall=443.4s
+PROGRESS point tau=0.05 Dc=120 beta=64 L=1048576 energy=-0.666666666638 szsz=-0.4444446728 f=-0.666666648199 e_ab=-0.6666666667 e_ba=-0.6666666666 chi=[60,58] maxdisc=2.770e-10 wall=443.4s
+PROGRESS point tau=0.05 Dc=120 beta=64 L=1073741824 energy=-0.666666637102 szsz=-0.4444446531 f=-0.666666648199 e_ab=-0.6666666667 e_ba=-0.6666666075 chi=[60,58] maxdisc=2.770e-10 wall=443.4s
+PROGRESS step tau=0.05 Dc=120 step=1536/5120 beta=76.8 chi=[60,58] disc=4.977e-30 wall=501.1s
+PROGRESS step tau=0.05 Dc=120 step=1792/5120 beta=89.6 chi=[60,58] disc=3.384e-30 wall=559.5s
+PROGRESS point tau=0.05 Dc=120 beta=96 L=8 energy=-0.666666666667 szsz=-0.4446439617 f=-0.66668490019 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,58] maxdisc=2.770e-10 wall=587.9s
+PROGRESS point tau=0.05 Dc=120 beta=96 L=1048576 energy=-0.666666666695 szsz=-0.4444446729 f=-0.666666654355 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,58] maxdisc=2.770e-10 wall=587.9s
+PROGRESS point tau=0.05 Dc=120 beta=96 L=1073741824 energy=-0.66666669613 szsz=-0.4444446925 f=-0.666666654355 e_ab=-0.6666666667 e_ba=-0.6666667256 chi=[60,58] maxdisc=2.770e-10 wall=587.9s
+PROGRESS step tau=0.05 Dc=120 step=2048/5120 beta=102.4 chi=[60,58] disc=3.241e-30 wall=616.4s
+PROGRESS step tau=0.05 Dc=120 step=2304/5120 beta=115.2 chi=[60,58] disc=1.205e-29 wall=673.7s
+PROGRESS step tau=0.05 Dc=120 step=2560/5120 beta=128 chi=[60,58] disc=3.183e-30 wall=732.0s
+PROGRESS point tau=0.05 Dc=120 beta=128 L=8 energy=-0.666666666667 szsz=-0.4446439617 f=-0.666680341809 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,58] maxdisc=2.770e-10 wall=732.0s
+PROGRESS point tau=0.05 Dc=120 beta=128 L=1048576 energy=-0.666666666694 szsz=-0.4444446729 f=-0.666666657433 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,58] maxdisc=2.770e-10 wall=732.0s
+PROGRESS point tau=0.05 Dc=120 beta=128 L=1073741824 energy=-0.666666694614 szsz=-0.4444446915 f=-0.666666657433 e_ab=-0.6666666667 e_ba=-0.6666667226 chi=[60,58] maxdisc=2.770e-10 wall=732.0s
+PROGRESS step tau=0.05 Dc=120 step=2816/5120 beta=140.8 chi=[60,58] disc=7.042e-30 wall=789.1s
+PROGRESS step tau=0.05 Dc=120 step=3072/5120 beta=153.6 chi=[60,58] disc=1.874e-29 wall=846.9s
+PROGRESS step tau=0.05 Dc=120 step=3328/5120 beta=166.4 chi=[60,58] disc=1.891e-29 wall=904.1s
+PROGRESS step tau=0.05 Dc=120 step=3584/5120 beta=179.2 chi=[60,58] disc=5.129e-30 wall=962.2s
+PROGRESS step tau=0.05 Dc=120 step=3840/5120 beta=192 chi=[60,58] disc=3.884e-30 wall=1019.1s
+PROGRESS point tau=0.05 Dc=120 beta=192 L=8 energy=-0.666666666667 szsz=-0.4446439617 f=-0.666675783428 e_ab=-0.6666666667 e_ba=-0.6666666667 chi=[60,58] maxdisc=2.770e-10 wall=1019.1s
+PROGRESS point tau=0.05 Dc=120 beta=192 L=1048576 energy=-0.666666666635 szsz=-0.4444446728 f=-0.666666660511 e_ab=-0.6666666667 e_ba=-0.6666666666 chi=[60,58] maxdisc=2.770e-10 wall=1019.1s
+PROGRESS point tau=0.05 Dc=120 beta=192 L=1073741824 energy=-0.666666634479 szsz=-0.4444446514 f=-0.666666660511 e_ab=-0.6666666667 e_ba=-0.6666666023 chi=[60,58] maxdisc=2.770e-10 wall=1019.1s
+PROGRESS step tau=0.05 Dc=120 step=4096/5120 beta=204.8 chi=[60,58] disc=1.219e-29 wall=1076.4s
+PROGRESS step tau=0.05 Dc=120 step=4352/5120 beta=217.6 chi=[60,58] disc=3.087e-30 wall=1133.3s
