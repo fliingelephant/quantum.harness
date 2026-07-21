@@ -1,0 +1,52 @@
+{
+  "status": "COMPLETED",
+  "software": "pure-numpy variational product-state / Weiss self-consistent-field mean field; cell-private uv venv (numpy 2.5.1, Python 3.12), run locally (Apple M-series, macOS). Two engines: aklt_mf.py (exact 2-site oracle operator, 250-restart global minimiser over unit-cell periods 1-4, real-space molecular-field SCF, dense-ED variational-bound gate) and aklt_mf_frontier.py (vectorised chunked explicit real-space Weiss SCF, ThreadPool over chunks, complex64 states with float64 energy reduction, memory-lean 48 B/site).",
+  "method": "mf",
+  "model": "aklt-chain",
+  "method_route": "Weiss / variational product-state mean field for the AKLT spin-1 chain. Ansatz |psi> = prod_i |phi_i>, each site a spin-1 state; molecular-field SCF h_i = <phi_{i-1}|H2|.> + <phi_{i+1}|H2|.>, phi_i <- ground state of the 3x3 h_i. Global product-state minimum = fully-polarised classical Neel (period-2, |m|=1 antiparallel).",
+  "oracle_operator": "H = sum_i [ S_i.S_{i+1} + (1/3)(S_i.S_{i+1})^2 ], spin-1, PBC, J=1 (ORACLE.md; each bond term = 2 P2 - 2/3). NOTE the brief's projector form sum P2 = (1/2)S.S + (1/6)(S.S)^2 + 1/3 is exactly (1/2)*oracle + const and would read e0=0; benchmarked against the oracle's e0 = -2/3.",
+  "observable_primary": "ground_state_energy_per_site_e0",
+  "observable_note": "Mean field expresses the ground-state ENERGY. The oracle's other anchors -- string order O^z = -4/9 and the correlators <S^z_i S^z_{i+r}> = (4/3)(-1/3)^r -- diagnose the AKLT valence-bond-solid's HIDDEN topological (string) order, which a symmetry-broken product state cannot represent: the MF ground state has conventional Neel long-range order (<S^z>=+-1, a definite ordering axis) and zero hidden string order, whereas the exact VBS has zero local moment and only string order. So, exactly as toric-code--mf benchmarked energy (gsd/gap being product-state-inexpressible), the benchmarked observable here is the energy per site.",
+  "convention": "e0 = E / L (per site = per bond, PBC); exact oracle e0 = -2/3.",
+  "runs": [
+    {
+      "size": 8,
+      "observable": "ground_state_energy_per_site_e0",
+      "value": -0.3333333333333333,
+      "oracle": -0.6666666666666666,
+      "rel_err": 0.5,
+      "slurm_job": null,
+      "core_h": 0.0,
+      "role": "oracle-scale bug gate (L=8 matches the oracle PBC instance). Global product-state minimum from 250-restart multistart == -1/3; dense-ED variational-bound gate e_MF >= e_exact holds at L=2,4,6,8; 2-site operator reproduces oracle channel spectrum {-2/3 x4, +4/3 x5}; closed-form bond energy == direct operator to 4e-16."
+    },
+    {
+      "size": 500000000,
+      "observable": "ground_state_energy_per_site_e0",
+      "value": -0.3333333333333441,
+      "oracle": -0.6666666666666666,
+      "rel_err": 0.49999999999998385,
+      "slurm_job": null,
+      "core_h": 0.73,
+      "role": "largest COMPLETED explicit real-space lattice (5e8 sites all stored + relaxed by the vectorised chunked Weiss SCF); Neel is an exact SCF fixed point (max_change=0 after sweep 1), 2 sweeps total, wall 327.0 s, 8 threads, peak RSS 4.86 GB (algorithmic footprint 48 B/site => 24 GB nominal, held resident at 4.86 GB by macOS compression of the uniform converged state). Size-independence ladder L=1e5,1e6,1e7,1e8,2.5e8,5e8 all == -1/3 to float64 (see run.log).",
+      "wall_s": 327.0,
+      "peak_rss_gb": 4.86,
+      "n_iter": 2
+    }
+  ],
+  "largest_size": 500000000,
+  "local_size_boundary": "L=1e9 attempted locally -> OOM during sweep 1 on the 16 GB laptop (both nominal-24 GB state buffers + per-thread workspace live simultaneously exceed what compression absorbs; frontier_local_L1e9_OOM.log). This is a LOCAL memory boundary, not a physics limit: e0=-1/3 is closed-form and exact at every even L. On the cluster (frozen out, below) the memory-lean 48 B/site engine would reach far larger L, as toric-code--mf did (1.5e10).",
+  "intrinsic_bias_pct": 50.0,
+  "size_independence": "e0 = -1/3 EXACTLY at every even L (converged state is the period-2 Neel product state, zero finite-size correction) -- a closed-form constant, so the physics result holds for arbitrary L; the frontier size measures implementation reach, not a physics limit (as in toric-code--mf).",
+  "cluster": "hpc2 (HKUST-GZ Phase II). Attempted i64m512u/i64m512r/debug; all runs FROZEN OUT by shared-account (hzhou361) fairshare -- a low-priority account running many concurrent campaign cells, so the 864 idle CPUs were reserved for higher-priority users and estimated start was 11-21 h out even for a 10-min backfill job (debug additionally capped at QOSMaxCpuPerUser=16, already used by sibling cells). Jobs 10021272 (i64m512r 64c), 10021277/10021196 (debug, QOSMaxCpuPerUserLimit), 10021291 (i64m512u 16c, est. start +2 days), 10021306 (backfill cal), 10021376 (L=1e9 frontier, est. start +11 h) all cancelled while PENDING -- none consumed wall time.",
+  "core_hours_total_cluster": 0.0,
+  "core_hours_total_local": 2.0,
+  "deviations": [
+    {
+      "rule": "local-vs-remote",
+      "what": "genuinely-run frontier is local (L=5e8), not on the cluster",
+      "why": "The cluster was inaccessible within the session: shared-account fairshare congestion put every submitted job 11-21 h out (documented above; all cancelled while PENDING, 0 core-h spent). The MF energy is closed-form size-independent (-1/3 at all L, proven by global-min multistart + analytic monotonicity + ED variational-bound), so per the brief's sanctioned 'closed-form size-independence' frontier lever the number holds at arbitrary L; the largest genuinely-instantiated explicit lattice (memory-lean chunked real-space SCF) is L=5e8 locally in ~9 min, well under all compute caps. This is the honest frontier, not a downgrade of the result."
+    }
+  ],
+  "artifacts": ["aklt_mf.py", "aklt_mf_frontier.py", "plot_aklt_mf.py", "aklt_mf.png", "aklt_mf.pdf", "result.json", "worker-report.md", "run.log", "run_physics.log", "entry.sh"],
+  "stop_reason": "COMPLETED. Mean field benchmarks the ground-state energy per site: e0_MF = -1/3 EXACTLY (the global product-state minimum = fully-polarised classical Neel, proven by 250-restart multistart over unit-cell periods 1-4, by analytic monotonicity of the coherent-state bond energy (cos^2 th + 10 cos th + 5)/12 whose minimum is theta=180 deg, and by the dense-ED variational upper-bound gate e_MF >= e_exact at L=2,4,6,8). Against the exact VBS e0 = -2/3 this is rel_err = 50.0000% = the intrinsic mean-field bias: a product state cannot represent the AKLT valence-bond-solid's entangled singlet bonds (which give zero local moment and only hidden string order), so MF settles for the classical Neel order favoured by the +S.S term and captures exactly half the bond energy. Size-independent (closed-form constant, no finite-size tail) -- directly mirrors toric-code--mf (also 50%, also a product state missing long-range structure). Largest genuinely-instantiated explicit lattice L=5e8 (local, memory-lean chunked Weiss SCF); cluster frozen out by account fairshare (0 cluster core-h). NOT UNSUITABLE -- method-mf card scope explicitly covers 'Weiss mean-field decoupling of spin models' (skills/method-mf/SKILL.md) and the benchmark energy is expressible with an analytic oracle."
+}
