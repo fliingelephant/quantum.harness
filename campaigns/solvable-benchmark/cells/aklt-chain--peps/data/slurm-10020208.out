@@ -1,0 +1,12 @@
+host=gpu3-9 cpus=16 start=2026-07-21T10:16:21+08:00
+PEPSKit 0.8.0  TensorKit 0.16.5  BLAS_threads=16
+AKLT chain -> decoupled-chains InfinitePEPS (D=2, trivial vertical); chi sweep = [32, 64, 128, 256, 512, 1024, 2048, 4096]
+BUG GATE  transfer evals = [1.0, -0.333333333333, -0.333333333333, -0.333333333333]  (exact {1,-1/3,-1/3,-1/3})
+BUG GATE  szsz_r1=-0.444444444444444 (1.25e-16)  szsz_r2=0.148148148148148 (1.87e-16)  string=-0.444444444444444 (1.62e-15)
+chi=32    e0/site=-0.666666666666667 rel=1.665e-16 | szsz1=-0.444444444444444 rel=1.249e-16 | szsz2(ctmrg)=0.148148148148148 | iter=-1 resid=NaN 127.3s
+chi=64    e0/site=-0.666666666666667 rel=1.665e-16 | szsz1=-0.444444444444444 rel=0.000e+00 | szsz2(ctmrg)=0.148148148148148 | iter=-1 resid=NaN 1.7s
+chi=128   e0/site=-0.666666666666667 rel=1.665e-16 | szsz1=-0.444444444444444 rel=1.249e-16 | szsz2(ctmrg)=0.148148148148148 | iter=-1 resid=NaN 4.3s
+chi=256   e0/site=-0.666666666666667 rel=0.000e+00 | szsz1=-0.444444444444444 rel=1.249e-16 | szsz2(ctmrg)=0.148148148148148 | iter=-1 resid=NaN 20.3s
+chi=512   e0/site=-0.666666666666667 rel=0.000e+00 | szsz1=-0.444444444444445 rel=2.498e-16 | szsz2(ctmrg)=0.148148148148148 | iter=-1 resid=NaN 130.9s
+chi=1024  e0/site=-0.666666666666667 rel=4.996e-16 | szsz1=-0.444444444444445 rel=2.498e-16 | szsz2(ctmrg)=0.148148148148148 | iter=-1 resid=NaN 572.4s
+slurmstepd: error: *** JOB 10020208 ON gpu3-9 CANCELLED AT 2026-07-21T10:46:43 DUE TO TIME LIMIT ***

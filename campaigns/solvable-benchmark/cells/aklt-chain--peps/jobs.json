@@ -1,0 +1,4 @@
+{
+ "data/result_validate.json": {"slurm_job": 10020158, "core_h": 0.831, "partition": "debug", "phase": "validate"},
+ "data/result_frontier.json": {"slurm_job": 10020208, "core_h": 8.098, "partition": "debug", "phase": "frontier"}
+}

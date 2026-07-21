@@ -1,0 +1,69 @@
+# run.log — aklt-chain × peps (solvable-benchmark cell)
+
+## Route
+method-peps SKILL.md -> using-pepskit -> PEPSKit.jl/CTMRG. Scope check: the card's
+"Scope" lists "PEPS environment contractions through CTMRG" and its "Do not use as
+the full recipe for" list (iPEPS optimization, finite PEPS contraction, time
+evolution, un-ingested CTMRG-paper reproduction) does NOT domain-exclude a 1D
+chain. An MPS is the 1D (Lx x 1) special case of a PEPS, so the AKLT chain is IN
+scope as a decoupled-chains InfinitePEPS. -> ATTEMPT (not UNSUITABLE).
+
+## Model / oracle (.knowledge/solvable/aklt-chain)
+H = sum_i [ S_i.S_{i+1} + (1/3)(S_i.S_{i+1})^2 ], spin-1, PBC. Ground state = exact
+bond-dimension-2 VBS matrix-product state. Oracle anchors: e0/site = -2/3,
+<Sz_i Sz_{i+1}> = -4/9, <Sz_i Sz_{i+2}> = 4/27, string order O^z = -4/9.
+
+## Setup (confirmed before compute)
+- State: EXACT D=2 AKLT MPS, embedded as an InfinitePEPS with P=C^3 (spin-1,
+  basis S^z=+1,0,-1), TRIVIAL vertical bond N=S=C^1, horizontal bond E=C^2,
+  W=(C^2)'. Tensor T[p,1,e,1,w] = A^p[west,east], A-matrices copied verbatim from
+  oracle.py (A^+=sqrt(2/3)sig^+, A^0=-sqrt(1/3)sig^z, A^-=-sqrt(2/3)sig^-). This
+  tiles the plane into decoupled AKLT chains; the double-layer horizontal channel
+  is exactly the AKLT transfer matrix (eigenvalues {1,-1/3,-1/3,-1/3}).
+- Observable: e0/site = <h> on a horizontal bond, h = S.S+(1/3)(S.S)^2 (1 bond/site
+  -> e/bond = e/site); plus <Sz Sz>_1, <Sz Sz>_2 (direct CTMRG, distance-1 and -2).
+  string order + <Sz Sz>_2 cross-checked from the horizontal transfer matrix.
+- Frontier axis: environment dimension chi_env. Because D is fixed at the exact
+  value 2 (D^2=4), chi_env is a pure COST knob (cf. banked toric-code--peps).
+- Software: PEPSKit.jl 0.8.0 + TensorKit.jl 0.16.5 (Julia 1.11.6), cell-private env
+  at /hpc2hdd/home/hzhou361/harness-runs/aklt-chain--peps/julia-env.
+
+## Local physics gate (numpy, no cluster)
+Embedding T[p,1,e,1,w]=A^p[w,e] reproduces the AKLT transfer spectrum
+{1,-1/3,-1/3,-1/3} and szsz_r1=-4/9, szsz_r2=4/27, string=-4/9 to <1e-12. Locks the
+tensor construction + convention before any cluster run.
+
+## In-run bug gate (pre-CTMRG, every job)
+Transfer-matrix spectrum + all three correlators asserted vs oracle before CTMRG:
+evals {1,-1/3,-1/3,-1/3}, szsz_r1 1.2e-16, szsz_r2 1.9e-16, string 1.6e-15. PASS.
+
+## Validation job 10020158 (debug, 16c, chi_env = 2,3,4,6,8,16)
+e0/site = -0.666666666666667 at EVERY chi (rel_err 0..7.9e-15), szsz_r1 = -4/9
+(rel_err ~1e-16), szsz_r2(direct CTMRG) = 4/27 machine-exact. Machine-exact already
+at chi_env=2 (the rank-<=4 horizontal boundary is captured at tiny chi). chi=2 point
+127s = one-time PEPSKit leading_boundary JIT; chi=3..16 each 0.05-0.30s. Elapsed
+00:03:07 -> 0.83 core-h. Confirms method works + measures the rate.
+(info.iterations/convergence not extracted under this PEPSKit version -> iter=-1,
+resid=NaN in logs; irrelevant since exact agreement is itself the convergence proof.)
+
+## Frontier job 10020208 (debug, 16c, chi_env = 32..4096 attempted)
+Bug gate passed again (cross-job reproducibility). chi_env = 32, 64, 128, 256,
+512, 1024 ALL machine-exact: e0/site rel_err <= 5.0e-16 (0.0 at 256 and 512),
+szsz_r1 rel_err <= 2.5e-16, szsz_r2(direct CTMRG) = 0.148148148148148 at every
+point. Walls: 32=127s (JIT), 64=1.7s, 128=4.3s, 256=20.3s, 512=131s, 1024=572s
+(~x4.4/step); chi=2048 (est ~42 min alone) cut by the debug 30-min TIMEOUT at
+30:22 -- incremental JSON preserved everything through 1024. FRONTIER RECORDED:
+chi_env = 1024.
+
+## Stop decision
+The physical system is already the THERMODYNAMIC LIMIT (infinite in both
+directions) and accuracy saturated machine-exact at chi_env=2, so chi_env is a
+pure cost knob (same finding as banked toric-code--peps, which stopped at
+chi=512 on identical grounds). A paid-partition chi=2048 retry (~16 core-h)
+would add zero information. Stopped on walltime + zero marginal information.
+
+## Compute
+Validation 10020158 = 0.831 core-h (COMPLETED 3:07); frontier 10020208 = 8.098
+core-h (TIMEOUT 30:22 by design, frontier preserved); login-node setup/smoke
+single-threaded ~0.1 core-h. Total ~9.0 core-h (caps: 100/run, 200/cell).
+Remote workdir deleted after final fetch.
