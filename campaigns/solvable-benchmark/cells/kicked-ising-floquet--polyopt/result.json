@@ -1,0 +1,44 @@
+{
+  "cell": "kicked-ising-floquet--polyopt",
+  "model": "self-dual kicked Ising Floquet map U_F = e^{-iH_K} e^{-iH_I}, H_I = J Sum sigma^z sigma^z + Sum h_j sigma^z, H_K = b Sum sigma^x, PBC, self-dual |J|=|b|=pi/4",
+  "method": "polyopt",
+  "status": "UNSUITABLE",
+  "status_runtime": "UNSUITABLE",
+  "software": "none (polyopt per skills/method-polyopt/SKILL.md; would route to /using-nctssos) -- not run; gate fired before any problem-type/algebra/basis selection, env setup, or Slurm submission",
+  "method_route": "none (observable-inexpressibility gate fired before step-1 problem-type classification)",
+  "runs": [],
+  "core_hours_total": 0.0,
+  "largest_single_run_core_h": 0.0,
+  "fuse_tripped": false,
+  "oracle_reference": {
+    "note": "Values a polyopt route would have to reproduce; from `uv run python kicked-ising-floquet/oracle.py --L 8 --nreal 48 --tmax 5 --seed 7`, verified by this worker, NOT attempted via polyopt. The ONLY scored physics observable is the disorder-averaged spectral form factor K(t)=<|tr U_F^t[h]|^2>_h (ORACLE.md:13,15; oracle.py:114-140); twoway_UF_residual is a code-correctness anchor (two U_F assemblies agree to 1e-12, ORACLE.md:25), not a physics observable to reproduce.",
+    "scored_observable": "K(t) = <|tr U_F^t[h]|^2>_h  (disorder-averaged spectral form factor)",
+    "exact_benchmark": "lim_{L->inf} K(t) = 2t-1 (t odd, t<=5), 2t (t odd, t>=7), 2t+1 (t even, t>11)  [ORACLE.md:19]",
+    "sff_selfdual_t1_5_L8": [0.7304170452747974, 1.8052064888073878, 4.269674511857976, 3.7385191813814598, 10.06444880162905],
+    "sff_control_t1_5_L8": [6.296992531119901, 3.643277770436681, 8.37460992942065, 6.5375312059641395, 9.160860490353024],
+    "twoway_UF_residual": 3.834139181812232e-15,
+    "verified_by": "cd .knowledge/solvable && uv run python kicked-ising-floquet/oracle.py --L 8 --nreal 48 --tmax 5 --seed 7"
+  },
+  "unsuitable": {
+    "primary_ground": "observable-inexpressibility",
+    "card_ref": "skills/method-polyopt/SKILL.md:70",
+    "quote": "| Full spectrum, dynamics | ED `/method-ed`, MPS `/method-mps` | the hierarchy targets the extremal eigenvalue; no dynamics formulation exists |",
+    "argument": "polyopt is the moment-SOS / SOHS (NPA) hierarchy: it optimizes a POLYNOMIAL in noncommuting operators and returns a ONE-SIDED EXTREMAL bound. Its four problem types (SKILL.md:17,77-83) are all static/extremal -- operator optimization (min eigenvalue), Bell inequality (Tsirelson max), state-polynomial (products of single-state expectations), observable certification (min/max <O> at a Hamiltonian GROUND STATE under an energy window). The scored observable K(t)=<|tr U_F^t[h]|^2>_h (ORACLE.md:13,15,19) is none of these: tr U_F^t = sum_n e^{i t theta_n} is a FULL-SPECTRUM, REAL-TIME (integer Floquet time t) trace over ALL 2^L eigenphases of the UNITARY Floquet operator U_F = e^{-iH_K} e^{-iH_I}; U_F^t is a matrix EXPONENTIAL, not a finite polynomial in Pauli operators; K(t) is a DEFINITE spectral value, not an extremum over a feasible set; and it is disorder-averaged over h. Every one of the four problem types (and the tracial variant, SKILL.md:93) fails to express it, on the same root: the hierarchy bounds EXTREMA of POLYNOMIALS, K(t) is a definite full-spectrum trace. The card states exactly this at :70 -- 'the hierarchy targets the extremal eigenvalue; no dynamics formulation exists'.",
+    "reinforcing_refs": [
+      {"ref": "skills/method-polyopt/SKILL.md:13", "quote": "Target. A certified number: a lower bound E_lb <= E_0 on a ground-state energy, the largest value quantum mechanics allows for a Bell expression (its Tsirelson bound), or two-sided bounds on a ground-state observable."},
+      {"ref": "skills/method-polyopt/SKILL.md:17", "quote": "Four problem types -- operator optimization, Bell inequality, state-polynomial optimization, observable certification"},
+      {"ref": "skills/method-polyopt/SKILL.md:82", "quote": "| Observable certification | bound <O> at the ground state | min and max l(O) under an energy window E_lb <= l(H) <= E_ub |"}
+    ],
+    "not_efficiency_or_routing": "The :70 'Why' column ('the hierarchy targets the extremal eigenvalue; no dynamics formulation exists') is a statement of mathematical NON-EXISTENCE, not 'another tool is faster/better'. Per brief.md:11-13 (efficiency/routing advice => attempt) this is a domain/observable exclusion => UNSUITABLE. Same mechanism the campaign already accepted for polyopt: ising-2d-onsager--polyopt is UNSUITABLE citing a row of this SAME 'Route elsewhere' table (SKILL.md:71-73, finite-temperature row).",
+    "brief_warning_addressed": "The brief flags the tension: polyopt is a ground-state/moment-hierarchy SDP method, the scored row is the Floquet/dynamics SFF. Judged on THIS card's own domain text: the model DOES have a lattice (1D chain, PBC) and a well-defined Hamiltonian pair (H_I, H_K), so no 'no-lattice' exclusion applies; but the oracle scores NONE of any ground-state energy/observable -- only the full-spectrum real-time trace K(t). A model being expressible as spins does not make an inexpressible scored observable expressible (same logic as lmg--mcrg / kicked-ising-floquet--mcrg). Steelman check: approximating U_F by a polynomial (truncated Taylor/Trotter) still leaves K(t) a full-spectrum definite trace, not an extremal polynomial optimization -- :70 forecloses exactly this.",
+    "precedent_alignment": {
+      "same_method_UNSUITABLE": ["ising-2d-onsager--polyopt (finite-temperature, SKILL.md:71-73)"],
+      "same_method_COMPLETED_contrast": ["aklt-chain--polyopt", "lmg--polyopt", "toric-code--polyopt", "hubbard-1d-lieb-wu--polyopt (all COMPLETED on certified ground-state ENERGY lower bound -- the method's home domain)"],
+      "same_observable_UNSUITABLE": ["kicked-ising-floquet--mcrg (UNSUITABLE, observable-inexpressibility on the identical SFF K(t))"],
+      "same_observable_COMPLETED_contrast": ["kicked-ising-floquet--mf (COMPLETED via a Weiss mean-field factorization K^mf=g(t)^L that mf's own card permits -- a method-specific expressibility polyopt's card explicitly lacks at :70; mf's worker records the mf value fails the ramp for t>=3)"]
+    }
+  },
+  "runnable_scripts": ["scope_gate.py"],
+  "deviations": [],
+  "stop_reason": "UNSUITABLE on observable-inexpressibility: the scored observable is the disorder-averaged spectral form factor K(t)=<|tr U_F^t[h]|^2>_h (ORACLE.md:13,15,19) -- a full-spectrum, real-time trace over ALL eigenphases of the unitary Floquet operator U_F, a matrix exponential, disorder-averaged; a DEFINITE spectral value, not an extremum of a polynomial. The polyopt moment-SOS/NPA hierarchy optimizes polynomials in operators and returns one-sided EXTREMAL bounds; all four problem types (operator/Bell/state-poly/observable-certification, SKILL.md:17,77-83) target the extremal eigenvalue or a ground-state quantity and none can express K(t). Exact card exclusion skills/method-polyopt/SKILL.md:70: 'the hierarchy targets the extremal eigenvalue; no dynamics formulation exists' -- mathematical non-existence, not efficiency/routing advice (brief.md:11-13). Gate fired before any problem-type/algebra/basis selection, env setup, or Slurm submission. Zero runs, zero core-hours, no Slurm submissions (sacct: none for this cell), no remote workdir created under harness-runs/kicked-ising-floquet--polyopt/ (nothing to delete), no process deviations. Consistent with ising-2d-onsager--polyopt (same method, UNSUITABLE, same 'Route elsewhere' table) and kicked-ising-floquet--mcrg (same observable, UNSUITABLE); the method's COMPLETED fits (aklt/lmg/toric/hubbard--polyopt) are all certified ground-state ENERGY bounds, its home domain."
+}

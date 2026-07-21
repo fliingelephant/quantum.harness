@@ -1,0 +1,112 @@
+# kicked-ising-floquet × polyopt — run log
+
+Worker: autonomous cell worker (Opus 4.8). Date: 2026-07-21.
+Verdict: UNSUITABLE (observable-inexpressibility). Zero runs, zero core·h, no Slurm.
+
+## 1. Setup read
+- brief.md: method FIXED = polyopt (skills/method-polyopt/SKILL.md, routes to
+  /using-nctssos or /using-qmbcertify). UNSUITABLE only with a verbatim
+  file:line quote proving a DOMAIN exclusion or observable-inexpressibility;
+  efficiency/routing advice => attempt (brief.md:11-13).
+- Model card: .knowledge/solvable/kicked-ising-floquet/{ORACLE.md, oracle.py, INDEX.md}.
+  Self-dual kicked Ising Floquet map U_F = e^{-iH_K} e^{-iH_I},
+  H_I = J Σ σ^z σ^z + Σ h_j σ^z, H_K = b Σ σ^x, PBC, self-dual |J|=|b|=π/4.
+
+## 2. Oracle run (bug-gate + observable identification)
+Command (per brief): `cd .knowledge/solvable && uv run python \
+  kicked-ising-floquet/oracle.py --L 8 --nreal 48 --tmax 5 --seed 7`
+Output (verified this worker):
+  twoway_UF_residual = 3.834139181812232e-15   <- CODE-CORRECTNESS ANCHOR (two U_F
+    assemblies agree to 1e-12, ORACLE.md:25), NOT a physics observable to reproduce.
+  sff_selfdual_t1..5 = 0.7304170452747974, 1.8052064888073878, 4.269674511857976,
+                       3.7385191813814598, 10.06444880162905
+  sff_control_t1..5  = 6.296992531119901, 3.643277770436681, 8.37460992942065,
+                       6.5375312059641395, 9.160860490353024
+The ONLY scored physics observable is the disorder-averaged spectral form factor
+  K(t) = <|tr U_F^t[h]|^2>_h   (ORACLE.md:13,15; oracle.py:114-140),
+exact thermodynamic-limit benchmark K(t) -> 2t-1 (t odd, t<=5), 2t (t odd, t>=7),
+2t+1 (t even, t>11)  (ORACLE.md:19). The b=π/5 run is a negative control.
+
+## 3. Observable analysis — is K(t) polyopt-expressible?
+tr U_F^t = Σ_n e^{i t θ_n} sums over ALL 2^L eigenphases θ_n of the UNITARY
+Floquet operator U_F = e^{-iH_K} e^{-iH_I}. So K(t) is:
+  (a) full-spectrum (all eigenphases, not the extremal one);
+  (b) real-time (integer Floquet time t = number of stroboscopic periods);
+  (c) built from a matrix EXPONENTIAL U_F^t (not a finite polynomial in Paulis);
+  (d) a DEFINITE spectral value, not an extremum over a feasible set;
+  (e) disorder-averaged over the longitudinal fields h.
+
+polyopt = moment-SOS / SOHS (NPA) hierarchy: it optimizes a POLYNOMIAL in
+noncommuting operators and returns a ONE-SIDED EXTREMAL bound. Its four problem
+types (SKILL.md:17,77-83), each tested against K(t):
+  - operator optimization  -> lower bound on the MIN eigenvalue of a polynomial
+    Hamiltonian.  K(t) is a full-spectrum trace, not an extremal eigenvalue.  [X]
+  - Bell inequality        -> Tsirelson MAX of a Bell expression.  K(t) is not a
+    Bell expression.  [X]
+  - state-polynomial       -> optimizes products of single-state expectations
+    <A><B> (SKILL.md:81). tr U_F^t is a FULL trace (sum over all eigenphases),
+    not a single-state <A>; U_F^t is not a polynomial; K(t) is definite, not an
+    extremum.  [X]
+  - observable certification -> min/max <O> at a Hamiltonian GROUND STATE under an
+    energy window E_lb<=l(H)<=E_ub (SKILL.md:82). No ground state here (U_F is a
+    Floquet unitary; its spectrum is eigenphases on the unit circle); tr U_F^t is
+    not a ground-state polynomial expectation.  [X]
+Tracial variant (SKILL.md:93, <.>=tr(.)): still OPTIMIZES tr(p(X)) over a von
+Neumann algebra with p a POLYNOMIAL; U_F^t is not a polynomial and K(t) is not an
+extremum; also |tr U_F^t|^2 is a product of two traces.  [X]
+Root cause (single): the hierarchy bounds EXTREMA of POLYNOMIALS; K(t) is a
+definite, full-spectrum, real-time trace of a matrix-exponential unitary.
+
+Steelman "attempt anyway": approximate U_F by a truncated Taylor/Trotter
+polynomial and bound the truncated K(t). Rejected: even granting a polynomial
+proxy for U_F, K(t) remains a full-spectrum DEFINITE trace, not an extremal
+polynomial optimization — the hierarchy has no formulation that EVALUATES a
+spectral trace; it only BOUNDS extrema. SKILL.md:70 forecloses exactly this.
+
+## 4. Verbatim card exclusion (file:line)
+skills/method-polyopt/SKILL.md:70 (in the step-1 "Route elsewhere — when
+PolyOpt isn't the right tool" table):
+  "| Full spectrum, dynamics | ED `/method-ed`, MPS `/method-mps` | the
+   hierarchy targets the extremal eigenvalue; no dynamics formulation exists |"
+The "Why" column is a statement of mathematical NON-EXISTENCE ("no dynamics
+formulation exists"), NOT "another tool is faster/better". Hence a DOMAIN /
+observable exclusion, not efficiency or routing advice (brief.md:11-13).
+Grep of the full card confirms :70 is the ONLY mention of dynamics / spectrum /
+Floquet / real-time / SFF; every problem type and Target (SKILL.md:13,17,82)
+is a ground-state / extremal-eigenvalue / static quantity.
+
+## 5. Precedent alignment
+- ising-2d-onsager--polyopt: UNSUITABLE citing a row of this SAME "Route
+  elsewhere" table (SKILL.md:71-73, finite-temperature row) — the campaign
+  already accepts a table row as a valid polyopt UNSUITABLE ground when it is a
+  genuine domain/expressibility exclusion.
+- kicked-ising-floquet--mcrg: UNSUITABLE on observable-inexpressibility for the
+  IDENTICAL SFF observable (its card's scope line) — same observable, same row
+  of the campaign.
+- Contrast (method's home domain, COMPLETED): aklt/lmg/toric/hubbard--polyopt
+  all certify a ground-state ENERGY lower bound. This Floquet/dynamics row is
+  categorically outside that.
+- Factual note (not contention, methods judged on their own cards):
+  kicked-ising-floquet--mf is COMPLETED on this same SFF via a Weiss mean-field
+  factorization K^mf=g(t)^L that mf's card permits; polyopt's card explicitly
+  denies dynamics at :70. mf's own worker records K^mf fails the ramp for t>=3.
+
+## 6. Accounting
+- Runs: 0. Slurm submissions: 0 (sacct: none for this cell). core·h: 0.0
+  (run + cell fuse both 0, well under 100/run, 200 fuse).
+- Remote workdir: NOT created under
+  /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--polyopt/
+  (nothing to delete).
+- Deviations: none (no raw sbatch, no local benchmark compute; the oracle run
+  is the brief-mandated bug gate, not a polyopt benchmark).
+- Compute for the verdict: sub-second local oracle run only (bug gate + observable
+  identification), which the brief mandates ("run it yourself and validate").
+
+## 7. Artifacts
+- scope_gate.py — runs the oracle live and reproduces the ruling; verified
+  `python scope_gate.py --run` -> exit 0, live oracle output matches recorded.
+- result.json — status UNSUITABLE, runs [], unsuitable{card_ref,quote}, oracle_reference.
+- worker-report.md (5 lines), this run.log.
+
+Verdict: UNSUITABLE. polyopt cannot express the disorder-averaged spectral form
+factor K(t)=<|tr U_F^t|^2>_h; exact exclusion skills/method-polyopt/SKILL.md:70.
