@@ -1,0 +1,29 @@
+{
+  "_comment": "sacct-exact accounting. _jobs = every real submission (core_h = Elapsed x 8 cpus / 3600, to the second). Per-L keys attribute multi-size-job core_h by that size's measured (assembly+relax+solve) wall x 8 cpus; residual overhead stays at job level.",
+  "_jobs": {
+    "10018678": {"partition": "debug", "state": "CANCELLED-WHILE-PENDING", "elapsed": "00:00:00", "cpus": 8, "core_h": 0.0, "note": "debug QOS 16-core/user saturated by sibling workers; never started"},
+    "10018696": {"partition": "i64m512u", "state": "COMPLETED(all sizes failed)", "elapsed": "00:04:38", "cpus": 8, "core_h": 0.6178, "note": "driver scoping bug (UndefVarError k, Julia top-level for-loop): L=3,6,10 all failed; NCTSSoS env install+precompile banked"},
+    "10018812": {"partition": "debug", "state": "CANCELLED-WHILE-PENDING", "elapsed": "00:00:00", "cpus": 8, "core_h": 0.0, "note": "debug QOS still saturated; never started"},
+    "10018816": {"partition": "debug", "state": "COMPLETED", "elapsed": "00:06:47", "cpus": 8, "core_h": 0.9044, "note": "validation+rate ladder L=3,6,10,16,24,32 ALL OPTIMAL rel_err~1.10e-10; MaxRSS 3.1 GB (coordinator moved from i64m512u to debug)"},
+    "10020262": {"partition": "i64m512r", "state": "TIMEOUT", "elapsed": "03:00:04", "cpus": 8, "core_h": 24.0089, "note": "L=112 un-fused attempt: compute_sparsity 5557 s (n^2.20), then cs_nctssos recomputed sparsity internally (double assembly) and hit the 3 h wall; no manifest"},
+    "10021525": {"partition": "i64m512r", "state": "COMPLETED(all sizes failed)", "elapsed": "01:52:09", "cpus": 8, "core_h": 14.9533, "note": "fused attempt 1: FieldError in ts_blocks diagnostics (cliques_term_sparsities is Vector{Vector{TermSparsity}}); moment_relax never reached; missing fail-fast burned L=80 (1199 s) + L=112 (5476 s) assembly on the same bug"},
+    "10022395": {"partition": "i64m512r", "state": "COMPLETED", "elapsed": "01:57:42", "cpus": 8, "core_h": 15.6933, "note": "fused ladder L=3,80,112 ALL OPTIMAL (locally verified at L=3 first); MaxRSS 45.9 GB on cpu2-15"}
+  },
+  "_total_core_h": 56.178,
+  "3":   {"slurm_job": "10018816", "core_h": 0.084},
+  "6":   {"slurm_job": "10018816", "core_h": 0.084},
+  "10":  {"slurm_job": "10018816", "core_h": 0.087},
+  "16":  {"slurm_job": "10018816", "core_h": 0.098},
+  "24":  {"slurm_job": "10018816", "core_h": 0.139},
+  "32":  {"slurm_job": "10018816", "core_h": 0.240},
+  "80":  {"slurm_job": "10022395", "core_h": 3.113},
+  "112": {"slurm_job": "10022395", "core_h": 12.426},
+  "_failed_runs": [
+    {"size": 10, "observable": "e0_lower_bound_per_qubit", "value": null, "oracle": -1.0, "rel_err": null, "slurm_job": "10018696", "core_h": 0.618, "run": "toric-val-d2 (L=3,6,10)", "termination_status": "FAILED_CODE (Julia top-level for-loop scoping: UndefVarError k in Hamiltonian build; fixed via comprehensions)"},
+    {"size": 112, "observable": "e0_lower_bound_per_qubit", "value": null, "oracle": -1.0, "rel_err": null, "slurm_job": "10020262", "core_h": 24.009, "run": "toric-frontier-L112 (un-fused)", "termination_status": "TIMEOUT (3h wall: assembly 5557 s actual ~n^2.20, then cs_nctssos internally recomputed sparsity = double assembly; fixed via kernel fusion moment_relax+solve_sdp)"},
+    {"size": 112, "observable": "e0_lower_bound_per_qubit", "value": null, "oracle": -1.0, "rel_err": null, "slurm_job": "10021525", "core_h": 14.953, "run": "toric-frontier2 (L=3,80,112 fused)", "termination_status": "FAILED_CODE (FieldError: ts_blocks diagnostics missed a flatten level of Vector{Vector{TermSparsity}}; moment_relax never reached; fixed + fail-fast break + mandatory local L=3 smoke)"},
+    {"size": null, "observable": null, "value": null, "oracle": null, "rel_err": null, "slurm_job": "10018678", "core_h": 0.0, "run": "toric-val-d2 (debug attempt)", "termination_status": "CANCELLED-WHILE-PENDING (debug QOS 16-core/user saturated)"},
+    {"size": null, "observable": null, "value": null, "oracle": null, "rel_err": null, "slurm_job": "10018812", "core_h": 0.0, "run": "toric-val2-d2 (debug attempt)", "termination_status": "CANCELLED-WHILE-PENDING (debug QOS still saturated)"}
+  ],
+  "_stop_reason": "Frontier fixed at L=112 (n=25088 qubits) by the 3 h per-run wall: the dominant serial phase is sparsity assembly, measured ~n^2.2 (5016 s at L=112 in the completed run), and L=128 (n=32768) projects to ~3.0-3.4 h total - no margin under the wall; wide cores do not help the serial assembly (TotalCPU ~= Elapsed on 8 allocated cpus). The certified bound is size-independent EXACT: e0_lb/qubit = -1 + 1.1e-10 at all 8 completed sizes L=3..112 (rel_err ~1.1e-10 = Clarabel residual level; post-TS moment blocks all <= 2x2, 4.86M blocks at L=112), because the toric code's commuting frustration-free stabilizers make the order-2 Hamiltonian-support SOHS certificate exact (1-W = (1/2)(1-W)^2 per stabilizer word, all saturated simultaneously) - qualitatively unlike the vacuous -2t / -(J+h) bounds the same hierarchy certified for the correlated hubbard/tfim chains. Spend 56.18 of 200 core-h (sacct-exact)."
+}
