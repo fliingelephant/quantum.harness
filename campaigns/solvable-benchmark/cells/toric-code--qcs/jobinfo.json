@@ -1,0 +1,37 @@
+{
+ "3": {
+  "slurm_job": null,
+  "cores": null,
+  "elapsed_s": null,
+  "partition": "local",
+  "source": "oracle-instance bug gate (local)"
+ },
+ "256": {
+  "slurm_job": 10018837,
+  "cores": 8,
+  "elapsed_s": 234,
+  "partition": "i96m3tu",
+  "source": "this-round (bigmem-2)"
+ },
+ "384": {
+  "slurm_job": 10018837,
+  "cores": 8,
+  "elapsed_s": 1533,
+  "partition": "i96m3tu",
+  "source": "this-round (bigmem-2)"
+ },
+ "544": {
+  "slurm_job": 10019096,
+  "cores": 16,
+  "elapsed_s": 5258,
+  "partition": "i64m512r",
+  "source": "sacct AllocCPUS=16 (ReqCPUS=8, ThreadsPerCore=2), Elapsed=01:27:38"
+ },
+ "576": {
+  "slurm_job": 10019448,
+  "cores": 16,
+  "elapsed_s": 6125,
+  "partition": "i64m512r",
+  "source": "sacct AllocCPUS=16 (ReqCPUS=8, ThreadsPerCore=2), Elapsed=01:42:05"
+ }
+}

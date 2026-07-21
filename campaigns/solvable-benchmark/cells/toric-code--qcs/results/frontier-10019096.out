@@ -1,0 +1,14 @@
+HOST=cpu2-3 CPUS=8 JOB=10019096 START=2026-07-21T06:34:42+08:00 LVALS=544
+versions stim 1.16.0 tc 1.8.0 numpy 2.4.6
+=== L=544 START 2026-07-21T06:34:53+08:00 ===
+# toric-code x qcs  L=544  n=591872 qubits  TC-NG 1.8.0  mode=run
+    [build] cotree 150000/295937  cnots=41792974  t=19.3s
+# built: n_h=295935 n_cnot=81380225 t_plan=37.2s t_apply=3053.4s
+    [measure] 300000/591872  E_running=-300000.0  min<A>=1.000 min<B>=1.000  t=996.8s
+    [measure] 450000/591872  E_running=-450000.0  min<A>=1.000 min<B>=1.000  t=1494.0s
+RESULT {"L": 544, "mode": "run", "n": 591872, "n_h": 295935, "n_cnot": 81380225, "t_plan": 37.21850228309631, "t_apply": 3053.4003949165344, "energy": -591872.0, "e0_per_qubit": -1.0, "min_Av": 1.0, "min_Bp": 1.0, "n_terms": 591872, "t_meas": 1964.0090520381927, "n_peek_checked": 0, "t_total": 5239.306158781052, "peak_rss_gb": 403.453181952, "oracle_e0_per_qubit": -1.0, "rel_err": 0.0}
+# wrote results/run-L544.json
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:27:26
+	Maximum resident set size (kbytes): 393997248
+=== L=544 END 2026-07-21T08:02:20+08:00 ===
+ALL DONE 2026-07-21T08:02:20+08:00
