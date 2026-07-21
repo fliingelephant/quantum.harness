@@ -1,0 +1,41 @@
+{
+  "cell": "lmg--ltrg",
+  "model": "Lipkin-Meshkov-Glick",
+  "method": "ltrg",
+  "base_commit": "99b5b120c9f583c9df9cd0c8ba17dfeb7ca7d944",
+  "status": "UNSUITABLE",
+  "software": "none",
+  "method_route": "none (model-domain gated before route/tool/software selection)",
+  "runs": [],
+  "total_core_h": 0.0,
+  "largest_single_run_core_h": 0.0,
+  "caps": {"per_run_core_h": 100, "per_run_walltime_h": 3, "cell_core_h": 200},
+  "unsuitable": {
+    "basis": "DOMAIN exclusion (model is all-to-all / infinite-range, not a nearest-neighbour lattice model). NOT observable-inexpressibility: e0 is a legal LTRG target via beta->large. NOT efficiency/routing advice.",
+    "card_ref": "skills/method-ltrg/references/ltrg-methodology.md:58-59",
+    "quote": "Take a 1D Hamiltonian of nearest-neighbour terms, H = Σᵢ hᵢ,ᵢ₊₁ (e.g. XY chain hᵢ,ᵢ₊₁ = −J(SᵢˣSᵢ₊₁ˣ + SᵢʸSᵢ₊₁ʸ)). Split into an even and an odd bond group, H = H₁ + H₂, where all terms within H₁ commute and all within H₂ commute.",
+    "reinforcing_refs": [
+      {"ref": "skills/method-ltrg/references/ltrg-methodology.md:75-80", "quote": "The elementary object is the two-site gate / transfer tensor, a 4th-order tensor of matrix elements of the local imaginary-time evolution operator: v_{σ₁σ₄,σ₂σ₃} ≡ ⟨σ₁ σ₄ | exp(−τ hᵢ,ᵢ₊₁) | σ₂ σ₃⟩"},
+      {"ref": "skills/method-ltrg/SKILL.md:8", "quote": "map a `d`-dimensional quantum lattice model to a `(d+1)`-dimensional classical tensor network by Trotter-Suzuki decomposition, then contract layer by layer while truncating the growing boundary with SVD to bond dimension `Dc`."},
+      {"ref": "skills/method-ltrg/SKILL.md:20", "quote": "Finite-temperature thermodynamics of low-dimensional quantum lattice models — 1D / quasi-1D chains and 2D lattices (e.g. honeycomb)."},
+      {"ref": "skills/method-ltrg/SKILL.md:120", "quote": "Split the local quantum Hamiltonian into Trotter-Suzuki pieces; approximate `Z = Tr e^{−βH}` as a product of imaginary-time gates with `β = Kτ`."},
+      {"ref": "skills/method-ltrg/references/ltrg-methodology.md:40-42", "quote": "The obstruction is that e^(−βH) is the exponential of a sum of non-commuting local terms — it has no closed local form. Trotter–Suzuki decomposition turns it into a product of local imaginary-time gates exp(−τ hᵢ)."}
+    ]
+  },
+  "oracle_reference": {
+    "note": "Values an LTRG route would have had to reproduce; documented (oracle run), not attempted.",
+    "params": {"N_bug_gate": 100, "J": 1.0, "h": 0.5},
+    "e0_per_spin_N100": -0.3131789918192032,
+    "e0_thermodynamic": -0.3125,
+    "e0_thermodynamic_closed_form": "-J/4 - h^2/(4J) = -5/16",
+    "sx_order_thermo": 0.4330127018922193,
+    "gap": 0.0,
+    "phase": "broken"
+  },
+  "compute": {
+    "slurm_jobs": [],
+    "note": "Model-domain gate fired BEFORE any software install, environment setup, oracle-scale validation run, or Slurm submission. No remote workdir created. sacct: no submissions under this cell."
+  },
+  "deviations": [],
+  "stop_reason": "UNSUITABLE by model-domain exclusion. The LMG Hamiltonian H = -(J/N)S_x^2 - h S_z is all-to-all / infinite-range: S_x^2 = (1/4)Σ_{i,j} σ_i^x σ_j^x couples EVERY pair of spins (complete graph K_N, 1/N Kac scaling), with no spatial lattice, no dimension d, and no nearest-neighbour bond term h_{i,i+1}. LTRG is defined only for local lattice models -- it maps 'a d-dimensional quantum lattice model to a (d+1)-dimensional classical tensor network' (SKILL.md:8), scoped to 'low-dimensional quantum lattice models -- 1D/quasi-1D chains and 2D lattices' (SKILL.md:20), by splitting 'the local quantum Hamiltonian' (SKILL.md:120). Its ONE elementary object is the two-site gate exp(-tau h_{i,i+1}) built from a nearest-neighbour bond term (methodology.md:58-59, :75-80), and the Trotter split requires H = H1 + H2 into even/odd bond groups that commute within each group (methodology.md:60). LMG has no h_{i,i+1} and K_N admits no even/odd commuting bond two-colouring for N>=3, so exp(-tau h_{i,i+1}) cannot be formed and no (d+1) local transfer network exists to contract -- a structural expressibility barrier, NOT runtime cost, so the 'efficiency/routing advice -> attempt anyway' clause does not apply. This is distinct from observable-inexpressibility: e0 IS a legal LTRG target via beta->large (SKILL.md:139; the sibling aklt-chain--ltrg reached e0 to rel_err ~1e-8 that way) -- what is excluded is the MODEL, not the observable. Direct thermal diagonalisation of the collective j=N/2 block (the oracle's own trick) reaches e0, but that is the lmg--ed method (COMPLETED, N=1e9), i.e. method substitution, not an LTRG route. Precedent: lmg--peps is UNSUITABLE for the identical reason (PEPS and LTRG are sibling LOCAL-tensor-network methods; LMG has no lattice), while every COMPLETED *--ltrg cell (aklt-chain, tfim-chain, hubbard-1d, toric-code, ising-2d) is a genuine local lattice. Gate fired with zero runs, zero core-hours, zero Slurm submissions, no deviations."
+}
