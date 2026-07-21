@@ -1,0 +1,32 @@
+=== lmg--ed val64 job 10022391 on cpu1-5 Tue Jul 21 15:32:26 CST 2026 ===
+cpus=8  mem=204800MB
+numpy 2.4.6 scipy 1.18.0 numba 0.66.0
+--- N=100000000  15:32:32 ---
+[N=100,000,000 J=1.0 h=0.5 solver=sturm] start
+[N=100,000,000] mine (z-basis, even): e0/spin=-0.312500000669873  (49.78s)
+[N=100,000,000] oracle-xbasis: e0/spin=-0.312500000669873  (46.18s)  rel_err=3.553e-16  dev_thermo=-6.699e-10
+[N=100,000,000] literal oracle (stebz): e0/spin=-0.312500000669873  rel_err=0.000e+00  (numba-Sturm reproduces stebz oracle)
+[N=100,000,000] done -> /hpc2hdd/home/hzhou361/harness-runs/lmg--ed/validate64_manifest.jsonl  peak_rss=7.94 GB
+--- N=500000000  15:35:28 ---
+[N=500,000,000 J=1.0 h=0.5 solver=sturm] start
+[N=500,000,000] mine (z-basis, even): e0/spin=-0.312500000133975  (242.79s)
+[N=500,000,000] oracle-xbasis: e0/spin=-0.312500000133975  (232.25s)  rel_err=0.000e+00  dev_thermo=-1.340e-10
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--ed/lmg_ed_bench.py", line 220, in <module>
+    main()
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--ed/lmg_ed_bench.py", line 187, in main
+    e0_literal = float(orc.e0_collective(N, J, h))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/quantum.harness/.knowledge/solvable/lmg/oracle.py", line 60, in e0_collective
+    return block_lowest(N, J, h, k=1)[0] / N
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/quantum.harness/.knowledge/solvable/lmg/oracle.py", line 55, in block_lowest
+    return eigh_tridiagonal(d, e, select="i", select_range=(0, k - 1))[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--ed/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 1136, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--ed/.venv/lib/python3.12/site-packages/scipy/linalg/_decomp.py", line 1441, in eigh_tridiagonal
+    v, info = func(d, e, w, iblock, isplit)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: failed to create intent(cache|hide)|optional array-- must have defined dimensions but got (-1794967291,)

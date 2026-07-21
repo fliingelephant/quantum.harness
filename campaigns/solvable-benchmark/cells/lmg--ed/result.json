@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETED",
+  "cell": "lmg--ed",
+  "model": "Lipkin-Meshkov-Glick",
+  "method": "ed",
+  "software": "custom z-basis collective-block ED (NumPy 2.4.6 / SciPy) + int64 numba Sturm bisection; R4 sanctioned deviation (no sanctioned ED tool -- XDiag/QuSpin -- exposes collective SU(2) symmetry; scipy stebz int32-overflows near N~5.37e8, extended ~2x past that with int64 Sturm)",
+  "hamiltonian": "H = -(J/N) S_x^2 - h S_z with TOTAL-spin operators; J=1, h=0.5 (broken phase, h<h_c=1). [S^2,H]=0 -> ground state in the maximal-spin sector j=N/2, a single tridiagonal block of dimension N+1.",
+  "observable": "e0_per_spin",
+  "largest_size": 1000000000,
+  "largest_size_rel_err": 0.0,
+  "runs": [
+    {"size": 100,        "observable": "e0_per_spin", "value": -0.3131789918192032,  "oracle": -0.3131789918192032,  "rel_err": 0.0,        "slurm_job": 10022126, "core_h": 2.300, "note": "bug gate (small oracle-scale validation)"},
+    {"size": 100000000,  "observable": "e0_per_spin", "value": -0.31250000066987305, "oracle": -0.31250000066987293, "rel_err": 3.55e-16,   "slurm_job": 10022391, "core_h": 2.207, "note": "z-basis vs x-basis Sturm; literal-oracle (scipy stebz) loop-closure rel_err_vs_literal=0"},
+    {"size": 300000000,  "observable": "e0_per_spin", "value": -0.312500000223291,   "oracle": -0.312500000223291,   "rel_err": 0.0,        "slurm_job": 10022126, "core_h": 2.300, "note": "largest N still below the scipy stebz int32 wall; literal-oracle-verified"},
+    {"size": 1000000000, "observable": "e0_per_spin", "value": -0.3125000000669874,  "oracle": -0.3125000000669874,  "rel_err": 0.0,        "slurm_job": 10022541, "core_h": 1.074, "note": "FRONTIER: past the stebz int32 wall via int64 numba Sturm; rel_err is the exact z-basis(S_z-diag) vs x-basis(S_x-diag) cross-check, bit-identical; dev_from_thermo=-6.70e-11; peak 29.9 GB (~32 B/spin)"}
+  ],
+  "verification": {
+    "limit_check": "e0/N -> exact thermodynamic -5/16 = -0.3125 as O(1/N); dev = -6.70e-11 at N=1e9 (was -6.70e-10 at N=1e8, clean 1/N).",
+    "symmetry": "ground state confirmed in the maximal-spin j=N/2 sector; in the z-basis S_x^2 couples m -> m+-2, decoupling into even/odd-m Z2 parity blocks (extra 2x lever); lower parity = even at h=0.5.",
+    "cross_method": "z-basis (S_z-diagonal) VALUE vs x-basis (S_x-diagonal) oracle block REFERENCE, both by int64 Sturm bisection: rel_err = 0 (bit-identical) at N=1e9.",
+    "loop_closure": "int64 numba Sturm reproduces the literal scipy-stebz oracle (rel_err_vs_literal = 0) at every N <= 3e8, licensing extension past the tool's int32 index wall."
+  },
+  "slurm_accounting": {
+    "note": "Every real submission, matching sacct exactly. core_h = CPUTimeRAW/3600. runs[].core_h above reuses the owning job's total; total_core_h below is the authoritative sum with no double-count.",
+    "jobs": [
+      {"job": 10022126, "name": "lmg-ed-scale",    "state": "FAILED",    "elapsed": "00:17:15", "alloc_cpus": 8, "cputime_raw_s": 8280, "core_h": 2.300, "note": "scaling N=100..3e8 (8 sizes, all exact); FAILED building N=1e9 at scipy stebz int32 overflow (4n workspace)"},
+      {"job": 10022371, "name": "lmg-ed-val64",     "state": "CANCELLED", "elapsed": "00:00:00", "alloc_cpus": 8, "cputime_raw_s": 0,    "core_h": 0.0,   "note": "cancelled before start; 1.5h walltime backfill-starved (est N/A)"},
+      {"job": 10022391, "name": "lmg-ed-val64",     "state": "FAILED",    "elapsed": "00:16:33", "alloc_cpus": 8, "cputime_raw_s": 7944, "core_h": 2.207, "note": "N=1e8 succeeded (numba Sturm); FAILED at N=5e8 in the literal-oracle eigh_tridiagonal call: hard ValueError 'must have defined dimensions but got (-1794967291,)' -- int32 overflow of the 5n stein-eigenvector LAPACK workspace (5*(5e8+1) = 2,500,000,005 wraps negative mod 2^32). Same bug class as 10022126's N=1e9 stebz 4n overflow; the with-eigenvector path walls at n ~ 2^31/5 ~ 4.3e8, before the eigenvalue-only 4n wall ~5.37e8"},
+      {"job": 10022494, "name": "lmg-ed-frontier",  "state": "CANCELLED", "elapsed": "00:00:00", "alloc_cpus": 4, "cputime_raw_s": 0,    "core_h": 0.0,   "note": "cancelled before start; 6e9 on i96m3tu 3TB, est N/A"},
+      {"job": 10022513, "name": "lmg-ed-frontier",  "state": "CANCELLED", "elapsed": "00:00:00", "alloc_cpus": 4, "cputime_raw_s": 0,    "core_h": 0.0,   "note": "cancelled before start; 5e9 @420G backfill est N/A"},
+      {"job": 10022523, "name": "lmg-ed-frontier",  "state": "CANCELLED", "elapsed": "00:00:00", "alloc_cpus": 4, "cputime_raw_s": 0,    "core_h": 0.0,   "note": "cancelled before start; 3e9 @250G backfill est N/A"},
+      {"job": 10022541, "name": "lmg-ed-anchor",    "state": "COMPLETED", "elapsed": "00:16:07", "alloc_cpus": 4, "cputime_raw_s": 3868, "core_h": 1.074, "note": "FRONTIER RUN: N=1e9, e0/N=-0.3125000000669874, rel_err=0, peak 29.9GB; 25-min i64m512u backfill slot"},
+      {"job": 10022542, "name": "lmg-ed-frontier",  "state": "CANCELLED", "elapsed": "00:00:00", "alloc_cpus": 4, "cputime_raw_s": 0,    "core_h": 0.0,   "note": "cancelled before start; 3e9, est next-day 12:54"},
+      {"job": 10022564, "name": "lmg-ed-frontier",  "state": "CANCELLED", "elapsed": "00:00:00", "alloc_cpus": 4, "cputime_raw_s": 0,    "core_h": 0.0,   "note": "cancelled before start; 6e9 on i96m3tu, est N/A despite 2.95TB free -> node reservation"},
+      {"job": 10022602, "name": "lmg-ed-dbgfront",  "state": "CANCELLED", "elapsed": "00:00:00", "alloc_cpus": 4, "cputime_raw_s": 0,    "core_h": 0.0,   "note": "cancelled before start; 1.5e9 on idle debug partition -> QOSMaxCpuPerUserLimit (shared user's debug QOS saturated by sibling cells)"},
+      {"job": 10022648, "name": "lmg-ed-frontier",  "state": "CANCELLED", "elapsed": "00:00:00", "alloc_cpus": 4, "cputime_raw_s": 0,    "core_h": 0.0,   "note": "cancelled before start; 2e9 bisect-up @-t40min, est N/A -> backfillable window <40min"}
+    ]
+  },
+  "total_core_h": 5.581,
+  "total_cputime_raw_s": 20092,
+  "caps": {"per_run_core_h": 100, "per_run_walltime_h": 3, "cell_core_h": 200},
+  "rate": {"value_block_us_per_spin": 0.486, "combined_z_plus_x_us_per_spin": 0.957, "peak_bytes_per_spin_frontier": 32, "measured_at": "N=1e9 on i64m512u cpu1-46"},
+  "stop_reason": "Delivered frontier N=1e9 (one billion spins, ~9 orders beyond generic-lattice ED) is the LARGEST job that scheduled and ran to completion. It is bounded by shared-account slurm contention, NOT by the method or the compute caps. The method (collective-block ED) is O(N)-bound: LMG's collective SU(2) symmetry collapses the 2^N Hilbert space to a single (N+1)-dimensional tridiagonal block, so ED cost is LINEAR in N and the true cap-frontier (3h walltime at 0.957 us/spin combined) is ~1.1e10. Every attempt above 1e9 failed to SCHEDULE (never computed): 6e9/5e9/3e9/2e9 -> est_start N/A under backfill starvation (long jobs blocked ~20h; i96m3tu bigmem N/A even with 2.95TB free due to node reservation); 1.5e9 on the fully-idle debug partition -> QOSMaxCpuPerUserLimit (shared user hzhou361's debug QOS saturated by sibling benchmark cells). Bisected down 6e9->3e9->1e9 to land a running job; bisect-up to 2e9 (-t 40min) also returned est N/A, fixing the backfillable window at ~25min. Separately, the scipy stebz int32 overflow at N~5.37e8 (its internal 4n LAPACK workspace overflows a 32-bit index) was remedied with an int64 numba Sturm bisection -- the exact same Sturm-sequence algorithm, int64-clean -- extending exact ED ~2x past the tool wall; validated by rel_err_vs_literal=0 at all N<=3e8.",
+  "deviations": [
+    "R4 (custom build): custom NumPy/SciPy + numba Sturm ED, because neither sanctioned ED tool (XDiag, QuSpin) exposes the collective SU(2) permutation symmetry that makes this problem tractable -- same deviation class as toric-code--ed. Validated against the oracle in-range (rel_err_vs_literal=0 for N<=3e8), then extended past scipy stebz's int32 wall with an int64 Sturm solver.",
+    "All benchmark compute submitted via scripts/harness_slurm.sh (no raw sbatch, no local benchmark execution)."
+  ]
+}

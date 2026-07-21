@@ -1,0 +1,66 @@
+lmg--ed  (Lipkin-Meshkov-Glick x exact diagonalization)  -- solvable-benchmark cell
+GOAL: largest size achievable for method=ed. Oracle: .knowledge/solvable/lmg/oracle.py.
+Cluster: hpc2, shared account hzhou361, remote workdir /hpc2hdd/home/hzhou361/harness-runs/lmg--ed/.
+All benchmark compute via scripts/harness_slurm.sh. Caps: <=100 core-h/run, <=3h wall/run, <=200 core-h cell.
+
+== KEY FINDING (why ED is not Hilbert-bound here) ==
+H = -(J/N) S_x^2 - h S_z is built from TOTAL-spin operators -> [S^2,H]=0 -> ground state lives in
+the maximal-spin sector j=N/2, a single tridiagonal block of dimension N+1. The 2^N -> (N+1) collapse
+is LINEAR, so ED is O(N)-bound (time AND memory), NOT 2^N-bound. The real ceiling is the compute caps
+(3h wall -> ~1.1e10 spins at 0.957 us/spin combined), not the Hilbert space.
+
+== SETUP / CONSTRUCTION ==
+VALUE   = z-basis (S_z diagonal) |j,m> build; S_x^2 couples m->m+-2 -> even/odd-m Z2 parity blocks
+          (two tridiagonals, extra 2x lever). d = -(J/N)(j(j+1)-m^2)/2 - h m ; off-diagonals from
+          S_x^2 raising/lowering. Lowest eigenvalue = min over the two parity blocks.
+REFERENCE (oracle) = the oracle's own x-basis matrix collective_block(N,J,h), solved by the SAME routine
+          -> rel_err is a genuine z-basis-vs-x-basis independent cross-check of the exact ground state.
+Triple cross-check (dense, sparse, oracle) at small N confirmed the construction is exact.
+
+== SOLVER (the tool wall + remedy) ==
+scipy stebz (eigvalsh_tridiagonal / eigh_tridiagonal select='i') allocates a 4n LAPACK workspace that
+overflows int32 at n ~ 5.37e8 -> the un-splittable (N+1) oracle block overflows at N~5.37e8. Remedy:
+int64 numba Sturm bisection (the SAME Sturm-sequence algorithm, int64-clean, ~stebz speed, leanest memory:
+only d,e arrays, no eigenvector). Rejected alternatives: LOBPCG (non-convergent, ~430 accuracy),
+Lanczos (~27x slower), literal eigh_tridiagonal eigenvector path (its unused stein eigenvector needs a 5n
+workspace that int32-overflows at n ~ 2^31/5 ~ 4.3e8 -- hard ValueError at N=5e8, job 10022391).
+Loop-closure: numba Sturm reproduces the literal stebz oracle (rel_err_vs_literal=0) at all N<=3e8,
+licensing extension past the int32 wall. numba pins numpy 2.5.1 -> 2.4.6 (oracle works with 2.4.6).
+
+== JOBS (sacct-matched) ==
+10022126 scale     FAILED    00:17:15  8cpu  8280 core-s  N=100..3e8 all exact; FAILED building 1e9 (stebz int32 overflow)
+10022371 val64     CANCELLED 00:00:00  8cpu     0         1.5h job backfill-starved (est N/A) -> cancelled
+10022391 val64     FAILED    00:16:33  8cpu  7944 core-s  N=1e8 ok (rel 3.55e-16); FAILED N=5e8: ValueError '(-1794967291,)'
+                                                          = int32 overflow of the 5n stein workspace in literal-oracle
+                                                          eigh_tridiagonal (same bug class as 10022126's stebz overflow)
+10022494 frontier  CANCELLED 00:00:00  4cpu     0         6e9 i96m3tu, est N/A
+10022513 frontier  CANCELLED 00:00:00  4cpu     0         5e9 @420G, est N/A
+10022523 frontier  CANCELLED 00:00:00  4cpu     0         3e9 @250G, est N/A
+10022541 anchor    COMPLETED 00:16:07  4cpu  3868 core-s  N=1e9 FRONTIER: e0/N=-0.3125000000669874, rel_err=0, peak 29.9GB
+10022542 frontier  CANCELLED 00:00:00  4cpu     0         3e9, est next-day 12:54
+10022564 frontier  CANCELLED 00:00:00  4cpu     0         6e9 i96m3tu, est N/A despite 2.95TB free (node reservation)
+10022602 dbgfront  CANCELLED 00:00:00  4cpu     0         1.5e9 on idle debug -> QOSMaxCpuPerUserLimit (sibling cells)
+10022648 frontier  CANCELLED 00:00:00  4cpu     0         2e9 bisect-up -t40min, est N/A (backfill window <40min)
+TOTAL COMPUTE: 20092 core-s = 5.581 core-h  (jobs 10022126, 10022391, 10022541).
+
+== RESULT ==
+Largest completed size: N = 1,000,000,000 spins (block dim 1e9+1).
+e0/N = -0.3125000000669874  |  rel_err vs oracle x-basis = 0 (bit-identical)  |  dev from thermo -5/16 = -6.70e-11.
+Rate at 1e9: value block 485.94s (0.486 us/spin); +oracle x-basis 471.28s -> combined 0.957 us/spin. Peak 29.9 GB (~32 B/spin).
+Scaling verified O(N) wall + O(N) memory across N=100..1e9; e0/N -> -5/16 as 1/N. See lmg_ed_scaling.png.
+
+== WHY N=1e9 AND NOT ~1e10 ==
+Method allows ~1e10 under the 3h cap, but shared-account slurm contention blocked every larger job from
+SCHEDULING (not computing): >30-min jobs -> est_start N/A (~20h backfill); i96m3tu bigmem -> node reservation
+even with 2.95TB free; idle debug partition -> QOSMaxCpuPerUserLimit (sibling benchmark cells saturate the
+shared user's debug QOS). Bisected down 6e9->1e9 to land a running job; bisect-up to 2e9 also hit est N/A,
+fixing the backfillable window at ~25min. N=1e9 is the honest largest-ACHIEVABLE under the live contention.
+
+== ARTIFACTS ==
+lmg_ed_bench.py        runnable benchmark (--N --J --h --solver{sturm,stebz} --oracle-dir --out)
+run_{scaling,validate64,anchor,debug,frontier}.sbatch   submitted job scripts
+plot_scaling.py -> lmg_ed_scaling.png                    3-panel scaling evidence
+{scaling,validate64,anchor}_manifest.jsonl               per-N JSON records
+slurm-{10022126,10022391,10022541}.out                   job logs (compute jobs)
+result.json, worker-report.md, run.log                   cell deliverables
+Remote workdir deleted after final fetch.
