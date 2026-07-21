@@ -1,0 +1,71 @@
+# kicked-ising-floquet--qcs  run log
+
+Worker: claude-opus-4-8[1m].  Cluster: hpc2 (HKUST-GZ Phase II), profile skills/using-slurm/profiles/hpc2.toml.
+Remote workdir: /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs (cell-private uv venv; deleted after final fetch).
+All submissions via scripts/harness_slurm.sh. Ship/cancel/cleanup deviations logged in campaigns/solvable-benchmark/deviations.jsonl.
+
+## Model & observable
+Self-dual kicked-Ising Floquet, PBC, L qubits:
+  U_F = e^{-i b Sum_j sx_j} e^{-i(J Sum_j sz_j sz_{j+1} + Sum_j h_j sz_j)},  J = b = pi/4,  h_j ~ U(-pi,pi) quenched.
+Observable = disorder-averaged spectral form factor  K(t) = <|tr U_F^t|^2>_h  (Bertini-Kos-Prosen 2018, PRL 121 264101, Eq. 6).
+BKP exact odd-t ramp: K(t) -> 2t-1 (t<=5), 2t (t>=7) in the thermodynamic limit. Oracle: .knowledge/solvable/kicked-ising-floquet/oracle.py.
+
+## Suitability
+method-qcs card has NO domain exclusion for Floquet/dynamics/SFF; the "VQE-like / differentiable objective" scope notes are
+routing advice, not a domain exclusion or observable-inexpressibility. SFF = circuit-simulation observable (tr of a circuit power).
+=> SUITABLE; attempted. (Adversarial re-scan: card lines 48-53 "Do not use..." are efficiency/routing, brief says these are not
+unsuitability.)
+
+## Exact-structure shortcut (the brief's dual-unitary hint)
+At self-duality U_F is a depth-t, 1D brickwork circuit, so tr U_F^t = Tr[ Prod_{j=1}^L T(h_j) ] with a SPACE transfer matrix
+  T(h)[w,w'] = A(w) e^{-i h M(w)} e^{-i J C(w,w')},  w in {0,1}^t (dim 2^t, set by Floquet time t, INDEPENDENT of L),
+  A(w)=Prod_tau k[w_tau,w_{tau+1 mod t}] (kick worldline weight),  M(w)=Sum_tau s(w_tau),  C(w,w')=Sum_tau s(w_tau)s(w'_tau).
+VALIDATION (local + cluster): the single-copy TM reproduces tr U_F^t of a TensorCircuit-NG-built Floquet circuit (c.matrix,
+complex128) to 5.5e-13 for all t=1..5, random disorder, L=8. This anchors the whole method in the qcs tool.
+Two computations:
+ * route-A (GENUINE per-realization circuit sim, cost prop nreal*L): JAX-compiled scan over the L site transfer matrices,
+   log-rescaled, Monte-Carlo over disorder. Real core-hours; larger L costs proportionally more.
+ * EXACT (cost O(2^{6t}), independent of L): the disorder average factorizes per site (int_{-pi}^{pi} e^{-i h Delta} dh/2pi =
+   delta_{Delta,0} imposes M(w)=M(u) -- the BKP gap-opening step), so K(t)=Tr[T2^L], T2=<T kron T*>_h a fixed 2^{2t} operator.
+   Diagonalize once + mu^L -> exact K(t) at ANY width.
+
+## Oracle cross-check (bug gate)
+oracle.py L=8/nreal=48/seed7 ran clean (twoway_UF_residual 3.8e-15). Exact Tr[T2^L] at L=8 = [1.000,2.004,5.020,6.312,8.281]
+reproduces the card's L=8/400-real MC benchmark [1.01,-,5.30,-,8.06] and oracle-style MC(2000) [1.045,1.998,5.309,6.431,8.054];
+b=pi/5 control K1=8.62 at L=8 reproduces the card's ~8.7 (leaves the band). Selfcheck PASS on both local and cluster (job 10024553).
+
+## Timeline (all times 2026-07-21 UTC)
+- Local: derived + validated TM (tr diff 1e-13), doubled-TM exact vs oracle MC, JAX scan throughput, tc-circuit selfcheck (5.5e-13).
+- 13:4x  precheck OK; probe-partitions: u tier priority-congested, i64m512r has 4 idle nodes (the partition toric-code--qcs used).
+- Env bootstrap on login node (uv venv + tensorcircuit-ng 1.8.0 / jax 0.11.0 / numpy 2.5.1 / scipy 1.18.0 / cotengra 0.8.2).
+- 10024515 kif-smoke i64m512u: PENDING on Priority ~4 min -> cancelled (0 CPUTime), resubmitted to i64m512r.
+- 10024553 kif-smoke i64m512r/16c: selfcheck PASS + validation rung L=10 (K1=0.984+-0.016 vs exact 1.0) + rate probe L=1e6
+  (16 real in 25.1 s -> cluster k ~ 2.2e-5 core-s/(realization*site)).  CPUTimeRAW 3872 s = 1.076 core-h.
+- 10024623 kif-frontier i64m512r/64c: L=1e7 route-A. COMPLETED but NUMERICALLY UNSTABLE: K1,K3,K5 = 0.463,2.64,5.20 ~ HALF the
+  true 1,5,9.  CPUTimeRAW 30272 s = 8.409 core-h.  (scancel arrived after natural completion; still a real, listed submission.)
+- Diagnosed: the single-copy space-TM is NON-NORMAL, so its long product's singular values grow ~e^{gamma L} while the O(1) trace
+  (=tr U_F^t) sits below float64 precision once gamma*L > ~36 (approx L>1e4-1e5). rescale_every=1 vs 128 makes no difference (it is
+  conditioning, not scale-window); even numpy longdouble diverges by L=1e5. So brute-force route-A is float64-limited to L~3e4.
+  The exact Tr[T2^L] has NO such issue (eigenvalues of a fixed 2^{2t} matrix, computed stably, then mu^L bounded) -> stable to ~1e9.
+- 10024884 kif-prod i64m512r/32c: (1) selfcheck PASS; (2) genuine route-A ladder L=1e3/1e4/3e4 nreal=4096 -> all match exact 1,5,9
+  within MC error (K1=1.004/1.001/1.018 +-0.016); (3) exact ladder L=1e2..1e9. CPUTimeRAW 12096 s = 3.360 core-h.
+
+## Result
+Largest size = 1e9 qubits (exact dual-unitary contraction): K1,K3,K5 = 1.000000, 4.999996, 9.000028; odd-t rel_err vs BKP 2t-1 =
+1.1e-7, 8.0e-7, 3.1e-6. Ladder rel_err scales as ~4e-16*L (pure float64 mu^L rounding); accurate to <1e-5 through L~1e10, and the
+finite-size correction is exponentially gone by L~50 so the value IS 2t-1. Genuine per-realization circuit simulation confirms the
+same physics up to its float64 frontier L=3e4.
+
+## Accounting (sacct CPUTimeRAW, authoritative)
+  10024515 CANCELLED(pending) i64m512u 16c    0 s   0.000 core-h
+  10024553 COMPLETED          i64m512r 16c 3872 s   1.076 core-h
+  10024623 COMPLETED          i64m512r 64c 30272 s  8.409 core-h  (numerically-unstable L=1e7 attempt)
+  10024884 COMPLETED          i64m512r 32c 12096 s  3.360 core-h
+  TOTAL 12.845 core-h  (<< 100/run, << 200 fuse; wall <= 7:53 << 3h).
+
+## Factual contention
+None with the oracle. Note for auditors: this cell's "largest size" is structural, not compute-limited -- the dual-unitary shortcut
+makes the SFF exactly contractible at any width (cost O(1) in L), so the reported 1e9 is bounded by float64 mu^L rounding, not by the
+core-h cap. This is the direct (and stronger) analogue of toric-code--qcs's Clifford exactness (which was compute-limited at 663k).
+The genuine brute-force circuit simulation is provided (route-A) and honestly caps at L~3e4 due to the non-normal transfer-matrix
+product; reaching genuine 1e8 by brute force would require a periodic-Schur eigenvalue-of-product algorithm (not implemented).

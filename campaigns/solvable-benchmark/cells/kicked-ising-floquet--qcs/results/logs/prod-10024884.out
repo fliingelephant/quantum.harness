@@ -1,0 +1,270 @@
+=== node cpu2-15  cpus=32  job=10024884  2026-07-21T14:13:24Z ===
+=== (1) selfcheck L=8 ===
+[selfcheck] max |tr_tc - tr_TM| over t,realizations = 5.55e-13  (want <1e-9)
+[selfcheck] L=8 EXACT Tr[T2^L] K = 1.0000, 2.0039, 5.0195, 6.3117, 8.2809
+[selfcheck] L=8 MC(2000)      K = 1.0454, 1.9977, 5.3088, 6.4308, 8.0537
+[selfcheck] PASS
+=== (2) genuine route-A ladder (real compute) ===
+--- route-A L=1000 nreal=4096 ---
+[run] L=1000 nreal=4096 ts=[1, 2, 3, 4, 5] seed=7 workers=32 chunk=65536
+[run] exact Tr[T2^L] reference: K1=1.000000, K2=2.000000, K3=5.000000, K4=7.000000, K5=9.000000
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+[progress] realizations=256/4096  elapsed=3.4s  K1=0.9842  K2=1.9885  K3=4.8765  K4=7.6656  K5=9.5275
+[progress] realizations=512/4096  elapsed=4.9s  K1=0.9796  K2=2.0227  K3=5.1876  K4=7.3486  K5=8.9609
+[progress] realizations=768/4096  elapsed=6.4s  K1=1.0150  K2=2.0870  K3=5.1589  K4=7.5439  K5=8.7430
+[progress] realizations=1024/4096  elapsed=7.9s  K1=0.9913  K2=2.1209  K3=5.1157  K4=7.7853  K5=8.3936
+[progress] realizations=1280/4096  elapsed=9.5s  K1=0.9922  K2=2.0986  K3=5.0233  K4=7.5256  K5=8.3043
+[progress] realizations=1536/4096  elapsed=11.0s  K1=0.9969  K2=2.0896  K3=4.9422  K4=7.5176  K5=8.4123
+[progress] realizations=1792/4096  elapsed=12.6s  K1=1.0060  K2=2.0861  K3=4.9481  K4=7.2364  K5=8.4553
+[progress] realizations=2048/4096  elapsed=14.2s  K1=1.0078  K2=2.1172  K3=4.9932  K4=7.2826  K5=8.5560
+[progress] realizations=2304/4096  elapsed=15.7s  K1=1.0034  K2=2.1425  K3=5.0171  K4=7.2617  K5=8.6844
+[progress] realizations=2560/4096  elapsed=17.3s  K1=1.0079  K2=2.1151  K3=5.0404  K4=7.2324  K5=8.9417
+[progress] realizations=2816/4096  elapsed=18.8s  K1=1.0069  K2=2.1326  K3=5.0404  K4=7.1833  K5=8.9903
+[progress] realizations=3072/4096  elapsed=20.4s  K1=0.9998  K2=2.1110  K3=5.0239  K4=7.1762  K5=8.9780
+[progress] realizations=3328/4096  elapsed=22.0s  K1=1.0024  K2=2.0985  K3=4.9994  K4=7.1823  K5=9.0488
+[progress] realizations=3584/4096  elapsed=23.5s  K1=1.0013  K2=2.0786  K3=4.9495  K4=7.2009  K5=9.1535
+[progress] realizations=3840/4096  elapsed=25.1s  K1=1.0060  K2=2.0812  K3=4.9977  K4=7.1621  K5=9.1803
+[progress] realizations=4096/4096  elapsed=26.7s  K1=1.0045  K2=2.0868  K3=4.9775  K4=7.1513  K5=9.1305
+[run] DONE K1=1.0045±0.0156 (exact 1.0000), K2=2.0868±0.0508 (exact 2.0000), K3=4.9775±0.0908 (exact 5.0000), K4=7.1513±0.1821 (exact 7.0000), K5=9.1305±0.2032 (exact 9.0000)
+[run] wrote results/routeA-L1000.json
+--- route-A L=10000 nreal=4096 ---
+[run] L=10000 nreal=4096 ts=[1, 2, 3, 4, 5] seed=7 workers=32 chunk=65536
+[run] exact Tr[T2^L] reference: K1=1.000000, K2=2.000000, K3=5.000000, K4=7.000000, K5=9.000000
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+[progress] realizations=256/4096  elapsed=4.8s  K1=0.9581  K2=1.9098  K3=5.4400  K4=8.2639  K5=9.0263
+[progress] realizations=512/4096  elapsed=7.6s  K1=0.9687  K2=2.0721  K3=5.4671  K4=7.9250  K5=9.3961
+[progress] realizations=768/4096  elapsed=10.6s  K1=0.9647  K2=2.0736  K3=5.2392  K4=7.7011  K5=9.1795
+[progress] realizations=1024/4096  elapsed=13.6s  K1=0.9983  K2=2.0432  K3=5.0977  K4=7.4897  K5=8.8147
+[progress] realizations=1280/4096  elapsed=16.5s  K1=0.9942  K2=1.9962  K3=5.0685  K4=7.1936  K5=8.5719
+[progress] realizations=1536/4096  elapsed=19.4s  K1=1.0043  K2=1.9717  K3=5.0423  K4=7.1475  K5=8.8066
+[progress] realizations=1792/4096  elapsed=22.3s  K1=1.0012  K2=1.9694  K3=5.0109  K4=7.2661  K5=8.8197
+[progress] realizations=2048/4096  elapsed=25.3s  K1=0.9971  K2=1.9916  K3=5.0036  K4=7.1807  K5=8.7707
+[progress] realizations=2304/4096  elapsed=28.3s  K1=0.9860  K2=1.9770  K3=5.0000  K4=7.0890  K5=8.7512
+[progress] realizations=2560/4096  elapsed=31.2s  K1=0.9886  K2=1.9564  K3=4.9814  K4=7.0782  K5=8.8419
+[progress] realizations=2816/4096  elapsed=34.1s  K1=0.9838  K2=1.9643  K3=4.9713  K4=6.9836  K5=8.7680
+[progress] realizations=3072/4096  elapsed=37.0s  K1=0.9946  K2=1.9732  K3=5.0226  K4=6.9171  K5=8.8515
+[progress] realizations=3328/4096  elapsed=40.0s  K1=0.9982  K2=1.9793  K3=5.0253  K4=6.8658  K5=8.8193
+[progress] realizations=3584/4096  elapsed=42.9s  K1=1.0011  K2=1.9802  K3=5.0338  K4=6.9201  K5=8.8390
+[progress] realizations=3840/4096  elapsed=45.8s  K1=1.0026  K2=1.9852  K3=4.9938  K4=6.9509  K5=8.8848
+[progress] realizations=4096/4096  elapsed=48.7s  K1=1.0010  K2=1.9678  K3=5.0264  K4=6.9474  K5=8.7946
+[run] DONE K1=1.0010±0.0158 (exact 1.0000), K2=1.9678±0.0483 (exact 2.0000), K3=5.0264±0.0913 (exact 5.0000), K4=6.9474±0.1744 (exact 7.0000), K5=8.7946±0.1973 (exact 9.0000)
+[run] wrote results/routeA-L10000.json
+--- route-A L=30000 nreal=4096 ---
+[run] L=30000 nreal=4096 ts=[1, 2, 3, 4, 5] seed=7 workers=32 chunk=65536
+[run] exact Tr[T2^L] reference: K1=1.000000, K2=2.000000, K3=5.000000, K4=7.000000, K5=9.000000
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--qcs/.venv/lib/python3.12/site-packages/jax/_src/numpy/lax_numpy.py:5772: UserWarning: Explicitly requested dtype complex128 requested in eye is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  output = _eye(N, M=M, k=k, dtype=dtype)
+[progress] realizations=256/4096  elapsed=7.7s  K1=1.0191  K2=1.9976  K3=5.0210  K4=6.3915  K5=9.1021
+[progress] realizations=512/4096  elapsed=13.8s  K1=1.0596  K2=1.8760  K3=5.2743  K4=6.7038  K5=9.1077
+[progress] realizations=768/4096  elapsed=19.7s  K1=0.9960  K2=1.9418  K3=5.3019  K4=6.8020  K5=8.6965
+[progress] realizations=1024/4096  elapsed=25.6s  K1=1.0096  K2=1.9819  K3=5.1752  K4=6.7401  K5=8.6476
+[progress] realizations=1280/4096  elapsed=31.5s  K1=1.0016  K2=1.8981  K3=5.0382  K4=6.7185  K5=9.0535
+[progress] realizations=1536/4096  elapsed=37.6s  K1=1.0025  K2=1.8714  K3=5.0424  K4=6.9516  K5=8.8988
+[progress] realizations=1792/4096  elapsed=43.6s  K1=1.0026  K2=1.8843  K3=4.9171  K4=7.0369  K5=8.9505
+[progress] realizations=2048/4096  elapsed=49.5s  K1=1.0060  K2=1.9386  K3=4.9143  K4=7.1073  K5=8.8607
+[progress] realizations=2304/4096  elapsed=55.3s  K1=1.0007  K2=1.9188  K3=4.9178  K4=7.1608  K5=8.8493
+[progress] realizations=2560/4096  elapsed=61.3s  K1=1.0079  K2=1.9501  K3=4.8973  K4=7.2123  K5=8.7890
+[progress] realizations=2816/4096  elapsed=67.1s  K1=1.0038  K2=1.9385  K3=4.8439  K4=7.3029  K5=8.7800
+[progress] realizations=3072/4096  elapsed=72.9s  K1=0.9972  K2=1.9452  K3=4.8288  K4=7.3259  K5=8.8669
+[progress] realizations=3328/4096  elapsed=78.7s  K1=1.0088  K2=1.9425  K3=4.8678  K4=7.2222  K5=8.9383
+[progress] realizations=3584/4096  elapsed=84.6s  K1=1.0157  K2=1.9668  K3=4.8863  K4=7.1625  K5=8.8488
+[progress] realizations=3840/4096  elapsed=90.4s  K1=1.0180  K2=1.9631  K3=4.8804  K4=7.2000  K5=8.8670
+[progress] realizations=4096/4096  elapsed=96.3s  K1=1.0183  K2=1.9671  K3=4.8693  K4=7.1490  K5=8.9372
+[run] DONE K1=1.0183±0.0161 (exact 1.0000), K2=1.9671±0.0495 (exact 2.0000), K3=4.8693±0.0885 (exact 5.0000), K4=7.1490±0.1806 (exact 7.0000), K5=8.9372±0.1915 (exact 9.0000)
+[run] wrote results/routeA-L30000.json
+=== (3) exact dual-unitary contraction ladder (headline) ===
+[exact] L=          100: K1=1.000000, K2=2.000000, K3=5.000000, K4=7.000000, K5=9.000000  | odd-t rel_err vs 2t-1: t1=1.11e-14, t3=7.99e-14, t5=3.09e-13
+[exact] L=        10000: K1=1.000000, K2=2.000000, K3=5.000000, K4=7.000000, K5=9.000000  | odd-t rel_err vs 2t-1: t1=1.11e-12, t3=7.99e-12, t5=3.11e-11
+[exact] L=      1000000: K1=1.000000, K2=2.000000, K3=5.000000, K4=7.000000, K5=9.000000  | odd-t rel_err vs 2t-1: t1=1.11e-10, t3=7.99e-10, t5=3.11e-09
+[exact] L=    100000000: K1=1.000000, K2=2.000000, K3=5.000000, K4=7.000000, K5=9.000003  | odd-t rel_err vs 2t-1: t1=1.11e-08, t3=7.99e-08, t5=3.11e-07
+[exact] L=   1000000000: K1=1.000000, K2=2.000000, K3=4.999996, K4=7.000004, K5=9.000028  | odd-t rel_err vs 2t-1: t1=1.11e-07, t3=7.99e-07, t5=3.11e-06
+[exact] wrote results/exact-ladder.json
+=== PROD DONE 2026-07-21T14:19:42Z ===
