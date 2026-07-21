@@ -130,5 +130,53 @@
     "choice": "Keep maxiter=1000 and the identical VUMPS construction; use 8 CPUs for 12:00:00 (96.0 core-hours requested)",
     "why": "Attempt 2 was terminated by its six-hour Slurm limit after iteration 980 with bnorm=1.168602e-10; the longer allocation stays below R2 and the extra BLAS threads reduce repeat walltime.",
     "card_ref": "skills/using-mpskit/SKILL.md:46"
+  },
+  {
+    "decision": "Round-2 validation",
+    "choice": "Rerun D=64 (job 10015835, 4 CPUs, i64m512u) as the bug gate before the frontier",
+    "why": "Bit-identical e0=-0.57368823360996979 vs the banked round confirms env, script, and the added timing instrumentation change nothing physical; rel_err 7.17e-5 vs oracle.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:66"
+  },
+  {
+    "decision": "Thread probe disposition",
+    "choice": "Cancel the 32-core probe (10015836) after hours PENDING; no banked probe data exists (killed round's probe 10015529 never ran)",
+    "why": "Queue starvation of wide requests is itself evidence; the frontier script now prints per-iteration wall times, so the speedup vs the banked 4-thread baseline (9.2 s/iter avg over 500 loose iters, ~22 s/iter including the tight tail) is measured inside the frontier run for free.",
+    "card_ref": "skills/using-mpskit/SKILL.md:90"
+  },
+  {
+    "decision": "Frontier width",
+    "choice": "16 CPUs (BLAS threads), i64m512u, 02:55:00 walltime, 46.7 core-h per run",
+    "why": "fZ2 parity blocks at D=256 give ~128-dim blocks whose GEMMs saturate OpenBLAS well below 32 threads; 16c stays schedulable under current queue pressure and two chained runs stay under both caps; fallback to 8c if measured speedup < 1.3x.",
+    "card_ref": "skills/method-mps/SKILL.md:152"
+  },
+  {
+    "decision": "Frontier mechanism",
+    "choice": "Resumable VUMPS chain: periodic serialize every 20 iterations + in-script wall guard at 9600 s (exit 5), auto-resume via --init from ckpt-d256.bin; maxiter=1500 ceiling",
+    "why": "Banked attempt 2 proved D=256 needs ~980+ iterations (~6.1 h at 4 threads) \u2014 more than one 3 h window can guarantee; chaining makes the frontier land regardless of the realized thread speedup while every submission respects <=3 h and <=100 core-h.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--mps/RESET.md:3"
+  },
+  {
+    "decision": "Resume-machinery gate",
+    "choice": "Two-phase D=8 smoke on debug (job 10017222): interrupt at maxiter=25, resume to convergence, fixed point must match the banked D=8 e0",
+    "why": "Serialization round-trip and the left_virtualspace dimension assert are validated against the pinned remote env before any frontier slot is spent.",
+    "card_ref": "skills/using-slurm/profiles/active.toml:69"
+  },
+  {
+    "decision": "Continuation leg sizing",
+    "choice": "Single leg 10021325 on i64m512r, 16 CPUs, 01:45:00, wall guard 5400 s, auto-resume from ckpt-d256.bin",
+    "why": "Stage A parked at iteration 820 with bnorm 2.89e-10; two independent decay fits (stage-A tail 0.9937/iter, banked attempt-2 0.9925/iter) put 140-170 iterations to 1e-10, about one hour at the measured 20.3 s/iter late-phase 16-thread rate, so a 260-iteration leg carries ~1.7x margin; measured 16-vs-4-thread speedup (1.3-1.7x) shows wider cores would not pay.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--mps/RESET.md:3"
+  },
+  {
+    "decision": "Chain re-route after i64m512r congestion",
+    "choice": "Cancel pending continuation 10021325 (est. start two days out) and finish the D=256 chain as instant-start debug-partition legs: 16 CPUs, 00:30:00, wall guard 1500 s, ~65 iterations per leg, resubmit until exit 0 (leg 1 = 10022428)",
+    "why": "Live probe-partitions showed zero idle nodes on i64m512u/r and a128m512u while debug starts instantly within its 30-min, 16-CPU envelope; finishing ~140-170 remaining iterations beats recording an unconverged bnorm=2.89e-10 frontier when the gradient criterion is the card's convergence signal.",
+    "card_ref": "skills/method-mps/SKILL.md:133"
+  },
+  {
+    "decision": "Self-driving finish chain",
+    "choice": "Legs 2-4 on debug as a Slurm afterany dependency chain (10022536 -> 10022537 -> 10022538), guard tightened 1500->1650 s (tail measured 12-23 s twice)",
+    "why": "Leg 1 measured 25.1 s/iter and bnorm decay 0.99415/iter on debug, leaving ~123 iterations to 1e-10; ~62-iteration legs mean two legs finish it and the third is insurance \u2014 an already-converged checkpoint makes a surplus leg a 1-iteration no-op exiting 0, so the chain terminates cleanly without per-leg round-trips.",
+    "card_ref": "skills/method-mps/SKILL.md:186"
   }
 ]
