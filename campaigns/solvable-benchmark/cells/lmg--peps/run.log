@@ -1,0 +1,29 @@
+lmg--peps worker run log
+========================
+base_commit: 9143879bdafac20f2f1838e7c8c0f23cd4222349
+date: 2026-07-21
+
+1. Read brief.md, skills/method-peps/SKILL.md (scope block lines 30-51).
+2. Read oracle: .knowledge/solvable/lmg/{ORACLE.md,oracle.py}.
+   Model: H = -(J/N) S_x^2 - h S_z, collective total spin, all-to-all / 1/N Kac,
+   NO lattice geometry. Solvable via j=N/2 collective (tridiagonal) block.
+3. Read PEPS precedents to calibrate ATTEMPT-vs-UNSUITABLE:
+   - aklt-chain--peps   COMPLETED (1D chain ATTEMPTED: exact D=2 local-tensor GS,
+                        embedded as decoupled-chains InfinitePEPS, CTMRG-contracted).
+   - toric-code--peps   COMPLETED (2D, exact D=2 PEPS GS).
+   - ising-2d-onsager   COMPLETED (2D classical partition function, native CTMRG).
+   - tfim-chain--peps   UNSUITABLE @ skills/method-peps/SKILL.md:32 (1D local lattice).
+   - hubbard-1d-lieb-wu UNSUITABLE @ skills/method-peps/SKILL.md:32 (1D local lattice).
+4. Scope gate: LMG has no lattice at all -> stronger exclusion than tfim/hubbard.
+   Evaluated both hinted mappings; NEITHER is card-legal:
+   - fully-connected cluster = complete graph K_N -> 'Finite PEPS contraction' (:48).
+   - S_N permutation reduction = ED/collective-spin machinery, not CTMRG toolset.
+   - only route to -0.3125 is D=1 mean-field = 'Optimizing an iPEPS GS' (:47) = lmg--mf.
+5. Ran oracle (reference only, local): --N 100 --h 0.5
+   e0_per_spin=-0.3131789918192032  e0_thermodynamic=-0.3125
+   sx_order_thermo=0.4330127018922193  gap=0.0  phase=broken
+6. Ran scope_gate.py -> reproduces ruling + verbatim quotes + oracle. Clean.
+
+RULING: UNSUITABLE. Domain quote skills/method-peps/SKILL.md:32.
+COMPUTE: none. Slurm submissions: 0. core-hours: 0.0. Deviations: none.
+Remote workdir /hpc2hdd/home/hzhou361/harness-runs/lmg--peps/: never created.

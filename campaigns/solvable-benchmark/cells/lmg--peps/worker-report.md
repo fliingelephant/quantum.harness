@@ -1,0 +1,7 @@
+# lmg × peps — worker report
+
+**UNSUITABLE (scope-gated, zero compute).** The LMG Hamiltonian `H = −(J/N)S_x² − h S_z` is all-to-all / infinite-range collective spin with **no lattice geometry**; the method-peps card scope is *"for two-dimensional quantum and classical lattice problems"* (`skills/method-peps/SKILL.md:32`) built from *"local tensors"* (`:38`), so the oracle observable (e₀/spin, e₀ = −0.3125) is inexpressible as a PEPS/CTMRG contraction of a 2D local-tensor lattice.
+
+**Both hinted mappings fail card-legality:** a fully-connected N-spin cluster is the complete graph K_N (not a 2D translation-invariant local-tensor lattice; contracting it is *"Finite PEPS contraction"* — `:48`, on the do-not-use list at `:45`), and the collective j=N/2 permutation-symmetry reduction is ED/collective-spin machinery, not the CTMRG/PEPSKit toolset (on-site U(1)/SU(2) + lattice translation only). The one route that could give −0.3125 is a D=1 product/mean-field state = *"Optimizing an iPEPS ground state"* (`:47`, excluded) = the lmg--mf method, not PEPS.
+
+**Consistent with precedent:** tfim-chain--peps and hubbard-1d-lieb-wu--peps are both UNSUITABLE quoting `:32`; LMG is a strictly stronger exclusion (those are 1D *local-lattice* Hamiltonians, LMG has no lattice at all). The aklt-chain--peps ATTEMPT relied on an exact D=2 local-tensor ground state — which LMG lacks. Gate fired before any software/env/Slurm: **0 runs, 0 core·h, no deviations.** Artifacts: `scope_gate.py` (reproduces the ruling + oracle reference), `result.json`, `run.log`.
