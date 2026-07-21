@@ -1,0 +1,8 @@
+PROGRESS dbg7 start 2026-07-20T23:34:43Z host=gpu3-9 cpus=16
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=7] n_qubits=98  jax devices=[CpuDevice(id=0)]  x64=True
+[L=7] n_parameters=397  ansatz=RBMSymm(alpha=2,complex,|T|=49)  sampler=local n_chains=16 n_samples=4096 seeds=[1, 2]
+[L=7,s1] it=    0  e/qubit=-0.246350  rel_err=7.537e-01  var=2.038e+02  s/it=nan  gbest_e/q=+inf
+[L=7,s1] it=   25  e/qubit=-0.331045  rel_err=6.690e-01  var=3.854e+01  s/it=33.492  gbest_e/q=+inf
+[L=7,s1] it=   50  e/qubit=-0.375030  rel_err=6.250e-01  var=2.499e+01  s/it=28.851  gbest_e/q=+inf
+slurmstepd: error: *** JOB 10019235 ON gpu3-9 CANCELLED AT 2026-07-21T08:03:43 DUE TO TIME LIMIT ***

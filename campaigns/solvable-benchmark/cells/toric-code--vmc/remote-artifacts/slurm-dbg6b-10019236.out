@@ -1,0 +1,12 @@
+PROGRESS dbg6b start 2026-07-21T00:03:45Z host=gpu3-9 cpus=16
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=6] n_qubits=72  jax devices=[CpuDevice(id=0)]  x64=True
+[L=6] n_parameters=293  ansatz=RBMSymm(alpha=2,complex,|T|=36)  sampler=local n_chains=16 n_samples=4096 seeds=[5, 6]
+[L=6,s5] it=    0  e/qubit=+0.004363  rel_err=1.004e+00  var=8.964e+01  s/it=nan  gbest_e/q=+inf
+[L=6,s5] it=   25  e/qubit=-0.547569  rel_err=4.524e-01  var=5.732e-02  s/it=11.713  gbest_e/q=+inf
+[L=6,s5] it=   50  e/qubit=-0.552390  rel_err=4.476e-01  var=7.602e-02  s/it=11.340  gbest_e/q=-0.552390
+[L=6,s5] it=   75  e/qubit=-0.552207  rel_err=4.478e-01  var=4.946e-02  s/it=11.291  gbest_e/q=-0.552493
+[L=6,s5] it=  100  e/qubit=-0.551423  rel_err=4.486e-01  var=1.711e-02  s/it=11.308  gbest_e/q=-0.552900
+[L=6,s5] it=  125  e/qubit=-0.550874  rel_err=4.491e-01  var=9.717e-03  s/it=11.288  gbest_e/q=-0.552900
+[L=6,s5] it=  150  e/qubit=-0.560209  rel_err=4.398e-01  var=1.708e-03  s/it=11.296  gbest_e/q=-0.560331
+slurmstepd: error: *** JOB 10019236 ON gpu3-9 CANCELLED AT 2026-07-21T08:33:13 DUE TO TIME LIMIT ***

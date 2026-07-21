@@ -1,0 +1,64 @@
+PROGRESS validate start 2026-07-20T20:53:59Z host=gpu3-9 cpus=8
+PROGRESS check L=2
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+{"L": 2, "n_qubits": 8, "mode": "check", "e0": -8.000000000000007, "e0_analytic": -8.0, "e0_per_qubit": -1.0000000000000009, "e0_per_qubit_oracle": -1.0, "gsd": 4, "gsd_oracle": 4, "gap_pair": 4.000000000000005, "gap_oracle": 4.0, "lowest_energies": [-8.000000000000007, -8.000000000000005, -8.0, -7.999999999999995, -4.000000000000002, -4.000000000000002, -4.000000000000001, -4.000000000000001, -4.0, -4.0], "e0_rel_err": 8.881784197001252e-16}
+PROGRESS check L=3
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+{"L": 3, "n_qubits": 18, "mode": "check", "e0": -18.000000000000018, "e0_analytic": -18.0, "e0_per_qubit": -1.0000000000000009, "e0_per_qubit_oracle": -1.0, "gsd": 4, "gsd_oracle": 4, "gap_pair": 4.000000000000011, "gap_oracle": 4.0, "lowest_energies": [-18.000000000000018, -18.000000000000014, -18.00000000000001, -17.999999999999996, -14.000000000000007, -14.000000000000005, -13.999999999999995, -13.99999999999999, -13.999999999999986, -10.000000000000012], "e0_rel_err": 9.86864910777917e-16}
+PROGRESS vmc L=2 start 2026-07-20T20:54:22Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=2] n_qubits=8  jax devices=[CpuDevice(id=0)]  x64=True
+[L=2] n_parameters=73  ansatz=RBMSymm(alpha=4,complex,|T|=4)  sampler=local n_chains=16 n_samples=4096
+[L=2] it=    0  e/qubit=-0.391204  rel_err=6.088e-01  var=8.176e+00  sigma=4.66e-02  s/it=nan  best_e/q=+inf
+[L=2] it=   50  e/qubit=-0.983465  rel_err=1.653e-02  var=5.926e-03  sigma=3.40e-03  s/it=0.559  best_e/q=+inf
+[L=2] it=  100  e/qubit=-0.999991  rel_err=9.188e-06  var=2.987e-07  sigma=2.42e-05  s/it=0.309  best_e/q=-0.999991
+[L=2] it=  150  e/qubit=-0.999996  rel_err=3.909e-06  var=1.276e-08  sigma=4.99e-06  s/it=0.302  best_e/q=-1.000696
+[L=2] it=  200  e/qubit=-1.000000  rel_err=2.728e-11  var=7.422e-19  sigma=3.81e-11  s/it=0.285  best_e/q=-1.000696
+[L=2] it=  250  e/qubit=-1.000000  rel_err=2.558e-07  var=6.907e-11  sigma=3.67e-07  s/it=0.283  best_e/q=-1.000696
+[L=2] it=  300  e/qubit=-0.999916  rel_err=8.430e-05  var=2.822e-04  sigma=7.42e-04  s/it=0.280  best_e/q=-1.000696
+[L=2] it=  350  e/qubit=-0.999919  rel_err=8.149e-05  var=2.142e-05  sigma=2.05e-04  s/it=0.297  best_e/q=-1.000696
+[L=2] it=  399  e/qubit=-0.999934  rel_err=6.577e-05  var=9.185e-06  sigma=1.34e-04  s/it=0.297  best_e/q=-1.000696
+[L=2] restored best params from it=135 (train e/qubit=-1.000696)
+RESULT {"L": 2, "n_qubits": 8, "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMSymm(alpha=4,complex,|T|=4)", "n_parameters": 73, "sampler": "local", "n_chains": 16, "n_samples": 4096, "n_samples_final": 16384, "n_iter": 400, "lr": 0.05, "diag_shift": 0.01, "seed": 0, "observable": "e0_per_qubit (variational)", "value": -1.0020112638626495, "oracle": -1.0, "rel_err": 0.0020112638626494928, "rel_err_signed": -0.0020112638626494928, "e_total": -8.016090110901196, "e0_analytic": -8.0, "variance": 0.0017881077100813626, "variance_per_qubit2": 2.793918297002129e-05, "error_of_mean": 0.0018687958345557916, "R_hat": 1.4138682532330178, "tau_corr": 15.500000000001908, "best_rel_err_seen": 7.076561558960748e-13, "best_step": 135, "lr_final": 0.005, "holomorphic": true, "compile_s": 2.502546548843384, "wall_total_s": 158.75033712387085, "per_iter_s": 0.2987074851989746}
+[L=2] wrote valresult_L2.json
+PROGRESS vmc L=2 done 2026-07-20T20:57:09Z
+PROGRESS vmc L=3 start 2026-07-20T20:57:09Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=3] n_qubits=18  jax devices=[CpuDevice(id=0)]  x64=True
+[L=3] n_parameters=153  ansatz=RBMSymm(alpha=4,complex,|T|=9)  sampler=local n_chains=16 n_samples=4096
+[L=3] it=    0  e/qubit=-0.207966  rel_err=7.920e-01  var=2.801e+01  sigma=8.76e-02  s/it=nan  best_e/q=+inf
+[L=3] it=   50  e/qubit=-0.999917  rel_err=8.318e-05  var=6.579e-09  sigma=3.58e-06  s/it=1.453  best_e/q=+inf
+[L=3] it=  100  e/qubit=-0.997689  rel_err=2.311e-03  var=6.601e-07  sigma=3.59e-05  s/it=1.373  best_e/q=-0.998905
+[L=3] it=  150  e/qubit=-0.997521  rel_err=2.479e-03  var=1.003e-07  sigma=1.40e-05  s/it=1.351  best_e/q=-0.998905
+[L=3] it=  200  e/qubit=-0.998099  rel_err=1.901e-03  var=7.865e-04  sigma=1.24e-03  s/it=1.382  best_e/q=-0.998905
+[L=3] it=  250  e/qubit=-0.998775  rel_err=1.225e-03  var=1.875e-07  sigma=1.91e-05  s/it=1.389  best_e/q=-0.998905
+[L=3] it=  300  e/qubit=-0.999299  rel_err=7.008e-04  var=9.963e-05  sigma=4.41e-04  s/it=1.388  best_e/q=-1.000039
+[L=3] it=  350  e/qubit=-1.000481  rel_err=-4.810e-04  var=4.726e-04  sigma=9.61e-04  s/it=1.372  best_e/q=-1.000814
+[L=3] it=  399  e/qubit=-1.000733  rel_err=-7.329e-04  var=6.363e-05  sigma=3.53e-04  s/it=1.391  best_e/q=-1.001126
+[L=3] restored best params from it=374 (train e/qubit=-1.001126)
+RESULT {"L": 3, "n_qubits": 18, "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMSymm(alpha=4,complex,|T|=9)", "n_parameters": 153, "sampler": "local", "n_chains": 16, "n_samples": 4096, "n_samples_final": 16384, "n_iter": 400, "lr": 0.05, "diag_shift": 0.01, "seed": 0, "observable": "e0_per_qubit (variational)", "value": -1.0011257175220358, "oracle": -1.0, "rel_err": 0.0011257175220359035, "rel_err_signed": -0.0011257175220359035, "e_total": -18.020262915396646, "e0_analytic": -18.0, "variance": 0.0012333400798095503, "variance_per_qubit2": 3.8066051845973775e-06, "error_of_mean": 0.0015520526226188126, "R_hat": 1.4138682532329228, "tau_corr": 15.499999999999375, "best_rel_err_seen": 1.0443203176496101e-05, "best_step": 374, "lr_final": 0.005, "holomorphic": true, "compile_s": 3.3737528324127197, "wall_total_s": 567.0533239841461, "per_iter_s": 1.3837738037109375}
+[L=3] wrote valresult_L3.json
+PROGRESS vmc L=3 done 2026-07-20T21:06:46Z
+PROGRESS vmc L=4 start 2026-07-20T21:06:46Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=4] n_qubits=32  jax devices=[CpuDevice(id=0)]  x64=True
+[L=4] n_parameters=265  ansatz=RBMSymm(alpha=4,complex,|T|=16)  sampler=local n_chains=16 n_samples=4096
+[L=4] it=    0  e/qubit=+0.003303  rel_err=1.003e+00  var=2.697e+01  sigma=8.47e-02  s/it=nan  best_e/q=+inf
+[L=4] it=   50  e/qubit=-0.499998  rel_err=5.000e-01  var=1.136e-28  sigma=4.71e-16  s/it=1.500  best_e/q=+inf
+[L=4] it=  100  e/qubit=-0.499999  rel_err=5.000e-01  var=6.903e-38  sigma=nan  s/it=1.480  best_e/q=-0.499999
+[L=4] it=  150  e/qubit=-0.499998  rel_err=5.000e-01  var=1.392e-27  sigma=3.93e-16  s/it=1.465  best_e/q=-0.499999
+[L=4] it=  200  e/qubit=-0.499999  rel_err=5.000e-01  var=5.049e-29  sigma=7.85e-17  s/it=1.460  best_e/q=-0.499999
+[L=4] it=  250  e/qubit=-0.499999  rel_err=5.000e-01  var=6.970e-27  sigma=4.71e-16  s/it=1.451  best_e/q=-0.499999
+[L=4] it=  300  e/qubit=-0.499999  rel_err=5.000e-01  var=8.134e-38  sigma=nan  s/it=1.483  best_e/q=-0.499999
+[L=4] it=  350  e/qubit=-0.499999  rel_err=5.000e-01  var=2.474e-27  sigma=4.71e-16  s/it=1.490  best_e/q=-0.499999
+[L=4] it=  399  e/qubit=-0.499999  rel_err=5.000e-01  var=6.970e-27  sigma=3.93e-16  s/it=1.476  best_e/q=-0.499999
+[L=4] restored best params from it=116 (train e/qubit=-0.499999)
+RESULT {"L": 4, "n_qubits": 32, "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMSymm(alpha=4,complex,|T|=16)", "n_parameters": 265, "sampler": "local", "n_chains": 16, "n_samples": 4096, "n_samples_final": 16384, "n_iter": 400, "lr": 0.05, "diag_shift": 0.01, "seed": 0, "observable": "e0_per_qubit (variational)", "value": -0.49999938540161537, "oracle": -1.0, "rel_err": 0.5000006145983846, "rel_err_signed": 0.5000006145983846, "e_total": -15.999980332851692, "e0_analytic": -32.0, "variance": 3.958188478041271e-26, "variance_per_qubit2": 3.8654184355871786e-29, "error_of_mean": 5.495323605574912e-16, "R_hat": 0.9998704476031186, "tau_corr": 0.0, "best_rel_err_seen": 0.49996336420508125, "best_step": 116, "lr_final": 0.005, "holomorphic": true, "compile_s": 5.728301525115967, "wall_total_s": 615.0868403911591, "per_iter_s": 1.475097894668579}
+[L=4] wrote valresult_L4.json
+PROGRESS vmc L=4 done 2026-07-20T21:17:14Z
+PROGRESS vmc L=5 start 2026-07-20T21:17:14Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=5] n_qubits=50  jax devices=[CpuDevice(id=0)]  x64=True
+[L=5] n_parameters=409  ansatz=RBMSymm(alpha=4,complex,|T|=25)  sampler=local n_chains=16 n_samples=4096
+[L=5] it=    0  e/qubit=-0.091198  rel_err=9.088e-01  var=8.653e+00  sigma=5.43e-02  s/it=nan  best_e/q=+inf
+slurmstepd: error: *** JOB 10018668 ON gpu3-9 CANCELLED AT 2026-07-21T05:22:12 DUE TO TIME LIMIT ***

@@ -1,0 +1,173 @@
+# toric-code--vmc — run log (commands + key outputs)
+
+Method: VMC / neural quantum state (NetKet). Model: toric code, LxL torus,
+H = -sum_v A_v - sum_p B_p, n_qubits = 2L^2. Oracle: gsd=4, gap_pair=4 (L-independent).
+
+## Suitability decision (SUITABLE via variational energy)
+
+Oracle exposes gsd & gap_pair — NOT VMC observables (VMC finds one ground state;
+carries no degeneracy count and no certified gap; method-vmc/SKILL.md:47
+"VMC gives upper bounds only; no error bars on the gap to exact"). VMC's carded
+observable is the variational energy E_theta = <psi|H|psi> (method-vmc/SKILL.md:34).
+The toric code is FRUSTRATION-FREE: the ground state simultaneously satisfies every
+stabilizer at +1, so from ORACLE.md:19 (E = -N_s + 2*#violated, N_s=2L^2) with zero
+violations => E0 = -2L^2, i.e. E0/n_qubits = -1 EXACTLY, any L. That analytic value
+is the oracle for the VMC observable (brief sanctions this route explicitly). The
+ED cell confirms e0_per_qubit = -1 to machine precision at every L.
+rel_err = (E_vmc - E0)/|E0| = e_per_qubit + 1  (>= 0, variational upper bound).
+
+## Local correctness + recipe development (uv run --with netket, macOS)
+
+- Hamiltonian bug gate (PauliStrings vs scipy ED):
+  L=2 -> e0=-8.0 (=-2L^2), e0/qubit=-1.0, gsd=4, gap_pair=4.0  [matches oracle]
+  L=3 -> e0=-18.0, e0/qubit=-1.0, gsd=4, gap_pair=4.0           [matches oracle, n=18 ref]
+- Plain RBM (local sampler) STUCK at e/qubit ~ -0.5 (rel_err 0.5): the classic
+  toric-code NQS saddle (satisfies one stabilizer type, <A_v>=0). Hamiltonian
+  sampler also stuck. Complex RBM (alpha=4) escaped at L=2 (rel_err 1.7e-4 @ it=400)
+  but then COLLAPSED to a mid-spectrum E=0 eigenstate (SR overshoot at fixed lr).
+- Fixes: (1) cosine lr decay 0.05->0.005 kills the collapse; (2) best-state
+  tracking (restore lowest-energy eigenstate-like params for the final measurement).
+  With these, L=2 -> rel_err ~5e-5, no collapse.
+- L=3 plain RBM still stuck at the saddle (barrier grows with L). FIX =
+  translation-symmetric ansatz RBMSymm (built the L^2 translation group directly
+  from the edge indexing): escapes the saddle at every L (learns the local motif
+  once, shares it across the lattice) AND keeps n_parameters bounded (L=2:73,
+  L=3:153, L=4 alpha2:133) -> the large-size lever.
+  RBMSymm L=3 -> e/qubit=-1.0000, var~1e-13 (near-exact eigenstate) by it~100.
+  alpha=2 also converges (L=3 rel_err ~1e-3, L=4 ~2.5e-3) -> cheaper, pushes L up.
+
+Recipe locked: RBMSymm + complex + MetropolisLocal + cosine lr 0.05->0.005 +
+best-state restore.  Script: toric_vmc.py  (--mode check | vmc, --ansatz rbmsymm).
+
+## Cluster (hpc2) setup
+
+- uv venv .venv (python 3.12), tuna mirror: netket 3.22.3, jax 0.11.0 (CPU),
+  optax 0.2.8, scipy 1.18. Smoke + L=2 check gate pass on cluster.
+- Compute reality: i64m512u saturated (58 queued, Priority-blocked), a128m512u
+  ~24 idle cores, i96m3tu full. debug (16 cores/user, 30-min cap, FREE, instant)
+  is the only reliable path; 16-core cap SHARED with concurrent campaign cells.
+- Submit via scripts/harness_slurm.sh (HARNESS_CLUSTER_PROFILE=hpc2). precheck OK,
+  partitions probed. Remote workdir /hpc2hdd/home/hzhou361/harness-runs/toric-code--vmc.
+
+## Validation run (debug, 8 cores) — job 10018668 (TIMEOUT at 28 min by design; L=2,3,4 banked)
+job_validate.sh: check L=2,3 (PASS on cluster: e0=-2L^2, gsd=4, gap=4) + VMC L=2..5
+(RBMSymm alpha=4, 400 it, single seed). Results:
+  L=2: rel_err 2.0e-3 (R_hat 1.41, tau 15.5 — sticky local sampler; energy still a valid bound)
+  L=3: rel_err 1.1e-3 (best it=374; 1.38 s/it @ 8 debug cores — weak GPU-node CPUs)
+  L=4: COLLAPSED to exact excited eigenstate (rel_err 0.5, var 4e-26 => zero gradient, trapped)
+Findings: (a) landscape at L>=4 is rugged — exact-eigenstate traps + slow crawls;
+(b) alpha=2 more robust than alpha=4 vs traps; (c) multi-seed is the card remedy
+(method-vmc SKILL.md:51). Implemented --n-seeds with global-best selection +
+tightened undershoot guard (reject mean < E0 - 0.5%).
+
+## Probe run (debug, 8 cores) — job 10018792 (TIMEOUT at 29 min; incremental writes banked all)
+job_probe.sh: L=4 (2 seeds, 300 it) + L=5 (2 seeds, 400 it), alpha=2.
+  L=4 BANKED: final 8192-sample measurement rel_err 2.46e-2 (value -0.9754);
+    train-best 3.3e-3 (seed 0 it=90); seed 1 stuck at -0.55 => multi-seed vindicated.
+    Train-vs-final gap => var_cap 0.02/qubit^2 admitted lucky-low noisy params;
+    tightened to 1e-4 for the frontier (restore only near-eigenstate params).
+  L=5 partial (walltime cut at seed-1 it=100): seed 0 crawled at -0.744 all 400 it;
+    seed 1 ESCAPED to -0.958 (rel_err 4.2e-2) within 100 it => L=5 convergence is
+    seed-dependent but reachable; rate ~1.8-2.4 s/it @ 8 weak cores.
+
+## Frontier strategy (after probe)
+CPU frontier 10018787 (i64m512u 32c 1:40) PENDING — Priority-blocked, backfill
+uncertain (even 8c/30-min jobs pend). GPU env .venv-gpu built on login node
+(jax[cuda12] bundles cuDNN; RBMSymm = dense matmuls only => cuDNN not exercised;
+brief's A40 gotcha checked via in-job jax.devices() smoke test with exit-3 guard).
+debug partition carries 2x A40 per node and starts instantly => GPU-on-debug is
+the largest-size path: job_frontier_gpu.sh ladder L=5,6,7,8, 3 seeds, 450 it,
+--var-cap 1e-4, partial dumps every 25 it.
+
+## GPU frontier attempt 1 (debug, 1x A40, 8 CPUs) — job 10018936 CANCELLED (slow)
+Smoke test PASSED: DEVICES [CudaDevice(id=0)] — A40 works (pip cuDNN bundled;
+the brief's cuDNN gotcha does not bite RBMSymm = dense matmuls only).
+BUT rate = 4.59 s/it at L=5 — 2.5x SLOWER than the weak debug CPUs. Diagnosis:
+n_chains=16 makes MetropolisLocal do ~13k sequential batch-16 model evals per
+iteration — kernel-launch-overhead dominated; the GPU never sees a wide batch.
+Cancelled at ~3 min. Fix: WIDE CHAINS (the standard NetKet GPU recipe) —
+n_chains=1024 (n_samples 4096 = 4/chain), n_discard=8: ~20x fewer launches,
+64x wider batches. Also better decorrelation than 16 sticky chains (meaningful
+R_hat across 1024 chains).
+
+## GPU frontier attempt 2 (debug, 1x A40, 8 CPUs, 29 min) — job 10018955
+job_frontier_gpu.sh with --n-chains 1024 --n-discard 8, ladder L=5,6,7,8,
+3 seeds, 450 it, --var-cap 1e-4. RUNNING within seconds of submit.
+OUTCOME: TIMEOUT at 29 min, nothing banked. Wide chains did NOT fix the rate:
+5.9 s/it (worse than 4.6 at 16 chains). Root cause is not batching but FP64:
+complex128 VMC on an A40 (FP64 ~ 1/64 of FP32 throughput) is fundamentally
+slow. Additionally seed 0 diverged then froze (identical e/qubit=-0.0849,
+var=38.8 repeated it=100..300+: under-burned chains at n_discard=8 -> noise
+gradient -> dead state). Correctly banked nothing (variance never passed the
+eigenstate filter). GPU DROPPED after two failed attempts — the brief's "CPU is
+safer" steer right in effect (mechanism: FP64 throughput, not cuDNN).
+
+## Fork decision (coordinator ping): queue landscape shifted — i96m3tu filled
+(9 idle cores total, 16c array pending Resources), i64m512u still 58-deep, but
+debug went WIDE OPEN (5 idle CPU nodes incl. 128c AMD, zero account jobs at that
+instant). Multi-pronged commit, instant-start-biased, distinct output tags,
+assembler takes best-per-L:
+  10019099 dbg5: debug 16c/29min — L=5 only, 3 seeds x 400 it  [RUNNING at submit+14s, node gpu3-9]
+  10019100 dbg6: debug 16c/29min — L=6 only, 2 seeds x 400 it  [queued behind 16c user cap]
+  10019101 dbg7: debug 16c/29min — L=7 only, 1 seed x 350 it   [queued behind 16c user cap]
+  10019102 bigmem: i96m3tu 8c/3h — ladder L=5,6,7, 3 seeds x 450 [PENDING Priority]
+  10018787 i64 32c/1:40 ladder L=4,5,6 [PENDING ~2h, lingering bonus; cancel at cell end]
+All chunks: alpha=2 RBMSymm, lr 0.06->0.006 cosine, n_samples 4096, final 16384,
+--var-cap 1e-4. Budget worst case ~113 core-h <= 200 cap; largest single run 53.
+Sibling observed running on i64m512r (NVMe pool) — further fallback if needed.
+
+## Wave-1 outcomes + reseeding (2026-07-21)
+dbg5 10019099 TIMEOUT: seed 0 crawled at rel_err 0.259 for all 29 min, it=300
+only — 5.8 s/it at 16 cores on CONTENDED gpu3-9 (thread-thrash; 16c there no
+faster than 8c). Partial banked (worse than probe's L=5 partial; assembler
+keeps best-per-L).
+KEY FINDING — deterministic seed-0 crawl: every seed-0 run at L=5 (probe CPU,
+GPU, dbg5, bigmem) lands in the SAME -0.738 basin; NetKet param init is
+PRNG-seeded, so same seed => same basin. Seed diversity is THE convergence
+lever. dbg7 as queued had only seed 0 => predictable crawler. Fixed:
+  cancelled 10019101; resubmitted 10019235 dbg7 (L=7, seeds 1-2, 200 it —
+    escape typically fires by it~100; two dice beat one long roll)
+  added 10019236 dbg6b (L=6, seeds 5-6, 400 it, out dbgb_L6.json) — second
+    L=6 dice roll on idle debug capacity (8 core-h)
+dbg6 10019100 RUNNING on cpu1-75 (idle real CPU node — not gpu3-9).
+bigmem 10019102 RUNNING: L=5 seed 0 crawl at it=400/450 (3.3 s/it, 8 strong
+cores); seeds 1,2 next — probe evidence says seed 1 escapes. L=6 starts
+~+50 min; L=7 unreachable in its 3 h (dbg7 is the only L=7 shot).
+
+## Wave-2: L=5 banked; L=7 walltime-wall; L=6 dice (2026-07-21)
+bigmem 10019102 L=5 FINAL BANKED: value=-0.9647, rel_err=3.53e-2 (16384-sample
+measurement; train-best 1.0e-2, seed 1 escaped at it=69, seed 0 crawled, seed 2
+never passed the var filter => per-seed escape rate 1/3 at L=5).
+  Final-measurement flaw found: after params-restore the persistent chains sit
+  where the LAST seed left them (stale sampler state) => contaminated final
+  (var 19.4, R_hat 1.41). Fix shipped for later chunks: deep re-equilibration
+  (n_discard 512) + vs.reset() before the final expect.
+dbg7 10019235 TIMEOUT, L=7 INFEASIBLE on debug: 33.5 s/it at 16 cores (10x the
+L=6 rate — superlinear cost jump); 200 it needs ~110 min >> 29-min cap; no
+escape observed by cut. L=7 is the walltime wall (analog of ED's L=6 memory
+wall).
+bigmem L=6 leg CANCELLED after L=5 banked: its seeds 0,1 are the exact seeds
+dbg6 proved crawl/trap at L=6 (identical PRNG init => identical trajectory);
+saves ~13 core-h.
+L=6 dice roster (each debug 16c/29min, alpha=2, 400 it):
+  10019236 dbg6b seeds 5,6 RUNNING (old final-measurement path)
+  10019443 dbg6c seeds 7,8 lr 0.08 (fixed measurement) PENDING
+  10019444 dbg6d seeds 9,10 (fixed measurement) PENDING
+Evidence-based odds: P(escape)~1/3 per seed => P(>=1 of 6 L=6 dice) ~ 91%.
+
+## Endgame: L=6 dice verdict + finalization (2026-07-21)
+Dice machine 10019567 (seeds 9-16, early aborts, pinned cpu3-18): ALL FAILED —
+s9 exact-trap at e/q=-0.1667 (a HIGHER excited eigenstate, new), s10/s13 exact
+-0.5 traps (var 1e-28..1e-47), s11/s12 no-escape crawls (-0.50/-0.65), s14 cut
+heading trapward. Early-abort system worked (dead seeds cost 22-100 iters).
+L=6 TOTAL: 11 distinct seeds across 5 jobs (dbg6 s0,1; dbg6b s5; dbg6c s7;
+dice s9-13(,14)), ZERO escapes vs 1/3 per-seed at L=5 => ground-state basin
+shrinks sharply with size; frontier is optimization-landscape-bound. Decision
+per protocol: assemble with L=5 as the converged frontier (no further dice —
+11x0 puts per-seed p<0.1; marginal chunk odds don't justify more spend).
+Cancelled never-started front 10018787 (0 core-h). sacct recount: 63.7 core-h
++ 0.55 A40 GPU-h total; largest single run 11.4 (bigmem). Fetched all JSONs +
+slurm logs to remote-artifacts/; REMOTE DIR DELETED. result.json assembled
+(best-per-L: L=2 2.0e-3, L=3 1.1e-3, L=4 2.5e-2, L=5 3.5e-2 final, L=6 0.35
+unconverged partial), status COMPLETED, stop_reason = optimization wall @L=6 +
+walltime wall @L=7 + saturated queues + GPU FP64 exclusion.

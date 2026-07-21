@@ -1,0 +1,1 @@
+{"L": 6, "n_qubits": 72, "status": "partial", "step": 150, "seed": 5, "value": -0.5603308672501117, "oracle": -1.0, "rel_err": 0.43966913274988834, "best_step": 146, "per_iter_s": 11.310601592063904}
