@@ -1,0 +1,270 @@
+Precompiling packages...
+ 132826.9 ms  ✓ Pkg (serial)
+  1 dependency successfully precompiled in 133 seconds
+  Installing known registries into `~/harness-runs/lmg--polyopt/depot`
+       Added `General` registry to ~/harness-runs/lmg--polyopt/depot/registries
+     Cloning git-repo `https://github.com/QuantumSOS/NCTSSoS.jl`
+    Updating git-repo `https://github.com/QuantumSOS/NCTSSoS.jl`
+    Updating registry at `~/harness-runs/lmg--polyopt/depot/registries/General.toml`
+   Resolving package versions...
+   Installed Crayons ───────────────────── v4.2.0
+   Installed IrrationalConstants ───────── v0.2.6
+   Installed IntegerMathUtils ──────────── v0.1.3
+   Installed LRUCache ──────────────────── v1.6.2
+   Installed DiffRules ─────────────────── v1.16.0
+   Installed ArnoldiMethod ─────────────── v0.4.0
+   Installed MutableArithmetics ────────── v1.8.0
+   Installed SymbolicWedderburn ────────── v0.4.4
+   Installed Inflate ───────────────────── v0.1.5
+   Installed TableTraits ───────────────── v1.0.1
+   Installed DiffResults ───────────────── v1.1.0
+   Installed QDLDL ─────────────────────── v0.4.1
+   Installed Preferences ───────────────── v1.5.2
+   Installed JSON ──────────────────────── v1.6.1
+   Installed Bzip2_jll ─────────────────── v1.0.9+0
+   Installed Collects ──────────────────── v1.1.0
+   Installed SpecialFunctions ──────────── v2.8.0
+   Installed CodecBzip2 ────────────────── v0.8.5
+   Installed Parsers ───────────────────── v2.8.6
+   Installed Tables ────────────────────── v1.13.0
+   Installed PrettyTables ──────────────── v3.4.2
+   Installed DataAPI ───────────────────── v1.16.0
+   Installed ChordalGraph ──────────────── v0.4.1
+   Installed FixedSizeArrays ───────────── v1.3.0
+   Installed Primes ────────────────────── v0.5.7
+   Installed TimerOutputs ──────────────── v0.5.29
+   Installed Clarabel ──────────────────── v0.11.1
+   Installed StaticArraysCore ──────────── v1.4.4
+   Installed IteratorInterfaceExtensions ─ v1.0.0
+   Installed NaNMath ───────────────────── v1.1.4
+   Installed JLLWrappers ───────────────── v1.8.0
+   Installed Cyclotomics ───────────────── v0.3.2
+   Installed StaticArrays ──────────────── v1.9.18
+   Installed PrecompileTools ───────────── v1.3.4
+   Installed DataValueInterfaces ───────── v1.0.0
+   Installed OrderedCollections ────────── v1.8.2
+   Installed JuMP ──────────────────────── v1.30.1
+   Installed AbstractTrees ─────────────── v0.4.5
+   Installed LaTeXStrings ──────────────── v1.4.0
+   Installed TranscodingStreams ────────── v0.11.3
+   Installed PermutationGroups ─────────── v0.6.4
+   Installed SnoopPrecompile ───────────── v1.0.3
+   Installed Reexport ──────────────────── v1.2.2
+   Installed ForwardDiff ───────────────── v1.4.1
+   Installed AMD ───────────────────────── v0.5.3
+   Installed FillArrays ────────────────── v1.16.0
+   Installed Statistics ────────────────── v1.11.1
+   Installed DataStructures ────────────── v0.19.6
+   Installed CommonSubexpressions ──────── v0.3.1
+   Installed Memoize ───────────────────── v0.4.4
+   Installed StarAlgebras ──────────────── v0.2.1
+   Installed LogExpFunctions ───────────── v1.0.1
+   Installed GroupsCore ────────────────── v0.5.2
+   Installed GenericLinearAlgebra ──────── v0.3.19
+   Installed ExprTools ─────────────────── v0.1.10
+   Installed MacroTools ────────────────── v0.5.16
+   Installed OpenSpecFun_jll ───────────── v0.5.6+0
+   Installed AbstractPermutations ──────── v0.3.3
+   Installed CodecZlib ─────────────────── v0.7.8
+   Installed Graphs ────────────────────── v1.14.0
+   Installed SimpleTraits ──────────────── v0.9.6
+   Installed StringManipulation ────────── v0.4.5
+   Installed DocStringExtensions ───────── v0.9.5
+   Installed StructUtils ───────────────── v2.8.2
+   Installed CliqueTrees ───────────────── v1.19.4
+   Installed MathOptInterface ──────────── v1.51.2
+  Installing 2 artifacts
+   Installed artifact Bzip2       503.5 KiB
+   Installed artifact OpenSpecFun 194.9 KiB
+    Updating `~/harness-runs/lmg--polyopt/env/Project.toml`
+  [61c947e1] + Clarabel v0.11.1
+  [bfd54a76] + NCTSSoS v0.1.0 `https://github.com/QuantumSOS/NCTSSoS.jl#main`
+    Updating `~/harness-runs/lmg--polyopt/env/Manifest.toml`
+  [14f7f29c] + AMD v0.5.3
+  [36d08e8a] + AbstractPermutations v0.3.3
+  [1520ce14] + AbstractTrees v0.4.5
+  [ec485272] + ArnoldiMethod v0.4.0
+  [60fd0770] + ChordalGraph v0.4.1
+  [61c947e1] + Clarabel v0.11.1
+  [60701a23] + CliqueTrees v1.19.4
+  [523fee87] + CodecBzip2 v0.8.5
+  [944b1d66] + CodecZlib v0.7.8
+  [08986516] + Collects v1.1.0
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [a8cc5b0e] + Crayons v4.2.0
+  [da8f5974] + Cyclotomics v0.3.2
+  [9a962f9c] + DataAPI v1.16.0
+  [864edb3b] + DataStructures v0.19.6
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [163ba53b] + DiffResults v1.1.0
+  [b552c78f] + DiffRules v1.16.0
+  [ffbed154] + DocStringExtensions v0.9.5
+  [e2ba6199] + ExprTools v0.1.10
+  [1a297f60] + FillArrays v1.16.0
+  [3821ddf9] + FixedSizeArrays v1.3.0
+  [f6369f11] + ForwardDiff v1.4.1
+⌅ [14197337] + GenericLinearAlgebra v0.3.19
+  [86223c79] + Graphs v1.14.0
+  [d5909c97] + GroupsCore v0.5.2
+  [d25df0c9] + Inflate v0.1.5
+  [18e54dd8] + IntegerMathUtils v0.1.3
+  [92d709cd] + IrrationalConstants v0.2.6
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.6.1
+  [4076af6c] + JuMP v1.30.1
+  [8ac3fa9e] + LRUCache v1.6.2
+  [b964fa9f] + LaTeXStrings v1.4.0
+  [2ab3a3ac] + LogExpFunctions v1.0.1
+  [1914dd2f] + MacroTools v0.5.16
+  [b8f27783] + MathOptInterface v1.51.2
+  [c03570c3] + Memoize v0.4.4
+  [d8a4904e] + MutableArithmetics v1.8.0
+  [bfd54a76] + NCTSSoS v0.1.0 `https://github.com/QuantumSOS/NCTSSoS.jl#main`
+  [77ba4419] + NaNMath v1.1.4
+⌅ [bac558e1] + OrderedCollections v1.8.2
+  [69de0a69] + Parsers v2.8.6
+  [8bc5a954] + PermutationGroups v0.6.4
+  [aea7be01] + PrecompileTools v1.3.4
+  [21216c6a] + Preferences v1.5.2
+  [08abe8d2] + PrettyTables v3.4.2
+  [27ebfcd6] + Primes v0.5.7
+  [bfc457fd] + QDLDL v0.4.1
+  [189a3867] + Reexport v1.2.2
+  [699a6c99] + SimpleTraits v0.9.6
+  [66db9d55] + SnoopPrecompile v1.0.3
+  [276daf66] + SpecialFunctions v2.8.0
+⌅ [0c0c59c1] + StarAlgebras v0.2.1
+  [90137ffa] + StaticArrays v1.9.18
+  [1e83bf80] + StaticArraysCore v1.4.4
+  [10745b16] + Statistics v1.11.1
+  [892a3eda] + StringManipulation v0.4.5
+  [ec057cc2] + StructUtils v2.8.2
+⌃ [858aa9a9] + SymbolicWedderburn v0.4.4
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.13.0
+  [a759f4b9] + TimerOutputs v0.5.29
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [6e34b625] + Bzip2_jll v1.0.9+0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] + LinearAlgebra v1.12.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.12.0
+  [f489334b] + StyledStrings v1.11.0
+  [4607b0f0] + SuiteSparse
+  [fa267f1f] + TOML v1.0.3
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.3.0+1
+  [4536629a] + OpenBLAS_jll v0.3.29+0
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [bea87d4a] + SuiteSparse_jll v7.8.3+2
+  [83775a58] + Zlib_jll v1.3.1+2
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+        Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`
+Precompiling packages...
+   3457.7 ms  ✓ Unicode
+   3499.7 ms  ✓ Reexport
+   4402.9 ms  ✓ IntegerMathUtils
+   3873.3 ms  ✓ LaTeXStrings
+   3734.2 ms  ✓ OpenLibm_jll
+   4299.8 ms  ✓ DataValueInterfaces
+   3302.5 ms  ✓ ExprTools
+   3507.0 ms  ✓ DocStringExtensions
+   3747.1 ms  ✓ Inflate
+   4942.2 ms  ✓ GroupsCore
+   3919.6 ms  ✓ LRUCache
+   3307.3 ms  ✓ Statistics
+   4542.4 ms  ✓ Serialization
+   3616.3 ms  ✓ AbstractTrees
+   6215.1 ms  ✓ FillArrays
+   6223.0 ms  ✓ OrderedCollections
+   1764.5 ms  ✓ IteratorInterfaceExtensions
+   1602.9 ms  ✓ DataAPI
+   1466.3 ms  ✓ SuiteSparse_jll
+   2205.4 ms  ✓ Preferences
+   1256.9 ms  ✓ StaticArraysCore
+   2591.6 ms  ✓ Primes
+   4222.3 ms  ✓ IrrationalConstants
+   1673.0 ms  ✓ FillArrays → FillArraysStatisticsExt
+   2791.5 ms  ✓ CompilerSupportLibraries_jll
+   2059.4 ms  ✓ TranscodingStreams
+   1923.1 ms  ✓ AbstractPermutations
+   1508.9 ms  ✓ LRUCache → SerializationExt
+   3834.7 ms  ✓ Collects
+   3409.5 ms  ✓ NaNMath
+   1714.6 ms  ✓ SnoopPrecompile
+   1181.0 ms  ✓ TableTraits
+   2478.4 ms  ✓ GenericLinearAlgebra
+   3969.1 ms  ✓ Crayons
+   4023.1 ms  ✓ MacroTools
+   1509.9 ms  ✓ DiffResults
+   3046.3 ms  ✓ StructUtils
+   1915.9 ms  ✓ PrecompileTools
+   1729.4 ms  ✓ JLLWrappers
+   2105.7 ms  ✓ CodecZlib
+   1851.3 ms  ✓ LogExpFunctions
+   5350.8 ms  ✓ TimerOutputs
+   1314.9 ms  ✓ Memoize
+   1390.9 ms  ✓ CommonSubexpressions
+   1100.4 ms  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+   3875.2 ms  ✓ InteractiveUtils
+   2552.5 ms  ✓ FixedSizeArrays
+   3715.7 ms  ✓ DataStructures
+   2099.2 ms  ✓ Bzip2_jll
+   3436.3 ms  ✓ Tables
+   2038.4 ms  ✓ OpenSpecFun_jll
+   2892.5 ms  ✓ StringManipulation
+   1508.9 ms  ✓ FixedSizeArrays → FixedSizeArraysRandomExt
+   1666.6 ms  ✓ SimpleTraits
+   3183.4 ms  ✓ PermutationGroups
+   1015.4 ms  ✓ StructUtils → StructUtilsTablesExt
+   1414.7 ms  ✓ CodecBzip2
+   5752.3 ms  ✓ Test
+   4439.7 ms  ✓ SpecialFunctions
+   9278.6 ms  ✓ SparseArrays
+   1516.4 ms  ✓ DiffRules
+   9037.1 ms  ✓ Parsers
+   1507.1 ms  ✓ SuiteSparse
+   2068.7 ms  ✓ Statistics → SparseArraysExt
+   1872.3 ms  ✓ FillArrays → FillArraysSparseArraysExt
+   2582.9 ms  ✓ AMD
+   3533.5 ms  ✓ StarAlgebras
+  11205.0 ms  ✓ StaticArrays
+   1609.9 ms  ✓ QDLDL
+   3990.1 ms  ✓ Cyclotomics
+   1151.0 ms  ✓ StaticArrays → StaticArraysStatisticsExt
+   1461.9 ms  ✓ FillArrays → FillArraysStaticArraysExt
+   3334.9 ms  ✓ ArnoldiMethod
+   6238.6 ms  ✓ JSON
+   6938.8 ms  ✓ ForwardDiff
+   8261.2 ms  ✓ MutableArithmetics
+   2228.0 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+  10339.8 ms  ✓ Graphs
+   3463.0 ms  ✓ ChordalGraph
+  10708.7 ms  ✓ CliqueTrees
+  37366.2 ms  ✓ REPL
+   3668.1 ms  ✓ CliqueTrees → AMDExt
+  24280.4 ms  ✓ PrettyTables
+  50695.1 ms  ✓ MathOptInterface
+   5155.0 ms  ✓ MathOptInterface → MathOptInterfaceCliqueTreesExt
+  28540.4 ms  ✓ SymbolicWedderburn
+  29310.7 ms  ✓ JuMP
+  76684.8 ms  ✓ Clarabel
+  42367.7 ms  ✓ NCTSSoS
+  89 dependencies successfully precompiled in 198 seconds. 10 already precompiled.
+ENV_BUILD_OK

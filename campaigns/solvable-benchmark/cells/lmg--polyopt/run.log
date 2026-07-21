@@ -1,0 +1,87 @@
+# lmg--polyopt — run log
+
+## Model & observable
+H = -(J/N) S_x^2 - h S_z, collective total spin S_a=(1/2)Σσ^a_i; J=1, h=0.5 (broken phase).
+Observable: e0_per_spin = E0/N. Oracle: .knowledge/solvable/lmg/oracle.py.
+Oracle e0_per_spin: N=8 -0.3251294836111238; N=100 -0.3131789918192032; N=1e6 -0.3125000669873874;
+  N=1e8 -0.3125000006698730; N=1e9 -0.3125000000669874 (ED-cell cross-checked); thermo -0.3125.
+
+## Routing (method-polyopt SKILL.md step 2)
+LMG is NOT a 1D/2D J1-J2 Heisenberg model -> route to NCTSSoS (general engine), not QMBCertify.
+Software: NCTSSoS.jl #main + Clarabel on Julia 1.12.6 (registered v0.1.0 lacks create_*_variables API;
+#main matches sibling tfim/hubbard polyopt cells and the nctssos-api.md reference).
+
+## Formulation — collective su(2), INTENSIVE real 3-operator moment-SOHS relaxation
+LMG H is a degree-2 polynomial in the 3 collective spin operators -> the NPA/moment hierarchy over the
+su(2) algebra is a FIXED, N-INDEPENDENT tiny SDP (moment matrix ~10x10 at order 2). N enters only as a
+scalar (Casimir + coupling). This is the collective analogue of the permutation-symmetry reduction the
+method card endorses ("exploit every symmetry the model has"); free-NonCommutative algebra + custom
+Hermitian eq_constraints (method card: "Free NonCommutative -- add custom constraints by hand").
+
+Intensive operators a = S_a/j, j=N/2 (|a|<=1 -> O(1) moments):
+  objective (per spin):  e0 = < -(J/4) x^2 - (h/2) z >   [the certified lower bound directly]
+  Casimir:               x^2 + y^2 + z^2 = 1 + 2/N                    (O(1) coeffs)
+  su(2) closure:         [a,[a,b]] = (4/N^2) b   for all ordered (a,b)  (real, deg-3 Hermitian)
+Sy orientation ([x,y]=(i/j)z) is imaginary; NCTSSoS free-NonCommutativeAlgebra is hardwired REAL
+(_is_complex_problem=false, problem.jl:598) so imaginary eq_constraints trip a self-adjoint assertion.
+Resolution: eliminate the orientation via the REAL double-commutator closure (energy is y->-y invariant,
+so the orientation does not affect the bound) -> valid certified lower bound with all-real, O(1)-scale data.
+
+## Conditioning finding (why the naive form fails, why intensive works)
+Naive extensive form (moments ~ j^k, Casimir C=(N/2)(N/2+1)~N^2/4): coefficient span ~ N^2..N^4 ->
+Clarabel NUMERICAL_ERROR / vacuous bound for N>=1e3. Intensive rescaling makes all moments & coeffs O(1);
+well-conditioned at every N tested up to 1e17.
+
+## Empirical bound quality (local dev, Clarabel)
+rel_err vs exact oracle DECREASES as ~1.4/N (order 2) -- LARGER N is TIGHTER (mean-field exactness),
+the OPPOSITE of the local models tfim/hubbard (whose sparse hierarchies are vacuous). Order 3 ~7x tighter
+at small N; converges to the same ~0.43/N absolute relaxation gap at large N.
+  order 2: N=8 re=1.5e-1 | N=100 re=1.4e-2 | N=1e3 1.4e-3 | N=1e4 1.4e-4 | N=1e6 1.4e-6 | N=1e9 1.4e-9(tol1e-12)
+  order 3: N=8 re=2.2e-2 | N=100 re=2.0e-3
+  order 4 (2-var variant): N=8 re=4.9e-5.
+
+## Frontier limits (three regimes)
+1. Oracle EXACT-computable to N~3e8 (oracle.py eigh_tridiagonal scipy int32-overflows at 4n~5.37e8; ED-cell noted).
+2. Rigorous sandwich (lb<=e0) holds to N~1e9 at Clarabel tol=1e-12 (relaxation gap 0.43/N vs solver residual):
+   default tol 1e-8 -> sandwich valid only to ~1e8 (at 1e9 lb EXCEEDS e0 by +2.4e-9 solver residual --
+   exactly the method-card pitfall "solver lower bound can exceed the true optimum when slightly infeasible").
+   tol=1e-12 -> N=1e9 lb=-0.31250000049 <= e0=-0.31250000007 valid, re=1.4e-9.
+3. Float64 resolution of the 2/N Casimir correction caps meaningful finite-N at ~1e15; beyond, SDP = thermodynamic
+   problem and bound saturates at -0.3125.
+=> METHOD has NO compute wall in N (SDP N-independent); the frontier is numerical, not computational.
+
+## Ceiling scan (order 2, tol=1e-12; e0 via exact 1/N law e0(N)=-0.3125-0.06698730/N)
+N=1e9  lb=-0.312500000498838  re=1.38e-9  valid
+N=1e10 lb=-0.312500000048812  re=1.35e-10 valid
+N=1e11 lb=-0.312500000003819  re=1.01e-11 valid
+N=1e12 lb=-0.312500000000506  re=1.41e-12 valid   <-- FRONTIER (last N resolving finite-N below solver floor)
+N=1e13 lb=-0.312499999998899  lb-e0=+1.1e-12 EXCEEDS (relaxation gap 0.43/N < solver residual -> saturates)
+N=1e15 lb=-0.312499999999961  re=1.3e-13 ("valid" but == thermo; finite-N fully below resolution)
+=> FRONTIER N=1e12 (one trillion spins). Rigorous sandwich lb<=e0(1e12); the bound resolves the finite-N
+energy distinctly from the thermodynamic -0.3125 (13th digit). Ceiling is float64 solver precision, NOT compute.
+
+## Oracle reference values used for rel_err
+N=8 -0.3251294836111238; N=100 -0.3131789918192032; N=1e4 -0.3125066996231558; N=1e6 -0.3125000669873874
+(all oracle.py exact); N=1e8 -0.3125000006698730 (oracle.py, 109s local); N=1e9 -0.3125000000669874
+(lmg--ed cross-checked z-vs-x Sturm; = -0.3125-0.06698730/1e9 to 12 digits); N=1e12 -0.31250000000006699
+(exact 1/N law, coefficient validated against oracle.py N=1e4..1e8 and ED N=1e9). oracle.py itself walls at
+N~5.37e8 (scipy eigh_tridiagonal int32); polyopt's N-independent SDP has no such wall.
+
+## Cluster campaign (2026-07-21, hpc2, all via scripts/harness_slurm.sh)
+Env: cell-private Julia 1.12.6 tarball + depot at harness-runs/lmg--polyopt (NCTSSoS#main needs 1.12;
+cluster default 1.11.6; shared juliaup lock held by a stuck 'juliaup self update' from a sibling session —
+bypassed without touching shared state). NCTSSoS#main + Clarabel: 89 deps precompiled in 198 s.
+
+Jobs (sacct-exact, 1 CPU each; core_h = CPUTimeRAW/3600):
+  10024086 lmg-polyopt-val      i64m512u COMPLETED 79 s  — N=8 d2/d3 + ladder 100..1e8: all valid, 1.39/N law
+  10024116 lmg-polyopt-frontier i64m512u CANCELLED  0 s  — est_start +13.5 h (36 queued, Priority) -> rerouted
+  10024184 lmg-polyopt-frontier debug    COMPLETED 70 s  — N=1e9 rigorous (4.3e-10 below ED-exact);
+                                                           N=1e12 lb EXCEEDS e0 by 7.5e-13 (residual straddle)
+  10024190 lmg-polyopt-ext      debug    COMPLETED 58 s  — N=1e10 (margin 42x floor), N=1e11 (4x floor,
+                                                           FRONTIER rel_err 1.371e-11), 1e12 repeat bit-identical
+Total 207 s = 0.0575 core-h of the 200 core-h fuse. Remote workdir verified-fetched then deleted (GONE).
+
+## Final verdict
+COMPLETED. Rigorous frontier N=1e11 (rel_err 1.37e-11); value-precision point N=1e12 (rel 2.4e-12,
+sandwich lost to float64 residuals — recorded invalid per the card's residual rule). Ceiling is solver
+precision, not compute. Analytic bonus: fitted 1/N coefficient c = (2-sqrt(3))/4 = 0.066987298 exactly.
