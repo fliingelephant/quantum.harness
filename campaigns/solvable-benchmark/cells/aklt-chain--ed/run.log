@@ -1,0 +1,80 @@
+# aklt-chain--ed — run log
+
+Cell: AKLT spin-1 chain, method ED. Goal: largest size under caps
+(<=100 core-h/run, <=3 h wall/run, <=200 core-h total).
+
+## Model & oracle
+H = sum_i [ S_i.S_{i+1} + 1/3 (S_i.S_{i+1})^2 ], PBC, spin-1 (d=3), J=1.
+Exact VBS ground state => e0_per_site = -2/3 for EVERY L (frustration-free),
+so the benchmark observable is e0_per_site vs oracle -2/3 (rel_err measures the
+Lanczos solver floor); deliverable is the largest reachable L. Bonus: szsz_r1 =
+<S^z_i S^z_{i+1}> -> -4/9 as L->inf (exponential finite-size convergence).
+Oracle (.knowledge/solvable/aklt-chain/oracle.py): e0_per_site=-0.6666666667,
+szsz_r1=-4/9=-0.4444444444, string_order=-4/9, gap_pbc_ed(L=8)=0.69970.
+
+## Routing (method-ed -> tool)
+XDiag has NO spin-1 block (Spinhalf/tJ/Electron only) -> not expressible.
+QuSpin spin_basis_1d(S="1") is the sanctioned route (arbitrary spin + symmetry
+blocks). Route: stored-CSR Lanczos ground state in the symmetry-reduced block.
+
+## Hamiltonian construction (biquadratic expansion)
+S.S = Sz Sz + 1/2 (S+ S- + S- S+).  (S.S)^2 expanded analytically into 9
+QuSpin operator strings/bond: zzzz; z+z-,+z-z,z-z+,-z+z (x1/2); ++--,--++,
++--+,-++- (x1/4); coefficient 1/3.  12 strings/bond total.
+Magnetization sector Sz=0 <=> Nup=L for spin-1 (local n in {0,1,2}, Sz=n-1).
+
+## Bug gate (local, no cluster)
+aklt_buggate_numpy.py: (1) the 9x9 bond operator assembled from the string list
+== S.S + 1/3(S.S)^2 to 0.0e+00 (expansion exact); (2) L=8 dense kron ED ->
+E0=-16/3 exactly (rel_err 0), Haldane gap 0.69970 == oracle, GS unique.
+Login-node QuSpin smoke L=6: e0=-4.0, rel_err 6.7e-16 (Nup=L convention +
+operator strings accepted by QuSpin; Hermiticity/symmetry/pcon checks pass).
+
+## Compute mechanism
+hpc2 via scripts/harness_slurm.sh (HARNESS_CLUSTER_PROFILE=hpc2,
+HARNESS_REPO_REMOTE=<cell dir>). Cell-private env: conda (module anaconda3)
+quspin==0.3.7[omp_py39] + scipy, weinbe58 channel + tuna mirror (matches the
+banked tfim recipe). Remote: /hpc2hdd/home/hzhou361/harness-runs/aklt-chain--ed.
+
+## Performance model (measured)
+- basis build: SERIAL, ~ T(L)*|G| ; rate ~9.8e7/s. (L=20 full: 297.9 s)
+- matrix build (stored CSR): SERIAL, thread-independent, ~ 12L*T(L).
+  MEASURED L=16: 78.2 s @16thr == 78.8 s @4thr(login) => NOT parallel.
+  MEASURED L=18: 792.7 s.  => L=20 ~2.1 h ; L=22 ~19 h (infeasible >3 h wall).
+- matvec/solve: fast OMP SpMV (L=18 solve 2.8 s). NOT the bottleneck.
+- Binding constraint = SERIAL matrix construction => frontier L=20 under 3 h.
+  (Matrix-free quantum_LinearOperator was ~1000x slower per matvec (Python
+  per-term overhead): login L=14 matvec 4.75 s; ~30 iters => rejected.)
+
+## Runs (all e0_per_site vs oracle -2/3)
+- L=16  job 10019321 (i64m512r,16c): e0=-10.66666666666668  rel_err 9.99e-16
+        szsz_r1=-0.444444506  matrix_build 78.2 s
+- L=18  job 10019321 (i64m512r,16c): e0=-12.00000000000001  rel_err 6.66e-16
+        szsz_r1=-0.444444451  matrix_build 792.7 s
+- L=20  job 10019370 (i64m512r,16c): FRONTIER — e0=-13.333333333333325
+        (= -40/3), rel_err 4.996e-16, szsz_r1=-0.444444445209 (-4/9 diff
+        7.6e-10), herm_err 2.3e-17.  basis 297.9 s, matrix build 8134.9 s
+        (2.26 h serial), solve 33.3 s.  Ns=4,730,966; nnz=113,407,466
+        (1.29 GB CSR); MaxRSS 2.5 GB.  sacct COMPLETED 02:32:20 x 16c.
+
+## Frontier bracket
+Measured serial matrix-build ladder 78.2 s (L=16) -> 792.7 s (L=18) ->
+8134.9 s (L=20): ~x10.3 per +2 sites.  L=21 (T=1.29e9) ~4.5-8 h, L=22
+(T=3.34e9) ~19-23 h serial build — both exceed the 3 h wall cap on ANY core
+count (serial work; threads irrelevant).  Memory not binding (L=22 CSR ~15 GB
+vs 500 GB).  Frontier = L=20.
+
+## Queue notes
+Default partitions (i64m512u/a128m512u) backfill-starved for this account
+(sibling cell workers; ~17 h reserved starts) -> jobs pended with START N/A.
+Ratified i64m512r (local-NVMe pool, 2 fully-idle nodes, SAME PriorityTier=100
+and no billing-weight penalty vs default u) for immediate start — a
+queue-state-driven partition choice per /using-slurm, recorded as a deviation
+from the profile default. Cancelled jobs 10019183/258/283/311 = 0 core-h (never
+ran). debug partition contended by sibling tcvmc cell (16-CPU/user QOS cap).
+
+## Core-h
+Calibration 10019321: 16c x 16:40  = 4.44 core-h (L=16: 0.47, L=18: 3.97).
+Frontier    10019370: 16c x 2:32:20 = 40.62 core-h (L=20).
+Total: 45.06 of 200 core-h.  Remote harness-runs/aklt-chain--ed deleted after
+final fetch (evidence TSVs + slurm logs + env build log in evidence/).

@@ -1,0 +1,2 @@
+L	mode	sectors	Ns	T_Sz0	group_order	nnz	matrix_gb	e0	e0_per_site	oracle_e0ps	rel_err	szsz_r1	basis_build_s	matrix_build_s	matvec_s	solve_s	herm_err	omp_threads
+20	solve	full	4730966	377379369	80	113407466	1.2851	-13.333333333333325	-0.6666666666666663	-0.66666666666666663	4.996e-16	-0.444444445209	297.869	8134.94	0.0253162	33.2691	2.31477e-17	16

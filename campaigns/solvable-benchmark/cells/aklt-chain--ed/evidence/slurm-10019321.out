@@ -1,0 +1,28 @@
+HOST=cpu2-30 SLURM_CPUS=16 START=2026-07-20T23:26:40Z
+=== RUN L=16 solve full threads=16 2026-07-20T23:26:40Z ===
+PROGRESS t=2026-07-20T23:26:44Z stage=setup L=16 J=1.0 boundary=PBC mode=solve sectors=full omp=16
+PROGRESS t=2026-07-20T23:27:01Z stage=dimension Ns=82790 Sz0_sector_T(L)=5196627 group_order=64 approx_T/|G|=81197.3 ratio=1.0196 basis_build_s=3.59304
+PROGRESS t=2026-07-20T23:28:19Z stage=operator term_count=12x L representation=stored_csr nnz=1595570 nnz_per_row=19.3 matrix_gb=0.018 matrix_build_s=78.1755 construction_checks=False
+PROGRESS t=2026-07-20T23:28:19Z stage=matvec matvec_s=0.0136173 matvec_min_s=0.000162363 reps=3 herm_err=1.38778e-17
+PROGRESS t=2026-07-20T23:28:19Z stage=lanczos_start tol=1e-12 k=1 which=SA maxiter=5000
+PROGRESS t=2026-07-20T23:28:19Z stage=lanczos_done e0=-10.666666666666677 e0_per_site=-0.6666666666666673 solve_s=0.235742
+PROGRESS t=2026-07-20T23:28:26Z stage=observable szsz_r1=-0.444444506393 oracle=-4/9=-0.444444444444
+PROGRESS t=2026-07-20T23:28:26Z stage=complete output=out/cal_L16_full.tsv rel_err=9.99201e-16
+--- out/cal_L16_full.tsv ---
+L	mode	sectors	Ns	T_Sz0	group_order	nnz	matrix_gb	e0	e0_per_site	oracle_e0ps	rel_err	szsz_r1	basis_build_s	matrix_build_s	matvec_s	solve_s	herm_err	omp_threads
+16	solve	full	82790	5196627	64	1595570	0.0181	-10.666666666666677	-0.6666666666666673	-0.66666666666666663	9.99201e-16	-0.444444506393	3.59304	78.1755	0.0136173	0.235742	1.38778e-17	16
+
+=== RUN L=18 solve full threads=16 2026-07-20T23:28:26Z ===
+PROGRESS t=2026-07-20T23:28:26Z stage=setup L=18 J=1.0 boundary=PBC mode=solve sectors=full omp=16
+PROGRESS t=2026-07-20T23:28:59Z stage=dimension Ns=617898 Sz0_sector_T(L)=44152809 group_order=72 approx_T/|G|=613233 ratio=1.0076 basis_build_s=32.3981
+PROGRESS t=2026-07-20T23:42:11Z stage=operator term_count=12x L representation=stored_csr nnz=13390346 nnz_per_row=21.7 matrix_gb=0.152 matrix_build_s=792.712 construction_checks=False
+PROGRESS t=2026-07-20T23:42:12Z stage=matvec matvec_s=0.0375414 matvec_min_s=0.00235629 reps=3 herm_err=8.0231e-18
+PROGRESS t=2026-07-20T23:42:12Z stage=lanczos_start tol=1e-12 k=1 which=SA maxiter=5000
+PROGRESS t=2026-07-20T23:42:14Z stage=lanczos_done e0=-12.000000000000007 e0_per_site=-0.66666666666666707 solve_s=2.81553
+PROGRESS t=2026-07-20T23:43:20Z stage=observable szsz_r1=-0.444444451328 oracle=-4/9=-0.444444444444
+PROGRESS t=2026-07-20T23:43:20Z stage=complete output=out/cal_L18_full.tsv rel_err=6.66134e-16
+--- out/cal_L18_full.tsv ---
+L	mode	sectors	Ns	T_Sz0	group_order	nnz	matrix_gb	e0	e0_per_site	oracle_e0ps	rel_err	szsz_r1	basis_build_s	matrix_build_s	matvec_s	solve_s	herm_err	omp_threads
+18	solve	full	617898	44152809	72	13390346	0.1520	-12.000000000000007	-0.66666666666666707	-0.66666666666666663	6.66134e-16	-0.444444451328	32.3981	792.712	0.0375414	2.81553	8.0231e-18	16
+
+ALL-CAL-DONE END=2026-07-20T23:43:20Z

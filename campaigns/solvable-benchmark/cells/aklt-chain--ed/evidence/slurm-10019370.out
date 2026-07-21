@@ -1,0 +1,16 @@
+HOST=cpu2-30 SLURM_CPUS=16 START=2026-07-20T23:45:00Z
+quspin 0.3.7
+=== RUN L=20 solve full threads=16 2026-07-20T23:45:00Z ===
+PROGRESS t=2026-07-20T23:45:00Z stage=setup L=20 J=1.0 boundary=PBC mode=solve sectors=full omp=16
+PROGRESS t=2026-07-20T23:49:59Z stage=dimension Ns=4730966 Sz0_sector_T(L)=377379369 group_order=80 approx_T/|G|=4.71724e+06 ratio=1.0029 basis_build_s=297.869
+PROGRESS t=2026-07-21T02:05:34Z stage=operator term_count=12x L representation=stored_csr nnz=113407466 nnz_per_row=24.0 matrix_gb=1.285 matrix_build_s=8134.94 construction_checks=False
+PROGRESS t=2026-07-21T02:05:34Z stage=matvec matvec_s=0.0253162 matvec_min_s=0.0232804 reps=3 herm_err=2.31477e-17
+PROGRESS t=2026-07-21T02:05:34Z stage=lanczos_start tol=1e-12 k=1 which=SA maxiter=5000
+PROGRESS t=2026-07-21T02:06:07Z stage=lanczos_done e0=-13.333333333333325 e0_per_site=-0.6666666666666663 solve_s=33.2691
+PROGRESS t=2026-07-21T02:17:18Z stage=observable szsz_r1=-0.444444445209 oracle=-4/9=-0.444444444444
+PROGRESS t=2026-07-21T02:17:18Z stage=complete output=out/frontier_L20_full.tsv rel_err=4.996e-16
+--- out/frontier_L20_full.tsv ---
+L	mode	sectors	Ns	T_Sz0	group_order	nnz	matrix_gb	e0	e0_per_site	oracle_e0ps	rel_err	szsz_r1	basis_build_s	matrix_build_s	matvec_s	solve_s	herm_err	omp_threads
+20	solve	full	4730966	377379369	80	113407466	1.2851	-13.333333333333325	-0.6666666666666663	-0.66666666666666663	4.996e-16	-0.444444445209	297.869	8134.94	0.0253162	33.2691	2.31477e-17	16
+
+ALL-FRONTIER-DONE END=2026-07-21T02:17:19Z
