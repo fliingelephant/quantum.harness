@@ -1,0 +1,5 @@
+[L=16] jax devices=[CpuDevice(id=0)]  x64=True
+[L=16] n_parameters=4752  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=2048 seeds=[0]
+[L=16,s0] it=    0  e/site=+1.289618  rel_err=2.934e+00  var=4.692e+00  s/it=nan  gbest_e/site=+inf
+[L=16,s0] it=   25  e/site=+4.346842  rel_err=7.520e+00  var=8.712e+03  s/it=1.859  gbest_e/site=+inf
+[L=16,s0] it=   50  e/site=-0.040593  rel_err=9.391e-01  var=1.137e+01  s/it=1.969  gbest_e/site=-0.040593

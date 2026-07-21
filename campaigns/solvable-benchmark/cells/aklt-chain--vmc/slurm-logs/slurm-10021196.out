@@ -1,0 +1,44 @@
+PROGRESS frontier start 2026-07-21T05:08:45Z host=gpu3-9 cpus=16 ladder=[16] niter=800
+PROGRESS frontier L=16 start 2026-07-21T05:08:45Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=16] jax devices=[CpuDevice(id=0)]  x64=True
+[L=16] n_parameters=4752  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=2048 seeds=[0]
+[L=16,s0] it=    0  e/site=+1.289618  rel_err=2.934e+00  var=4.692e+00  s/it=nan  gbest_e/site=+inf
+[L=16,s0] it=   25  e/site=+1.323174  rel_err=2.985e+00  var=1.045e+01  s/it=1.896  gbest_e/site=+inf
+[L=16,s0] it=   50  e/site=+0.548093  rel_err=1.822e+00  var=3.068e+01  s/it=1.933  gbest_e/site=+inf
+[L=16,s0] it=   75  e/site=+0.443450  rel_err=1.665e+00  var=1.799e+01  s/it=1.951  gbest_e/site=+inf
+[L=16,s0] it=  100  e/site=-0.128821  rel_err=8.068e-01  var=9.376e+00  s/it=1.958  gbest_e/site=-0.128821
+[L=16,s0] it=  125  e/site=-0.235368  rel_err=6.469e-01  var=7.584e+00  s/it=1.994  gbest_e/site=-0.254972
+[L=16,s0] it=  150  e/site=-0.354045  rel_err=4.689e-01  var=6.691e+00  s/it=1.990  gbest_e/site=-0.354045
+[L=16,s0] it=  175  e/site=-0.361517  rel_err=4.577e-01  var=5.543e+00  s/it=1.986  gbest_e/site=-0.396116
+[L=16,s0] it=  200  e/site=-0.397784  rel_err=4.033e-01  var=6.674e+00  s/it=2.017  gbest_e/site=-0.425163
+[L=16,s0] it=  225  e/site=-0.433408  rel_err=3.499e-01  var=5.180e+00  s/it=2.014  gbest_e/site=-0.446686
+[L=16,s0] it=  250  e/site=-0.468514  rel_err=2.972e-01  var=5.221e+00  s/it=2.017  gbest_e/site=-0.477007
+[L=16,s0] it=  275  e/site=-0.470698  rel_err=2.940e-01  var=4.508e+00  s/it=2.004  gbest_e/site=-0.482640
+[L=16,s0] it=  300  e/site=-0.490962  rel_err=2.636e-01  var=4.791e+00  s/it=1.998  gbest_e/site=-0.490962
+[L=16,s0] it=  325  e/site=-0.500380  rel_err=2.494e-01  var=4.385e+00  s/it=2.051  gbest_e/site=-0.508638
+[L=16,s0] it=  350  e/site=-0.510704  rel_err=2.339e-01  var=3.592e+00  s/it=2.034  gbest_e/site=-0.521399
+[L=16,s0] it=  375  e/site=-0.523003  rel_err=2.155e-01  var=4.394e+00  s/it=2.014  gbest_e/site=-0.535150
+[L=16,s0] it=  400  e/site=-0.534575  rel_err=1.981e-01  var=3.913e+00  s/it=2.049  gbest_e/site=-0.536865
+[L=16,s0] it=  425  e/site=-0.548194  rel_err=1.777e-01  var=3.829e+00  s/it=2.032  gbest_e/site=-0.556290
+[L=16,s0] it=  450  e/site=-0.536698  rel_err=1.950e-01  var=5.530e+00  s/it=2.039  gbest_e/site=-0.562290
+[L=16,s0] it=  475  e/site=-0.563686  rel_err=1.545e-01  var=4.190e+00  s/it=2.056  gbest_e/site=-0.569012
+[L=16,s0] it=  500  e/site=-0.545147  rel_err=1.823e-01  var=7.345e+00  s/it=2.025  gbest_e/site=-0.579491
+[L=16,s0] it=  525  e/site=-0.537639  rel_err=1.935e-01  var=7.129e+00  s/it=2.054  gbest_e/site=-0.584923
+[L=16,s0] it=  550  e/site=-0.585426  rel_err=1.219e-01  var=4.783e+00  s/it=2.056  gbest_e/site=-0.586518
+[L=16,s0] it=  575  e/site=-0.582726  rel_err=1.259e-01  var=4.657e+00  s/it=2.048  gbest_e/site=-0.590112
+[L=16,s0] it=  600  e/site=-0.593832  rel_err=1.093e-01  var=3.883e+00  s/it=2.058  gbest_e/site=-0.605408
+[L=16,s0] it=  625  e/site=-0.582714  rel_err=1.259e-01  var=6.293e+00  s/it=2.064  gbest_e/site=-0.611170
+[L=16,s0] it=  650  e/site=-0.609384  rel_err=8.592e-02  var=4.557e+00  s/it=2.070  gbest_e/site=-0.615629
+[L=16,s0] it=  675  e/site=-0.619954  rel_err=7.007e-02  var=3.071e+00  s/it=2.073  gbest_e/site=-0.620117
+[L=16,s0] it=  700  e/site=-0.628829  rel_err=5.676e-02  var=2.404e+00  s/it=2.084  gbest_e/site=-0.633069
+[L=16,s0] it=  725  e/site=-0.575393  rel_err=1.369e-01  var=1.149e+01  s/it=2.056  gbest_e/site=-0.633069
+[L=16,s0] it=  750  e/site=-0.581416  rel_err=1.279e-01  var=1.007e+01  s/it=2.061  gbest_e/site=-0.634787
+[L=16,s0] it=  775  e/site=-0.642320  rel_err=3.652e-02  var=1.704e+00  s/it=2.065  gbest_e/site=-0.642320
+[L=16,s0] it=  799  e/site=-0.556939  rel_err=1.646e-01  var=1.476e+01  s/it=2.069  gbest_e/site=-0.642320
+[L=16,s0] seed done (full run): best e/site=-0.6423196912828589  global best e/site=-0.642320 (seed 0)
+[L=16] restored global best from seed 0 it=775 (train e/site=-0.642320)
+RESULT {"L": 16, "dim_note": "3^16", "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMMultiVal(alpha=2,complex,n_classes=3)", "n_parameters": 4752, "sampler": "exchange", "sector": "sz0", "n_chains": 16, "n_samples": 2048, "n_samples_final": 8192, "n_iter": 800, "lr": 0.013, "lr_final": 0.005, "diag_shift": 0.13, "seed": 0, "n_seeds": 1, "per_seed": [{"seed": 0, "best_e_per_site": -0.6423196912828589, "aborted": null}], "best_seed": 0, "observable": "e0_per_site (variational)", "value": -0.6149798770652786, "oracle": -0.6666666666666666, "rel_err": 0.07753018440208209, "rel_err_signed": 0.07753018440208209, "e_total": -9.839678033044457, "e0_total_analytic": -10.666666666666666, "variance": 4.990899692482005, "error_of_mean": 0.07250422136588051, "R_hat": 1.099993586437471, "tau_corr": 3.8142736887797764, "szsz_r1": -0.374267578125, "szsz_r1_oracle": -0.4444444444444444, "best_train_rel_err": 0.03652046307571155, "best_step": 775, "holomorphic": true, "compile_s": 5.911684036254883, "wall_total_s": 1625.5638489723206, "per_iter_s": 2.0319645404815674}
+[L=16] wrote front_L16.json
+PROGRESS frontier L=16 done 2026-07-21T05:36:10Z
+PROGRESS frontier done 2026-07-21T05:36:10Z

@@ -1,0 +1,50 @@
+PROGRESS frontier start 2026-07-21T05:42:23Z host=gpu3-9 cpus=16 ladder=[16] niter=950
+PROGRESS frontier L=16 start 2026-07-21T05:42:23Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=16] jax devices=[CpuDevice(id=0)]  x64=True
+[L=16] n_parameters=4752  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=1536 seeds=[0]
+[L=16,s0] it=    0  e/site=+1.290555  rel_err=2.936e+00  var=4.702e+00  s/it=nan  gbest_e/site=+inf
+[L=16,s0] it=   25  e/site=+1.326599  rel_err=2.990e+00  var=1.069e+01  s/it=1.208  gbest_e/site=+inf
+[L=16,s0] it=   50  e/site=+0.562417  rel_err=1.844e+00  var=3.559e+01  s/it=1.267  gbest_e/site=+inf
+[L=16,s0] it=   75  e/site=+0.099234  rel_err=1.149e+00  var=1.996e+01  s/it=1.237  gbest_e/site=+inf
+[L=16,s0] it=  100  e/site=-0.359305  rel_err=4.610e-01  var=7.734e+00  s/it=1.249  gbest_e/site=-0.359305
+[L=16,s0] it=  125  e/site=-0.395105  rel_err=4.073e-01  var=5.962e+00  s/it=1.259  gbest_e/site=-0.421849
+[L=16,s0] it=  150  e/site=-0.458700  rel_err=3.119e-01  var=5.921e+00  s/it=1.273  gbest_e/site=-0.458700
+[L=16,s0] it=  175  e/site=-0.442015  rel_err=3.370e-01  var=5.250e+00  s/it=1.277  gbest_e/site=-0.472901
+[L=16,s0] it=  200  e/site=-0.477400  rel_err=2.839e-01  var=3.470e+00  s/it=1.292  gbest_e/site=-0.477400
+[L=16,s0] it=  225  e/site=-0.479512  rel_err=2.807e-01  var=4.310e+00  s/it=1.286  gbest_e/site=-0.490254
+[L=16,s0] it=  250  e/site=-0.471199  rel_err=2.932e-01  var=4.698e+00  s/it=1.261  gbest_e/site=-0.500800
+[L=16,s0] it=  275  e/site=-0.494750  rel_err=2.579e-01  var=4.220e+00  s/it=1.291  gbest_e/site=-0.514685
+[L=16,s0] it=  300  e/site=-0.520699  rel_err=2.190e-01  var=3.184e+00  s/it=1.272  gbest_e/site=-0.535076
+[L=16,s0] it=  325  e/site=-0.522807  rel_err=2.158e-01  var=3.431e+00  s/it=1.289  gbest_e/site=-0.535275
+[L=16,s0] it=  350  e/site=-0.524298  rel_err=2.136e-01  var=2.524e+00  s/it=1.277  gbest_e/site=-0.544323
+[L=16,s0] it=  375  e/site=-0.530675  rel_err=2.040e-01  var=3.438e+00  s/it=1.271  gbest_e/site=-0.546590
+[L=16,s0] it=  400  e/site=-0.545520  rel_err=1.817e-01  var=3.245e+00  s/it=1.293  gbest_e/site=-0.551342
+[L=16,s0] it=  425  e/site=-0.546058  rel_err=1.809e-01  var=2.797e+00  s/it=1.302  gbest_e/site=-0.554883
+[L=16,s0] it=  450  e/site=-0.560713  rel_err=1.589e-01  var=3.265e+00  s/it=1.294  gbest_e/site=-0.566383
+[L=16,s0] it=  475  e/site=-0.562055  rel_err=1.569e-01  var=2.715e+00  s/it=1.311  gbest_e/site=-0.573091
+[L=16,s0] it=  500  e/site=-0.569415  rel_err=1.459e-01  var=3.384e+00  s/it=1.323  gbest_e/site=-0.583107
+[L=16,s0] it=  525  e/site=-0.588898  rel_err=1.167e-01  var=3.698e+00  s/it=1.306  gbest_e/site=-0.589198
+[L=16,s0] it=  550  e/site=-0.565281  rel_err=1.521e-01  var=5.951e+00  s/it=1.296  gbest_e/site=-0.592517
+[L=16,s0] it=  575  e/site=-0.559960  rel_err=1.601e-01  var=8.129e+00  s/it=1.299  gbest_e/site=-0.595750
+[L=16,s0] it=  600  e/site=-0.558138  rel_err=1.628e-01  var=9.597e+00  s/it=1.315  gbest_e/site=-0.607271
+[L=16,s0] it=  625  e/site=-0.575893  rel_err=1.362e-01  var=6.955e+00  s/it=1.328  gbest_e/site=-0.607271
+[L=16,s0] it=  650  e/site=-0.569690  rel_err=1.455e-01  var=1.073e+01  s/it=1.319  gbest_e/site=-0.609349
+[L=16,s0] it=  675  e/site=-0.607139  rel_err=8.929e-02  var=3.768e+00  s/it=1.302  gbest_e/site=-0.609749
+[L=16,s0] it=  700  e/site=-0.557290  rel_err=1.641e-01  var=1.325e+01  s/it=1.311  gbest_e/site=-0.624196
+[L=16,s0] it=  725  e/site=-0.572297  rel_err=1.416e-01  var=1.050e+01  s/it=1.308  gbest_e/site=-0.624196
+[L=16,s0] it=  750  e/site=-0.530209  rel_err=2.047e-01  var=1.438e+01  s/it=1.319  gbest_e/site=-0.624539
+[L=16,s0] it=  775  e/site=-0.604763  rel_err=9.286e-02  var=5.304e+00  s/it=1.317  gbest_e/site=-0.628439
+[L=16,s0] it=  800  e/site=-0.600593  rel_err=9.911e-02  var=7.699e+00  s/it=1.328  gbest_e/site=-0.629211
+[L=16,s0] it=  825  e/site=-0.624722  rel_err=6.292e-02  var=3.631e+00  s/it=1.312  gbest_e/site=-0.629211
+[L=16,s0] it=  850  e/site=-0.640891  rel_err=3.866e-02  var=2.253e+00  s/it=1.335  gbest_e/site=-0.640891
+[L=16,s0] it=  875  e/site=-0.616528  rel_err=7.521e-02  var=6.890e+00  s/it=1.303  gbest_e/site=-0.640891
+[L=16,s0] it=  900  e/site=-0.630588  rel_err=5.412e-02  var=3.111e+00  s/it=1.335  gbest_e/site=-0.642074
+[L=16,s0] it=  925  e/site=-0.640083  rel_err=3.988e-02  var=2.366e+00  s/it=1.324  gbest_e/site=-0.647317
+[L=16,s0] it=  949  e/site=-0.640059  rel_err=3.991e-02  var=2.808e+00  s/it=1.351  gbest_e/site=-0.647317
+[L=16,s0] seed done (full run): best e/site=-0.647317426167288  global best e/site=-0.647317 (seed 0)
+[L=16] restored global best from seed 0 it=910 (train e/site=-0.647317)
+RESULT {"L": 16, "dim_note": "3^16", "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMMultiVal(alpha=2,complex,n_classes=3)", "n_parameters": 4752, "sampler": "exchange", "sector": "sz0", "n_chains": 16, "n_samples": 1536, "n_samples_final": 16384, "n_iter": 950, "lr": 0.013, "lr_final": 0.005, "diag_shift": 0.13, "seed": 0, "n_seeds": 1, "per_seed": [{"seed": 0, "best_e_per_site": -0.647317426167288, "aborted": null}], "best_seed": 0, "observable": "e0_per_site (variational)", "value": -0.6222705880067275, "oracle": -0.6666666666666666, "rel_err": 0.06659411798990866, "rel_err_signed": 0.06659411798990866, "e_total": -9.95632940810764, "e0_total_analytic": -10.666666666666666, "variance": 5.637827044591132, "error_of_mean": 0.07243564147984465, "R_hat": 1.039087411587627, "tau_corr": 7.123998743997738, "szsz_r1": -0.37738037109375, "szsz_r1_oracle": -0.4444444444444444, "best_train_rel_err": 0.029023860749067876, "best_step": 910, "holomorphic": true, "compile_s": 5.167508602142334, "wall_total_s": 1239.7322671413422, "per_iter_s": 1.2987737655639648}
+[L=16] wrote front_L16r.json
+PROGRESS frontier L=16 done 2026-07-21T06:03:24Z
+PROGRESS frontier done 2026-07-21T06:03:24Z

@@ -1,0 +1,235 @@
+PROGRESS cal start 2026-07-21T03:15:05Z host=gpu3-9 cpus=16
+PROGRESS conv L=8 lr=0.02 start 2026-07-21T03:15:05Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=8] jax devices=[CpuDevice(id=0)]  x64=True
+[L=8] n_parameters=1224  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=3072 seeds=[0, 1]
+[L=8,s0] it=    0  e/site=+1.325619  rel_err=2.988e+00  var=1.549e+00  s/it=nan  gbest_e/site=+inf
+[L=8,s0] it=  200  e/site=-0.604394  rel_err=9.341e-02  var=1.014e+00  s/it=0.607  gbest_e/site=-0.604394
+[L=8,s0] it=  400  e/site=-0.641630  rel_err=3.755e-02  var=3.497e-01  s/it=0.712  gbest_e/site=-0.642788
+[L=8,s0] it=  600  e/site=-0.643762  rel_err=3.436e-02  var=1.835e-01  s/it=0.734  gbest_e/site=-0.646054
+[L=8,s0] it=  800  e/site=-0.645480  rel_err=3.178e-02  var=1.150e-01  s/it=0.775  gbest_e/site=-0.646490
+[L=8,s0] it=  999  e/site=-0.645111  rel_err=3.233e-02  var=1.157e-01  s/it=0.812  gbest_e/site=-0.647000
+[L=8,s0] seed done (full run): best e/site=-0.6470001912923791  global best e/site=-0.647000 (seed 0)
+[L=8] winner found (seed 0, e/site=-0.647000); skipping remaining seeds
+[L=8] restored global best from seed 0 it=885 (train e/site=-0.647000)
+RESULT {"L": 8, "dim_note": "3^8", "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMMultiVal(alpha=2,complex,n_classes=3)", "n_parameters": 1224, "sampler": "exchange", "sector": "sz0", "n_chains": 16, "n_samples": 3072, "n_samples_final": 32768, "n_iter": 1000, "lr": 0.02, "lr_final": 0.003, "diag_shift": 0.12, "seed": 0, "n_seeds": 2, "per_seed": [{"seed": 0, "best_e_per_site": -0.6470001912923791, "aborted": null}], "best_seed": 0, "observable": "e0_per_site (variational)", "value": -0.6446702747350234, "oracle": -0.6666666666666666, "rel_err": 0.0329945878974649, "rel_err_signed": 0.0329945878974649, "e_total": -5.157362197880187, "e0_total_analytic": -5.333333333333333, "variance": 0.15866651323803238, "error_of_mean": 0.002836759741817798, "R_hat": 1.0005020837459393, "tau_corr": 0.3309593352364789, "szsz_r1": -0.299774169921875, "szsz_r1_oracle": -0.4444444444444444, "best_train_rel_err": 0.029499713061431343, "best_step": 885, "holomorphic": true, "compile_s": 4.4935548305511475, "wall_total_s": 737.209415435791, "per_iter_s": 0.7432765960693359}
+[L=8] wrote cal_L8_lr0.02.json
+PROGRESS conv L=8 lr=0.02 done 2026-07-21T03:27:38Z
+PROGRESS conv L=8 lr=0.03 start 2026-07-21T03:27:38Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=8] jax devices=[CpuDevice(id=0)]  x64=True
+[L=8] n_parameters=1224  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=3072 seeds=[0, 1]
+[L=8,s0] it=    0  e/site=+1.325619  rel_err=2.988e+00  var=1.549e+00  s/it=nan  gbest_e/site=+inf
+[L=8,s0] it=  200  e/site=-0.565500  rel_err=1.517e-01  var=7.981e-01  s/it=0.641  gbest_e/site=-0.570029
+[L=8,s0] it=  400  e/site=-0.593306  rel_err=1.100e-01  var=4.308e-01  s/it=0.752  gbest_e/site=-0.595603
+[L=8,s0] it=  600  e/site=-0.616023  rel_err=7.597e-02  var=5.140e-01  s/it=0.801  gbest_e/site=-0.618290
+[L=8,s0] it=  800  e/site=-0.639310  rel_err=4.103e-02  var=2.871e-01  s/it=0.847  gbest_e/site=-0.643363
+[L=8,s0] it=  999  e/site=-0.648379  rel_err=2.743e-02  var=2.414e-01  s/it=0.874  gbest_e/site=-0.649348
+[L=8,s0] seed done (full run): best e/site=-0.6493475028921003  global best e/site=-0.649348 (seed 0)
+[L=8] winner found (seed 0, e/site=-0.649348); skipping remaining seeds
+[L=8] restored global best from seed 0 it=984 (train e/site=-0.649348)
+RESULT {"L": 8, "dim_note": "3^8", "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMMultiVal(alpha=2,complex,n_classes=3)", "n_parameters": 1224, "sampler": "exchange", "sector": "sz0", "n_chains": 16, "n_samples": 3072, "n_samples_final": 32768, "n_iter": 1000, "lr": 0.03, "lr_final": 0.003, "diag_shift": 0.12, "seed": 0, "n_seeds": 2, "per_seed": [{"seed": 0, "best_e_per_site": -0.6493475028921003, "aborted": null}], "best_seed": 0, "observable": "e0_per_site (variational)", "value": -0.64707679133181, "oracle": -0.6666666666666666, "rel_err": 0.029384813002285015, "rel_err_signed": 0.029384813002285015, "e_total": -5.17661433065448, "e0_total_analytic": -5.333333333333333, "variance": 0.2553116684392519, "error_of_mean": 0.003546171007875794, "R_hat": 1.0007135994351963, "tau_corr": 0.306990877459133, "szsz_r1": -0.292388916015625, "szsz_r1_oracle": -0.4444444444444444, "best_train_rel_err": 0.02597874566184949, "best_step": 984, "holomorphic": true, "compile_s": 4.579234600067139, "wall_total_s": 789.0362360477448, "per_iter_s": 0.8064777851104736}
+[L=8] wrote cal_L8_lr0.03.json
+PROGRESS conv L=8 lr=0.03 done 2026-07-21T03:41:06Z
+PROGRESS rate L=16 start 2026-07-21T03:41:06Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=16] jax devices=[CpuDevice(id=0)]  x64=True
+[L=16] n_parameters=4752  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=2048 seeds=[0]
+/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/struct/pytree.py:62: InsufficientSamplesForSRWarning: 
+The number of samples (2048) is less than or equal to the number of parameters (4752).
+
+In this regime, the standard QGT-based SR formulation is inefficient and potentially unstable.
+You should switch to the kernel/minSR formulation by using:
+
+    nk.driver.VMC_SR(hamiltonian, optimizer, diag_shift=0.01, variational_state=your_state)
+
+instead of:
+
+    nk.driver.VMC(hamiltonian, optimizer, preconditioner=nk.optimizer.SR())
+
+VMC_SR automatically chooses the optimal implementation and is always recommended when using SR.
+This provides the same mathematical result but with much better performance and numerical stability.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.InsufficientSamplesForSRWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  obj.__init__(*args, **kwargs)
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/aklt_vmc.py", line 401, in <module>
+    main()
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/aklt_vmc.py", line 397, in main
+    run_vmc(a)
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/aklt_vmc.py", line 293, in run_vmc
+    driver.run(n_iter=args.n_iter, out=nk.logging.RuntimeLog(), callback=cb, show_progress=False)
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/_src/driver/abstract_variational_driver.py", line 492, in run
+    raise error
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/driver/vmc.py", line 156, in compute_loss_and_update
+    self._dp = self.preconditioner(self.state, self._loss_grad, self.step_count)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/optimizer/preconditioner.py", line 116, in __call__
+    self._lhs = self.lhs_constructor(vstate, step)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/optimizer/sr.py", line 199, in lhs_constructor
+    return self.qgt_constructor(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/api_utils.py", line 90, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/optimizer/qgt/qgt_onthefly.py", line 60, in QGTOnTheFly
+    raise NotImplementedError(
+NotImplementedError: 
+`diag_scale` argument is not yet supported by QGTOnTheFly.Please use `QGTJacobianPyTree` or `QGTJacobianDense`.
+
+You are also encouraged to nag the developers to support this feature.
+
+
+PROGRESS rate L=16 nonzero
+PROGRESS rate L=24 start 2026-07-21T03:41:22Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=24] jax devices=[CpuDevice(id=0)]  x64=True
+[L=24] n_parameters=10584  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=2048 seeds=[0]
+/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/struct/pytree.py:62: InsufficientSamplesForSRWarning: 
+The number of samples (2048) is less than or equal to the number of parameters (10584).
+
+In this regime, the standard QGT-based SR formulation is inefficient and potentially unstable.
+You should switch to the kernel/minSR formulation by using:
+
+    nk.driver.VMC_SR(hamiltonian, optimizer, diag_shift=0.01, variational_state=your_state)
+
+instead of:
+
+    nk.driver.VMC(hamiltonian, optimizer, preconditioner=nk.optimizer.SR())
+
+VMC_SR automatically chooses the optimal implementation and is always recommended when using SR.
+This provides the same mathematical result but with much better performance and numerical stability.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.InsufficientSamplesForSRWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  obj.__init__(*args, **kwargs)
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/aklt_vmc.py", line 401, in <module>
+    main()
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/aklt_vmc.py", line 397, in main
+    run_vmc(a)
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/aklt_vmc.py", line 293, in run_vmc
+    driver.run(n_iter=args.n_iter, out=nk.logging.RuntimeLog(), callback=cb, show_progress=False)
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/_src/driver/abstract_variational_driver.py", line 492, in run
+    raise error
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/driver/vmc.py", line 156, in compute_loss_and_update
+    self._dp = self.preconditioner(self.state, self._loss_grad, self.step_count)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/optimizer/preconditioner.py", line 116, in __call__
+    self._lhs = self.lhs_constructor(vstate, step)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/optimizer/sr.py", line 199, in lhs_constructor
+    return self.qgt_constructor(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/api_utils.py", line 90, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/optimizer/qgt/qgt_onthefly.py", line 60, in QGTOnTheFly
+    raise NotImplementedError(
+NotImplementedError: 
+`diag_scale` argument is not yet supported by QGTOnTheFly.Please use `QGTJacobianPyTree` or `QGTJacobianDense`.
+
+You are also encouraged to nag the developers to support this feature.
+
+
+PROGRESS rate L=24 nonzero
+PROGRESS rate L=32 start 2026-07-21T03:41:33Z
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=32] jax devices=[CpuDevice(id=0)]  x64=True
+[L=32] n_parameters=18720  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=2048 seeds=[0]
+/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/struct/pytree.py:62: InsufficientSamplesForSRWarning: 
+The number of samples (2048) is less than or equal to the number of parameters (18720).
+
+In this regime, the standard QGT-based SR formulation is inefficient and potentially unstable.
+You should switch to the kernel/minSR formulation by using:
+
+    nk.driver.VMC_SR(hamiltonian, optimizer, diag_shift=0.01, variational_state=your_state)
+
+instead of:
+
+    nk.driver.VMC(hamiltonian, optimizer, preconditioner=nk.optimizer.SR())
+
+VMC_SR automatically chooses the optimal implementation and is always recommended when using SR.
+This provides the same mathematical result but with much better performance and numerical stability.
+
+
+-------------------------------------------------------
+For more detailed informations, visit the following link:
+	 https://netket.readthedocs.io/en/latest/api/_generated/errors/netket.errors.InsufficientSamplesForSRWarning.html
+or the list of all common errors and warnings at
+	 https://netket.readthedocs.io/en/latest/api/errors.html
+-------------------------------------------------------
+
+  obj.__init__(*args, **kwargs)
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/aklt_vmc.py", line 401, in <module>
+    main()
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/aklt_vmc.py", line 397, in main
+    run_vmc(a)
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/aklt_vmc.py", line 293, in run_vmc
+    driver.run(n_iter=args.n_iter, out=nk.logging.RuntimeLog(), callback=cb, show_progress=False)
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/_src/driver/abstract_variational_driver.py", line 492, in run
+    raise error
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/driver/vmc.py", line 156, in compute_loss_and_update
+    self._dp = self.preconditioner(self.state, self._loss_grad, self.step_count)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/optimizer/preconditioner.py", line 116, in __call__
+    self._lhs = self.lhs_constructor(vstate, step)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/optimizer/sr.py", line 199, in lhs_constructor
+    return self.qgt_constructor(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/utils/api_utils.py", line 90, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc/.venv/lib/python3.11/site-packages/netket/optimizer/qgt/qgt_onthefly.py", line 60, in QGTOnTheFly
+    raise NotImplementedError(
+NotImplementedError: 
+`diag_scale` argument is not yet supported by QGTOnTheFly.Please use `QGTJacobianPyTree` or `QGTJacobianDense`.
+
+You are also encouraged to nag the developers to support this feature.
+
+
+PROGRESS rate L=32 nonzero
+PROGRESS cal done 2026-07-21T03:41:44Z

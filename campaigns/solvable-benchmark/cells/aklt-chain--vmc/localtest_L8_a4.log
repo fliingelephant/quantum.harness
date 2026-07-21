@@ -1,0 +1,13 @@
+[L=8,s0] it=    0  e/site=+1.324044  rel_err=2.986e+00  var=1.564e+00  s/it=nan  
+[L=8,s0] it=   80  e/site=-0.200316  rel_err=6.995e-01  var=5.820e+00  s/it=0.419  
+[L=8,s0] it=  160  e/site=-0.534319  rel_err=1.985e-01  var=1.378e+00  s/it=0.477  
+[L=8,s0] it=  240  e/site=-0.581426  rel_err=1.279e-01  var=9.350e-01  s/it=0.507  
+[L=8,s0] it=  320  e/site=-0.611958  rel_err=8.206e-02  var=8.619e-01  s/it=0.537  
+[L=8,s0] it=  400  e/site=-0.633975  rel_err=4.904e-02  var=5.240e-01  s/it=0.584  
+[L=8,s0] it=  480  e/site=-0.645688  rel_err=3.147e-02  var=1.894e-01  s/it=0.617  
+[L=8,s0] it=  560  e/site=-0.648562  rel_err=2.716e-02  var=1.738e-01  s/it=0.671  
+[L=8,s0] it=  640  e/site=-0.648101  rel_err=2.785e-02  var=1.380e-01  s/it=0.741  
+[L=8,s0] it=  720  e/site=-0.647314  rel_err=2.903e-02  var=1.310e-01  s/it=0.895  
+[L=8,s0] it=  799  e/site=-0.646920  rel_err=2.962e-02  var=1.608e-01  s/it=1.105  
+[L=8] restored global best from seed 0 it=591 (train e/site=-0.649460)
+RESULT {"L": 8, "dim_note": "3^8", "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMMultiVal(alpha=4,complex,n_classes=3)", "n_parameters": 2424, "sampler": "exchange", "sector": "sz0", "n_chains": 16, "n_samples": 6144, "n_samples_final": 16384, "n_iter": 800, "lr": 0.02, "lr_final": 0.003, "diag_shift": 0.15, "seed": 0, "n_seeds": 1, "per_seed": [{"seed": 0, "best_e_per_site": -0.6494598427820798, "aborted": null}], "best_seed": 0, "observable": "e0_per_site (variational)", "value": -0.6482999556004337, "oracle": -0.6666666666666666, "rel_err": 0.027550066599349332, "rel_err_signed": 0.027550066599349332, "e_total": -5.18639964480347, "e0_total_analytic": -5.333333333333333, "variance": 0.17876339220410098, "error_of_mean": 0.003310100384016378, "R_hat": 1.0007447931558464, "tau_corr": 0.0021040052186860336, "szsz_r1": null, "szsz_r1_oracle": -0.4444444444444444, "best_train_rel_err": 0.025810235826880246, "best_step": 591, "holomorphic": true, "compile_s": 1.3050260543823242, "wall_total_s": 528.544028043747, "per_iter_s": 0.6078019142150879}

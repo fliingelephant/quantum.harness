@@ -1,0 +1,40 @@
+PROGRESS stab start 2026-07-21T03:08:45Z host=gpu3-9
+PROGRESS S1 non-holomorphic lr.01
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=8] jax devices=[CpuDevice(id=0)]  x64=True
+[L=8] n_parameters=1224  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=3072 seeds=[0]
+[L=8,s0] it=    0  e/site=+1.325619  rel_err=2.988e+00  var=1.549e+00  s/it=nan  gbest_e/site=+inf
+[L=8,s0] it=   50  e/site=+0.517385  rel_err=1.776e+00  var=1.720e+01  s/it=0.327  gbest_e/site=+inf
+[L=8,s0] it=  100  e/site=-0.287072  rel_err=5.694e-01  var=6.972e+00  s/it=0.408  gbest_e/site=+inf
+[L=8,s0] it=  150  e/site=-0.510278  rel_err=2.346e-01  var=2.659e+00  s/it=0.393  gbest_e/site=-0.510278
+[L=8,s0] it=  200  e/site=-0.517593  rel_err=2.236e-01  var=2.780e+00  s/it=0.423  gbest_e/site=-0.520567
+[L=8,s0] it=  249  e/site=-0.513074  rel_err=2.304e-01  var=2.863e+00  s/it=0.452  gbest_e/site=-0.520567
+[L=8,s0] seed done (full run): best e/site=-0.5205665970019411  global best e/site=-0.520567 (seed 0)
+[L=8] restored global best from seed 0 it=187 (train e/site=-0.520567)
+RESULT {"L": 8, "dim_note": "3^8", "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMMultiVal(alpha=2,complex,n_classes=3)", "n_parameters": 1224, "sampler": "exchange", "sector": "sz0", "n_chains": 16, "n_samples": 3072, "n_samples_final": 16384, "n_iter": 250, "lr": 0.01, "lr_final": 0.003, "diag_shift": 0.1, "seed": 0, "n_seeds": 1, "per_seed": [{"seed": 0, "best_e_per_site": -0.5205665970019411, "aborted": null}], "best_seed": 0, "observable": "e0_per_site (variational)", "value": -0.5169197915312123, "oracle": -0.6666666666666666, "rel_err": 0.22462031270318156, "rel_err_signed": 0.22462031270318156, "e_total": -4.135358332249698, "e0_total_analytic": -5.333333333333333, "variance": 2.566664426999763, "error_of_mean": 0.02109730582670097, "R_hat": 1.012949008972183, "tau_corr": 0.9206099398622511, "szsz_r1": null, "szsz_r1_oracle": -0.4444444444444444, "best_train_rel_err": 0.21915010449708833, "best_step": 187, "holomorphic": false, "compile_s": 4.223545789718628, "wall_total_s": 104.83509087562561, "per_iter_s": 0.40650391578674316}
+[L=8] wrote stab_S1.json
+PROGRESS S2 non-holomorphic lr.02
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=8] jax devices=[CpuDevice(id=0)]  x64=True
+[L=8] n_parameters=1224  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=3072 seeds=[0]
+[L=8,s0] it=    0  e/site=+1.325619  rel_err=2.988e+00  var=1.549e+00  s/it=nan  gbest_e/site=+inf
+[L=8,s0] ABORT it=34: NaN/Inf energy (SR blow-up)
+Stopping early because of :  Legacy callback <function run_vmc.<locals>.cb at 0x7f85fc441440> requested to stop the run.
+[L=8,s0] seed done (nan-blowup@it34): best e/site=None  global best e/site=+inf (seed -1)
+RESULT {"L": 8, "dim_note": "3^8", "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMMultiVal(alpha=2,complex,n_classes=3)", "n_parameters": 1224, "sampler": "exchange", "sector": "sz0", "n_chains": 16, "n_samples": 3072, "n_samples_final": 16384, "n_iter": 250, "lr": 0.02, "lr_final": 0.004, "diag_shift": 0.1, "seed": 0, "n_seeds": 1, "per_seed": [{"seed": 0, "best_e_per_site": null, "aborted": "nan-blowup@it34"}], "best_seed": -1, "observable": "e0_per_site (variational)", "value": NaN, "oracle": -0.6666666666666666, "rel_err": NaN, "rel_err_signed": NaN, "e_total": NaN, "e0_total_analytic": -5.333333333333333, "variance": NaN, "error_of_mean": NaN, "R_hat": NaN, "tau_corr": NaN, "szsz_r1": null, "szsz_r1_oracle": -0.4444444444444444, "best_train_rel_err": null, "best_step": -1, "holomorphic": false, "compile_s": 4.301800966262817, "wall_total_s": 14.952361345291138, "per_iter_s": 0.31278395652770996}
+[L=8] wrote stab_S2.json
+PROGRESS S3 holomorphic diag_scale lr.01
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[L=8] jax devices=[CpuDevice(id=0)]  x64=True
+[L=8] n_parameters=1224  ansatz=RBMMultiVal(alpha=2,complex,n_classes=3)  sampler=exchange sector=sz0 n_chains=16 n_samples=3072 seeds=[0]
+[L=8,s0] it=    0  e/site=+1.325619  rel_err=2.988e+00  var=1.549e+00  s/it=nan  gbest_e/site=+inf
+[L=8,s0] it=   50  e/site=+0.214705  rel_err=1.322e+00  var=2.211e+01  s/it=0.473  gbest_e/site=+inf
+[L=8,s0] it=  100  e/site=-0.452787  rel_err=3.208e-01  var=3.912e+00  s/it=0.558  gbest_e/site=+inf
+[L=8,s0] it=  150  e/site=-0.509778  rel_err=2.353e-01  var=1.895e+00  s/it=0.603  gbest_e/site=-0.509778
+[L=8,s0] it=  200  e/site=-0.535804  rel_err=1.963e-01  var=1.297e+00  s/it=0.650  gbest_e/site=-0.538190
+[L=8,s0] it=  249  e/site=-0.562184  rel_err=1.567e-01  var=1.062e+00  s/it=0.697  gbest_e/site=-0.562184
+[L=8,s0] seed done (full run): best e/site=-0.562184303338858  global best e/site=-0.562184 (seed 0)
+[L=8] restored global best from seed 0 it=249 (train e/site=-0.562184)
+RESULT {"L": 8, "dim_note": "3^8", "mode": "vmc", "software": "netket 3.22.3", "ansatz": "RBMMultiVal(alpha=2,complex,n_classes=3)", "n_parameters": 1224, "sampler": "exchange", "sector": "sz0", "n_chains": 16, "n_samples": 3072, "n_samples_final": 16384, "n_iter": 250, "lr": 0.01, "lr_final": 0.003, "diag_shift": 0.1, "seed": 0, "n_seeds": 1, "per_seed": [{"seed": 0, "best_e_per_site": -0.562184303338858, "aborted": null}], "best_seed": 0, "observable": "e0_per_site (variational)", "value": -0.5565122577958467, "oracle": -0.6666666666666666, "rel_err": 0.16523161330622993, "rel_err_signed": 0.16523161330622993, "e_total": -4.452098062366773, "e0_total_analytic": -5.333333333333333, "variance": 1.0848421411169227, "error_of_mean": 0.00965298017962152, "R_hat": 1.003020417130638, "tau_corr": 0.20363304200025933, "szsz_r1": null, "szsz_r1_oracle": -0.4444444444444444, "best_train_rel_err": 0.15672354499171287, "best_step": 249, "holomorphic": true, "compile_s": 4.63140606880188, "wall_total_s": 155.28062629699707, "per_iter_s": 0.6079738140106201}
+[L=8] wrote stab_S3.json
+PROGRESS stab done 2026-07-21T03:13:57Z

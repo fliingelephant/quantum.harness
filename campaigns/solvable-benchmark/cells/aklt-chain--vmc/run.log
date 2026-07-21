@@ -1,0 +1,93 @@
+# aklt-chain--vmc — run log
+
+Model: AKLT spin-1 chain, H = sum_i [ S_i.S_{i+1} + 1/3 (S_i.S_{i+1})^2 ], PBC, J=1.
+Oracle: E0/site = -2/3 exactly (unique VBS ground state, gapped Haldane SPT).
+Method (FIXED): VMC / neural quantum state via NetKet 3.22.3. Observable =
+variational energy per site, an UPPER bound, so rel_err = (e/site + 2/3)/(2/3) >= 0.
+Compute: hpc2 cluster via scripts/harness_slurm.sh (HARNESS_CLUSTER_PROFILE=hpc2),
+remote workdir /hpc2hdd/home/hzhou361/harness-runs/aklt-chain--vmc (cell-private
+.venv: python 3.11, netket 3.22.3, jax 0.10.2, CPU).
+
+## Bug gate (check mode, L=8)
+Spin-1 operators built in NetKet ascending basis; bond_matrix = B + (1/3)B^2 with
+B = kron(SX,SX)+kron(SY,SY)+kron(SZ,SZ). ED of the NetKet-built H reproduced the
+oracle E0 = -2L/3 and the spin gap (0.6997) to 1e-13 at L=8. Hamiltonian convention
+verified against the cell ORACLE.md (bilinear-biquadratic form, NOT the projector
+form whose ground energy is 0).
+
+## Ansatz / sampler / optimizer selection
+- RBMMultiVal (one-hot spin-1 d=3), alpha=2, complex: STABLE; ~18.5 L^2 params.
+- RBMSymm: abandoned — singular QGT (gauge redundancy) NaN's the SR step.
+- MetropolisExchange in the Sz_tot=0 sector (VBS is an SU(2) singlet).
+- Adam: far too slow (natural gradient essential). Dense holomorphic SR: fine at
+  L=8 (n_params=1224) but O(n_params^3)/step kills it at L=16 (n_params=4752).
+- minSR = VMC_SR(use_ntk=True): solves in sample space, and takes the
+  cluster-stable non-holomorphic jacobian path (plain holomorphic SR NaN's on the
+  cluster jax 0.10.2; QGTOnTheFly rejects diag_scale and blew up in a local smoke
+  test). Chosen for L=16.
+
+## L=8 — converged reference (slurm 10020647, debug, 16 CPU, 26:39)
+Dense holomorphic SR, n_iter=1000, n_samples 3072 -> 32768 final.
+value = -0.644670, rel_err = 3.30e-2, variance 0.159, error_of_mean 2.8e-3,
+R_hat = 1.0005, best_train_rel_err 2.95e-2. Clean plateau — the honest
+RBMMultiVal(alpha=2) variational floor at L=8. szsz(r=1) = -0.300 vs exact -4/9:
+the RBM converges energy much better than correlators (known feature, recorded).
+
+## L=16 recipe tuning (local probes — process deviation, see Accounting)
+minSR stability at L=16 is lr-sensitive: peak lr 0.02 -> SR blow-up (var ~1e4);
+lr 0.008 stable but ~1.6x too slow to plateau in a 30-min wall; chosen recipe
+lr 0.013 with warmup 50 (ramp 0.0003->0.013), diag_shift 0.13 -> 0.02 cosine.
+A full local 1000-iter characterization found the plateau needs ~850-1000 iters:
+instantaneous e/site ~ -0.645..-0.655 past it=850; final measured value
+-0.63075, rel 5.39e-2 (R_hat 1.14 — final-measurement mixing marginal at 8192
+samples, tau ~5). This sized the cluster jobs; the laptop run is NOT the record.
+
+## L=16 on cluster — two slurm runs (debug partition, 16 CPU each)
+Cluster context: every non-debug partition stayed fully allocated all session
+(~2-day start estimate on i64m512r; sibling cell-workers on the shared account),
+so the only reachable slot was debug: 30-min wall, 16 CPU/user cap. That wall is
+the binding constraint on L (NOT the 100/200 core-h caps — barely touched).
+- 10021196 (27:25): n_samples 2048, n_iter 800 (wall-capped). Stopped mid-descent
+  (best still improving at it=775/800): final measured value -0.614980,
+  rel 7.75e-2, R_hat 1.10. Recorded honestly as UNDERCONVERGED.
+- 10021802 (refined fit-to-wall): n_samples 1536 (minSR regime: samples < params
+  is fine — solve lives in sample space), n_iter 950 (past the ~875-iter plateau),
+  final measurement 16384 samples for cleaner mixing. COMPLETED in 21:02.
+  CONVERGED: training plateaued (it=900-949 flat at e/site -0.63..-0.64, var
+  2.4-3.1, best -0.64732 at it=910); final measured value -0.622271, rel 6.66e-2,
+  R_hat 1.039 (best-mixed L=16 measurement of the session), szsz_r1 -0.377 vs
+  exact -4/9. FRONTIER RUN.
+L=24 was not attempted on-cluster: at the measured minSR rate (~2 s/it at L=16,
+~2x at L=24 with ~10.7k params) the ~1000-iter plateau cannot fit a 30-min debug
+window, and no >30-min partition was reachable. Frontier bounded by queue, not
+by method or budget.
+
+## Accounting (slurm vs local — honest deviation record)
+Slurm (hpc2, all via scripts/harness_slurm.sh) — all six submissions that ran,
+per sacct ElapsedRaw x 16 CPUs. Two early L=8 SR-debugging runs (job_validate.sh)
+were cancelled AFTER running and consumed compute — counted; the job_frontier
+resubmissions cancelled before starting (ElapsedRaw=0) cost nothing:
+- 10020451 job_validate  L=8 lr=0.02 SR (NaN blow-up)   427 s x 16 = 1.90 core-h
+- 10020583 job_validate  L=8 lr=0.01 seed probe          87 s x 16 = 0.39 core-h
+- 10020593 job_stab.sh   L=8 stability probes           313 s x 16 = 1.39 core-h
+- 10020647 job_cal.sh    L=8 calibration               1599 s x 16 = 7.11 core-h
+- 10021196 job_frontier  L=16 800-iter                 1645 s x 16 = 7.31 core-h
+- 10021802 job_frontier  L=16 950-iter refined         1262 s x 16 = 5.61 core-h
+Slurm total: 23.70 core-h exact (85328 core-s; of 200 cap; largest single run
+7.31 of 100 cap). Audit note: the two job_validate runs were initially missed by
+a sacct name-filter that didn't match "job_validate.sh"; corrected against sacct.
+Local (PROCESS DEVIATION — laptop, 8 threads, netket 3.22.3/jax 0.11.0; used for
+recipe stability probes + one full 1000-iter L=16 characterization to size the
+scarce debug slots; not used as the frontier record):
+- ~71 min wall x 8 threads ~ 9.5 core-h equivalent
+  (L=8 alpha-test ~10 min; timing probes ~2 min; lr 0.02 blow-up ~4 min;
+   lr 0.008 run ~10 min; lr 0.013 run ~10 min; 1000-iter characterization ~35 min).
+
+## Result
+COMPLETED. Largest converged size L=16: e0/site = -0.622271 vs oracle -2/3,
+rel_err = 6.66e-2 (variational gap of RBMMultiVal alpha=2; R_hat 1.039), slurm
+10021802. Converged L=8 reference: rel_err 3.30e-2 (slurm 10020647). The gap
+growth 3.3e-2 -> 6.7e-2 at fixed ansatz width is the measured RBM limit for the
+Haldane-phase sign structure; energy converges far better than the szsz
+correlator (-0.377 vs exact -4/9 at L=16). Total compute: 23.70 core-h slurm
+(6 jobs) + ~9.5 core-h-equivalent local (recorded deviation). Details: result.json.
