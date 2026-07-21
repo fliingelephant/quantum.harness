@@ -1,0 +1,65 @@
+=== lmg--ed scaling job 10022126 on cpu1-98 Tue Jul 21 14:47:24 CST 2026 ===
+cpus=8  mem=225280MB  partition=i64m512u
+numpy 2.5.1 scipy 1.18.0
+--- N=100  14:47:27 ---
+[N=100 J=1.0 h=0.5] start
+[N=100] mine: e0/spin=-0.313178991819203  (0.04s, lower-parity=even)
+[N=100] oracle: e0/spin=-0.313178991819203  (0.00s)  rel_err=0.000e+00  dev_from_thermo=-6.790e-04
+[N=100] done -> /hpc2hdd/home/hzhou361/harness-runs/lmg--ed/scaling_manifest.jsonl  peak_rss=0.05 GB
+--- N=1000  14:47:31 ---
+[N=1,000 J=1.0 h=0.5] start
+[N=1,000] mine: e0/spin=-0.312567076796115  (0.02s, lower-parity=even)
+[N=1,000] oracle: e0/spin=-0.312567076796115  (0.00s)  rel_err=0.000e+00  dev_from_thermo=-6.708e-05
+[N=1,000] done -> /hpc2hdd/home/hzhou361/harness-runs/lmg--ed/scaling_manifest.jsonl  peak_rss=0.05 GB
+--- N=10000  14:47:31 ---
+[N=10,000 J=1.0 h=0.5] start
+[N=10,000] mine: e0/spin=-0.312506699623156  (0.03s, lower-parity=even)
+[N=10,000] oracle: e0/spin=-0.312506699623156  (0.01s)  rel_err=1.776e-16  dev_from_thermo=-6.700e-06
+[N=10,000] done -> /hpc2hdd/home/hzhou361/harness-runs/lmg--ed/scaling_manifest.jsonl  peak_rss=0.05 GB
+--- N=100000  14:47:32 ---
+[N=100,000 J=1.0 h=0.5] start
+[N=100,000] mine: e0/spin=-0.312500669881913  (0.07s, lower-parity=odd)
+[N=100,000] oracle: e0/spin=-0.312500669881913  (0.08s)  rel_err=0.000e+00  dev_from_thermo=-6.699e-07
+[N=100,000] done -> /hpc2hdd/home/hzhou361/harness-runs/lmg--ed/scaling_manifest.jsonl  peak_rss=0.05 GB
+--- N=1000000  14:47:32 ---
+[N=1,000,000 J=1.0 h=0.5] start
+[N=1,000,000] mine: e0/spin=-0.312500066987387  (0.49s, lower-parity=even)
+[N=1,000,000] oracle: e0/spin=-0.312500066987387  (0.77s)  rel_err=0.000e+00  dev_from_thermo=-6.699e-08
+[N=1,000,000] done -> /hpc2hdd/home/hzhou361/harness-runs/lmg--ed/scaling_manifest.jsonl  peak_rss=0.12 GB
+--- N=10000000  14:47:34 ---
+[N=10,000,000 J=1.0 h=0.5] start
+[N=10,000,000] mine: e0/spin=-0.312500006698731  (4.73s, lower-parity=even)
+[N=10,000,000] oracle: e0/spin=-0.312500006698731  (7.67s)  rel_err=0.000e+00  dev_from_thermo=-6.699e-09
+[N=10,000,000] done -> /hpc2hdd/home/hzhou361/harness-runs/lmg--ed/scaling_manifest.jsonl  peak_rss=0.84 GB
+--- N=100000000  14:47:46 ---
+[N=100,000,000 J=1.0 h=0.5] start
+[N=100,000,000] mine: e0/spin=-0.312500000669873  (46.44s, lower-parity=odd)
+[N=100,000,000] oracle: e0/spin=-0.312500000669873  (76.25s)  rel_err=0.000e+00  dev_from_thermo=-6.699e-10
+[N=100,000,000] done -> /hpc2hdd/home/hzhou361/harness-runs/lmg--ed/scaling_manifest.jsonl  peak_rss=7.87 GB
+--- N=300000000  14:49:49 ---
+[N=300,000,000 J=1.0 h=0.5] start
+[N=300,000,000] mine: e0/spin=-0.312500000223291  (142.28s, lower-parity=even)
+[N=300,000,000] oracle: e0/spin=-0.312500000223291  (227.17s)  rel_err=0.000e+00  dev_from_thermo=-2.233e-10
+[N=300,000,000] done -> /hpc2hdd/home/hzhou361/harness-runs/lmg--ed/scaling_manifest.jsonl  peak_rss=23.51 GB
+--- N=1000000000  14:55:59 ---
+[N=1,000,000,000 J=1.0 h=0.5] start
+[N=1,000,000,000] mine: e0/spin=-0.312500000066987  (502.50s, lower-parity=odd)
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--ed/lmg_ed_bench.py", line 154, in <module>
+    main()
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--ed/lmg_ed_bench.py", line 122, in main
+    e0_oracle = float(orc.e0_collective(N, J, h))       # exact x-basis, per spin
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/quantum.harness/.knowledge/solvable/lmg/oracle.py", line 60, in e0_collective
+    return block_lowest(N, J, h, k=1)[0] / N
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/quantum.harness/.knowledge/solvable/lmg/oracle.py", line 55, in block_lowest
+    return eigh_tridiagonal(d, e, select="i", select_range=(0, k - 1))[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--ed/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 1136, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--ed/.venv/lib/python3.12/site-packages/scipy/linalg/_decomp.py", line 1421, in eigh_tridiagonal
+    m, w, iblock, isplit, info = stebz(d, e, select, vl, vu, il, iu, tol,
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: failed to create intent(cache|hide)|optional array-- must have defined dimensions but got (-294967292,)
