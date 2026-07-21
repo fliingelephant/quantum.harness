@@ -1,0 +1,59 @@
+{
+  "cell": "kicked-ising-floquet--ltrg",
+  "model": "self-dual kicked Ising Floquet map U_F = e^{-iH_K} e^{-iH_I}, H_I = J Sum sz sz + Sum h_j sz, H_K = b Sum sx, PBC, self-dual |J|=|b|=pi/4",
+  "method": "ltrg",
+  "base_commit": "b1cc1f5f53186183cbabd341dc8d563991d0e240",
+  "status": "UNSUITABLE",
+  "software": "none (LTRG route per skills/method-ltrg -> /using-itensors ITensors.jl; NOT selected/installed — scope gate fired before software selection, env setup, or Slurm submission)",
+  "method_route": "none (observable-inexpressibility gated before variant/tool/software selection)",
+  "runs": [],
+  "core_hours_total": 0.0,
+  "largest_single_run_core_h": 0.0,
+  "fuse_tripped": false,
+  "caps": {"per_run_core_h": 100, "per_run_walltime_h": 3, "cell_core_h": 200},
+  "oracle_reference": {
+    "note": "Values an LTRG route would have had to reproduce; documented (oracle run + self-validated), NOT attempted via LTRG. Deterministic; matches the banked kicked-ising-floquet--mcrg oracle_reference exactly.",
+    "verified_by": "cd .knowledge/solvable && uv run python kicked-ising-floquet/oracle.py --L 8 --nreal 48 --tmax 5 --seed 7",
+    "scored_observable": "K(t) = <|tr U_F^t[h]|^2>_h  (disorder-averaged spectral form factor)",
+    "exact_benchmark": "lim_{L->inf} K(t) = 2t-1 (t odd, t<=5), 2t (t odd, t>=7), 2t+1 (t even, t>11)  [ORACLE.md:19]",
+    "sff_selfdual_t1_5_L8": [0.7304170452747974, 1.8052064888073878, 4.269674511857976, 3.7385191813814598, 10.06444880162905],
+    "sff_control_t1_5_L8": [6.296992531119901, 3.643277770436681, 8.37460992942065, 6.5375312059641395, 9.160860490353024],
+    "twoway_UF_residual": 3.834139181812232e-15,
+    "twoway_note": "code-correctness anchor (two U_F assemblies agree to 1e-12, ORACLE.md:25) — NOT a reproducible physics observable"
+  },
+  "unsuitable": {
+    "primary_ground": "observable-inexpressibility",
+    "card_ref": "skills/method-ltrg/references/ltrg-methodology.md:26",
+    "quote": "All equilibrium thermodynamics of a quantum lattice model follow from the partition function  Z(beta) = Tr e^(-beta H).",
+    "argument": "LTRG's output space is {free energy, internal energy, specific heat, susceptibility} — all derivatives of ln Z(beta)=ln Tr e^(-beta H) (methodology.md:26,32-38; SKILL.md:20). The kicked-Ising Floquet oracle's ONLY scored physics observable is the disorder-averaged spectral form factor K(t)=<|tr U_F^t[h]|^2>_h (ORACLE.md:13,15,19) — the squared trace of the t-th power of a UNITARY Floquet operator, i.e. a quasi-energy (eigenphase) two-point correlation, a spectral-statistics quantity (a COE/random-matrix fingerprint, ORACLE.md:9,21). It is none of LTRG's thermodynamic outputs and is not any derivative of ln Z; the sets are disjoint, so no LTRG number forms a (value, oracle, rel_err) triple. twoway_UF_residual is a code self-consistency anchor, not a reproducible observable.",
+    "reinforcing_refs": [
+      {"ref": "skills/method-ltrg/SKILL.md:20", "quote": "Finite-temperature thermodynamics of low-dimensional quantum lattice models ... Observables: free energy per site, internal energy, specific heat, susceptibility."},
+      {"ref": "skills/method-ltrg/SKILL.md:120", "quote": "approximate `Z = Tr e^{-beta H}` as a product of imaginary-time gates with `beta = K tau`."},
+      {"ref": "skills/method-ltrg/references/ltrg-methodology.md:40", "quote": "e^(-beta H) ... Trotter-Suzuki decomposition turns it into a product of local imaginary-time gates exp(-tau h_i)."},
+      {"ref": "skills/method-ltrg/references/ltrg-methodology.md:58", "quote": "Take a 1D Hamiltonian of nearest-neighbour terms, H = Sum_i h_{i,i+1} ... [elementary object = the imaginary-time gate exp(-tau h_{i,i+1})]."},
+      {"ref": "skills/method-ltrg/SKILL.md:8", "quote": "map a `d`-dimensional quantum lattice model to a `(d+1)`-dimensional classical tensor network by Trotter-Suzuki decomposition, then contract layer by layer while truncating the growing boundary with SVD to bond dimension `Dc`."}
+    ],
+    "second_ground": "domain-mismatch: imaginary-time thermal (Z=Tr e^{-beta H}) vs real-time Floquet (U_F^t)",
+    "second_ground_argument": "LTRG's input is Z(beta)=Tr e^(-beta H), Trotterized into IMAGINARY-time gates exp(-tau h) of a STATIC local Hamiltonian, a sign-problem-free POSITIVE classical network (SKILL.md:21). The scored K(t) is a REAL-time power of a UNITARY Floquet map U_F=e^{-iH_K}e^{-iH_I}: there is no beta, no e^(-beta H), no static H whose thermal trace this is; the tensors are complex unitary phases, not Boltzmann weights. The BKP space transfer matrix that DOES represent the SFF (ORACLE.md:9) is a unitary real-time contour on the space x Floquet-time torus, NOT LTRG's imaginary-time thermal network; contracting it is a different (real-time influence-matrix / temporal-entanglement) method, which campaign R4 forbids as a reformulation/method-substitution.",
+    "space_transfer_matrix_rebuttal": "The brief flags that tr U_F^t admits a SPACE-direction transfer-matrix representation. Confirmed — it does (BKP's own method, ORACLE.md:9), and it is the crux of why the SFF is solvable. But LTRG's card construction does NOT cover it: LTRG is DEFINED as the layer-by-layer contraction of the Trotterized e^(-beta H) thermal network with elementary object exp(-tau h_{i,i+1}) (methodology.md:4-7,26-50,58-59; SKILL.md:8,120). An adversarial grep over the FULL card + methodology reference for real-time|floquet|spectral|form-factor|unitary|quench|dynamics|driven|stroboscopic|OTOC returns zero substantive hits: the card offers no real-time / Floquet / dynamics route. The SKILL.md:73,76 'contraction direction' knobs alternate gate order WITHIN the imaginary-time thermal network; they are not a real-time space contour. Building the SFF's real-time folded transfer matrix would be a different method, not LTRG.",
+    "creative_routes_rejected": "(a) Floquet effective Hamiltonian H_F (U_F=e^{-iH_F}) then finite-T of H_F: H_F is non-local (log of a product of exponentials of non-commuting terms), so LTRG's nearest-neighbour Trotter build cannot form it, and the oracle scores no thermodynamics of H_F anyway — only K(t). (b) SFF as an 'infinite-temperature' object: the t in U_F^t is REAL (Floquet) time, not imaginary beta; LTRG's beta->0 limit returns trivial Z=2^L, still no U_F and no |tr U_F^t|^2.",
+    "not_efficiency_or_routing": "Both grounds are structural (disjoint output sets; real-time-unitary vs imaginary-time-thermal input), not 'LTRG would be slow/inaccurate'. The truncation blow-up at the chaotic self-dual point (maximal operator entanglement) would ALSO block a hypothetical real-time contraction, but that is an efficiency argument and is explicitly NOT the basis of this verdict (brief: efficiency/routing advice => attempt).",
+    "model_is_a_legal_lattice": "The kicked-Ising IS a genuine LTRG-legal local lattice (1D nearest-neighbour ZZ + on-site fields, PBC) — so unlike lmg--ltrg (UNSUITABLE on model-domain: no lattice) NO model/lattice exclusion is claimed here. The exclusion is on the scored OBSERVABLE (and, reinforcing, the real-time contour), not the model."
+  },
+  "precedent_alignment": {
+    "same_model_UNSUITABLE": ["kicked-ising-floquet--mcrg (same disjoint-observable + equilibrium-vs-real-time logic)"],
+    "same_model_COMPLETED_contrast": "kicked-ising-floquet--mf: COMPLETED because Weiss mean-field decoupling applies DIRECTLY to U_F (factorizes it into single-site unitaries and computes the SAME real-time trace |tr U_F^t|^2=g(t)^L -> a bad-but-real K(t): rel_err ~1e-13 at t=1, ~304 at t=3). mf is a general approximation of U_F, so it emits an actual K(t) value. LTRG is welded to Z=Tr e^{-beta H} with thermodynamic outputs — it cannot take U_F as input at all, so no K(t) value exists to score.",
+    "same_method_UNSUITABLE": ["lmg--ltrg (different ground: MODEL-domain, no lattice; there e0 WAS a legal LTRG observable)"],
+    "same_method_COMPLETED": ["tfim-chain--ltrg (free_energy/energy at finite beta — canonical LTRG thermodynamics)", "aklt-chain--ltrg", "hubbard-1d-lieb-wu--ltrg", "toric-code--ltrg"],
+    "how_this_cell_differs": "Every COMPLETED *--ltrg cell scores a thermodynamic quantity (free energy / internal energy) of a static local Hamiltonian at finite beta — squarely in LTRG's output space. This cell scores a real-time spectral form factor of a unitary Floquet map — outside it. The boundary is the observable (and the real-time contour), decided on THIS cell's own oracle per the brief."
+  },
+  "compute": {
+    "slurm_jobs": [],
+    "sacct": "no submissions for this cell; CPUTimeRaw = 0",
+    "remote_workdir": "/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--ltrg/ — NOT created (gate fired before any submission); nothing to delete",
+    "note": "Observable-inexpressibility gate fired BEFORE software selection, ITensors.jl/uv env setup, oracle-scale validation run, or harness_slurm.sh submission."
+  },
+  "deviations": [],
+  "runnable_scripts": ["scope_gate.py"],
+  "stop_reason": "UNSUITABLE on observable-inexpressibility (primary), reinforced by an imaginary-time-thermal vs real-time-Floquet domain mismatch. The kicked-Ising Floquet oracle scores exactly one physics observable — the disorder-averaged spectral form factor K(t)=<|tr U_F^t[h]|^2>_h (ORACLE.md:13,15,19; exact TL benchmark K(t)->2t-1 for t odd t<=5), plus a b=pi/5 negative control and a code-correctness anchor twoway_UF_residual (two U_F assemblies agree to 1e-12). Running the oracle confirms these are the only outputs. LTRG's output space is {free energy, internal energy, specific heat, susceptibility}, all derivatives of ln Z(beta)=ln Tr e^(-beta H) (methodology.md:26 'All equilibrium thermodynamics of a quantum lattice model follow from the partition function Z(beta)=Tr e^(-beta H)'; SKILL.md:20). The SFF K(t) is a real-time quasi-energy two-point correlation, disjoint from that set, so no LTRG number forms a (value, oracle, rel_err) triple. Reinforcing: LTRG Trotterizes the IMAGINARY-time thermal e^(-beta H) into gates exp(-tau h) of a STATIC H (SKILL.md:8,120; methodology.md:40-42,58-59); the SFF is a REAL-time power of a unitary Floquet map with no beta and no static H. The brief's space-transfer-matrix flag is addressed: the SFF does admit a SPACE transfer matrix (BKP's own method, ORACLE.md:9), but it is a unitary real-time contour, NOT LTRG's imaginary-time thermal network; contracting it is a different real-time influence-matrix method (R4 forbids reformulation), and an adversarial grep of the full card + methodology reference finds zero real-time/Floquet/dynamics text. Neither ground is efficiency or routing advice. The model IS a legal LTRG lattice (1D nearest-neighbour, PBC), so no model/lattice exclusion is claimed — the exclusion is the observable. Consistent with kicked-ising-floquet--mcrg (same model, UNSUITABLE) and contrasted with kicked-ising-floquet--mf (same model, COMPLETED because mean-field decoupling applies directly to U_F). Zero runs, zero core-hours, no Slurm submissions (sacct: none), no remote workdir created, no process deviations."
+}
