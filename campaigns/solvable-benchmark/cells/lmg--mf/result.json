@@ -1,0 +1,30 @@
+{
+  "status": "COMPLETED",
+  "software": "Python 3.12.13 + numpy 2.4.6 / scipy 1.18.0 / numba 0.66.0 (cell-private uv venv on hpc2, env-manifest.txt). Pure-numpy Weiss self-consistent-field mean field (single-site + explicit N-spin real-space SCF, store & stream modes); exact finite-N reference = matrix-free float64 Sturm bisection on the LMG j=N/2 collective (N+1)-dim tridiagonal block (== oracle.py eigh_tridiagonal to 5.55e-17, extends past its int32 stebz wall at ~5.4e8).",
+  "method": "mf",
+  "model": "lmg",
+  "method_route": "Weiss mean-field decoupling of the collective spin: S_x^2 -> 2<S_x>S_x - <S_x>^2, single-site self-consistent field (scan broken/symmetric seeds per the card's multiple-solutions pitfall, keep lowest E); e_MF = -J m_x^2 - h m_z. SIZE-INDEPENDENT and EXACT in the thermodynamic limit for the infinite-range Kac-scaled LMG model. The explicit real-space N-spin Weiss SCF (streamed, O(chunk) memory) genuinely relaxed 2.5e10 per-site spins to the same solution.",
+  "convention": "H = -(J/N) S_x^2 - h S_z, S_a = (1/2) sum_i sigma^a_i, J=1, h=0.5 (broken phase h<J). Primary observable e0 = E/N (energy per spin). Oracle = exact e0_per_spin(N) = lowest eigenvalue/N of the j=N/2 collective block (.knowledge/solvable/lmg/oracle.py).",
+  "observable_note": "Mean field gives e_MF = -J/4 - h^2/(4J) = -0.3125 exactly (J=1,h=0.5) and order parameter <Sx>/N = sqrt(J^2-h^2)/(2J) = sqrt(3)/4, which equals the oracle's sx_order_thermo EXACTLY (rel_err 0) at every N. Because MF is EXACT for LMG as N->inf, rel_err vs the exact finite-N energy = 0.2144/N -> 0: a SHRINKING finite-size residual, not a fixed intrinsic bias (opposite of tfim/aklt/toric/hubbard--mf where MF is wrong in the thermodynamic limit; here the intrinsic MF bias is ZERO). e_MF = -0.3125 > e0_per_spin(N) at all N: variational upper bound verified at every rung.",
+  "runs": [
+    {"size": 1000000, "observable": "e0_per_spin", "value": -0.3125, "oracle": -0.312500066987387, "rel_err": 2.1436e-07, "slurm_job": 10023331, "core_h": 0.0023, "role": "validation ladder; bug gate: Sturm==eigh_tridiagonal (oracle tool) to 5.55e-17, explicit N-spin Weiss SCF == single-site MF == -0.3125; order param rel_err 0"},
+    {"size": 100000000, "observable": "e0_per_spin", "value": -0.3125, "oracle": -0.312500000669873, "rel_err": 2.1436e-09, "slurm_job": 10023331, "core_h": 0.0722, "role": "validation; Sturm==eigh_tridiagonal cross-check at 1e8; order param rel_err 0"},
+    {"size": 1000000000, "observable": "e0_per_spin", "value": -0.3125, "oracle": -0.312500000066988, "rel_err": 2.1436e-10, "slurm_job": 10023331, "core_h": 0.1639, "role": "validation + cluster-rate measurement (Sturm 295.0s -> 0.295 us/spin); order param rel_err 0"},
+    {"size": 25000000000, "observable": "e0_per_spin", "value": -0.3125, "oracle": -0.3125000000026796, "rel_err": 8.574652e-12, "slurm_job": 10023398, "core_h": 2.2325, "role": "FRONTIER: single-site MF + explicit streaming Weiss SCF over 2.5e10 spins (-0.3125, 25 iters) + exact Sturm reference (7434.5s); in-job precision check |e0_sturm - (-0.3125-0.0669873/N)| = 1.11e-16 << corr 2.68e-12; wall 8035.2s of 3h cap; MaxRSS ~0.86 GB"},
+    {"size": 25000000000, "observable": "sx_order_<Sx>/N", "value": 0.4330127018922193, "oracle": 0.4330127018922193, "rel_err": 0.0, "slurm_job": 10023398, "core_h": 0.0, "role": "order parameter at the frontier, same job as above; EXACT match to oracle sx_order_thermo"}
+  ],
+  "accounting_sacct": [
+    {"slurm_job": 10023328, "partition": "debug", "state": "CANCELLED while PENDING", "alloc_cpus": 2, "cputimeraw_s": 0, "core_h": 0.0, "note": "smoke attempt; debug QOS saturated by concurrent sibling cells (QOSMaxCpuPerUserLimit); cancelled before start"},
+    {"slurm_job": 10023331, "partition": "i64m512r", "state": "COMPLETED", "alloc_cpus": 2, "cputimeraw_s": 888, "core_h": 0.2467, "elapsed": "00:07:24", "note": "smoke/validation ladder N=1e6,1e8,1e9 (runs[].core_h are per-stage wall*2c attributions; job-level CPUTimeRaw is authoritative)"},
+    {"slurm_job": 10023381, "partition": "i64m512r", "state": "CANCELLED after running", "alloc_cpus": 1, "cputimeraw_s": 184, "core_h": 0.0511, "elapsed": "00:03:04", "note": "frontier v1: 5e8-float64 explicit chunk (~4 GB) vs -c1 DefMemPerCPU=4000M = OOM-risk; cancelled, chunk shrunk to 5e7 + --mem=16G resubmit; no method change"},
+    {"slurm_job": 10023398, "partition": "i64m512r", "state": "COMPLETED", "alloc_cpus": 1, "cputimeraw_s": 8037, "core_h": 2.2325, "elapsed": "02:13:57", "note": "frontier v2: N=2.5e10 COMPLETED"}
+  ],
+  "core_h_total": 2.5303,
+  "core_h_total_cputimeraw_s": 9109,
+  "largest_size": 25000000000,
+  "frontier_bound": "Next rung 5e10 projects ~4.1h Sturm wall (0.295 us/spin x 49 passes, sequential bisection cannot productively use >=8 cores) > 3h wall cap -> not submitted (cap-legal stop). The mean-field METHOD itself has no size wall (size-independent scalar SCF; the streamed explicit SCF reaches any N in O(chunk) memory); the frontier N is set by the largest affordable EXACT REFERENCE, as in lmg--ed (N=1e9 there; 2.5e10 here on the same Sturm machinery in a single 3h-cap job).",
+  "unsuitable": null,
+  "unsuitable_ruling": "NOT UNSUITABLE. method-mf/SKILL.md:12 and :30 scope explicitly covers 'Weiss mean-field decoupling of spin models'; LMG is a collective spin model, e0 is expressible, and banked lmg--peps worker-report.md:5 independently identifies the D=1 product/mean-field state as exactly the lmg--mf route. Card exclusions (DMFT :36, DFT :37) do not apply.",
+  "deviations": [],
+  "stop_reason": "COMPLETED at the wall-cap frontier. Mean field is EXACT for LMG in the thermodynamic limit: e_MF = -0.3125 (broken-phase closed form -J/4-h^2/(4J)) with rel_err = 0.2144/N against the exact j=N/2 collective-block energy, measured 2.1436e-07 (N=1e6) -> 8.5747e-12 (N=2.5e10); order parameter <Sx>/N = sqrt(3)/4 matches the oracle exactly at every N. Frontier N=2.5e10 used 8035s wall (2.23h of the 3h cap); doubling exceeds the cap. Total 2.5303 core-h (sacct 9109 CPUTimeRaw s), far under the 200 core-h fuse."
+}

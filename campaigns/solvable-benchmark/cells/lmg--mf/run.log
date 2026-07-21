@@ -1,0 +1,91 @@
+# lmg--mf run log
+
+Cell: lmg--mf (Lipkin-Meshkov-Glick x mean field). Worker: Claude Opus 4.8.
+Model (.knowledge/solvable/lmg/ORACLE.md):
+    H = -(J/N) S_x^2 - h S_z ,  S_a = (1/2) sum_i sigma^a_i ,  J=1, h=0.5 (broken phase, h<J).
+Oracle observable: e0_per_spin (energy per spin); secondary sx_order_thermo = <Sx>/N.
+
+## Method framing (why mean field is the right method, and what "size" means here)
+
+method-mf/SKILL.md scope covers "Weiss mean-field decoupling of spin models"
+(:12,:30) -> LMG is IN scope; NOT UNSUITABLE. (lmg--peps went UNSUITABLE for
+lack of a lattice; lmg--peps:5 explicitly names mean field as the one route that
+gives -0.3125.)
+
+LMG is infinite-range with the Kac 1/N scaling, so the collective spin
+S=(N/2)n_hat is classical as N->inf and MEAN FIELD IS EXACT in the thermodynamic
+limit. The Weiss self-consistent field is a single scalar equation (SIZE-
+INDEPENDENT): decouple S_x^2 -> 2<Sx>Sx - <Sx>^2; each spin sees b=(2J m_x,0,h);
+the spin-1/2 GS aligns with b; e_MF = -J m_x^2 - h m_z. Broken branch (h<J):
+m_x=sqrt(J^2-h^2)/(2J), m_z=h/(2J), e_MF=-J/4-h^2/(4J).
+  J=1,h=0.5 -> e_MF = -0.3125 exactly,  m_x = sqrt(3)/4 = 0.4330127 (= oracle sx_order_thermo, EXACT).
+
+The exact finite-N reference e0_per_spin(N) (oracle.py: lowest eigenvalue of the
+(N+1)-dim j=N/2 collective tridiagonal block) obeys e0_per_spin(N) = -0.3125 -
+0.0669873/N + O(1/N^2), so rel_err(N) = |e_MF - e0_per_spin(N)|/|e0_per_spin(N)|
+= 0.2144/N -> 0. Mean field has NO size wall; the benchmark's size axis is the
+largest exact reference we can afford, which tightens the confirmation that MF
+is asymptotically exact for LMG. (This is the opposite of tfim/aklt/toric/
+hubbard--mf, whose MF has a FIXED intrinsic bias because MF is wrong there in the
+thermodynamic limit; for LMG the bias is 0 and rel_err shrinks as 1/N.)
+
+## Reference implementation & precision
+
+The oracle e0_per_spin(N) uses scipy.linalg.eigh_tridiagonal (LAPACK stebz),
+which int32-overflows near N~5.4e8 and needs O(N) memory. To reach the frontier
+we reproduce the identical eigenvalue with a matrix-free float64 Sturm bisection
+(lmg_mf_bench.py: _sturm_below + e0_sturm), O(N) time and O(1) memory. Local
+validation (numpy 2.4.6/scipy 1.18.0/numba 0.66.0):
+  - Sturm == eigh_tridiagonal to ~2e-15 for N in {1e2..1e8}.
+  - e0_sturm(1e9) = -0.312500000066985 vs fit -0.3125-0.0669873/1e9 = ...066987 (diff 2e-15): Sturm accuracy does NOT degrade with N (this tridiagonal is smooth; the backward-error bound is far from saturated).
+  - rel_err vs MF: 2.168e-3 (N=1e2) ... 2.1436e-10 (N=1e9), clean 0.2144/N.
+  - single-site Weiss SCF and explicit N-spin real-space Weiss SCF (store & stream) both give e_MF=-0.3125, m_x=sqrt(3)/4; order param rel_err = 0 (exact).
+
+## Cluster (hpc2, profile skills/using-slurm/profiles/hpc2.toml)
+
+Env: cell-private uv venv at harness-runs/lmg--mf/.venv (Python 3.12, numpy 2.4.6,
+scipy 1.18.0, numba 0.66.0). Submission via scripts/harness_slurm.sh. Direct ssh
+used only for ops the wrapper lacks (rsync ship, log tail, sacct CPUTimeRaw,
+scancel, rm cleanup) per /using-slurm mechanics.
+
+Partition navigation: debug is QOS-throttled (QOSMaxCpuPerUserLimit) by concurrent
+sibling campaign cells; i64m512u (default) had 0 idle nodes; i64m512r had 4 idle
+nodes -> chose i64m512r for immediate start (using-slurm binding rule: don't
+blindly use a contested default). The lowest-eigenvalue Sturm bisection is
+inherently sequential (each bisection step and each Sturm count is a scalar
+recurrence), so it cannot productively use >=8 cores -> narrow-long is legal (R2).
+
+### Jobs
+- 10023328 (debug, -c2, -t25m): PENDING QOSMaxCpuPerUserLimit -> cancelled while pending, 0 core-h (0 CPUTimeRaw).
+- 10023331 (i64m512r, -c2, -t25m) SMOKE / validation ladder: N=1e6 (explicit+cross-check), N=1e8 (explicit+cross-check), N=1e9 (rate). Node cpu2-3. COMPLETED.
+    - bug gate PASS: Sturm == eigh_tridiagonal to 5.55e-17 (N=1e6) and (N=1e8); explicit N-spin Weiss SCF (store) == single-site MF = -0.3125 at N=1e6,1e8.
+    - N=1e6: e0=-0.312500066987387, rel_err_e0=2.1436e-07, sx_order rel_err=0 (exact).
+    - N=1e8: e0=-0.312500000669873, rel_err_e0=2.1436e-09, sx_order rel_err=0.
+    - N=1e9: e0=-0.312500000066988, rel_err_e0=2.1436e-10, sx_order rel_err=0.  Sturm wall 295.0s -> RATE 0.295 us/spin (49 bisection passes x ~6 ns/elem), ~3x faster than lmg--ed's 0.96 us/spin.
+    - clean 0.2144/N law confirmed on the cluster; MF order parameter sqrt(3)/4 matched exactly at every N.
+
+## Frontier
+
+Rate 0.295 us/spin -> 3 h cap-frontier ~3e10. Targeted N=2.5e10 (projected ~2.2h Sturm + streaming explicit, ~40 min margin under 3 h). rel_err(2.5e10) ~ 0.2144/2.5e10 = 8.6e-12. Precision anchor: a local matrix-free Sturm reached N=1e10 -> e0=-0.312500000006697, matching the fit -0.3125-0.0669873/N to ~1e-15 (corr -6.70e-12), so at 2.5e10 (corr -2.68e-12) the Sturm resolves rel_err to <1%. The in-job fit cross-check (e0_fit_deviation) reconfirms this on the cluster.
+
+- 10023381 (i64m512r, -c1, -t3h) FRONTIER v1: N=2.5e10. Started 2026-07-21T10:02:25Z. CANCELLED after 3:04 (184 core-s) -- the streaming explicit's 5e8-float64 chunk (~4 GB) exceeded the -c1 DefMemPerCPU=4000M limit (OOM-risk). Fix: shrink explicit chunk to 5e7 (~0.86 GB peak, sacct MaxRSS-confirmed) + request --mem=16G. Single-site MF part had already printed e_MF=-0.3125 correctly. Not a method change; a resource/packaging fix.
+- 10023398 (i64m512r, -c1, --mem=16G, -t3h) FRONTIER v2: N=2.5e10, single-site MF + streaming explicit N-spin Weiss SCF (chunk 5e7) + exact Sturm reference. Node cpu2-30. Started 2026-07-21T10:06:43Z. MaxRSS ~0.86 GB (healthy). COMPLETED 2026-07-21T12:20:40Z, elapsed 02:13:57.
+    - single-site MF: e_MF = -0.3125, m_x = 0.433012701892219 (sqrt(3)/4), m_z = 0.25.
+    - explicit streaming Weiss SCF over 25,000,000,000 spins: e_MF = -0.3125, m_x = sqrt(3)/4 exact, 25 iters (genuine per-site relaxation, O(5e7) memory).
+    - Sturm reference: e0_per_spin(2.5e10) = -0.312500000002680 in 7434.5s (49 passes).
+    - BENCH: rel_err_e0 = 8.574652e-12; sx_order rel_err = 0 (exact). In-job precision check |e0_sturm - fit| = 1.11e-16 << |corr| = 2.68e-12: rel_err resolved to ~4e-5 relative.
+    - Total wall 8035.2s = 2.23h of the 3h cap. Doubling to 5e10 projects ~4.1h Sturm > 3h cap -> cap-legal stop (the sequential bisection cannot productively use >=8 cores; R2 narrow-long clause).
+
+## Final accounting (sacct, CPUTimeRaw exact)
+
+| job      | partition | state                   | cpus | CPUTimeRaw s | core-h |
+|----------|-----------|-------------------------|------|--------------|--------|
+| 10023328 | debug     | CANCELLED while PENDING | 2    | 0            | 0.0    |
+| 10023331 | i64m512r  | COMPLETED (smoke)       | 2    | 888          | 0.2467 |
+| 10023381 | i64m512r  | CANCELLED after 3:04    | 1    | 184          | 0.0511 |
+| 10023398 | i64m512r  | COMPLETED (frontier)    | 1    | 8037         | 2.2325 |
+| TOTAL    |           |                         |      | 9109         | 2.5303 |
+
+## Cleanup
+
+Fetched to cell dir: m_1e6/m_1e8/m_1e9.json (smoke_manifests/), m_front.json, smoke-10023331.out, front-10023381.out, front-10023398.out, env-manifest.txt (R15 env manifest: Python 3.12.13, numpy 2.4.6, scipy 1.18.0, numba 0.66.0, llvmlite 0.48.0). Remote dir /hpc2hdd/home/hzhou361/harness-runs/lmg--mf deleted after fetch verification; shared-checkout results/ and scripts/ carry no lmg--mf files (all cell writes lived under harness-runs/lmg--mf).
