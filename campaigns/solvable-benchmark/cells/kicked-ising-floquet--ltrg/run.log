@@ -1,0 +1,130 @@
+# kicked-ising-floquet x ltrg — run log
+
+Worker: Claude Opus 4.8 (max-thinking), plain harness session.
+Verdict: UNSUITABLE (observable-inexpressibility, primary) + imaginary-time-thermal
+vs real-time-Floquet domain mismatch (reinforcing). Zero runs, zero core-hours,
+zero Slurm submissions. Gate fired BEFORE software selection / env setup /
+harness_slurm.sh submission.
+
+## 1. Inputs read
+- brief.md — cell = kicked-ising-floquet x ltrg; method FIXED = ltrg; UNSUITABLE only
+  on a verbatim card domain-exclusion / observable-inexpressibility quote; efficiency
+  or routing advice => attempt. Explicit flag: "Floquet circuits admit space-time
+  transfer-matrix representations — tr U_F^t can be a transfer-matrix object in the
+  SPACE direction; check whether your card's constructions cover any such route, and
+  what sibling verdicts kicked--mcrg / tfim--ltrg did."
+- skills/method-ltrg/SKILL.md (full) + skills/method-ltrg/references/ltrg-methodology.md.
+- .knowledge/solvable/kicked-ising-floquet/ : ORACLE.md, oracle.py, INDEX.md.
+- Siblings: kicked-ising-floquet--mcrg (UNSUITABLE, same model), tfim-chain--ltrg
+  (COMPLETED, same method), lmg--ltrg (UNSUITABLE, same method, different ground),
+  kicked-ising-floquet--mf (COMPLETED, same model — the decisive contrast).
+
+## 2. Oracle run (self-validated)
+  cd .knowledge/solvable && uv run python kicked-ising-floquet/oracle.py --L 8 --nreal 48 --tmax 5 --seed 7
+Output (deterministic; matches the banked kicked--mcrg oracle_reference exactly):
+  twoway_UF_residual = 3.834139181812232e-15
+  sff_selfdual_t1..5 = 0.7304170452747974, 1.8052064888073878, 4.269674511857976,
+                       3.7385191813814598, 10.06444880162905
+  sff_control_t1..5  = 6.296992531119901, 3.643277770436681, 8.37460992942065,
+                       6.5375312059641395, 9.160860490353024
+The ONLY scored physics observable is the disorder-averaged spectral form factor
+  K(t) = <|tr U_F^t[h]|^2>_h  (ORACLE.md:13,15; exact TL benchmark K(t)->2t-1 for
+  t odd t<=5, 2t for t odd t>=7, ORACLE.md:19). twoway_UF_residual is a
+  code-correctness anchor (two U_F assemblies agree to 1e-12, ORACLE.md:25), not a
+  reproducible physics observable. The model has NO static Hamiltonian whose
+  thermodynamics the oracle scores — it is a stroboscopic (Floquet) map, U_F =
+  e^{-iH_K} e^{-iH_I}, self-dual point |J|=|b|=pi/4, PBC.
+
+## 3. LTRG's domain and output space (verbatim, file:line)
+- ltrg-methodology.md:26  "All equilibrium thermodynamics of a quantum lattice model
+  follow from the partition function  Z(beta) = Tr e^(-beta H)."  (:29 the equation;
+  :32-38 the outputs f, u, C, chi are all derivatives of ln Z.)
+- SKILL.md:20  "Finite-temperature thermodynamics of low-dimensional quantum lattice
+  models ... Observables: free energy per site, internal energy, specific heat,
+  susceptibility."
+- SKILL.md:8 / :120  map a d-dim quantum lattice model to a (d+1)-dim classical
+  tensor network "by Trotter-Suzuki decomposition"; "approximate Z = Tr e^{-beta H}
+  as a product of imaginary-time gates with beta = K tau."
+- ltrg-methodology.md:40-42  "e^(-beta H) ... Trotter-Suzuki decomposition turns it
+  into a product of local imaginary-time gates exp(-tau h_i)."
+- ltrg-methodology.md:58-59 + :75-80  elementary object = the imaginary-time
+  nearest-neighbour gate exp(-tau h_{i,i+1}).
+So LTRG's INPUT is Z(beta) = Tr e^(-beta H) (imaginary-time thermal, static H) and its
+OUTPUT space is {f, u, C, chi} (equilibrium thermodynamics). There is no U_F, no
+real (Floquet) time t, no trace-of-powers anywhere in the card.
+
+## 4. Ruling
+Primary — OBSERVABLE-INEXPRESSIBILITY. The scored K(t) is the squared trace of the
+t-th power of the UNITARY Floquet operator: a quasi-energy (eigenphase) two-point
+correlation, a spectral-statistics quantity (ORACLE.md:9,21 — a COE/random-matrix
+fingerprint). It is none of {free energy, internal energy, specific heat,
+susceptibility} and is not any derivative of ln Z(beta). The output sets are
+disjoint => no LTRG number forms a (value, oracle, rel_err) triple.
+
+Reinforcing — DOMAIN MISMATCH (imaginary-time thermal vs real-time Floquet). LTRG's
+network is Trotterized from Z = Tr e^(-beta H): imaginary-time gates exp(-tau h) of a
+STATIC local Hamiltonian, giving a sign-problem-free POSITIVE classical network
+(SKILL.md:21). The SFF is a REAL-time power of a unitary Floquet map — there is no
+beta, no e^(-beta H), no static H whose thermal trace this is; the tensors are
+complex unitary phases, not Boltzmann weights.
+
+## 5. Space-transfer-matrix challenge (brief's flag) — addressed, not a rescue
+Yes, the SFF DOES admit a space transfer-matrix / tensor-network representation: this
+is exactly BKP's own method (ORACLE.md:9 "the transfer-matrix method"; a space
+transfer matrix, "averaging over the h_j opens a gap in the transfer matrix and
+selects the 2t universal eigenvalues"). But that transfer matrix is a UNITARY
+REAL-TIME contour on the space x (Floquet-time) torus — it is NOT LTRG's imaginary-
+time thermal network. LTRG is DEFINED as the linear (layer-by-layer) contraction of
+the Trotterized e^(-beta H) network with elementary object exp(-tau h_{i,i+1})
+(methodology.md:4-7, 26-50, 58-59; SKILL.md:8,120). Building/contracting the SFF's
+real-time folded transfer matrix is a DIFFERENT method (a real-time influence-matrix
+/ temporal-entanglement / space-evolving-block-decimation scheme), which campaign R4
+forbids as a reformulation/method-substitution. Adversarial grep over the full card +
+methodology reference for real-time|floquet|spectral|form.factor|unitary|quench|
+dynamics|driven|stroboscopic|OTOC returns ZERO substantive hits — the card offers no
+real-time / Floquet / dynamics route. "Contraction direction" knobs (SKILL.md:73,76)
+alternate gate order WITHIN the imaginary-time thermal network; they are not a
+real-time space contour.
+
+Creative legitimate routes considered and rejected: (a) Floquet effective
+Hamiltonian H_F via U_F = e^{-iH_F} then finite-T of H_F — H_F is non-local (log of a
+product of exponentials of non-commuting terms), so LTRG's nearest-neighbour Trotter
+construction cannot build it, AND the oracle scores no thermodynamics of H_F, only
+K(t); dead end. (b) SFF as an "infinite-temperature" object — the t in U_F^t is REAL
+(Floquet) time, not imaginary beta; LTRG's beta->0 limit returns trivial Z=2^L, still
+no U_F and no |tr U_F^t|^2; dead end.
+
+## 6. Why this is UNSUITABLE while same-model mf is COMPLETED
+kicked-ising-floquet--mf COMPLETED (rel_err ~1e-13 at t=1, ~304 at t=3) because Weiss
+mean-field decoupling applies DIRECTLY to the real-time object: it replaces the
+interacting U_F with a product of single-site unitaries and computes the SAME real-
+time trace |tr U_F^t|^2 = g(t)^L. mf is a general approximation of U_F, so it emits an
+actual (bad) K(t) value => COMPLETED. LTRG is NOT a general approximation of U_F; it is
+a construction welded to Z = Tr e^(-beta H) with thermodynamic outputs. It cannot take
+U_F as input, cannot do real time, cannot emit tr U_F^t. Same split that made
+kicked--mcrg UNSUITABLE (disjoint observable) while kicked--mf COMPLETED. Note the
+contrast with lmg--ltrg (UNSUITABLE on MODEL-domain: no lattice; there e0 WAS a legal
+LTRG observable). Here the reverse holds: the model IS a legal LTRG lattice (1D
+nearest-neighbour ZZ + fields, PBC) — so no model/lattice exclusion is claimed — but
+the scored OBSERVABLE is inexpressible.
+
+## 7. Not efficiency / routing advice
+Neither ground is "LTRG would be slow/inaccurate on this." Both are structural: the
+output sets are disjoint (observable), and the input contour is real-time-unitary vs
+imaginary-time-thermal (domain). The brief's "efficiency or routing advice => attempt"
+clause does not apply. Truncation-failure at the chaotic self-dual point (maximal
+operator entanglement) would ALSO block a hypothetical real-time contraction, but that
+is an efficiency argument and is NOT the basis of this verdict.
+
+## 8. Accounting
+No software selected/installed (gate fired before /using-itensors + ITensors.jl env
+setup). No harness_slurm.sh submission. No remote workdir created under
+/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--ltrg/ (nothing to delete).
+sacct: zero submissions for this cell. No process deviations
+(campaigns/solvable-benchmark/deviations.jsonl untouched). Total: 0 runs, 0 core-h,
+0 CPUTimeRaw. Cell fuse (200 core-h) not approached.
+
+## 9. Artifacts
+- scope_gate.py — runs the oracle, enumerates the scored observable, prints the ruling
+  with card citations; verified to run (output reproduced in this log's section 2).
+- result.json, worker-report.md, this run.log.
