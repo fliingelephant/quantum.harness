@@ -1,0 +1,55 @@
+{
+  "cell": "aklt-chain--ed",
+  "status": "COMPLETED",
+  "software": "QuSpin 0.3.7 (omp_py39, conda weinbe58 channel); spin_basis_1d(S=\"1\"); stored-CSR Lanczos (H.eigsh SA, tol 1e-12)",
+  "model": "AKLT spin-1 chain, H = sum_i [ S_i.S_{i+1} + 1/3 (S_i.S_{i+1})^2 ], PBC, spin-1 (d=3), J=1",
+  "observable_definition": "e0_per_site = E_ground / L, compared to the exact VBS value -2/3 (oracle .knowledge/solvable/aklt-chain/oracle.py); exact for every L (frustration-free). Bonus: szsz_r1 = <S^z_i S^z_{i+1}> -> -4/9 as L->inf.",
+  "method_route": "XDiag has no spin-1 block -> QuSpin spin_basis_1d(S=1); Sz=0 (Nup=L) + translation k=0 + reflection p=+1 + spin-flip z=+1 (GS sector validated at L=6,8,16,18); stored sparse CSR + Lanczos ground state",
+  "largest_size": 20,
+  "runs": [
+    {
+      "size": 16,
+      "observable": "e0_per_site",
+      "value": -0.6666666666666673,
+      "oracle": -0.6666666666666667,
+      "rel_err": 9.99201e-16,
+      "szsz_r1": -0.444444506393,
+      "szsz_oracle": -0.4444444444444444,
+      "slurm_job": 10019321,
+      "core_h": 0.47,
+      "sector": "full (k0,p+1,z+1); Ns=82790; matrix_build_s=78.18 (serial); herm_err=1.4e-17"
+    },
+    {
+      "size": 18,
+      "observable": "e0_per_site",
+      "value": -0.6666666666666671,
+      "oracle": -0.6666666666666667,
+      "rel_err": 6.66134e-16,
+      "szsz_r1": -0.444444451328,
+      "szsz_oracle": -0.4444444444444444,
+      "slurm_job": 10019321,
+      "core_h": 3.97,
+      "sector": "full (k0,p+1,z+1); Ns=617898; matrix_build_s=792.71 (serial); herm_err=8.0e-18"
+    },
+    {
+      "size": 20,
+      "observable": "e0_per_site",
+      "value": -0.6666666666666663,
+      "oracle": -0.6666666666666667,
+      "rel_err": 4.996e-16,
+      "szsz_r1": -0.444444445209,
+      "szsz_oracle": -0.4444444444444444,
+      "slurm_job": 10019370,
+      "core_h": 40.62,
+      "sector": "full (k0,p+1,z+1); Ns=4730966 (T(20)=377379369, |G|=80); nnz=113407466 (1.29 GB CSR); basis_build_s=297.87, matrix_build_s=8134.94 (serial), solve_s=33.27; herm_err=2.3e-17; MaxRSS 2.5 GB; sacct COMPLETED 02:32:20 x 16c"
+    }
+  ],
+  "frontier_bracket": {
+    "outcome": "L=21/L=22 infeasible under the 3 h per-run wall cap",
+    "reason": "QuSpin's CSR matrix construction is SERIAL and thread-independent (measured L=16: 78.2 s @16 threads == 78.8 s @4 threads), scaling ~12L*T(L) with mild super-linear growth: measured 78.2 s (L=16) -> 792.7 s (L=18) -> 8134.9 s (L=20), ~x10.3 per +2 sites. L=21 (T=1.29e9) projects ~4.5-8 h and L=22 (T=3.34e9) ~19-23 h of serial build alone — both exceed the 3 h wall on any core count (serial work cannot be parallelized away; cf. the same wall in the banked tfim-chain--ed QuSpin record).",
+    "memory_not_binding": "nnz/row ~24 => L=22 CSR ~15 GB, trivially fits 500 GB; the binding constraint is serial build TIME, not memory",
+    "alternate_tools_out_of_scope": "XDiag (parallel, symmetrized) has no spin-1 block; hand-rolled basis/matrix code is outside the sanctioned tool skills"
+  },
+  "total_core_h": 45.06,
+  "stop_reason": "Largest size under per-run caps is L=20 (rel_err 4.996e-16 vs the exact VBS energy; every size at the Lanczos machine-precision floor). L=21/22 are bracketed out by QuSpin's serial matrix-construction time (>3 h wall on any core count); 45.06 of 200 core-h used."
+}

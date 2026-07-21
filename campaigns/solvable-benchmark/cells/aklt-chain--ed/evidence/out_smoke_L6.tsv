@@ -1,0 +1,2 @@
+L	mode	sectors	Ns	T_Sz0	group_order	e0	e0_per_site	oracle_e0ps	rel_err	szsz_r1	basis_build_s	matvec_s	solve_s	n_matvec	herm_err	omp_threads
+6	solve	full	15	141	24	-4.0000000000000027	-0.66666666666666707	-0.66666666666666663	6.66134e-16	-0.448087431694	0.00045228	0.00264299	0.0499246	15	1.236e-15	1
