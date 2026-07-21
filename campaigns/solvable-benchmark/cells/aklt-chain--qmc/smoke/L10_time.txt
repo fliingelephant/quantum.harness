@@ -1,0 +1,19 @@
+[ Info: running with a single process: defaulting to --single scheduler
+[ Info: 2026-07-21 10:33:58 starting job 'aklt_L10_map'
+[ Info: 2026-07-21 10:33:58 running for at most 20 minutes with checkpoints every 10 minutes
+[ Info: 2026-07-21 10:34:00 initialized smoke/aklt_L10_map.data/task0001/run0001
+[ Info: 2026-07-21 10:34:02 checkpointing smoke/aklt_L10_map.data/task0001/run0001
+[ Info: 2026-07-21 10:34:02 merging smoke/aklt_L10_map.data/task0001
+[ Info: 2026-07-21 10:34:03 initialized smoke/aklt_L10_map.data/task0002/run0001
+[ Info: 2026-07-21 10:34:03 checkpointing smoke/aklt_L10_map.data/task0002/run0001
+[ Info: 2026-07-21 10:34:03 merging smoke/aklt_L10_map.data/task0002
+[ Info: 2026-07-21 10:34:03 initialized smoke/aklt_L10_map.data/task0003/run0001
+[ Info: 2026-07-21 10:34:04 checkpointing smoke/aklt_L10_map.data/task0003/run0001
+[ Info: 2026-07-21 10:34:04 merging smoke/aklt_L10_map.data/task0003
+[ Info: 2026-07-21 10:34:04 initialized smoke/aklt_L10_map.data/task0004/run0001
+[ Info: 2026-07-21 10:34:05 checkpointing smoke/aklt_L10_map.data/task0004/run0001
+[ Info: 2026-07-21 10:34:05 merging smoke/aklt_L10_map.data/task0004
+[ Info: 2026-07-21 10:34:05 stopping due to completion
+real 10.70
+user 11.22
+sys 0.28

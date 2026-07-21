@@ -1,0 +1,15 @@
+=== LADDER L=8 betas=5,6,7 sweeps=2000000  11:10:53 ===
+  compute wall_s=74
+L=8   beta=5.0    gauge=true  e0/site=-0.659608 ± 0.005549   <sign>=0.0388 ± 0.0008
+L=8   beta=6.0    gauge=true  e0/site=-0.651670 ± 0.009335   <sign>=0.0202 ± 0.0009
+L=8   beta=7.0    gauge=true  e0/site=-0.695439 ± 0.012347   <sign>=0.0109 ± 0.0007
+=== LADDER L=10 betas=5,6,7 sweeps=2000000  11:12:09 ===
+  compute wall_s=64
+L=10  beta=5.0    gauge=true  e0/site=-0.658277 ± 0.006727   <sign>=0.0218 ± 0.0006
+L=10  beta=6.0    gauge=true  e0/site=-0.669137 ± 0.012858   <sign>=0.0117 ± 0.0008
+L=10  beta=7.0    gauge=true  e0/site=-0.626820 ± 0.023203   <sign>=0.0055 ± 0.0006
+=== LADDER L=12 betas=5,6 sweeps=2000000  11:13:16 ===
+  compute wall_s=53
+L=12  beta=5.0    gauge=true  e0/site=-0.638208 ± 0.016353   <sign>=0.0106 ± 0.0009
+L=12  beta=6.0    gauge=true  e0/site=-0.651524 ± 0.023919   <sign>=0.0055 ± 0.0008
+=== LOCAL LADDER (L=8,10,12) DONE 11:14:12 ===

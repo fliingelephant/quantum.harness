@@ -1,0 +1,19 @@
+=== LADDER L=8 betas=4,5,6,7 sweeps=10000000  11:16:29 ===
+  compute wall_s=275  ranks=10  core_s=2750
+L=8   beta=4.0    gauge=true  e0/site=-0.636791 ± 0.001147   <sign>=0.0728 ± 0.0004
+L=8   beta=5.0    gauge=true  e0/site=-0.654791 ± 0.002928   <sign>=0.0382 ± 0.0004
+L=8   beta=6.0    gauge=true  e0/site=-0.658816 ± 0.003841   <sign>=0.0207 ± 0.0003
+L=8   beta=7.0    gauge=true  e0/site=-0.673722 ± 0.004311   <sign>=0.0114 ± 0.0003
+=== LADDER L=10 betas=4,5,6,7 sweeps=10000000  11:21:06 ===
+  compute wall_s=279  ranks=10  core_s=2790
+L=10  beta=4.0    gauge=true  e0/site=-0.636338 ± 0.001326   <sign>=0.0478 ± 0.0003
+L=10  beta=5.0    gauge=true  e0/site=-0.651475 ± 0.003601   <sign>=0.0217 ± 0.0003
+L=10  beta=6.0    gauge=true  e0/site=-0.657985 ± 0.006001   <sign>=0.0107 ± 0.0003
+L=10  beta=7.0    gauge=true  e0/site=-0.660899 ± 0.007822   <sign>=0.0059 ± 0.0003
+=== LADDER L=12 betas=4,5,6,7 sweeps=10000000  11:25:47 ===
+  compute wall_s=333  ranks=10  core_s=3330
+L=12  beta=4.0    gauge=true  e0/site=-0.637285 ± 0.001492   <sign>=0.0305 ± 0.0003
+L=12  beta=5.0    gauge=true  e0/site=-0.649055 ± 0.004275   <sign>=0.0125 ± 0.0003
+L=12  beta=6.0    gauge=true  e0/site=-0.654738 ± 0.010061   <sign>=0.0054 ± 0.0003
+L=12  beta=7.0    gauge=true  e0/site=-0.660398 ± 0.020801   <sign>=0.0029 ± 0.0004
+=== HI-STAT LADDER DONE 11:31:23 ===

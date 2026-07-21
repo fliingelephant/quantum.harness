@@ -1,0 +1,111 @@
+{
+ "parameters": {
+  "L": 10,
+  "T": 0.2,
+  "beta": 5.0,
+  "binsize": 100,
+  "gauge": true,
+  "init_opstring_cutoff": 300,
+  "model": "AKLTChain",
+  "sweeps": 50000,
+  "thermalization": 10000
+ },
+ "results": {
+  "Energy": {
+   "autocorr_time": NaN,
+   "covariance": null,
+   "error": 0.0415106175214282,
+   "internal_bin_len": 100,
+   "mean": -0.6798722772021133,
+   "rebin_count": 0,
+   "rebin_len": 27
+  },
+  "OperatorCount": {
+   "autocorr_time": 0.0,
+   "covariance": null,
+   "error": 0.0702476866256343,
+   "internal_bin_len": 100,
+   "mean": 123.94689300411522,
+   "rebin_count": 18,
+   "rebin_len": 27
+  },
+  "Sign": {
+   "autocorr_time": 0.0,
+   "covariance": null,
+   "error": 0.004224039495609792,
+   "internal_bin_len": 100,
+   "mean": 0.025061728395061728,
+   "rebin_count": 18,
+   "rebin_len": 27
+  },
+  "SignEnergy": {
+   "autocorr_time": 0.0,
+   "covariance": null,
+   "error": 0.0029914540111312046,
+   "internal_bin_len": 100,
+   "mean": -0.017050205761316876,
+   "rebin_count": 18,
+   "rebin_len": 27
+  },
+  "SignOperatorCount": {
+   "autocorr_time": 0.0,
+   "covariance": null,
+   "error": 0.5123447726749899,
+   "internal_bin_len": 100,
+   "mean": 3.045411522633745,
+   "rebin_count": 18,
+   "rebin_len": 27
+  },
+  "SignOperatorCount2": {
+   "autocorr_time": 0.0,
+   "covariance": null,
+   "error": 63.06522916834301,
+   "internal_bin_len": 100,
+   "mean": 373.2586625514403,
+   "rebin_count": 18,
+   "rebin_len": 27
+  },
+  "SpecificHeat": {
+   "autocorr_time": NaN,
+   "covariance": null,
+   "error": 3.2017060968595885,
+   "internal_bin_len": 100,
+   "mean": 0.7988738543680203,
+   "rebin_count": 0,
+   "rebin_len": 27
+  },
+  "WormLengthFraction": {
+   "autocorr_time": 0.0925855738844309,
+   "covariance": null,
+   "error": 0.012014238716839784,
+   "internal_bin_len": 100,
+   "mean": 2.237737783020685,
+   "rebin_count": 18,
+   "rebin_len": 27
+  },
+  "_ll_measure_time": {
+   "autocorr_time": 0.0,
+   "covariance": null,
+   "error": 1.9967155028097695e-9,
+   "internal_bin_len": 100,
+   "mean": 8.833277777777774e-7,
+   "rebin_count": 18,
+   "rebin_len": 27
+  },
+  "_ll_sweep_time": {
+   "autocorr_time": 0.0,
+   "covariance": null,
+   "error": 1.91507907188786e-8,
+   "internal_bin_len": 100,
+   "mean": 9.34907024691358e-6,
+   "rebin_count": 18,
+   "rebin_len": 27
+  }
+ },
+ "task": "smoke/aklt_L10_map.data/task0003",
+ "version": {
+  "carlo_version": "0.3.4",
+  "mc_package": "StochasticSeriesExpansion",
+  "mc_version": "0.1.2"
+ }
+}

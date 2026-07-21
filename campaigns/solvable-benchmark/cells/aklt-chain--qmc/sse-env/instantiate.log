@@ -1,0 +1,254 @@
+    Updating registry at `~/.julia/registries/General.toml`
+   Installed Crayons ─────────────────── v4.2.0
+   Installed libaec_jll ──────────────── v1.1.7+0
+   Installed DiffRules ───────────────── v1.16.0
+   Installed Calculus ────────────────── v0.5.2
+   Installed MutableArithmetics ──────── v1.8.0
+   Installed MPICH_jll ───────────────── v5.0.1+0
+   Installed MPIABI_jll ──────────────── v0.1.5+0
+   Installed StochasticSeriesExpansion ─ v0.1.2
+   Installed aws_c_compression_jll ───── v0.3.2+0
+   Installed Hwloc_jll ───────────────── v2.14.0+0
+   Installed dlfcn_win32_jll ─────────── v1.4.2+0
+   Installed aws_c_auth_jll ──────────── v0.9.6+0
+   Installed aws_c_common_jll ────────── v0.12.6+0
+   Installed PrettyTables ────────────── v3.4.2
+   Installed SpecialFunctions ────────── v2.8.0
+   Installed MPI ─────────────────────── v0.20.26
+   Installed CodecBzip2 ──────────────── v0.8.5
+   Installed MicrosoftMPI_jll ────────── v10.1.4+3
+   Installed SentinelArrays ──────────── v1.4.10
+   Installed PooledArrays ────────────── v1.4.3
+   Installed aws_c_http_jll ──────────── v0.10.13+0
+   Installed OpenMPI_jll ─────────────── v5.0.11+0
+   Installed aws_c_io_jll ────────────── v0.26.3+0
+   Installed aws_checksums_jll ───────── v0.2.10+0
+   Installed InvertedIndices ─────────── v1.3.1
+   Installed MathOptIIS ──────────────── v0.2.0
+   Installed Measurements ────────────── v2.14.1
+   Installed Carlo ───────────────────── v0.3.4
+   Installed HDF5 ────────────────────── v0.17.3
+   Installed ForwardDiff ─────────────── v1.4.1
+   Installed DataFrames ──────────────── v1.8.2
+   Installed OpenBLAS32_jll ──────────── v0.3.33+2
+   Installed HiGHS_jll ───────────────── v1.15.1+0
+   Installed MPIPreferences ──────────── v0.1.12
+   Installed MPItrampoline_jll ───────── v5.5.6+0
+   Installed mpif_jll ────────────────── v0.1.7+0
+   Installed HiGHS ───────────────────── v1.24.1
+   Installed aws_c_sdkutils_jll ──────── v0.2.4+1
+   Installed HDF5_jll ────────────────── v2.1.2+0
+   Installed MathOptInterface ────────── v1.51.2
+   Installed StringManipulation ──────── v0.4.5
+   Installed ElasticArrays ───────────── v1.2.12
+   Installed s2n_tls_jll ─────────────── v1.7.3+0
+   Installed aws_c_cal_jll ───────────── v0.9.13+0
+   Installed aws_c_s3_jll ────────────── v0.11.5+0
+  Installing 15 artifacts
+   Installed artifact aws_c_sdkutils    47.4 KiB
+   Installed artifact aws_c_s3          120.8 KiB
+   Installed artifact aws_c_http        303.4 KiB
+   Installed artifact aws_c_auth        108.8 KiB
+   Installed artifact aws_c_io          176.8 KiB
+   Installed artifact Hwloc             2.6 MiB
+   Installed artifact HiGHS             2.6 MiB
+   Installed artifact MPICH             5.7 MiB
+   Installed artifact aws_c_cal         37.0 KiB
+   Installed artifact libaec            41.6 KiB
+   Installed artifact aws_c_common      244.3 KiB
+   Installed artifact aws_checksums     80.2 KiB
+   Installed artifact HDF5              5.2 MiB
+   Installed artifact aws_c_compression 12.2 KiB
+   Installed artifact OpenBLAS32        8.0 MiB
+    Updating `~/workflow/qh-cells/aklt-chain--qmc/campaigns/solvable-benchmark/cells/aklt-chain--qmc/sse-env/Project.toml`
+  [780c37f4] + Carlo v0.3.4
+  [a93c6f00] + DataFrames v1.8.2
+  [682c06a0] + JSON v1.6.1
+  [eff96d63] + Measurements v2.14.1
+  [1c8cc5bc] + StochasticSeriesExpansion v0.1.2
+  [37e2e46d] ~ LinearAlgebra ⇒ v1.12.0
+    Updating `~/workflow/qh-cells/aklt-chain--qmc/campaigns/solvable-benchmark/cells/aklt-chain--qmc/sse-env/Manifest.toml`
+  [79e6a3ab] + Adapt v4.7.0
+  [49dc2e85] + Calculus v0.5.2
+  [780c37f4] + Carlo v0.3.4
+  [523fee87] + CodecBzip2 v0.8.5
+  [944b1d66] + CodecZlib v0.7.8
+  [bbf7d656] + CommonSubexpressions v0.3.1
+  [34da2185] + Compat v4.18.1
+  [a8cc5b0e] + Crayons v4.2.0
+  [9a962f9c] + DataAPI v1.16.0
+  [a93c6f00] + DataFrames v1.8.2
+  [864edb3b] + DataStructures v0.19.6
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [163ba53b] + DiffResults v1.1.0
+  [b552c78f] + DiffRules v1.16.0
+  [ffbed154] + DocStringExtensions v0.9.5
+  [fdbdab4c] + ElasticArrays v1.2.12
+  [f6369f11] + ForwardDiff v1.4.1
+  [f67ccb44] + HDF5 v0.17.3
+  [87dc4568] + HiGHS v1.24.1
+  [842dd82b] + InlineStrings v1.4.5
+  [41ab1584] + InvertedIndices v1.3.1
+  [92d709cd] + IrrationalConstants v0.2.6
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.6.1
+  [b964fa9f] + LaTeXStrings v1.4.0
+  [2ab3a3ac] + LogExpFunctions v1.0.1
+  [da04e1cc] + MPI v0.20.26
+  [3da0fdf6] + MPIPreferences v0.1.12
+  [1914dd2f] + MacroTools v0.5.16
+  [8c4f8055] + MathOptIIS v0.2.0
+  [b8f27783] + MathOptInterface v1.51.2
+  [eff96d63] + Measurements v2.14.1
+  [e1d29d7a] + Missings v1.2.0
+  [d8a4904e] + MutableArithmetics v1.8.0
+  [77ba4419] + NaNMath v1.1.4
+⌅ [bac558e1] + OrderedCollections v1.8.2
+  [69de0a69] + Parsers v2.8.6
+  [eebad327] + PkgVersion v0.3.3
+  [2dfb63ee] + PooledArrays v1.4.3
+  [aea7be01] + PrecompileTools v1.3.4
+  [21216c6a] + Preferences v1.5.2
+  [08abe8d2] + PrettyTables v3.4.2
+  [189a3867] + Reexport v1.2.2
+  [ae029012] + Requires v1.3.1
+  [91c51154] + SentinelArrays v1.4.10
+  [a2af1166] + SortingAlgorithms v1.2.3
+  [276daf66] + SpecialFunctions v2.8.0
+  [90137ffa] + StaticArrays v1.9.18
+  [1e83bf80] + StaticArraysCore v1.4.4
+  [10745b16] + Statistics v1.11.1
+  [1c8cc5bc] + StochasticSeriesExpansion v0.1.2
+  [892a3eda] + StringManipulation v0.4.5
+  [ec057cc2] + StructUtils v2.8.2
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.13.0
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [6e34b625] + Bzip2_jll v1.0.9+0
+  [0234f1f7] + HDF5_jll v2.1.2+0
+  [8fd58aa0] + HiGHS_jll v1.15.1+0
+  [e33a78d0] + Hwloc_jll v2.14.0+0
+  [94ce4f54] + Libiconv_jll v1.18.0+0
+  [b5ada748] + MPIABI_jll v0.1.5+0
+  [7cb0a576] + MPICH_jll v5.0.1+0
+  [f1f71cc9] + MPItrampoline_jll v5.5.6+0
+  [9237b28f] + MicrosoftMPI_jll v10.1.4+3
+  [656ef2d0] + OpenBLAS32_jll v0.3.33+2
+  [fe0851c0] + OpenMPI_jll v5.0.11+0
+  [efe28fd5] + OpenSpecFun_jll v0.5.6+0
+⌅ [02c8fc9c] + XML2_jll v2.13.9+0
+  [a65dc6b1] + Xorg_libpciaccess_jll v0.19.0+0
+⌅ [2b3700d1] + aws_c_auth_jll v0.9.6+0
+  [70f11efc] + aws_c_cal_jll v0.9.13+0
+  [73048d1d] + aws_c_common_jll v0.12.6+0
+  [73a04cd5] + aws_c_compression_jll v0.3.2+0
+  [3254fc65] + aws_c_http_jll v0.10.13+0
+  [13c41daa] + aws_c_io_jll v0.26.3+0
+⌅ [bd1f34fb] + aws_c_s3_jll v0.11.5+0
+  [1282aa60] + aws_c_sdkutils_jll v0.2.4+1
+  [b2a88e68] + aws_checksums_jll v0.2.10+0
+  [c4b69c83] + dlfcn_win32_jll v1.4.2+0
+  [477f73a3] + libaec_jll v1.1.7+0
+  [9aeb927a] + mpif_jll v0.1.7+0
+  [cddc5d3d] + s2n_tls_jll v1.7.3+0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] + Dates v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [f43a241f] + Downloads v1.7.0
+  [7b1f6079] + FileWatching v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [4af54fe1] + LazyArtifacts v1.11.0
+  [b27032c2] + LibCURL v0.6.4
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] ~ LinearAlgebra ⇒ v1.12.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [a63ad114] + Mmap v1.11.0
+  [ca575930] + NetworkOptions v1.3.0
+  [44cfe95a] + Pkg v1.12.1
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] + Random v1.11.0
+  [ea8e919c] + SHA v0.7.0
+  [9e88b42a] + Serialization v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.12.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] + TOML v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [8dfed614] + Test v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.3.0+1
+  [deac9b47] + LibCURL_jll v8.15.0+0
+  [e37daf67] + LibGit2_jll v1.9.0+0
+  [29816b5a] + LibSSH2_jll v1.11.3+1
+  [14a3606d] + MozillaCACerts_jll v2025.11.4
+  [4536629a] + OpenBLAS_jll v0.3.29+0
+  [05823500] + OpenLibm_jll v0.8.7+0
+  [458c3c95] + OpenSSL_jll v3.5.4+0
+  [bea87d4a] + SuiteSparse_jll v7.8.3+2
+  [83775a58] + Zlib_jll v1.3.1+2
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+  [8e850ede] + nghttp2_jll v1.64.0+1
+  [3f19e933] + p7zip_jll v17.7.0+0
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+Precompiling packages...
+    317.4 ms  ✓ InvertedIndices
+    305.3 ms  ✓ ElasticArrays
+    383.9 ms  ✓ PooledArrays
+    474.8 ms  ✓ Calculus
+    383.6 ms  ✓ MPIPreferences
+    336.8 ms  ✓ MicrosoftMPI_jll
+    735.4 ms  ✓ SentinelArrays
+    334.0 ms  ✓ dlfcn_win32_jll
+    382.3 ms  ✓ aws_c_common_jll
+   1232.6 ms  ✓ Crayons
+    426.4 ms  ✓ OpenSpecFun_jll
+    422.5 ms  ✓ libaec_jll
+   1098.5 ms  ✓ StringManipulation
+    410.6 ms  ✓ OpenBLAS32_jll
+    329.8 ms  ✓ s2n_tls_jll
+    366.6 ms  ✓ HiGHS_jll
+    305.8 ms  ✓ CodecBzip2
+    367.7 ms  ✓ XML2_jll
+   1144.4 ms  ✓ Measurements
+   1596.8 ms  ✓ MPItrampoline_jll
+   2409.7 ms  ✓ MutableArithmetics
+   2557.7 ms  ✓ aws_c_cal_jll
+   2584.8 ms  ✓ aws_checksums_jll
+   1745.3 ms  ✓ aws_c_sdkutils_jll
+   1026.4 ms  ✓ aws_c_compression_jll
+    567.6 ms  ✓ StructUtils → StructUtilsMeasurementsExt
+   1671.2 ms  ✓ SpecialFunctions
+    292.8 ms  ✓ DiffRules
+   1667.9 ms  ✓ Hwloc_jll
+    458.9 ms  ✓ MPIABI_jll
+   2657.0 ms  ✓ aws_c_io_jll
+    547.1 ms  ✓ OpenMPI_jll
+   1825.7 ms  ✓ Measurements → MeasurementsSpecialFunctionsExt
+   3552.0 ms  ✓ ForwardDiff
+   2526.7 ms  ✓ MPICH_jll
+    946.6 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+    530.6 ms  ✓ mpif_jll
+   4112.5 ms  ✓ aws_c_http_jll
+   4008.4 ms  ✓ aws_c_auth_jll
+  12855.4 ms  ✓ PrettyTables
+   8049.3 ms  ✓ MPI
+   3094.4 ms  ✓ aws_c_s3_jll
+   4636.7 ms  ✓ HDF5_jll
+  22309.2 ms  ✓ MathOptInterface
+   8945.7 ms  ✓ HDF5
+   1627.2 ms  ✓ MathOptIIS
+   2066.9 ms  ✓ HDF5 → MPIExt
+  22754.6 ms  ✓ DataFrames
+   8149.1 ms  ✓ HiGHS
+   7924.3 ms  ✓ Carlo
+   4266.4 ms  ✓ StochasticSeriesExpansion
+  51 dependencies successfully precompiled in 46 seconds. 83 already precompiled.

@@ -1,0 +1,187 @@
+{
+  "status": "COMPLETED",
+  "software": "StochasticSeriesExpansion.jl 0.1.2 / Carlo.jl 0.3.4 (abstract-loop SSE); custom AKLTChain <: AbstractModel supplying the spin-1 bilinear-biquadratic bond h = S.S + (1/3)(S.S)^2 in a sublattice-gauged Sz basis. Local 10-rank MPI; hpc2 cluster pipeline validated + cross-checked (jobs 10020697, 10020849).",
+  "method_route": "method-qmc -> SSE (using-sse). AKLT energy e0/site is a thermal observable (beta->large ground-state projection), so it IS expressible by SSE. The bilinear part is sign-free after a sublattice z-rotation, but the biquadratic double-spin-flip <+1,-1|h|-1,+1>=+1/3 is an IRREDUCIBLE positive off-diagonal (no single-site basis removes it), giving an exponential sign problem <sign> ~ exp(-0.08*beta*L).",
+  "runs": [
+    {
+      "size": 8,
+      "observable": "e0_per_site",
+      "value": -0.66016,
+      "value_err": 0.00692,
+      "oracle": -0.666667,
+      "rel_err": 0.00976,
+      "beta_extrap": "expfit(gap=1.46, n=3)",
+      "betas": [
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ],
+      "usable_beta_points": 3,
+      "monotonic": true,
+      "min_sign": 0.0114,
+      "signs": {
+        "4.0": 0.0728,
+        "5.0": 0.0382,
+        "6.0": 0.0207,
+        "7.0": 0.0114
+      },
+      "controlled": true,
+      "slurm_job": 10020849,
+      "compute": "local 10-rank MPI; cross-checked on hpc2",
+      "core_h": 0.7639
+    },
+    {
+      "size": 10,
+      "observable": "e0_per_site",
+      "value": -0.66304,
+      "value_err": 0.01193,
+      "oracle": -0.666667,
+      "rel_err": 0.00544,
+      "beta_extrap": "expfit(gap=0.84, n=4)",
+      "betas": [
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ],
+      "usable_beta_points": 4,
+      "monotonic": true,
+      "min_sign": 0.0059,
+      "signs": {
+        "4.0": 0.0478,
+        "5.0": 0.0217,
+        "6.0": 0.0107,
+        "7.0": 0.0059
+      },
+      "controlled": true,
+      "slurm_job": 10020697,
+      "compute": "local 10-rank MPI; cross-checked on hpc2",
+      "core_h": 0.775
+    },
+    {
+      "size": 12,
+      "observable": "e0_per_site",
+      "value": -0.66004,
+      "value_err": 0.04069,
+      "oracle": -0.666667,
+      "rel_err": 0.00993,
+      "beta_extrap": "expfit(gap=0.73, n=3)",
+      "betas": [
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ],
+      "usable_beta_points": 3,
+      "monotonic": true,
+      "min_sign": 0.0029,
+      "signs": {
+        "4.0": 0.0305,
+        "5.0": 0.0125,
+        "6.0": 0.0054,
+        "7.0": 0.0029
+      },
+      "controlled": true,
+      "slurm_job": 10020849,
+      "compute": "local 10-rank MPI; cross-checked on hpc2",
+      "core_h": 0.925
+    },
+    {
+      "size": 14,
+      "observable": "e0_per_site",
+      "value": -0.65928,
+      "value_err": 0.00467,
+      "oracle": -0.666667,
+      "rel_err": 0.01107,
+      "beta_extrap": "raw-max-usable-beta (scan broke: cannot extrapolate)",
+      "betas": [
+        4.0,
+        5.0,
+        6.0
+      ],
+      "usable_beta_points": 2,
+      "monotonic": true,
+      "min_sign": 0.0022,
+      "signs": {
+        "4.0": 0.0189,
+        "5.0": 0.007,
+        "6.0": 0.0022
+      },
+      "controlled": false,
+      "slurm_job": null,
+      "compute": "local 10-rank MPI",
+      "core_h": 2.1917
+    },
+    {
+      "size": 16,
+      "observable": "e0_per_site",
+      "value": -0.63685,
+      "value_err": 0.00262,
+      "oracle": -0.666667,
+      "rel_err": 0.04472,
+      "beta_extrap": "raw-max-usable-beta (scan broke: cannot extrapolate)",
+      "betas": [
+        4.0,
+        5.0
+      ],
+      "usable_beta_points": 1,
+      "monotonic": true,
+      "min_sign": 0.0036,
+      "signs": {
+        "4.0": 0.0115,
+        "5.0": 0.0036
+      },
+      "controlled": false,
+      "slurm_job": null,
+      "compute": "local 10-rank MPI",
+      "core_h": 2.0972
+    }
+  ],
+  "cluster_cross_check": {
+    "jobs": {
+      "10020697": {
+        "Ls": "10",
+        "sweeps": 500000,
+        "core_h": 0.046
+      },
+      "10020849": {
+        "Ls": "8,10,12",
+        "sweeps": 1500000,
+        "core_h": 0.089
+      }
+    },
+    "highlights": [
+      {
+        "L": 8,
+        "beta": 6,
+        "energy": -0.66576,
+        "err": 0.0094,
+        "job": 10020849,
+        "note": "on -2/3 within 0.1 sigma"
+      },
+      {
+        "L": 10,
+        "beta": 5,
+        "energy": -0.65522,
+        "err": 0.01325,
+        "job": 10020697,
+        "note": "matches local -0.6515 +/- 0.0036"
+      },
+      {
+        "L": 12,
+        "beta": 5,
+        "energy": -0.67227,
+        "err": 0.01255,
+        "job": 10020849,
+        "note": "consistent with local -0.6491 within ~2 sigma (lower stats)"
+      }
+    ],
+    "total_core_h": 0.135
+  },
+  "largest_controlled_size": 12,
+  "local_core_h": 6.753,
+  "cluster_core_h": 0.135,
+  "total_core_h": 6.888,
+  "stop_reason": "Exponential sign problem from the biquadratic term caps the reachable size. <sign> ~ exp(-0.08*beta*L) collapses to O(1e-3) by L~12-14 at the beta~6-7 needed for ground-state projection, so the beta-extrapolated e0/site stays consistent with the exact -2/3 (rel_err <~1%) only up to L=12; beyond that the sign variance makes the estimate uncontrolled. This is a sign-problem limit, NOT observable-inexpressibility (energy is a thermal expectation value) and NOT a domain exclusion (method-qmc SSE covers sign-free spin models; the model card asserts QMC-applicable). QMC is far outmatched here by the aklt-chain--mps cell (exact chi=2 MPS, rel_err 5e-16 at L=inf)."
+}
