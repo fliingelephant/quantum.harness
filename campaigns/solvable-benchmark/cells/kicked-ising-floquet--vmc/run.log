@@ -1,0 +1,67 @@
+# run.log — kicked-ising-floquet × vmc
+# base commit b1cc1f5f53186183cbabd341dc8d563991d0e240
+# verdict: UNSUITABLE (observable-inexpressibility). No VMC run, no cluster submission.
+
+## 1. Brief + oracle
+- brief.md: method FIXED = vmc; scored observable = disorder-averaged spectral form
+  factor K(t)=<|tr U_F^t[h]|^2>_h of the self-dual kicked Ising Floquet map
+  U_F=e^{-iH_K}e^{-iH_I}, |J|=|b|=π/4, PBC. UNSUITABLE only with a verbatim
+  file:line quote proving domain-exclusion or observable-inexpressibility;
+  efficiency/routing advice → attempt.
+- Ran the oracle myself (brief-sanctioned, local, read-only):
+    cd .knowledge/solvable && uv run python kicked-ising-floquet/oracle.py --L 8 --nreal 48 --tmax 5 --seed 7
+  → twoway_UF_residual = 3.83e-15 (code anchor, ORACLE.md:25; NOT a scored observable)
+  → self-dual  K(1..5) = 0.730, 1.805, 4.270, 3.739, 10.064   (BKP odd-t target 2t-1: 1,·,5,·,9)
+  → control    K(1..5) = 6.297, 3.643, 8.375, 6.538,  9.161   (b=π/5, off band)
+  Only scored physics observable = K(t) (ORACLE.md:13,15,19). Reproduced by scope_gate.py.
+
+## 2. Method card — full scan (SKILL.md + references/vmc-methodology.md)
+- grep of the WHOLE skill dir for time-evolution/dynamics/floquet/trace/spectrum/
+  eigenphase/excited/unitary: the ONLY dynamics hits are t-VMC, all flagged out of scope:
+    vmc-methodology.md:29-30  "The whole method is *zero-temperature, ground-state* by
+      default; finite-T and real-time variants exist (t-VMC, Section 4 note) but are
+      out of scope here except where noted."
+    :173-174, :185  t-VMC = only the abstract EOM δθ̇=−iS⁻¹F + 'pseudo-inverse mandatory';
+      NO sampler / observable / validation route.
+  No excited-state / full-spectrum / eigenphase / trace route exists anywhere in the card.
+- VMC output space (verbatim): a variational GROUND-STATE energy, upper bound on E_0 of a
+  Hermitian H bounded below — vmc-methodology.md:17-20, :32-33; SKILL.md:34, :59 — plus
+  single-state expectations <ψ_θ|Ô|ψ_θ>. SKILL.md:17 enumerates the domain (ansatz /
+  training / energy / variance / sign-problem); none is a spectral trace.
+
+## 3. Suitability judgement
+- The observable K(t)=<|tr U_F^t|^2>_h is (i) a TRACE over the full 2^L Hilbert space
+  (tr U_F^t=Σ_n e^{-iφ_n t}, an infinite-temperature unweighted sum over ALL quasi-energies
+  — a two-point correlation of the eigenphase spectrum), (ii) of a UNITARY Floquet operator
+  with no ground state and no lower bound (the Rayleigh-quotient principle vmc-methodology.md:17-20
+  cannot even be posed), (iii) at REAL Floquet times (t-VMC territory, out of scope).
+  It is neither a ground-state energy nor a single-state expectation ⇒ DISJOINT from VMC's
+  output ⇒ no (value, oracle, rel_err) triple ⇒ observable-inexpressibility.
+- Three escapes considered and closed on STRUCTURE (not efficiency):
+    (1) full spectrum via excited states — no such route in card; U_F unitary (no GS); 2^L opts.
+    (2) t-VMC + typicality (tr≈d·<r|U_F^t|r>) — out of scope; not VMC; single-state, not a trace;
+        self-dual = dual-unitary maximal scrambling → volume-law entanglement no poly NQS holds.
+    (3) MF-style factorized trace — that is a mean-field DECOUPLING OF THE OPERATOR (method-mf's
+        move, U_F→⊗_j u_j); VMC approximates the STATE, never the operator ⇒ move unavailable.
+
+## 4. Calibration against closed siblings (brief points to row + column)
+- ising-2d-onsager--vmc → UNSUITABLE, IDENTICAL card:line vmc-methodology.md:29-30 (finite-T
+  out of scope). Direct same-method precedent; the SFF is finite-T's extreme + real-time + full-spectrum.
+- kicked-ising-floquet--mcrg → UNSUITABLE, SAME observable, SAME primary ground (output space
+  {couplings, exponents} disjoint from the spectral trace).
+- kicked-ising-floquet--mf → COMPLETED (rel_err ~304 at t=3): Weiss decoupling factorizes the
+  trace into a genuine but wrong K(t)=g(t)^L. This fixes the COMPLETED/UNSUITABLE line: it is
+  whether the method's NATIVE output can form a K(t) triple — MF yes, MCRG no, VMC no.
+- aklt-chain--vmc (L=16), toric-code--vmc (L=5) → COMPLETED on genuine GROUND-STATE targets:
+  confirms VMC attempts whenever the observable IS a ground-state energy. The SFF is not.
+
+## 5. Compute / accounting
+- No cluster submission via scripts/harness_slurm.sh; no raw sbatch; no local physics run.
+  Only local read-only oracle + scope_gate.py execution (brief-sanctioned validation).
+- sacct: none for this cell (0 jobs, CPUTimeRaw = 0 s = 0.0 core·h). Caps trivially met.
+- Remote workdir /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--vmc/ never created —
+  nothing to delete. deviations.jsonl untouched (no deviation: no compute).
+
+## 6. Contention
+- None. The verdict is doubly anchored (same-method + same-observable precedents) and the
+  COMPLETED/UNSUITABLE dividing line is exactly the MF-vs-MCRG contrast within this very row.
