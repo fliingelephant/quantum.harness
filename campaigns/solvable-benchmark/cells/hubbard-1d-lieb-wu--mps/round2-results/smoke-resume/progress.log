@@ -1,0 +1,18 @@
+PHASE1 interrupted run (maxiter=25, expect exit 3, checkpoint written)
+PROGRESS stage=construct D=8 L_cell=2 tol=1.0e-10 maxiter=25 blas_threads=4 wall_budget_s=1.0e18
+PROGRESS iter=1 D=8 e0=3.7477099062260955e-01 density=1.072184307388e+00 bnorm=4.373763e-01 wall_s=128.8955
+PROGRESS iter=10 D=8 e0=-5.6929191960468950e-01 density=9.999998719184e-01 bnorm=1.376385e-03 wall_s=129.5205
+PROGRESS iter=20 D=8 e0=-5.6934568971324317e-01 density=9.999999999491e-01 bnorm=4.355804e-05 wall_s=130.2755
+┌ Warning: VUMPS cancel 25:	obj = -5.138691646079e+00	err = 1.0903124490e-05	time = 16.32 sec
+└ @ MPSKit ~/harness-runs/hubbard-1d-lieb-wu--mps/depot/packages/MPSKit/NXsUL/src/algorithms/groundstate/vumps.jl:83
+RESULT D=8 e0=-5.6934582304567027e-01 oracle=-5.7372936789845452e-01 rel_err=7.640440e-03 density=9.999999999969e-01 bnorm=1.059039e-05 converged=false resumed=false wall_guard=false wall_s=60.378
+PHASE2 resume to convergence (expect exit 0)
+PROGRESS stage=construct D=8 L_cell=2 tol=1.0e-10 maxiter=500 blas_threads=4 wall_budget_s=1.0e18
+PROGRESS stage=resume init=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--mps/ckpt-smoke-d8.bin
+PROGRESS iter=1 D=8 e0=-5.6934582665611688e-01 density=9.999999999982e-01 bnorm=7.980485e-06 wall_s=123.6447
+PROGRESS iter=10 D=8 e0=-5.6934583136701367e-01 density=1.000000000000e+00 bnorm=6.245085e-07 wall_s=124.1735
+PROGRESS iter=20 D=8 e0=-5.6934583139590078e-01 density=1.000000000000e+00 bnorm=3.679500e-08 wall_s=124.9063
+PROGRESS iter=30 D=8 e0=-5.6934583139600248e-01 density=1.000000000000e+00 bnorm=2.167791e-09 wall_s=125.0132
+PROGRESS iter=40 D=8 e0=-5.6934583139599737e-01 density=1.000000000000e+00 bnorm=1.277145e-10 wall_s=125.1141
+RESULT D=8 e0=-5.6934583139599537e-01 oracle=-5.7372936789845452e-01 rel_err=7.640426e-03 density=1.000000000000e+00 bnorm=9.621985e-11 converged=true resumed=true wall_guard=false wall_s=71.718
+SMOKE-OK

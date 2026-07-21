@@ -1,0 +1,41 @@
+hubbard-1d-lieb-wu--mps run log (round 2, supersedes killed round; banked evidence retained)
+hamiltonian=H=-t sum_{i,sigma}(c†_{i,sigma}c_{i+1,sigma}+h.c.)+U sum_i n_up n_dn; t=1; U=4; half filling; infinite chain (thermodynamic limit)
+route=VUMPS infinite uniform MPS, 2-site cell, fZ2 fermion parity, tol bnorm<=1e-10 (skills/method-mps -> /using-mpskit)
+oracle_command=cd .knowledge/solvable && uv run python hubbard-1d-lieb-wu/oracle.py --U 4.0
+oracle_e0_thermodynamic=-0.5737293678984545
+
+[validation]
+run D=64 job=10015835 i64m512u 4c COMPLETED elapsed_s=237 core_h=0.263 e0=-0.57368823360996979 rel_err=7.1696e-05 bnorm=9.72e-11 converged=true
+  bit-identical to banked killed-round D=64 -> env + script + timing instrumentation reproduce exactly (bug gate PASSED)
+
+[infrastructure]
+thread_probe job=10015836 32c cancelled after hours PENDING (queue starvation); no banked probe data existed; speedup instead measured in-run
+smoke_resume job=10017222 debug 4c COMPLETED core_h=0.304: D=8 interrupt(maxiter=25,exit 3)->resume->converged exit 0; resumed fixed point matches banked scratch e0 to 6e-15 (resume machinery PROVEN)
+
+[frontier D=256 checkpoint chain, 16 BLAS threads, ckpt-d256.bin every 20 iters + wall-guard exit 5]
+leg A job=10017262 i64m512r 2:40:23 core_h=42.769 iters 1..820  bnorm 2.89e-10 (guard 9600s; JIT 124s; early 5.4 s/iter, late 20.3 s/iter)
+leg 1 job=10022428 debug 25:20 core_h=6.756 iters ->878 bnorm 2.05e-10 (guard 1500s; 25.1 s/iter on debug node)
+leg 2 job=10022536 debug 27:43 core_h=7.391 iters ->941 bnorm 1.44e-10 (guard 1650s)
+leg 3 job=10022537 debug 28:04 core_h=7.484 iters ->1004 bnorm 1.026e-10 (guard 1650s)
+leg 4 job=10022538 debug 06:59 core_h=1.862 iters ->1015 bnorm 9.66e-11 CONVERGED exit 0
+frontier result: e0=-0.57372784187049541 oracle=-0.5737293678984545 rel_err=2.6598e-06 density=1.000000 variational bound respected (e0 > oracle)
+rel_err consistency: banked ladder rel_err ~ D^-2.4 (D=64 7.17e-5, D=128 1.37e-5, D=256 2.66e-6 with ratio 5.15 per doubling) -> finite-entanglement truncation, as expected for the gapless spin sector
+
+[thread-scaling measurement (RESET requirement, in-run)]
+16 threads vs banked 4-thread baseline: loose phase ~7.0 vs 9.2 s/iter (1.3x), tight phase ~20.3 vs ~35 s/iter (1.7x) -> 16c is the widest that measurably helps; wider wastes core-h (small fZ2 blocks + serial permutations)
+
+[re-routing events]
+10021325 (continuation, i64m512r 16c 1:45) cancelled after ~3h PENDING with est. start +2 days; probe-partitions live: zero idle nodes on i64m512u/i64m512r/a128m512u -> finish re-routed to instant-start debug legs chained via --dependency=afterany (self-driving, terminal no-op leg exits 0)
+
+[accounting, sacct CPUTimeRAW]
+round2 jobs 10015835,10015836,10017222,10017262,10021325,10022428,10022536,10022537,10022538 -> 240588 core-s = 66.830 core-h (cancelled-pending = 0)
+killed round (banked sacct.tsv) = 112096 core-s = 31.138 core-h
+cell lifetime total = 97.968 core-h (fuse 200); largest single run 42.769 core-h (<=100); longest wall 2:40:23 (<=3:00)
+
+[stop decision]
+D=512 projects >=5x per-iteration cost x >=1000 iterations at measured 16t rate (~15-20 h -> 240-320 core-h chained) -> exceeds remaining budget; width cannot buy it (measured 1.3-1.7x). Stopped at converged D=256 frontier.
+
+[artifacts]
+scripts: hubbard_mps.jl (checkpoint/resume/wall-guard), run_frontier.sh, run_d256_frontier.sbatch, run_d256_continue.sbatch, run_d256_debugleg.sbatch, smoke_resume.sbatch, thread_probe.sbatch (unused), banked run_rung.sh + run_d*.sbatch
+data: round2-results/{d256-frontier/(5 rungs+logs+meta), d64-validation/, smoke-resume/, sacct-round2.tsv}; banked ladder in campaigns/solvable-benchmark/salvage-results/hubbard-1d-lieb-wu--mps/
+remote_cleanup=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--mps + repo results/hubbard-1d-lieb-wu--mps + shipped scripts deleted after final fetch
