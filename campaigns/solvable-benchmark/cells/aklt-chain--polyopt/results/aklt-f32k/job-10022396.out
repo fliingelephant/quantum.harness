@@ -1,0 +1,11 @@
+PROGRESS phase=job-start run=aklt-f32k L_list=32768 order=2 cs=MMD ts=MMD bondcubic=0 cpus=8 node=cpu1-46
+PROGRESS phase=environment-reuse project=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--polyopt/env
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--polyopt/env
+PROGRESS phase=size-start run=aklt-f32k L=32768
+PROGRESS phase=build size=32768 order=2 cs=MMD ts=MMD pbc=true bondcubic=false
+PROGRESS phase=ham-built size=32768 bonds=32768 terms=393216 ham_build_s=41.14
+PROGRESS phase=assembled size=32768 cliques=32766 max_basis=64 assembly_s=5058.03
+PROGRESS phase=relaxed size=32768 relax_build_s=1954.82
+PROGRESS phase=solved size=32768 status=ALMOST_OPTIMAL e0_lb_per_site=-0.7499999920145365 e0_lb_per_bond=-0.7499999920145365 rel_err=0.12499998802180479 valid=true solve_wall_s=1340.51
+PROGRESS phase=manifest path=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--polyopt/results/aklt-f32k/manifest-L32768.json status=ALMOST_OPTIMAL e0_lb_per_site=-0.7499999920145365
+PROGRESS phase=run-complete run=aklt-f32k job=10022396
