@@ -1,0 +1,14 @@
+{
+  "model": "toric-code", "method": "ltrg", "engine": "ltrg",
+  "W": 3, "L": 3, "n_qubits": 18, "Dc": 2,
+  "free_energy_per_qubit": [
+    {"beta": 0.5000, "f_ltrg": -1.62673685037316, "f_analytic": -1.62673685037316, "rel_err": 1.3650e-16, "disc": 2.22e-16},
+    {"beta": 1.0000, "f_ltrg": -1.13611537876511, "f_analytic": -1.13611537876511, "rel_err": 1.9544e-16, "disc": 0.00e+00},
+    {"beta": 2.0000, "f_ltrg": -1.03917586152579, "f_analytic": -1.03917586152687, "rel_err": 1.0406e-12, "disc": 2.22e-16}
+  ],
+  "free_energy_max_rel_err": 1.0406e-12,
+  "gsd": {"value": 4.0000000000, "oracle": 4, "rel_err": 3.7748e-15},
+  "gap_pair": {"value": 3.998451, "oracle": 4, "rel_err": 3.8728e-04, "fit_points": 40},
+  "residual_entropy_ln_gsd": 1.3862943611, "ln4": 1.3862943611,
+  "grid_csv": "/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/grid_3x3.csv"
+}

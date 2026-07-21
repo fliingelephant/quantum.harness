@@ -1,0 +1,14 @@
+{
+  "model": "toric-code", "method": "ltrg", "engine": "ltrg",
+  "W": 12, "L": 12, "n_qubits": 288, "Dc": 2,
+  "free_energy_per_qubit": [
+    {"beta": 0.5000, "f_ltrg": -1.62652337503644, "f_analytic": -1.62652337503645, "rel_err": 4.0954e-16},
+    {"beta": 1.0000, "f_ltrg": -1.12692801104297, "f_analytic": -1.12692801104297, "rel_err": 0.0000e+00},
+    {"beta": 2.0000, "f_ltrg": -1.00909268059047, "f_analytic": -1.00909268059047, "rel_err": 2.2004e-16}
+  ],
+  "free_energy_max_rel_err": 4.0954e-16,
+  "gsd": {"value": 3.9999999999, "oracle": 4, "rel_err": 2.2847e-11},
+  "gap_pair": {"value": 3.595336, "oracle": 4, "rel_err": 1.0117e-01},
+  "residual_entropy_ln_gsd": 1.3862943611, "ln4": 1.3862943611,
+  "grid_csv": "grid_12x12.csv"
+}

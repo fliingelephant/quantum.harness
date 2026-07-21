@@ -1,0 +1,175 @@
+{
+ "status": "COMPLETED",
+ "software": "ITensors.jl (LTRG: SVD-truncated boundary-MPS contraction of the Trotter-exact 2D classical tensor network, Dc=2; Julia 1.12, multithreaded row-apply)",
+ "runs": [
+  {
+   "size": 18,
+   "observable": "gsd",
+   "value": 4.0,
+   "oracle": 4,
+   "rel_err": 3.7748e-15,
+   "slurm_job": 10018718,
+   "core_h": 4.0644
+  },
+  {
+   "size": 18,
+   "observable": "gap_pair",
+   "value": 3.998451,
+   "oracle": 4,
+   "rel_err": 0.00038728,
+   "slurm_job": 10018718,
+   "core_h": 4.0644
+  },
+  {
+   "size": 18,
+   "observable": "free_energy_per_qubit (beta=0.5,1,2)",
+   "value": -1.03917586152579,
+   "oracle": -1.03917586152687,
+   "rel_err": 1.0406e-12,
+   "slurm_job": 10018718,
+   "core_h": 4.0644
+  },
+  {
+   "size": 200,
+   "observable": "gsd",
+   "value": 4.0000000001,
+   "oracle": 4,
+   "rel_err": 2.2627e-11,
+   "slurm_job": 10018718,
+   "core_h": 4.0644
+  },
+  {
+   "size": 200,
+   "observable": "gap_pair",
+   "value": 3.985414,
+   "oracle": 4,
+   "rel_err": 0.0036464,
+   "slurm_job": 10018718,
+   "core_h": 4.0644
+  },
+  {
+   "size": 200,
+   "observable": "free_energy_per_qubit (beta=0.5,1,2)",
+   "value": -1.00920155602033,
+   "oracle": -1.00920155602033,
+   "rel_err": 8.8008e-16,
+   "slurm_job": 10018718,
+   "core_h": 4.0644
+  },
+  {
+   "size": 288,
+   "observable": "free_energy_per_qubit (beta=0.5,1,2)",
+   "value": -1.00909268059047,
+   "oracle": -1.00909268059047,
+   "rel_err": 2.2004e-16,
+   "slurm_job": 10018718,
+   "core_h": 4.0644
+  },
+  {
+   "size": 512,
+   "observable": "free_energy_per_qubit (beta=0.5,1,2)",
+   "value": -1.00907512900801,
+   "oracle": -1.00907512900801,
+   "rel_err": 1.9704e-16,
+   "slurm_job": 10018718,
+   "core_h": 4.0644
+  },
+  {
+   "size": 800,
+   "observable": "free_energy_per_qubit (beta=0.5,1,2)",
+   "value": -1.00907496449928,
+   "oracle": -1.00907496449928,
+   "rel_err": 1.2286e-15,
+   "slurm_job": 10018718,
+   "core_h": 4.0644
+  },
+  {
+   "size": 968,
+   "observable": "free_energy_per_qubit (beta=0.5,1,2)",
+   "value": -1.00907496397949,
+   "oracle": -1.00907496397948,
+   "rel_err": 9.6926e-15,
+   "slurm_job": 10018718,
+   "core_h": 4.0644
+  },
+  {
+   "size": 1152,
+   "observable": "free_energy_per_qubit (beta=0.5,1,2)",
+   "value": -1.00907496395946,
+   "oracle": -1.0090749639595,
+   "rel_err": 3.9609e-14,
+   "slurm_job": 10018781,
+   "core_h": 85.5111
+  },
+  {
+   "size": 1352,
+   "observable": "free_energy_per_qubit (beta=1)",
+   "value": -1.12692801104296,
+   "oracle": -1.12692801104297,
+   "rel_err": 1.064e-14,
+   "slurm_job": 10022430,
+   "core_h": 1.9689
+  },
+  {
+   "size": 1568,
+   "observable": "free_energy_per_qubit (beta=1)",
+   "value": -1.12692801104294,
+   "oracle": -1.12692801104297,
+   "rel_err": 3.2314e-14,
+   "slurm_job": 10022431,
+   "core_h": 6.1156
+  }
+ ],
+ "largest_size_qubits": 1568,
+ "oracle_note": "oracle.py constants (L-independent, topological): gsd=4 recovered as exp(S(beta->inf)) residual entropy; gap_pair=4 from the low-T activation slope of u+1. Free-energy oracle is the analytic commuting-stabilizer partition function Z=[(2cosh b)^N+(2sinh b)^N]^2 (N=W*L), ED-verified at L=2 and stated in the run record per the brief's analytic-reference clause.",
+ "submissions": [
+  {
+   "slurm_job": 10018718,
+   "partition": "debug",
+   "cpus": 8,
+   "state": "TIMEOUT",
+   "elapsed": "00:30:29",
+   "core_h": 4.0644,
+   "banked": "thermo W=3,10 (gsd, gap_pair, 120-point beta grid) + frontier f at W=12,16,20,22; W=24 rung cut by the 30-min debug cap"
+  },
+  {
+   "slurm_job": 10018781,
+   "partition": "i64m512r",
+   "cpus": 64,
+   "state": "TIMEOUT",
+   "elapsed": "01:20:10",
+   "core_h": 85.5111,
+   "banked": "frontier W=24 banked (serial row-apply, 775 s/beta); W=26 rung cut by the 80-min wall"
+  },
+  {
+   "slurm_job": 10020927,
+   "partition": "i64m512r",
+   "cpus": 64,
+   "state": "CANCELLED by 203727",
+   "elapsed": "00:00:00",
+   "core_h": 0.0,
+   "banked": "W=26/28 ladder with threaded apply; cancelled after ~4 h PENDING (slurm estimated start 1 week out) - re-routed to debug"
+  },
+  {
+   "slurm_job": 10022430,
+   "partition": "debug",
+   "cpus": 16,
+   "state": "COMPLETED",
+   "elapsed": "00:07:23",
+   "core_h": 1.9689,
+   "banked": "frontier W=26 rung, threaded row-apply, beta=1.0, nsteps=4"
+  },
+  {
+   "slurm_job": 10022431,
+   "partition": "debug",
+   "cpus": 16,
+   "state": "COMPLETED",
+   "elapsed": "00:22:56",
+   "core_h": 6.1156,
+   "banked": "frontier W=28 rung, threaded row-apply, beta=1.0, nsteps=2"
+  }
+ ],
+ "accounting_note": "runs sharing a slurm_job share that job's core_h; total_core_h sums sacct elapsed*AllocCPUS once per job",
+ "total_core_h": 97.66,
+ "stop_reason": "Reached W=L=28 torus (n=1568 qubits) with f rel_err 3.2e-14; LTRG is exact at boundary bond dimension Dc=2 for the commuting-stabilizer toric code (rank-2 row transfer matrix, product-state eigenvectors), so accuracy is size-independent and the frontier is set by the O(2^{3W/2}) boundary-SVD cost: W=30 needs ~8x the W=28 SVD time and exceeds the 30-min instant-start debug cap, while 64-core partitions were queue-stalled (est. start 1 week). Spent 97.66 of 200 core-h."
+}
