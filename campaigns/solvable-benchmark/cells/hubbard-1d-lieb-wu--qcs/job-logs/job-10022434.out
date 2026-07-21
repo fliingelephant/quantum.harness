@@ -1,0 +1,11 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+PROGRESS stack-smoke [CpuDevice(id=0)] 1.8.0
+Using Python 3.11.15 environment at: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qcs/.venv
+optax not installed, `optimizer` from jax backend cannot work
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+PROGRESS stack-smoke [CpuDevice(id=0)] tc=1.8.0 Ls=[14] cores=16
+PROGRESS setup {"L": 14, "U": 4.0, "boundary": "PBC", "cores": 16, "depths": [12], "e0_finite": -0.5777392217, "e0_thermo": -0.5737293678984545, "e_dimer_per_site": -0.414213562373095, "maxiter": 0, "n_pauli_terms": 99, "qubits": 28, "reference": "dimer-product", "seeds": [11], "t": 1.0, "wrap_sign": 1.0, "wrap_string_weight": 14}
+PROGRESS depth-start L=14 depth=12
+PROGRESS seed-done L=14 depth=12 seed=11 e_per_site=-0.432350530042 rel_err_thermo=2.4642e-01 rel_err_finite=0.2516510671198994 nit=0 zero_shot=True eval_s=557.6
+PROGRESS number-check {"N_dn": 7.0, "N_up": 7.0, "abs_dev": 0.0, "target": 7.0}
+PROGRESS completed L=14 best_depth=12 e_per_site=-0.432350530042 rel_err_thermo=2.4642e-01 rel_err_finite=0.2516510671198994 wall_s=1129.9

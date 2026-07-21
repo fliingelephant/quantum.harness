@@ -1,0 +1,234 @@
+{
+  "status": "COMPLETED",
+  "software": "TensorCircuit-NG 1.8.0 / JAX (CPU, complex128); jnp scan+remat statevector engine cross-validated against tc.Circuit+PauliStringSum2MVP in-job",
+  "method_route": "dimer-reference number-conserving Hamiltonian-variational ansatz VQE; exact full-statevector forward simulation; reverse-mode AD (custom-VJP quadratic-form energy); L-BFGS-B; cross-L warm transfer of translation-invariant angles; blocked Jordan-Wigner encoding (2L qubits)",
+  "jw_mapping_cost": "H gains 4 wrap-bond Pauli strings of weight L (O(L) extra Pauli weight); within the fixed-number sector the ansatz JW wrap string reduces to a parity sign wrap_sign=(-1)^{L/2+1}, so ansatz gates stay 2-local \u2014 mapping overhead scales as O(L), negligible vs the 2^{2L} statevector",
+  "runs": [
+    {
+      "size": 6,
+      "observable": "e0_per_site",
+      "value": -0.4117662149545747,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.2822988712206658,
+      "oracle_finite_L": -0.6114510298121615,
+      "rel_err_finite_L": 0.32657531858099936,
+      "best_depth": 8,
+      "zero_shot": false,
+      "reference_state": "neel",
+      "slurm_job": 10017109,
+      "role": "neel-baseline",
+      "core_h": 1.64,
+      "checks": {
+        "gradient_ad_fd": 4.665554609317724e-10,
+        "number_dev": 0.0,
+        "tc_crosscheck": null,
+        "anchor_max_diff": null
+      }
+    },
+    {
+      "size": 4,
+      "observable": "e0_per_site",
+      "value": -0.5256871208655031,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.08373677507380893,
+      "oracle_finite_L": -0.5256871208655202,
+      "rel_err_finite_L": 3.252397462406394e-14,
+      "best_depth": 8,
+      "zero_shot": false,
+      "reference_state": "dimer-product",
+      "slurm_job": 10017306,
+      "role": "validation",
+      "core_h": 0.026,
+      "checks": {
+        "gradient_ad_fd": 2.5675794823598608e-11,
+        "number_dev": 0.0,
+        "tc_crosscheck": 1.1102230246251565e-16,
+        "anchor_max_diff": 9.159339953157541e-16
+      }
+    },
+    {
+      "size": 6,
+      "observable": "e0_per_site",
+      "value": -0.6109309488596143,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.06484168850799382,
+      "oracle_finite_L": -0.6114510298121582,
+      "rel_err_finite_L": 0.0008505684465093268,
+      "best_depth": 8,
+      "zero_shot": false,
+      "reference_state": "dimer-product",
+      "slurm_job": 10017306,
+      "role": "validation",
+      "core_h": 0.161,
+      "checks": {
+        "gradient_ad_fd": 4.8860649901061315e-11,
+        "number_dev": 4.440892098500626e-16,
+        "tc_crosscheck": 5.551115123125783e-17,
+        "anchor_max_diff": 1.3877787807814457e-15
+      }
+    },
+    {
+      "size": 8,
+      "observable": "e0_per_site",
+      "value": -0.5573966910767039,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.028467562818993448,
+      "oracle_finite_L": -0.5754407874986507,
+      "rel_err_finite_L": 0.03135699938890608,
+      "best_depth": 8,
+      "zero_shot": false,
+      "reference_state": "dimer-product",
+      "slurm_job": 10017306,
+      "role": "validation",
+      "core_h": 1.204,
+      "checks": {
+        "gradient_ad_fd": 2.1770102940407016e-10,
+        "number_dev": 0.0,
+        "tc_crosscheck": null,
+        "anchor_max_diff": 1.582067810090848e-15
+      }
+    },
+    {
+      "size": 10,
+      "observable": "e0_per_site",
+      "value": -0.5797152285649068,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.010433247801795786,
+      "oracle_finite_L": -0.5834322635772533,
+      "rel_err_finite_L": 0.006370979536777655,
+      "best_depth": 12,
+      "zero_shot": false,
+      "reference_state": "dimer-product",
+      "slurm_job": 10017343,
+      "role": "frontier-ladder",
+      "core_h": 19.309,
+      "checks": {
+        "gradient_ad_fd": 1.2517760439312298e-10,
+        "number_dev": 0.0,
+        "tc_crosscheck": null,
+        "anchor_max_diff": null
+      }
+    },
+    {
+      "size": 12,
+      "observable": "e0_per_site",
+      "value": -0.5593746256982282,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.025020058242455248,
+      "oracle_finite_L": -0.5766961302015492,
+      "rel_err_finite_L": 0.030035756434272164,
+      "best_depth": 8,
+      "zero_shot": false,
+      "reference_state": "dimer-product",
+      "slurm_job": 10017343,
+      "role": "frontier-ladder",
+      "core_h": 76.762,
+      "checks": {
+        "gradient_ad_fd": 1.7513784172917823e-10,
+        "number_dev": null,
+        "tc_crosscheck": null,
+        "anchor_max_diff": null
+      }
+    },
+    {
+      "size": 14,
+      "observable": "e0_per_site",
+      "value": -0.4323505300421749,
+      "oracle": -0.5737293678984545,
+      "rel_err": 0.24642077914565208,
+      "oracle_finite_L": -0.5777392217,
+      "rel_err_finite_L": 0.2516510671198994,
+      "best_depth": 12,
+      "zero_shot": true,
+      "reference_state": "dimer-product",
+      "slurm_job": 10022434,
+      "role": "zero-shot-transfer",
+      "core_h": 5.102,
+      "checks": {
+        "gradient_ad_fd": null,
+        "number_dev": 0.0,
+        "tc_crosscheck": null,
+        "anchor_max_diff": null
+      }
+    }
+  ],
+  "largest_size": 14,
+  "largest_optimized_size": 12,
+  "slurm_jobs": [
+    {
+      "slurm_job": 10017109,
+      "run_id": "hub-qcs-val-L6",
+      "role": "neel-baseline",
+      "state": "COMPLETED",
+      "alloc_cpus": 16,
+      "elapsed_s": 369,
+      "core_s": 5904,
+      "core_h": 1.64,
+      "start": "2026-07-20T23:05:43",
+      "end": "2026-07-20T23:11:52"
+    },
+    {
+      "slurm_job": 10017306,
+      "run_id": "val2",
+      "role": "validation",
+      "state": "COMPLETED",
+      "alloc_cpus": 16,
+      "elapsed_s": 313,
+      "core_s": 5008,
+      "core_h": 1.3911,
+      "start": "2026-07-20T23:31:29",
+      "end": "2026-07-20T23:36:42"
+    },
+    {
+      "slurm_job": 10017343,
+      "run_id": "frontier",
+      "role": "frontier-ladder",
+      "state": "TIMEOUT",
+      "alloc_cpus": 32,
+      "elapsed_s": 10808,
+      "core_s": 345856,
+      "core_h": 96.0711,
+      "start": "2026-07-21T10:11:05",
+      "end": "2026-07-21T13:11:13"
+    },
+    {
+      "slurm_job": 10021495,
+      "run_id": "salvage",
+      "role": "frontier-refine-cancelled",
+      "state": "CANCELLED by 203727",
+      "alloc_cpus": 32,
+      "elapsed_s": 0,
+      "core_s": 0,
+      "core_h": 0.0,
+      "start": "None",
+      "end": "2026-07-21T15:38:59"
+    },
+    {
+      "slurm_job": 10022434,
+      "run_id": "zeroshot14",
+      "role": "zero-shot-transfer",
+      "state": "COMPLETED",
+      "alloc_cpus": 16,
+      "elapsed_s": 1148,
+      "core_s": 18368,
+      "core_h": 5.1022,
+      "start": "2026-07-21T16:32:58",
+      "end": "2026-07-21T16:52:06"
+    },
+    {
+      "slurm_job": 10022435,
+      "run_id": "opt14",
+      "role": "frontier-opt-cancelled",
+      "state": "CANCELLED by 203727",
+      "alloc_cpus": 32,
+      "elapsed_s": 0,
+      "core_s": 0,
+      "core_h": 0.0,
+      "start": "None",
+      "end": "2026-07-21T16:56:05"
+    }
+  ],
+  "total_core_s": 375136,
+  "total_core_h": 104.2044,
+  "stop_reason": "Iteration-cost wall, not qubit count: one L=14 (28-qubit) energy evaluation costs 557.6 s on 16 CPUs (17.2 GB statevector, DRAM-bound), so L-BFGS-B at L=14 does not fit the 3 h walltime cap \u2014 frontier ladder (10017343) timed out after banking L=12 optimized (rel_err_thermo 2.50e-2), and the L=14 optimization re-submissions (10021495, 10022435) never left contested queues and were cancelled at 0 core\u00b7s. L=14 banked as a zero-shot cross-L transfer evaluation (rel_err_thermo 2.46e-1, nit=0). L=16 (32 qubits) needs a 68.7 GB complex128 statevector plus AD workspace \u2014 beyond the memory budget of available partitions. Spend 104.2 of 200 core\u00b7h."
+}

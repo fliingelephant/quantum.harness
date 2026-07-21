@@ -1,0 +1,119 @@
+PROGRESS environment-create root=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qcs
+Downloading cpython-3.12.13-linux-x86_64-gnu (download) (32.6MiB)
+ Downloaded cpython-3.12.13-linux-x86_64-gnu (download)
+Using CPython 3.12.13
+Resolved 16 packages in 735ms
+Downloading cpython-3.11.15-linux-x86_64-gnu (download) (29.5MiB)
+ Downloaded cpython-3.11.15-linux-x86_64-gnu (download)
+Using CPython 3.11.15
+Creating virtual environment at: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qcs/.venv
+Resolved 16 packages in 3ms
+Installed 11 packages in 6.95s
+ + graphviz==0.21
+ + h5py==3.16.0
+ + jax==0.10.2
+ + jaxlib==0.10.2
+ + ml-dtypes==0.5.4
+ + networkx==3.6.1
+ + numpy==2.4.6
+ + opt-einsum==3.4.0
+ + scipy==1.17.1
+ + tensorcircuit-ng==1.8.0
+ + tensornetwork-ng==0.5.1
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+PROGRESS stack-smoke [CpuDevice(id=0)] 1.8.0
+Using Python 3.11.15 environment at: /hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--qcs/.venv
+optax not installed, `optimizer` from jax backend cannot work
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+PROGRESS stack-smoke [CpuDevice(id=0)] tc=1.8.0 Ls=[6] cores=16
+PROGRESS setup {"L": 6, "U": 4.0, "boundary": "PBC", "chi": 0, "cpu_affinity": [24, 27, 28, 29, 32, 33, 42, 43, 53, 54, 55, 56, 57, 58, 59, 60], "depths": [2, 4, 6, 8], "devices": ["cpu:0"], "dtype": "complex128", "e0_finite": -0.6114510298121615, "e0_thermo": -0.5737293678984545, "maxiter": 300, "n_pauli_terms": 43, "qubits": 12, "representation": "statevector", "seeds": [11, 12, 13], "t": 1.0, "wrap_string_len": 5}
+PROGRESS depth-start L=6 depth=2
+PROGRESS gradient-check {"abs_diff": 4.665554609317724e-10, "ad": -1.7877526353240865, "fd": -1.787752634857531}
+PROGRESS optimize L=6 depth=2 seed=11 iter=1 e_per_site=0.0914442931919 rel_err_thermo=1.1594e+00
+PROGRESS optimize L=6 depth=2 seed=11 iter=20 e_per_site=-0.381885949397 rel_err_thermo=3.3438e-01
+PROGRESS number-check {"N_dn": 3.0, "N_up": 3.0, "abs_dev": 0.0, "target": 3.0}
+PROGRESS seed-done L=6 depth=2 seed=11 e_per_site=-0.383954100975 rel_err_thermo=3.3077e-01 nit=32 success=True
+PROGRESS depth-start L=6 depth=4
+PROGRESS optimize L=6 depth=4 seed=11 iter=1 e_per_site=-0.383869480473 rel_err_thermo=3.3092e-01
+PROGRESS optimize L=6 depth=4 seed=11 iter=20 e_per_site=-0.384123501506 rel_err_thermo=3.3048e-01
+PROGRESS optimize L=6 depth=4 seed=11 iter=40 e_per_site=-0.388328023268 rel_err_thermo=3.2315e-01
+PROGRESS optimize L=6 depth=4 seed=11 iter=60 e_per_site=-0.398630606206 rel_err_thermo=3.0519e-01
+PROGRESS optimize L=6 depth=4 seed=11 iter=80 e_per_site=-0.40500244496 rel_err_thermo=2.9409e-01
+PROGRESS optimize L=6 depth=4 seed=11 iter=100 e_per_site=-0.406822526412 rel_err_thermo=2.9092e-01
+PROGRESS optimize L=6 depth=4 seed=11 iter=120 e_per_site=-0.407018365007 rel_err_thermo=2.9057e-01
+PROGRESS optimize L=6 depth=4 seed=11 iter=140 e_per_site=-0.407023646744 rel_err_thermo=2.9057e-01
+PROGRESS optimize L=6 depth=4 seed=11 iter=160 e_per_site=-0.407051948015 rel_err_thermo=2.9052e-01
+PROGRESS optimize L=6 depth=4 seed=11 iter=180 e_per_site=-0.40705205493 rel_err_thermo=2.9052e-01
+PROGRESS optimize L=6 depth=4 seed=11 iter=200 e_per_site=-0.407052055681 rel_err_thermo=2.9052e-01
+PROGRESS seed-done L=6 depth=4 seed=11 e_per_site=-0.407052055691 rel_err_thermo=2.9052e-01 nit=203 success=True
+PROGRESS depth-start L=6 depth=6
+PROGRESS optimize L=6 depth=6 seed=11 iter=1 e_per_site=-0.406956985435 rel_err_thermo=2.9068e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=20 e_per_site=-0.407057499049 rel_err_thermo=2.9051e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=40 e_per_site=-0.407077909241 rel_err_thermo=2.9047e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=60 e_per_site=-0.40831354099 rel_err_thermo=2.8832e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=80 e_per_site=-0.408485219231 rel_err_thermo=2.8802e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=100 e_per_site=-0.408594566884 rel_err_thermo=2.8783e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=120 e_per_site=-0.408725228837 rel_err_thermo=2.8760e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=140 e_per_site=-0.409211637878 rel_err_thermo=2.8675e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=160 e_per_site=-0.409552601692 rel_err_thermo=2.8616e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=180 e_per_site=-0.409750138723 rel_err_thermo=2.8581e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=200 e_per_site=-0.410020248636 rel_err_thermo=2.8534e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=220 e_per_site=-0.410240635968 rel_err_thermo=2.8496e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=240 e_per_site=-0.41041236558 rel_err_thermo=2.8466e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=260 e_per_site=-0.410488213508 rel_err_thermo=2.8453e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=280 e_per_site=-0.410494552387 rel_err_thermo=2.8452e-01
+PROGRESS optimize L=6 depth=6 seed=11 iter=300 e_per_site=-0.410497642991 rel_err_thermo=2.8451e-01
+PROGRESS seed-done L=6 depth=6 seed=11 e_per_site=-0.410497642991 rel_err_thermo=2.8451e-01 nit=300 success=False
+PROGRESS depth-start L=6 depth=8
+PROGRESS optimize L=6 depth=8 seed=11 iter=1 e_per_site=-0.410473252599 rel_err_thermo=2.8455e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=20 e_per_site=-0.410619955727 rel_err_thermo=2.8430e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=40 e_per_site=-0.410650808521 rel_err_thermo=2.8424e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=60 e_per_site=-0.410668540702 rel_err_thermo=2.8421e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=80 e_per_site=-0.410684480541 rel_err_thermo=2.8418e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=100 e_per_site=-0.410688759599 rel_err_thermo=2.8418e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=120 e_per_site=-0.41069449192 rel_err_thermo=2.8417e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=140 e_per_site=-0.410704697818 rel_err_thermo=2.8415e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=160 e_per_site=-0.410715080793 rel_err_thermo=2.8413e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=180 e_per_site=-0.410753208945 rel_err_thermo=2.8406e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=200 e_per_site=-0.410789110054 rel_err_thermo=2.8400e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=220 e_per_site=-0.410993368576 rel_err_thermo=2.8365e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=240 e_per_site=-0.411117842799 rel_err_thermo=2.8343e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=260 e_per_site=-0.411168636129 rel_err_thermo=2.8334e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=280 e_per_site=-0.411291651845 rel_err_thermo=2.8313e-01
+PROGRESS optimize L=6 depth=8 seed=11 iter=300 e_per_site=-0.4113249059 rel_err_thermo=2.8307e-01
+PROGRESS seed-done L=6 depth=8 seed=11 e_per_site=-0.4113249059 rel_err_thermo=2.8307e-01 nit=300 success=False
+PROGRESS optimize L=6 depth=8 seed=12 iter=1 e_per_site=-0.410378533333 rel_err_thermo=2.8472e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=20 e_per_site=-0.410619218861 rel_err_thermo=2.8430e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=40 e_per_site=-0.41065124445 rel_err_thermo=2.8424e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=60 e_per_site=-0.410665871851 rel_err_thermo=2.8422e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=80 e_per_site=-0.410678417308 rel_err_thermo=2.8419e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=100 e_per_site=-0.41068627521 rel_err_thermo=2.8418e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=120 e_per_site=-0.410691753018 rel_err_thermo=2.8417e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=140 e_per_site=-0.410712387228 rel_err_thermo=2.8414e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=160 e_per_site=-0.41072376451 rel_err_thermo=2.8412e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=180 e_per_site=-0.410728894628 rel_err_thermo=2.8411e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=200 e_per_site=-0.410890754234 rel_err_thermo=2.8382e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=220 e_per_site=-0.411188635547 rel_err_thermo=2.8331e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=240 e_per_site=-0.411218413636 rel_err_thermo=2.8325e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=260 e_per_site=-0.411252062206 rel_err_thermo=2.8320e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=280 e_per_site=-0.411311158711 rel_err_thermo=2.8309e-01
+PROGRESS optimize L=6 depth=8 seed=12 iter=300 e_per_site=-0.411766214955 rel_err_thermo=2.8230e-01
+PROGRESS seed-done L=6 depth=8 seed=12 e_per_site=-0.411766214955 rel_err_thermo=2.8230e-01 nit=300 success=False
+PROGRESS optimize L=6 depth=8 seed=13 iter=1 e_per_site=-0.410202174986 rel_err_thermo=2.8502e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=20 e_per_site=-0.410616584035 rel_err_thermo=2.8430e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=40 e_per_site=-0.410652541846 rel_err_thermo=2.8424e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=60 e_per_site=-0.410663623573 rel_err_thermo=2.8422e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=80 e_per_site=-0.41067940012 rel_err_thermo=2.8419e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=100 e_per_site=-0.410689095083 rel_err_thermo=2.8418e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=120 e_per_site=-0.410699621326 rel_err_thermo=2.8416e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=140 e_per_site=-0.410728669406 rel_err_thermo=2.8411e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=160 e_per_site=-0.4107615105 rel_err_thermo=2.8405e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=180 e_per_site=-0.410882962479 rel_err_thermo=2.8384e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=200 e_per_site=-0.410977184041 rel_err_thermo=2.8367e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=220 e_per_site=-0.411109740188 rel_err_thermo=2.8344e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=240 e_per_site=-0.411189100801 rel_err_thermo=2.8330e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=260 e_per_site=-0.41122470758 rel_err_thermo=2.8324e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=280 e_per_site=-0.411282435973 rel_err_thermo=2.8314e-01
+PROGRESS optimize L=6 depth=8 seed=13 iter=300 e_per_site=-0.411323925225 rel_err_thermo=2.8307e-01
+PROGRESS seed-done L=6 depth=8 seed=13 e_per_site=-0.411323925225 rel_err_thermo=2.8307e-01 nit=300 success=False
+PROGRESS completed L=6 representation=statevector best_depth=8 e_per_site=-0.411766214955 rel_err_thermo=2.8230e-01 wall_s=172.576
