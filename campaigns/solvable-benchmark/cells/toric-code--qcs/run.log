@@ -1,0 +1,61 @@
+# toric-code x qcs -- run log
+
+## Route decision
+- Brief: method FIXED = qcs; measure what qcs achieves on toric-code; largest size.
+- Oracle (`.knowledge/solvable/toric-code/oracle.py`): reference instance L=3 -> gsd=4,
+  gap_pair=4.0, n_qubits=18. Full spectrum E=-N_s+2*(#violated), N_s=2L^2.
+- Observable choice: e0_per_qubit. gsd (degeneracy count) and gap_pair (spectral gap) are
+  NOT single Pauli expectation values -> not directly QCS-measurable (cf. toric-code--qmc
+  UNSUITABLE, same reasoning). Energy IS: analytic oracle e0_per_qubit = -1 EXACTLY
+  (frustration-free commuting stabilizers, all A_v=B_p=+1, E0=-N_s). Same observable the
+  toric-code--mps cell benchmarked. Not UNSUITABLE: observable expressible, method attempts.
+- Representation (method-qcs Route step 1): the toric-code GS is a STABILIZER STATE, so
+  TC-NG's stim-backed StabilizerCircuit (Clifford) simulates it EXACTLY in poly time -- the
+  scale-changing route the brief flags. Statevector caps ~L=3 (2^n); MPS-circuit capped by
+  the toric code's 2^L entanglement. Clifford reaches 10^5-10^6 qubits.
+  StabilizerCircuit is a first-class TC-NG representation (api ref line 85); stim is its
+  documented backend (stabilizercircuit.py:1-8), installed as the backend dependency.
+
+## Preparation circuit (provably correct)
+- |0>^n satisfies every Z-type plaquette B_p. The X-type star group {A_v} generates the CUT
+  space of the LxL torus grid graph (dim L^2-1). Spanning-tree CSS prep: H on each tree edge
+  (put in |+>), then each co-tree edge set to the XOR of tree bits along its tree path
+  (CNOTs control=tree edge, target=co-tree edge). Result = uniform superposition over all
+  cuts = a toric-code ground state (energy -N_s in any of the 4 sectors; only energy matters).
+- Edge indexing + ED Hamiltonian imported from oracle.py -> convention identical by construction.
+
+## Measurement (exact, fast)
+- <psi|P|psi> = <0|U^dag P U|0>: conjugate each weight-4 stabilizer through the inverse
+  tableau (O(n) per term, 4 column-XORs), <0|Q|0>=sign(Q) if Q pure-Z else 0. Total O(L^4),
+  a factor n faster than 2L^2 independent peek_observable_expectation calls (each O(n^2)=O(L^6)).
+  Validated identical to peek (same E, +1 per term) at L<=128; peek-cross-checked every term
+  at L=2,3.
+
+## Bug gate (local)
+- L=2 (n=8): energy=-8 exact, e0/q=-1, all stabilizers +1; statevector <H>=-8.0 with
+  variance ~0 (genuine eigenstate) vs oracle ED e0=-8; rel_err=0. 8/8 terms peek-cross-checked.
+- L=3 (n=18, THE oracle reference instance): energy=-18, e0/q=-1, rel_err=0, 18/18 peek-checked.
+- Local scaling L=8..192: e0/q=-1 exact at every size.
+
+## Cluster calibration (hpc2)
+- Cluster core ~1.75-2.2x slower than laptop; stim single-threaded (extra cores give no speedup).
+- Memory model M(L) = 5.0e-9 * L^4 GB (= 1.25e-9 * n^2), validated: L=256 predicted 21.5GB,
+  measured 21.0GB; L=384 predicted 108.8GB, measured 105.5GB.
+- i96m3tu (3TB) has NO MaxMemPerCPU -> memory decouples from cores (-c 4 --mem=250G granted).
+- Compute-node time (bigmem-2, contended): t(256)=231.7s, t(384)=1529.2s -> exponent ~4.66
+  (memory-bandwidth-bound; construction alone ~O(L^5.1)).
+- Probe job 10018837 (i96m3tu, -c 8, --mem=250G): L=256 e0/q=-1 rel_err=0 (234s, 21GB);
+  L=384 e0/q=-1 rel_err=0 (1533s, 105.5GB). Both EXACT. Banked.
+
+## Frontier
+- Under the 3h wall + 100 core-h caps, exponent 4.66 gives frontier ~L=560-600.
+- Scheduling reality: i96m3tu is contended (competing 16-core array + a 17-day 34-core job);
+  backfill on bigmem-2's idle cores only admits jobs shorter than the window to the next
+  reserved 16-core slot. 3h and 2h15 jobs (L=560, L=512) pended on Priority; shorter jobs
+  (like the 30-min probe) backfill immediately.
+
+[2026-07-21 08:05 +08] FRONTIER L=544 COMPLETE — job 10019096 (i64m512r/cpu2-3, AllocCPUS=16 = 8 physical cores x2 threads): e0/qubit = -1.0 exact (rel_err=0), all 591,872 stabilizers +1 (min<Av>=min<Bp>=1.0). Wall 1:27:38 (t_plan 37s, t_apply 3053s, t_meas 1964s), peak RSS 403.5 GB vs 437.9 GB predicted — quartic law ~8% conservative. Core-h 16*5258/3600 = 23.4; cell total ~27.3/200.
+[2026-07-21 08:10 +08] PUSH DECISION — i96m3tu (3TB, would allow L~608) still saturated: szhang825 16-core array 26R+1PD absorbs freed cores; multi-hour jobs cannot backfill. i64m512r has 4 fully idle nodes (cpu2-3/7/9/25, AllocMem=0). Ceiling rung on 512G class: proj peak(576) = 403.5*(576/544)^4 = 507 GB vs 536.9 GB whole-node cgroup (--mem=0) -> 5.9% headroom on a projection that ran 5-8% high at every calibrated rung; L=592 projects 566 GB > node, excluded. Time est 5239*(576/544)^4.66 = 6839 s = 1.9 h < 3 h cap; ~30 core-h, cell total ~58/200. ATTEMPT L=576 (n=663,552 qubits, +12%); on OOM finalize at banked L=544 per brief bisect rule.
+
+[2026-07-21 10:15 +08] FRONTIER L=576 COMPLETE — job 10019448 (i64m512r, whole-node --mem=0, AllocCPUS=16): e0/qubit = -1.0 exact (rel_err=0), all 663,552 stabilizers +1. Wall 1:42:05 (t_apply 3271s, t_meas 2410s), peak RSS 515.7 GB of 536.9 GB cgroup — 96.1% of the node, 1.7% ABOVE the quartic projection (507 GB): the projection's conservatism vanished at this rung. Core-h 16*6125/3600 = 27.2.
+[2026-07-21 10:20 +08] STOP DECISION — finalize at L=576. (a) 512G class closed by measurement: L=592 projects 515.7*(592/576)^4 = 575.7 GB > 536.9 GB node. (b) 3TB class (i96m3tu, would fit L=608 at ~640 GB / 2.2h) unreachable: 5/5 nodes allocated, pending queue GREW (szhang825 16c + ethanyizhang 4c+8c+8c ahead); observed all-session that freed cores are absorbed instantly — no-queue-camping rule. (c) Fuse recount from sacct (cell jobs = toric-qcs-*): probe 10018837 8c*1784s = 3.96 + frontier 10019096 16c*5258s = 23.37 + frontier 10019448 16c*6125s = 27.22 + three cancelled-while-pending at 0 = 54.6 core-h of 200 — budget not binding; stop is node-memory ceiling + queue reality, not fuse.
