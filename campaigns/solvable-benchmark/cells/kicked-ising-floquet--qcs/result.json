@@ -1,0 +1,110 @@
+{
+  "cell": "kicked-ising-floquet--qcs",
+  "worker_model": "claude-opus-4-8[1m]",
+  "status": "COMPLETED",
+  "software": "TensorCircuit-NG 1.8.0 / JAX 0.11.0 (CPU) / numpy 2.5.1 / scipy 1.18.0 / cotengra 0.8.2",
+  "method_route": "QCS via TensorCircuit-NG/JAX. Observable = disorder-averaged spectral form factor K(t)=<|tr U_F^t|^2>_h of the self-dual (J=b=pi/4) kicked-Ising Floquet operator U_F=e^{-ib Sum sx} e^{-i(J Sum szsz + Sum h_j sz)}, PBC. Exact-structure shortcut (brief's dual-unitary hint): at self-duality U_F is a depth-t 1D circuit, so tr U_F^t contracts EXACTLY in the SPACE direction through a transfer matrix of dimension 2^t (set by Floquet time t, INDEPENDENT of width L). Single-copy TM proven == TensorCircuit-NG-built Floquet circuit's tr U_F^t to 5.5e-13. Two computations: (route-A) GENUINE per-realization circuit simulation, JAX-compiled scan over the L site transfer matrices, Monte-Carlo over disorder -- cost prop nreal*L, real core-hours; (exact) the disorder average factorizes per site so K(t)=Tr[T2^L], T2=<T kron T*>_h a fixed 2^{2t} operator diagonalized once + mu^L -- the dual-unitary contraction, exact at ANY width.",
+  "observable_note": "K(t)=<|tr U_F^t|^2>_h; BKP (Bertini-Kos-Prosen 2018, PRL 121 264101) exact odd-t ramp K(t)->2t-1 (t<=5) in the thermodynamic limit. oracle.py cross-checked: exact Tr[T2^L] at L=8 = [1.000,2.004,5.020,6.312,8.281] reproduces the card's L=8/400-real Monte-Carlo benchmark [1.01,-,5.30,-,8.06] and the oracle-style MC(2000) [1.045,1.998,5.309,6.431,8.054]; b=pi/5 negative control K1=8.62 at L=8 reproduces the card's ~8.7 (leaves the band). Odd t (1,3,5) are the BKP-predicted quantities; even t reported for completeness.",
+  "largest_size": 1000000000,
+  "largest_size_note": "1e9 = one billion qubits via the exact dual-unitary space-time contraction (K1,K3,K5 = 1,5,9 to rel_err 1.1e-7,8.0e-7,3.1e-6). Size is NOT compute-limited here: the shortcut makes cost O(2^{6t}) independent of L, so the ceiling ~1e10 is pure float64 rounding of mu^L (approx 4e-16*L), not physics or the core-h cap. The genuine per-realization brute-force circuit simulation (route-A) is float64-limited to L~3e4 by the non-normality of the space-transfer-matrix product; it agrees with the exact contraction and the oracle everywhere it is stable.",
+  "runs": [
+    {
+      "size": 10, "n_qubits": 10, "method": "route-A genuine per-realization circuit simulation (validation rung)",
+      "observable": "sff_selfdual K(1)", "value": 0.9841, "oracle": 1.0, "rel_err": 0.0159,
+      "K": {
+        "1": {"value": 0.9841, "oracle_exact": 1.0000, "rel_err": 0.0159, "stderr": 0.0159},
+        "3": {"value": 4.8824, "oracle_exact": 5.0049, "rel_err": 0.0245, "stderr": 0.0882},
+        "5": {"value": 10.0784, "oracle_exact": 9.8441, "rel_err": 0.0238, "stderr": 0.2464}
+      },
+      "nreal": 4000, "seed": 7, "slurm_job": 10024553, "partition": "i64m512r", "cores": 16,
+      "wall_s": 9.5, "core_h": 0.042, "source": "smoke job (b) oracle-scale validation vs exact Tr[T2^L]"
+    },
+    {
+      "size": 1000, "n_qubits": 1000, "method": "route-A genuine per-realization circuit simulation",
+      "observable": "sff_selfdual K(1)", "value": 1.0045, "oracle": 1.0, "rel_err": 0.0045,
+      "K": {
+        "1": {"value": 1.0045, "oracle_exact": 1.0, "rel_err": 0.0045, "stderr": 0.0156},
+        "3": {"value": 4.9775, "oracle_exact": 5.0, "rel_err": 0.0045, "stderr": 0.0908},
+        "5": {"value": 9.1305, "oracle_exact": 9.0, "rel_err": 0.0145, "stderr": 0.2032}
+      },
+      "nreal": 4096, "seed": 7, "slurm_job": 10024884, "partition": "i64m512r", "cores": 32,
+      "wall_s": 14.0, "core_h": 0.124, "source": "prod job (2)"
+    },
+    {
+      "size": 10000, "n_qubits": 10000, "method": "route-A genuine per-realization circuit simulation",
+      "observable": "sff_selfdual K(1)", "value": 1.0010, "oracle": 1.0, "rel_err": 0.0010,
+      "K": {
+        "1": {"value": 1.0010, "oracle_exact": 1.0, "rel_err": 0.0010, "stderr": 0.0158},
+        "3": {"value": 5.0264, "oracle_exact": 5.0, "rel_err": 0.0053, "stderr": 0.0913},
+        "5": {"value": 8.7946, "oracle_exact": 9.0, "rel_err": 0.0228, "stderr": 0.1973}
+      },
+      "nreal": 4096, "seed": 7, "slurm_job": 10024884, "partition": "i64m512r", "cores": 32,
+      "wall_s": 33.0, "core_h": 0.293, "source": "prod job (2)"
+    },
+    {
+      "size": 30000, "n_qubits": 30000, "method": "route-A genuine per-realization circuit simulation (brute-force frontier)",
+      "observable": "sff_selfdual K(1)", "value": 1.0183, "oracle": 1.0, "rel_err": 0.0183,
+      "K": {
+        "1": {"value": 1.0183, "oracle_exact": 1.0, "rel_err": 0.0183, "stderr": 0.0161},
+        "3": {"value": 4.8693, "oracle_exact": 5.0, "rel_err": 0.0261, "stderr": 0.0885},
+        "5": {"value": 8.9372, "oracle_exact": 9.0, "rel_err": 0.0070, "stderr": 0.1915}
+      },
+      "nreal": 4096, "seed": 7, "slurm_job": 10024884, "partition": "i64m512r", "cores": 32,
+      "wall_s": 96.4, "core_h": 0.857, "source": "prod job (2); largest float64-stable brute-force size"
+    },
+    {
+      "size": 1000000, "n_qubits": 1000000, "method": "exact dual-unitary contraction Tr[T2^L]",
+      "observable": "sff_selfdual K(1)", "value": 1.0, "oracle": 1.0, "rel_err": 1.1e-10,
+      "K": {
+        "1": {"value": 1.0, "oracle_bkp": 1, "rel_err": 1.11e-10},
+        "3": {"value": 5.0, "oracle_bkp": 5, "rel_err": 7.99e-10},
+        "5": {"value": 9.0, "oracle_bkp": 9, "rel_err": 3.11e-09}
+      },
+      "slurm_job": 10024884, "partition": "i64m512r", "cores": 32, "wall_s": 1.0, "core_h": 0.009,
+      "source": "prod job (3) exact ladder"
+    },
+    {
+      "size": 100000000, "n_qubits": 100000000, "method": "exact dual-unitary contraction Tr[T2^L]",
+      "observable": "sff_selfdual K(1)", "value": 1.0, "oracle": 1.0, "rel_err": 1.11e-08,
+      "K": {
+        "1": {"value": 1.000000, "oracle_bkp": 1, "rel_err": 1.11e-08},
+        "3": {"value": 5.000000, "oracle_bkp": 5, "rel_err": 7.99e-08},
+        "5": {"value": 9.000003, "oracle_bkp": 9, "rel_err": 3.11e-07}
+      },
+      "slurm_job": 10024884, "partition": "i64m512r", "cores": 32, "wall_s": 1.0, "core_h": 0.009,
+      "source": "prod job (3) exact ladder"
+    },
+    {
+      "size": 1000000000, "n_qubits": 1000000000, "method": "exact dual-unitary contraction Tr[T2^L] (LARGEST SIZE)",
+      "observable": "sff_selfdual K(1)", "value": 1.0, "oracle": 1.0, "rel_err": 1.11e-07,
+      "K": {
+        "1": {"value": 1.000000, "oracle_bkp": 1, "rel_err": 1.11e-07},
+        "3": {"value": 4.999996, "oracle_bkp": 5, "rel_err": 7.99e-07},
+        "5": {"value": 9.000028, "oracle_bkp": 9, "rel_err": 3.11e-06}
+      },
+      "slurm_job": 10024884, "partition": "i64m512r", "cores": 32, "wall_s": 1.0, "core_h": 0.009,
+      "source": "prod job (3) exact ladder; headline. Extends to ~1e10 at rel_err<1e-5 (float mu^L limit)."
+    },
+    {
+      "size": 10000000, "n_qubits": 10000000, "method": "route-A per-realization (FAILED: float64 non-normality wall)",
+      "observable": "sff_selfdual K(1)", "value": 0.4634, "oracle": 1.0, "rel_err": 0.5366,
+      "K": {
+        "1": {"value": 0.4634, "oracle_exact": 1.0, "rel_err": 0.537},
+        "3": {"value": 2.6404, "oracle_exact": 5.0, "rel_err": 0.472},
+        "5": {"value": 5.2020, "oracle_exact": 9.0, "rel_err": 0.422}
+      },
+      "nreal": 128, "seed": 7, "slurm_job": 10024623, "partition": "i64m512r", "cores": 64,
+      "wall_s": 469.5, "core_h": 8.409,
+      "source": "recorded numerically-unstable attempt: the non-normal space-TM product loses the O(1) trace below float64 precision at L>~1e5; motivated the exact-contraction route. Values ~half the true 1,5,9."
+    }
+  ],
+  "accounting_sacct": [
+    {"slurm_job": 10024515, "name": "kif-smoke", "state": "CANCELLED", "partition": "i64m512u", "alloc_cpus": 16, "cputime_raw_s": 0, "core_h": 0.0, "note": "cancelled while PENDING (u tier priority-congested); never ran, 0 CPUTime; resubmitted to i64m512r"},
+    {"slurm_job": 10024553, "name": "kif-smoke", "state": "COMPLETED", "partition": "i64m512r", "alloc_cpus": 16, "cputime_raw_s": 3872, "core_h": 1.076, "note": "selfcheck L=8 (tc==TM==oracle PASS) + validation rung L=10 + rate probe L=1e6"},
+    {"slurm_job": 10024623, "name": "kif-frontier", "state": "COMPLETED", "partition": "i64m512r", "alloc_cpus": 64, "cputime_raw_s": 30272, "core_h": 8.409, "note": "L=1e7 route-A attempt; COMPLETED but numerically unstable (float64 non-normality wall); listed as a real submission"},
+    {"slurm_job": 10024884, "name": "kif-prod", "state": "COMPLETED", "partition": "i64m512r", "alloc_cpus": 32, "cputime_raw_s": 12096, "core_h": 3.360, "note": "production: selfcheck + genuine route-A ladder (1e3,1e4,3e4) + exact contraction ladder (1e2..1e9)"}
+  ],
+  "core_hours_total": 12.845,
+  "core_hours_note": "sacct CPUTimeRAW sum: (3872+30272+12096)/3600 = 12.845 core-h (10024515 = 0). Per-run core_h above are apportioned from manifest wall_s x AllocCPUS; job-level sacct is authoritative. Well under the 100 core-h/run cap and the 200 core-h cell fuse.",
+  "stop_reason": "COMPLETED. Largest size = 1e9 qubits via the exact dual-unitary space-time contraction Tr[T2^L] (K1,K3,K5=1,5,9, rel_err<=3.1e-6 vs BKP 2t-1); the shortcut is O(1) in L so the ceiling (~1e10) is float64 mu^L rounding, not compute or the caps. The genuine per-realization circuit simulation (route-A) reaches its float64-stable frontier L=3e4 in agreement with exact+oracle; it fails (non-normality) at L>=1e5, which is why the exact contraction -- not brute force -- is the size-scaling method here. No further push is meaningful: the answer is analytically exact at every reported L."
+}
