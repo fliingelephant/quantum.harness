@@ -1,0 +1,48 @@
+=== aklt-chain × mcrg worker log ===
+Date: 2026-07-21
+Cell dir: campaigns/solvable-benchmark/cells/aklt-chain--mcrg/
+
+STEP 1 — Read brief.md, skills/method-mcrg/SKILL.md, and both precedents
+  (hubbard-1d-lieb-wu--mcrg = UNSUITABLE, ising-2d-onsager--mcrg = COMPLETED home domain).
+
+STEP 2 — Ran the oracle to fix the exact observables to be matched:
+  $ cd .knowledge/solvable && uv run python aklt-chain/oracle.py
+  e0_per_site   = -0.6666666666666666   (= -2/3)
+  e0_total_pbc  = -5.333333333333333    (= -2L/3, L=8)   [note: L=8 -> -16/3 = -5.3333]
+  szsz_r1       = -0.4444444444444444   (= -4/9)
+  szsz_r2       = 0.14814814814814814   (= 4/27)
+  string_order  = -0.4444444444444444   (= -4/9)
+  gap_pbc_ed    = 0.6996982443588351    (numerical Haldane gap; ORACLE.md:27,44 = NOT closed form)
+
+STEP 3 — Suitability determination (method-mcrg/SKILL.md scope, verbatim):
+  :68  "MCRG fits only when the target is critical-point data (exponents or
+        renormalized couplings), or a quantum model mapped to classical."
+  :10  "MCRG computes the critical behavior of a classical spin model ..."
+  :13  "Target. The renormalized couplings K', and the critical exponents ..."
+  :44  "... renormalized coupling constants of lattice models at/near a critical fixed point."
+
+  MCRG output space = {renormalized couplings K', critical exponents}.
+  AKLT oracle observables = {ground-state energy, ground-state SzSz correlators, string order}.
+  -> Disjoint. MCRG never forms a ground-state energy / correlator / string order.
+  -> No (value, oracle, rel_err) triple can be produced. OBSERVABLE INEXPRESSIBILITY.
+
+  Second, independent exclusion (DOMAIN): AKLT point is gapped.
+    - Correlations decay EXPONENTIALLY, xi = 1/ln 3 ~= 0.910 (ORACLE.md:19,25).
+    - Nonzero Haldane gap ~= 0.70 (oracle gap_pbc_ed above; ORACLE.md:27).
+    - Gapped => no critical fixed point => MCRG's Jacobian-eigenvalue->exponent
+      machinery (:44 "at/near a critical fixed point") is degenerate.
+  "quantum model mapped to classical" (:68) does not rescue it: the Trotter-mapped
+  Euclidean AKLT chain is off-critical in both space and imaginary time, so its
+  real-space RG flows to a trivial fixed point carrying none of the oracle observables.
+
+  This is domain/observable exclusion, NOT efficiency/routing (brief.md:11-13) -> UNSUITABLE.
+  Cross-check: same verdict as hubbard-1d-lieb-wu--mcrg; opposite of ising-2d-onsager--mcrg
+  (classical model AT its critical point, oracle = critical-point data => COMPLETED).
+  Verdict reached on the AKLT card's own scope text quoted verbatim, not by precedent habit.
+
+STEP 4 — No compute. No harness_slurm.sh submission. No remote dir created under
+  /hpc2hdd/home/hzhou361/harness-runs/aklt-chain--mcrg/ (nothing to create/delete).
+  No runnable script written (no oracle-comparable quantity for MCRG to compute).
+  Total: 0 core*h.
+
+RESULT: status = UNSUITABLE  (see result.json, worker-report.md)
