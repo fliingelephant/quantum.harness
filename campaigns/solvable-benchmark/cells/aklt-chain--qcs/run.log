@@ -1,0 +1,76 @@
+# aklt-chain--qcs — run log
+
+Method: qcs (quantum circuit simulation, TensorCircuit-NG on JAX/numpy).
+Model:  AKLT spin-1 chain, H = Σ_i [ S_i·S_{i+1} + ⅓(S_i·S_{i+1})² ], J=1.
+Oracle: e0_per_site=−2/3 (exact, all L), szsz_r1=−4/9, szsz_r2=4/27, string_order=−4/9.
+
+## Route decision
+- Spin-1 (d=3) needs a qubit encoding. Chosen: 2 qubits/site, Schwinger-triplet
+  |+1⟩=|00⟩, |0⟩=(|01⟩+|10⟩)/√2, |−1⟩=|11⟩  ⇒  S^α = ½(σ_a^α+σ_b^α) (exact spin-1 op
+  on the triplet), e^{iπS^z}=−Z_aZ_b. All observables are cheap Pauli sums.
+- AKLT ground state = EXACT bond-dim-2 (χ=2) valence-bond-solid MPS ⇒ accuracy is
+  machine-limited at ANY L; the qcs frontier is a COMPUTATIONAL wall, not accuracy.
+- NOT a stabilizer state (Clifford/Stim route of toric-code--qcs does NOT apply).
+- Precedent tfim-chain--qcs: MPSCircuit VQE, walled at L=1024 by XLA compile of the
+  L-term energy objective. AKLT is exact ⇒ no VQE/gradients/jit needed.
+
+## Local build + validation (macOS, .venv, tc 1.8.0 / jax)
+- Encoding + observables + exact-state prep validated at L=8 (PBC statevector) vs the
+  oracle AND vs qutrit-space exact: BUG-GATE PASS (all |Δ|<1e-15). Finite-L=8 szsz/string
+  sit ~4e-4 from the infinite-chain oracle anchors (converge ~3^-L) — confirmed.
+- aklt_qubit_mps() builds the exact AKLT state as a 2L-tensor qubit MPS (inter-site χ=2,
+  intra-site k≤4); fidelity vs OBC statevector = 1.0 to machine precision.
+- Backend study (the key size lever):
+  * JAX + jit on the MPSCircuit energy reproduces the tfim XLA COMPILE WALL:
+    compile 4.1 / 12.8 / 55.1 / 131.6 s for L=8/16/32/48 (~4× per doubling) ⇒ walls ~L≈500
+    in a 3 h compile budget. Warm run is fast (8 ms at L=32) — the wall is purely compile.
+  * numpy backend streams expectation_ps with NO compile wall (~0.4 ms/call). Chosen route.
+  * expectation_ps re-canonicalizes per call ⇒ the extensive bond sweep is super-linear
+    (O(L^1.65)); parallelized across CPU workers (contiguous bond chunks, fork-inherited MPS).
+  * Parallel correctness confirmed (1 vs 4/8 workers give identical e0 to 1e-14).
+
+## Cluster (hpc2) — env + runs (submitted only via scripts/harness_slurm.sh)
+- Cell-private venv at /hpc2hdd/home/hzhou361/harness-runs/aklt-chain--qcs/.venv
+  (uv, python 3.12, tensorcircuit-ng 1.8.0, jax 0.11.0, numpy 2.5.1).
+- 10021994 debug 16c: VALIDATION — L=8 statevector bug-gate PASS; numpy ladder L=16..1024
+  all e0 rel ~1e-15; szsz/string machine-exact by L≥64. 42 s, 0.19 core·h.
+- 10022081 debug 16c: FRONTIER ladder — completed L=4096 (energy 93.8 s) and L=8192
+  (348.7 s), all observables rel ~4–6e-15; predictive check stopped before L=16384. 2.16 core·h.
+- Scheduling reality: wide partitions backlogged (a128m512u est-start +2 days; i64m512u/r
+  Priority-blocked, mix nodes ~20 idle cores/node so 24–32-core single-node jobs don't fit)
+  AND the hzhou361 account is shared by many concurrent sibling cell-workers (debug QOS
+  16 CPU/user contended). Only the FREE debug partition (30-min wall) scheduled responsively.
+- 10022159 debug 16c: first 13312 attempt, cancelled 29 s after start and replaced by the
+  8c single-rung job under the contended 16-CPU/user debug QOS. 464 core·s = 0.13 core·h.
+- 10022179 debug 8c: single-rung L=13312 (26624 qubits) COMPLETED in 29:11 — e0/site
+  rel 1.18e-14, szsz_r1 4.25e-15, szsz_r2 3.75e-15, string 6.00e-15; energy sweep 1727 s
+  of the 1750 s in-script budget (debug wall saturated). 3.89 core·h.
+- Push beyond 13312 (queue had loosened: i64m512u showed 856 idle CPUs, sibling 8c jobs
+  starting): 10022389 i64m512u 16c 3h ladder 16384→32768→40960 — Priority-pending for
+  >2 h (16-core single-node fragments never materialized under shared-account priority),
+  cancelled before start, 0 core·h.
+- Re-shape to the empirically schedulable width: 10023219 i64m512u 8c 3h ladder
+  16384→26624(→32768 aspirational), per-rung manifest banking, 45-min pending expiry
+  pre-committed (not RUNNING by then → cancel and close on L=13312).
+- 10023219 outlived the expiry unactioned (~2 h API session-limit gap on the worker side),
+  then STARTED 18:22:32 and COMPLETED 19:13:37 (51:05, 8c, 6.81 core·h): banked L=16384 —
+  e0/site rel 1.17e-14, szsz_r1 3.87e-15, szsz_r2 4.50e-15, string 4.50e-15; energy sweep
+  3035 s (node 39% over the timing model), predictive stop then correctly refused L=26624
+  (predicted 6789 s vs 9900 s in-script budget). The job ran entirely within its declared
+  3 h wall / 8c shape; the expiry was a pending-cancel rule, and by the time the gap ended
+  the job was already terminal — result banked, not re-run.
+- Final fetch: frontier_push_manifest.json + all slurm logs → cluster_out/; queue checked
+  clean (no jobs of mine left); remote workdir /hpc2hdd/home/hzhou361/harness-runs/
+  aklt-chain--qcs deleted (verified gone; first rm attempt was silently truncated by a
+  30 s ssh timeout — the .venv tree needed minutes; re-ran with 240 s and confirmed).
+
+## Result
+FRONTIER: L=16384 spin-1 sites = 32,768 qubits (doubling ladder 4096→8192→16384 complete,
+plus L=13312). e0_per_site machine-exact (−2/3) at every rung — frontier L=16384 rel
+1.166e-14, worst across all rungs 1.182e-14 (e0 at L=13312);
+szsz_r1→−4/9, szsz_r2→4/27, string_order→−4/9 all machine-exact (rel ≤6e-15) vs oracle.
+Accuracy is machine-limited at every size (exact χ=2 MPS), so the frontier is purely
+computational: bounded by the 30-min debug wall / Priority-starved wide partitions ×
+the super-linear expectation_ps sweep — NOT by budget (13.17 of 200 core·h) and NOT by
+accuracy. Full sacct-exact ledger in result.json — 11 submissions: 4 completed, 7
+cancelled (6 before start at 0 core·s; 10022159 after 29 s = 464 core·s = 0.13 core·h).

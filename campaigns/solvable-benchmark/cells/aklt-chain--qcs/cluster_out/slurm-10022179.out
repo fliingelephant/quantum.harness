@@ -1,0 +1,6 @@
+=== node cpu1-75 Tue Jul 21 14:54:15 CST 2026 cores=8 ===
+[    0.0s] starting L=13312 workers=8
+  L=13312: e0/site=-0.666666666667 rel=1.18e-14 | szsz_r1 rel=4.25e-15 string rel=6.00e-15 | build=0.6s energy=1727.1s obs=8.9s
+  wrote frontier_13312_manifest.json (1 rungs)
+DONE
+=== DONE Tue Jul 21 15:23:26 CST 2026 ===
