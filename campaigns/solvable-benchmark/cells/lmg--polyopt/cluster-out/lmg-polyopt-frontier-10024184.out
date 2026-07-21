@@ -1,0 +1,6 @@
+[frontier] host=gpu3-9 start=2026-07-21T20:59:38+08:00
+N=1.000e+09 order=2 tol=1e-12  lb=-0.3125000004988106  maxblock=13  wall=27.28s
+N=1.000e+12 order=2 tol=1e-12  lb=-0.3124999999993174  maxblock=13  wall=0.02s
+[frontier] done=2026-07-21T21:00:48+08:00
+{"N": 1.000000e+09, "order": 2, "tol": 1.0e-12, "lb": -0.3125000004988106, "maxblock": 13, "wall_s": 27.284}
+{"N": 1.000000e+12, "order": 2, "tol": 1.0e-12, "lb": -0.3124999999993174, "maxblock": 13, "wall_s": 0.022}
