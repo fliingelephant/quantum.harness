@@ -1,0 +1,21 @@
+{
+  "D": 4,
+  "E_total": -80.06733898732365,
+  "J": 1.0,
+  "N": 256,
+  "blas_threads": 8,
+  "epsilon": 1.5543122344752192e-15,
+  "h": 0.5,
+  "maxbond": 4,
+  "maxiter": 100,
+  "mpo": "fsm",
+  "observable": "e0_per_spin",
+  "oracle": -0.3127630429225109,
+  "rel_err": 1.048038776712714e-11,
+  "sweeps": 2,
+  "timestamp": "2026-07-21T17:06:37.919",
+  "tol": 1.0e-11,
+  "value": -0.312763042919233,
+  "wall_build_s": 0.035457627,
+  "wall_physics_s": 1.145572916
+}

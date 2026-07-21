@@ -1,0 +1,102 @@
+# lmg--mps run log
+
+## Setup decisions
+- Model: H = -(J/N) S_x^2 - h S_z, S_a = (1/2) sum_i sigma^a_i; J=1, h=0.5 (broken phase).
+  Convention verified: Julia tridiagonal oracle == Python oracle at N=100
+  (-0.3131789918192032, exact match to all printed digits).
+- Method (FIXED = mps): finite DMRG (two-site DMRG2, truncrank(D)) on the physical
+  N-spin chain. The all-to-all coupling -(J/N)S_x^2 = -(J/4)I - (2J/N) sum_{i<j} s^x_i s^x_j
+  has CONSTANT strength -> exact bond-dimension-3 finite-state-machine MPO, built in O(N)
+  via MPSKit's FiniteMPOHamiltonian(Vector{Matrix}) constructor (levels: start / carry-s^x / done).
+  The -J/4 identity shift is distributed as -(J/4N) I per site.
+  Honest size lever = N (number of physical spins). No permutation-symmetry shortcut is
+  MPS-expressible; the chain geometry is the method's native frame.
+- Card routing: method-mps -> finite regime -> DMRG; tool = MPSKit.jl (using-mpskit).
+  MPSKit 0.13.13, MPSKitModels 0.4.7 (unused; custom MPO), TensorKit 0.17.1, Julia 1.11.6.
+  Cell-private env at /hpc2hdd/home/hzhou361/harness-runs/lmg--mps (pinned to sibling-proven
+  versions; reused precompiled depot).
+- Oracle: e0_per_spin from exact j=N/2 collective tridiagonal block (O(N) eigh_tridiagonal),
+  embedded in lmg_mps.jl (verified vs .knowledge/solvable/lmg/oracle.py).
+
+## Jobs (all i64m512u unless noted; sacct-exact CPUTimeRAW)
+- 10022904 debug selftest, 4c: cancelled while PENDING (debug held by sibling 16c ladder;
+  QOSMaxCpuPerUserLimit). 0 s CPU = 0.000 core·h.
+- 10022925 i64m512u selftest, 4c: cancelled while PENDING (consolidated into ladder job).
+  0 s CPU = 0.000 core·h.
+- 10022966 ladder, 8c, 25 min wall: TIMEOUT (killed mid N=65536). CPUTimeRAW 12120 s
+  = 3.367 core·h. Banked: selftest (gen==fsm==oracle at N=6,8,12, agreement ~1e-9-1e-10;
+  SELFTEST_OK) + 9 manifests:
+    N=256 D=4    rel_err 1.048e-11  2 sweeps   1.1 s
+    N=256 D=8    rel_err 3.544e-12  2 sweeps   2.1 s
+    N=256 D=16   rel_err 9.978e-13  2 sweeps   3.8 s
+    N=256 D=32   rel_err 1.942e-13  2 sweeps  12.0 s
+    N=256 D=64   rel_err 3.800e-13  2 sweeps  39.4 s
+    N=64  D=16   rel_err 7.954e-12  2 sweeps   0.6 s
+    N=1024 D=16  rel_err 7.999e-13  2 sweeps  19.1 s
+    N=4096 D=16  rel_err 5.329e-16  3 sweeps 169.3 s
+    N=16384 D=16 rel_err 7.443e-14  3 sweeps 699.5 s
+  Findings: (1) D is a cost knob, not an accuracy knob — the broken-phase state is
+  near-product; D=4 already gives 1e-11. (2) Per-sweep wall ~ linear in N at fixed D
+  (56 s/sweep @ N=4096 -> 233 s/sweep @ N=16384, D=16). (3) Random init needs 2-3 sweeps;
+  near-degenerate cat branches slow large-N Lanczos.
+- 10023105 frontier, 8c, 2 h wall: polarized (mean-field cos(theta)=h/J) bond-1 init,
+  D=8, ascending sweep 4096 -> 1048576 so the largest completed rung survives a
+  walltime kill. PENDING long on Priority (fairshare depleted by campaign siblings;
+  866 idle cores but no backfill pickup at first).
+
+## Queue navigation notes
+- debug partition: 16-core/user QOS cap; held end-to-end by a sibling hub-mps D=256 ladder
+  (chained 16c legs under the same cluster user hzhou361), so debug is user-blocked.
+- i64m512u: fairshare-depleted account -> Priority pending even with ~850 idle cores;
+  ~30 higher-priority small pending jobs ahead. Short (<=25 min) jobs do backfill
+  (ladder started after ~5 min); the 2 h frontier request did not get picked up.
+- Rate model from ladder (per-site per-sweep): ~14 ms (D=16), ~8 ms (D=8), ~4 ms (D=4),
+  all-at-8-BLAS-threads; wide cores do NOT help at tiny D (small-tensor serial overheads).
+  Even if the 2 h frontier started, it would die during N~131072-262144 -> reshaped the
+  frontier into <=25-min ascending jobs with per-sweep partial manifests.
+
+## Frontier jobs (reshaped)
+- 10023220 jobA debug, 8c: cancelled while PENDING (QOSMaxCpuPerUserLimit; sibling chain
+  holds the 16c debug quota). 0 s CPU = 0.000 core·h.
+- 10023225 jobA i64m512u, 8c, 25 min: polarized init validation (N=4096, D=8), D=2
+  accuracy probe (N=4096, D=2), frontier step N=65536 D=8. Output isolated in
+  out-10023225/ to avoid manifest collisions with the still-queued hedge 10023105.
+- 10023105 frontier STARTED 17:32 on cpu1-40 (~35 min pending -> 2 h jobs do start
+  today). Runs the updated script (polarized + per-sweep partials). Expected: banks
+  4096/16384/65536/131072 at D=8, dies mid-262144 with a sweep-1 partial. Job A now
+  redundant except its 4096:2 accuracy probe (feeds the super-frontier D-choice).
+- POLARIZED VALIDATED AT SCALE (10023105 first rung): N=4096 D=8 rel_err 7.5e-15,
+  2 sweeps, 17.7 s (vs 169 s / 3 sweeps random-init at D=16) -> rate ~2.2 ms/site/sweep.
+  N=16384 sweep-1 energy already equals the random-init final value.
+- Super-frontier re-sized at the measured polarized rate: N=16384 rung pinned the
+  at-scale rate to ~2.8 ms/site/sweep (D=8), so:
+  - jobE 10023251 "1048576:8" (2 h, 8c): 2 sweeps ~98 min + preamble -> fits.
+  - jobF(D=8) 10023252 "2097152:8": 2 sweeps ~196 min > 3 h wall even optimistically
+    -> cancelled while PENDING (0 core·h) and resubmitted as
+    jobF 10023264 "65536:4 2097152:4" (3 h, 8c): leading 65536:4 point validates
+    D=4-polarized accuracy at scale + self-measures the D=4 rate; 2^21 at D=4
+    (~0.55x D=8 cost) fits 2 sweeps in ~120-140 min. Partial-insured.
+- jobA 10023225 cancelled while PENDING (0 core·h): scientifically redundant once
+  the frontier validated polarized D=8 at scale and the plan fixed D=8/D=4 (its
+  D=2 probe only mattered for a 2^22-at-D=2 push, which exceeds the 3 h wall cap
+  regardless: 2 sweeps x 2^22 x ~1 ms > 3 h even at the most optimistic D=2 rate).
+
+## Endgame (all times 2026-07-21)
+- 10023105 frontier TIMEOUT at 2 h (sacct 57704 core·s): banked polarized D=8 rungs
+  4096 (7.5e-15), 16384 (5.4e-14), 65536 (2.9e-12, 932.6 s), 131072 (1.9e-12, 4031.2 s);
+  killed 31 min into N=262144 sweep 1 (this job predated the partial-manifest ship by
+  ~1 min, so no partial).
+- 10023251 jobE TIMEOUT at 2 h (57680 core·s): N=2^20 D=8 sweep 1 never completed —
+  measured per-site per-sweep rate DOUBLES per 2x in N (2.8 -> 7.1 -> 15.4 ms at
+  16384/65536/131072), i.e. per-sweep ~ N^2; one 2^20 sweep extrapolates to ~18 h.
+  Zero yield, full core·s counted.
+- 10023264 jobF TIMEOUT at 3 h (86456 core·s): banked N=65536 D=4 (2.4e-12, 921.6 s —
+  same wall as D=8, proving the cost is eigensolver conditioning, not D^3 tensor ops);
+  killed mid-sweep-1 of N=2^21 D=4. Physics interpretation: any bond bipartition of
+  the all-to-all coupling carries extensive (~N) effective-spectrum width, so local
+  Lanczos hardens with N; an energy shift cannot fix a width (shift-invariant).
+- FRONTIER: N=131072, D=8, rel_err 1.87e-12, internally converged. Stop = wall-scaling
+  (~N^2/sweep) under the 3 h cap, not budget (59.433 of 200 core·h).
+- Totals (sacct-exact): 12120+57704+57680+86456 = 213960 core·s = 59.433 core·h;
+  5 cancelled-while-pending submissions at 0 core·s (10022904, 10022925, 10023220,
+  10023225, 10023252). Remote workdir deleted after final fetch.
