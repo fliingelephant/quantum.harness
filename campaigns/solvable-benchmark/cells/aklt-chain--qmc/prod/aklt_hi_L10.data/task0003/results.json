@@ -1,0 +1,111 @@
+{
+ "parameters": {
+  "L": 10,
+  "T": 0.16666666666666666,
+  "beta": 6.0,
+  "binsize": 5000,
+  "gauge": true,
+  "init_opstring_cutoff": 360,
+  "model": "AKLTChain",
+  "sweeps": 10000000,
+  "thermalization": 1000000
+ },
+ "results": {
+  "Energy": {
+   "autocorr_time": NaN,
+   "covariance": null,
+   "error": 0.0060005788382990035,
+   "internal_bin_len": 5000,
+   "mean": -0.6579849748606179,
+   "rebin_count": 0,
+   "rebin_len": 100
+  },
+  "OperatorCount": {
+   "autocorr_time": 0.1289701124758177,
+   "covariance": null,
+   "error": 0.006632145823209318,
+   "internal_bin_len": 5000,
+   "mean": 148.83644139130436,
+   "rebin_count": 23,
+   "rebin_len": 100
+  },
+  "Sign": {
+   "autocorr_time": 0.012901839399201087,
+   "covariance": null,
+   "error": 0.00031377865363701996,
+   "internal_bin_len": 5000,
+   "mean": 0.010652,
+   "rebin_count": 23,
+   "rebin_len": 100
+  },
+  "SignEnergy": {
+   "autocorr_time": 0.006826657192857244,
+   "covariance": null,
+   "error": 0.00023407548573952126,
+   "internal_bin_len": 5000,
+   "mean": -0.007008278260869566,
+   "rebin_count": 23,
+   "rebin_len": 100
+  },
+  "SignOperatorCount": {
+   "autocorr_time": 0.011577158363420659,
+   "covariance": null,
+   "error": 0.04665115302340112,
+   "internal_bin_len": 5000,
+   "mean": 1.538956695652174,
+   "rebin_count": 23,
+   "rebin_len": 100
+  },
+  "SignOperatorCount2": {
+   "autocorr_time": 0.010733707231071365,
+   "covariance": null,
+   "error": 7.031378572113415,
+   "internal_bin_len": 5000,
+   "mean": 223.83053078260866,
+   "rebin_count": 23,
+   "rebin_len": 100
+  },
+  "SpecificHeat": {
+   "autocorr_time": NaN,
+   "covariance": null,
+   "error": 0.750937457894113,
+   "internal_bin_len": 5000,
+   "mean": -0.45781462022305597,
+   "rebin_count": 0,
+   "rebin_len": 100
+  },
+  "WormLengthFraction": {
+   "autocorr_time": 44.753647757723456,
+   "covariance": null,
+   "error": 0.031238453850373108,
+   "internal_bin_len": 5000,
+   "mean": 2.5575416397124973,
+   "rebin_count": 23,
+   "rebin_len": 100
+  },
+  "_ll_measure_time": {
+   "autocorr_time": 0.0,
+   "covariance": null,
+   "error": 3.409425564521917e-8,
+   "internal_bin_len": 5000,
+   "mean": 1.743030371565219e-6,
+   "rebin_count": 23,
+   "rebin_len": 100
+  },
+  "_ll_sweep_time": {
+   "autocorr_time": 15.593890980087668,
+   "covariance": null,
+   "error": 7.46409240880905e-8,
+   "internal_bin_len": 5000,
+   "mean": 1.8843211587739153e-5,
+   "rebin_count": 23,
+   "rebin_len": 100
+  }
+ },
+ "task": "prod/aklt_hi_L10.data/task0003",
+ "version": {
+  "carlo_version": "0.3.4",
+  "mc_package": "StochasticSeriesExpansion",
+  "mc_version": "0.1.2"
+ }
+}

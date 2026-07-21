@@ -1,0 +1,10 @@
+=== LADDER L=14 betas=4,5,6 sweeps=30000000  11:34:03 ===
+  compute wall_s=789  ranks=10  core_s=7890
+L=14  beta=4.0    gauge=true  e0/site=-0.638623 ± 0.001723   <sign>=0.0189 ± 0.0002
+L=14  beta=5.0    gauge=true  e0/site=-0.659284 ± 0.004668   <sign>=0.0070 ± 0.0002
+L=14  beta=6.0    gauge=true  e0/site=-0.636870 ± 0.016197   <sign>=0.0022 ± 0.0002
+=== LADDER L=16 betas=4,5 sweeps=30000000  11:47:17 ===
+  compute wall_s=755  ranks=10  core_s=7550
+L=16  beta=4.0    gauge=true  e0/site=-0.636852 ± 0.002623   <sign>=0.0115 ± 0.0002
+L=16  beta=5.0    gauge=true  e0/site=-0.653061 ± 0.009844   <sign>=0.0036 ± 0.0002
+=== FRONTIER DONE 11:59:55 ===

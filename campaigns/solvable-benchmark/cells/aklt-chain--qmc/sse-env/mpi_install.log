@@ -1,0 +1,6 @@
+   Resolving package versions...
+    Updating `~/workflow/qh-cells/aklt-chain--qmc/campaigns/solvable-benchmark/cells/aklt-chain--qmc/sse-env/Project.toml`
+  [da04e1cc] + MPI v0.20.26
+    Manifest No packages added to or removed from `~/workflow/qh-cells/aklt-chain--qmc/campaigns/solvable-benchmark/cells/aklt-chain--qmc/sse-env/Manifest.toml`
+[ Info: Installing `mpiexecjl` to `/Users/zhou/.julia/bin`...
+[ Info: Done!

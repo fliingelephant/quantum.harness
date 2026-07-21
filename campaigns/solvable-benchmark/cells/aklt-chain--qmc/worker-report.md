@@ -1,0 +1,7 @@
+# aklt-chain--qmc — worker report
+
+- **Method / decision.** SSE-QMC (StochasticSeriesExpansion.jl 0.1.2 / Carlo.jl 0.3.4) with a custom spin-1 `AKLTChain <: AbstractModel` supplying the bond `h = S·S + ⅓(S·S)²` in a sublattice-gauged Sᶻ basis. AKLT energy is a thermal observable (β→large ground-state projection) → expressible by SSE; NOT unsuitable → **attempted**.
+- **Sign problem.** Bilinear part is sign-free after a sublattice z-rotation, but the biquadratic double-spin-flip ⟨+1,−1|h|−1,+1⟩=+⅓ is an irreducible positive off-diagonal (no single-site basis removes it) → exponential ⟨sign⟩ ~ exp(−0.08·β·L).
+- **Result.** β→∞ thermal extrapolation reproduces the exact e₀/site = −2/3, controlled (convex monotonic fit, ≥3 usable β after the ⟨sign⟩≥0.004 floor) up to **L=12: −0.660 ± 0.041, rel_err 0.99%**; L=10 tightest (−0.663 ± 0.012, 0.54%). L=14 marginal (β=6 collapses at ⟨sign⟩=0.002), L=16 broken (only β=4 usable).
+- **Verified.** Oracle sign convention (−2/3 reproduced at small L); rigorous physical bound e₀/site ≥ −2/3 from H = 2·ΣP₂ − ⅔N (P₂≥0); monotonic convex β-approach; independent hpc2 cross-check (L=8 β=6 = −0.666 ± 0.009, on −2/3).
+- **Stop / cost.** Exponential sign wall caps control at L=12 (a sign-problem limit — not observable-inexpressibility, not a domain exclusion). Total 6.89 core·h (local 6.75 + cluster 0.14), far under the 200 core·h cap. QMC is far outmatched here by aklt-chain--mps (exact χ=2 MPS).

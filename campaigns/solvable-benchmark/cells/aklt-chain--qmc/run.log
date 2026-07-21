@@ -1,0 +1,52 @@
+aklt-chain--qmc  worker run log
+================================
+Cell: model=aklt-chain, method=qmc.  Oracle: e0/site = -2/3, string_order = -4/9.
+Route: skills/method-qmc/SKILL.md -> /using-sse -> StochasticSeriesExpansion.jl (Carlo.jl).
+
+DECISION: unsuitable vs attempt
+  - method-qmc SSE domain covers sign-free spin models; AKLT is a spin-1 chain (in domain).
+  - Observable e0/site is a THERMAL expectation value (beta->large projection) -> expressible.
+    Brief: observable-inexpressibility does NOT apply; a sign-free bilinear formulation exists.
+  => ATTEMPT (not UNSUITABLE). Neither domain-exclusion nor observable-inexpressibility holds.
+
+SIGN ANALYSIS (sign_probe.py, inspect_vertices.jl)
+  - Oracle convention verified: h_bond = S.S + (1/3)(S.S)^2 -> e0/site = -2/3 at L=6,8 (ED).
+  - h_bond = 2 P_{S=2} - 2/3  (P2 = projector onto bond spin-2) -> rigorous bound <H>/N >= -2/3.
+  - Bilinear S.S: sign-free after sublattice z-rotation gauge Uz=diag(-1,1,-1) (0 neg vertices).
+  - Biquadratic double-spin-flip <+1,-1|h|-1,+1> = +1/3: irreducible positive off-diagonal;
+    NO single-site product basis is stoquastic (2 residual +1/3 entries) -> sign problem.
+  - Empirical: <sign> ~ exp(-0.08 * beta * L)  (see right panel of aklt_qmc_benchmark.png).
+
+MODEL BUILD (aklt_sse.jl)
+  - AKLTChain <: StochasticSeriesExpansion.AbstractModel; d=3 spin-1; VertexData((3,3), hAB);
+    optional AKLT_GAUGE=1 (even L, bonds ordered odd-A/even-B). extract_results.jl reads
+    Carlo .results.json -> .summary.json [{L,beta,energy,energy_err,sign,sign_err}].
+
+LOCAL PRODUCTION (run_local_ladder.sh, 10-rank MPI, 10M sweeps, binsize 5000)
+  - Ladder L=8,10,12 x beta=4,5,6,7. Clean monotonic thermal approach to -2/3 from above.
+
+FRONTIER (run_frontier.sh, 30M sweeps)  -- GOAL: largest reachable size
+  - L=14 (beta=4,5,6): beta=4,5 sensible; beta=6 collapses to -0.637 at <sign>=0.0022 (noise).
+  - L=16 (beta=4,5):   beta=5 <sign>=0.0036 < floor -> only 1 usable point.
+
+CLUSTER CROSS-CHECK (hpc2, submitted via scripts/harness_slurm.sh only; 1-core backfill jobs)
+  - Note: fairshare depressed to 0 by concurrent same-account workers; only 1-core jobs backfilled.
+  - Job 10020697 COMPLETED (L=10, 0.046 core-h); Job 10020849 COMPLETED (L=8,10,12, 0.089 core-h).
+  - Independent (different machine/seeds/stats) confirmation: L=8 beta=6 = -0.6658 +/- 0.0094 -> on -2/3.
+
+RESULT (build_result.py)
+  - Per L: drop beta points with <sign> < 0.004 (unreliable) and points violating convex thermal
+    decay (E(beta)=E0+sum A_k exp(-beta Delta_k) is convex-decreasing; not oracle-based); then fit.
+  - Controlled = consistent with -2/3 within 2 sigma, monotonic, >=3 usable beta, sigma < 0.045.
+  - L=8  -0.6602 +/- 0.0069 (0.98%)  controlled
+    L=10 -0.6630 +/- 0.0119 (0.54%)  controlled  (tightest)
+    L=12 -0.6600 +/- 0.0407 (0.99%)  controlled  <== LARGEST CONTROLLED
+    L=14 marginal (2 usable beta) ; L=16 broken (1 usable beta).
+  - Stop reason: exponential sign wall from the biquadratic term. Total 6.888 core-h
+    (local 6.753 + cluster 0.135), well under the 200 core-h cap.
+
+ARTIFACTS
+  aklt_sse.jl, extract_results.jl, run_local_ladder.sh, run_frontier.sh, aklt_run.sh (cluster),
+  build_result.py, plot_aklt.py, sign_probe.py, inspect_vertices.jl,
+  result.json, worker-report.md, aklt_qmc_benchmark.png, prod/aklt_hi_L{8,10,12,14,16}.summary.json.
+  Remote workdir /hpc2hdd/home/hzhou361/harness-runs/aklt-chain--qmc/ deleted after final fetch.

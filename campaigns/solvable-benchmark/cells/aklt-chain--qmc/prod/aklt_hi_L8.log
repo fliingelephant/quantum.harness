@@ -1,0 +1,50 @@
+PROGRESS job-ready Ls=[8] gauge=true betas=[4.0, 5.0, 6.0, 7.0] sweeps=10000000
+PROGRESS job-ready Ls=[8] gauge=true betas=[4.0, 5.0, 6.0, 7.0] sweeps=10000000
+PROGRESS job-ready Ls=[8] gauge=true betas=[4.0, 5.0, 6.0, 7.0] sweeps=10000000
+PROGRESS job-ready Ls=[8] gauge=true betas=[4.0, 5.0, 6.0, 7.0] sweeps=10000000
+PROGRESS job-ready Ls=[8] gauge=true betas=[4.0, 5.0, 6.0, 7.0] sweeps=10000000
+PROGRESS job-ready Ls=[8] gauge=true betas=[4.0, 5.0, 6.0, 7.0] sweeps=10000000
+PROGRESS job-ready Ls=[8] gauge=true betas=[4.0, 5.0, 6.0, 7.0] sweeps=10000000
+PROGRESS job-ready Ls=[8] gauge=true betas=[4.0, 5.0, 6.0, 7.0] sweeps=10000000
+PROGRESS job-ready Ls=[8] gauge=true betas=[4.0, 5.0, 6.0, 7.0] sweeps=10000000
+PROGRESS job-ready Ls=[8] gauge=true betas=[4.0, 5.0, 6.0, 7.0] sweeps=10000000
+[ Info: 2026-07-21 11:16:43 starting job 'aklt_hi_L8'
+[ Info: 2026-07-21 11:16:43 running for at most 2 hours with checkpoints every 10 minutes
+[ Info: 2026-07-21 11:16:51 initialized prod/aklt_hi_L8.data/task0001/run0002
+[ Info: 2026-07-21 11:16:51 initialized prod/aklt_hi_L8.data/task0001/run0003
+[ Info: 2026-07-21 11:16:51 initialized prod/aklt_hi_L8.data/task0003/run0001
+[ Info: 2026-07-21 11:16:51 initialized prod/aklt_hi_L8.data/task0002/run0002
+[ Info: 2026-07-21 11:16:51 initialized prod/aklt_hi_L8.data/task0004/run0001
+[ Info: 2026-07-21 11:16:51 initialized prod/aklt_hi_L8.data/task0002/run0001
+[ Info: 2026-07-21 11:16:51 initialized prod/aklt_hi_L8.data/task0003/run0002
+[ Info: 2026-07-21 11:16:51 initialized prod/aklt_hi_L8.data/task0004/run0002
+[ Info: 2026-07-21 11:16:51 initialized prod/aklt_hi_L8.data/task0001/run0001
+[ Info: 2026-07-21 11:19:22 task0001 has enough sweeps. Waiting for 2 busy ranks.
+[ Info: 2026-07-21 11:19:23 rank 3: checkpointing prod/aklt_hi_L8.data/task0001/run0002
+[ Info: 2026-07-21 11:19:23 initialized prod/aklt_hi_L8.data/task0002/run0003
+[ Info: 2026-07-21 11:19:34 task0001 has enough sweeps. Waiting for 1 busy ranks.
+[ Info: 2026-07-21 11:19:35 rank 7: checkpointing prod/aklt_hi_L8.data/task0001/run0003
+[ Info: 2026-07-21 11:19:35 initialized prod/aklt_hi_L8.data/task0003/run0003
+[ Info: 2026-07-21 11:19:43 task0001 is done. Merging.
+[ Info: 2026-07-21 11:19:44 rank 8: checkpointing prod/aklt_hi_L8.data/task0001/run0001
+[ Info: 2026-07-21 11:19:46 initialized prod/aklt_hi_L8.data/task0004/run0003
+[ Info: 2026-07-21 11:20:34 task0002 has enough sweeps. Waiting for 2 busy ranks.
+[ Info: 2026-07-21 11:20:36 rank 1: checkpointing prod/aklt_hi_L8.data/task0002/run0001
+[ Info: 2026-07-21 11:20:36 task0002 has enough sweeps. Waiting for 1 busy ranks.
+[ Info: 2026-07-21 11:20:36 task0002 is done. Merging.
+[ Info: 2026-07-21 11:20:36 rank 3: checkpointing prod/aklt_hi_L8.data/task0002/run0003
+[ Info: 2026-07-21 11:20:37 rank 4: checkpointing prod/aklt_hi_L8.data/task0002/run0002
+[ Info: 2026-07-21 11:20:46 task0003 has enough sweeps. Waiting for 2 busy ranks.
+[ Info: 2026-07-21 11:20:48 rank 2: checkpointing prod/aklt_hi_L8.data/task0003/run0001
+[ Info: 2026-07-21 11:20:50 task0003 has enough sweeps. Waiting for 1 busy ranks.
+[ Info: 2026-07-21 11:20:50 rank 7: checkpointing prod/aklt_hi_L8.data/task0003/run0003
+[ Info: 2026-07-21 11:20:52 task0003 is done. Merging.
+[ Info: 2026-07-21 11:20:53 rank 6: checkpointing prod/aklt_hi_L8.data/task0003/run0002
+[ Info: 2026-07-21 11:20:54 task0004 has enough sweeps. Waiting for 2 busy ranks.
+[ Info: 2026-07-21 11:20:55 rank 9: checkpointing prod/aklt_hi_L8.data/task0004/run0001
+[ Info: 2026-07-21 11:20:58 task0004 has enough sweeps. Waiting for 1 busy ranks.
+[ Info: 2026-07-21 11:20:59 rank 5: checkpointing prod/aklt_hi_L8.data/task0004/run0002
+[ Info: 2026-07-21 11:21:03 task0004 is done. Merging.
+[ Info: 2026-07-21 11:21:03 rank 8: checkpointing prod/aklt_hi_L8.data/task0004/run0003
+[ Info: 2026-07-21 11:21:03 controller: concatenating results
+[ Info: 2026-07-21 11:21:03 controller: stopping due to completion
