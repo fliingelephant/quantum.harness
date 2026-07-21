@@ -1,0 +1,29 @@
+{
+  "cell": "lmg--peps",
+  "base_commit": "9143879bdafac20f2f1838e7c8c0f23cd4222349",
+  "status": "UNSUITABLE",
+  "software": "none",
+  "method_route": "none (scope-gated before route/tool/software selection)",
+  "runs": [],
+  "core_hours_total": 0.0,
+  "largest_single_run_core_h": 0.0,
+  "unsuitable": {
+    "card_ref": "skills/method-peps/SKILL.md:32",
+    "quote": "Projected Entangled Pair States and associated contraction methods (CTMRG, simple/full update, variational optimization) for two-dimensional quantum and classical lattice problems, with CTMRG as the default environment-contraction route.",
+    "reinforcing_refs": [
+      {"ref": "skills/method-peps/SKILL.md:38", "quote": "Infinite 2D classical partition functions represented as local tensors."},
+      {"ref": "skills/method-peps/SKILL.md:45", "quote": "Do not use this card as the full recipe for:"},
+      {"ref": "skills/method-peps/SKILL.md:47", "quote": "Optimizing an iPEPS ground state."},
+      {"ref": "skills/method-peps/SKILL.md:48", "quote": "Finite PEPS contraction."}
+    ]
+  },
+  "oracle_reference": {
+    "note": "Values a PEPS route would have to reproduce; documented, not attempted.",
+    "e0_per_spin_N100": -0.3131789918192032,
+    "e0_thermodynamic": -0.3125,
+    "sx_order_thermo": 0.4330127018922193,
+    "gap": 0.0,
+    "phase": "broken"
+  },
+  "stop_reason": "UNSUITABLE by domain exclusion. The LMG Hamiltonian H = -(J/N)S_x^2 - h S_z is all-to-all / infinite-range (collective total spin S_a = (1/2) sum_i sigma^a_i, 1/N Kac scaling) with NO lattice geometry. The method-peps card scope is 'for two-dimensional quantum and classical lattice problems' (:32) built from 'local tensors' (:38); LMG is not a lattice problem and its global S_x^2 is not a local tensor, so the oracle observable (e0_per_spin / e0_thermodynamic) is inexpressible as a PEPS/CTMRG contraction of a 2D local-tensor lattice. Neither hinted mapping is card-legal: (1) a fully-connected N-spin cluster is the complete graph K_N -- not a 2D translation-invariant local-tensor lattice; contracting a finite N-spin cluster is 'Finite PEPS contraction' (:48, on the do-not-use list at :45), and the 1/N all-to-all coupling has no local-tensor thermodynamic-limit form; (2) the collective j=N/2 permutation (S_N) reduction is ED/collective-spin machinery -- CTMRG/PEPSKit exploit on-site U(1)/SU(2) + lattice translation, not S_N permutation over sites, so importing it is method substitution, not a PEPS route. The only construction that could produce -0.3125 is a D=1 product/mean-field state, which is 'Optimizing an iPEPS ground state' (:47, excluded) and is the lmg--mf method, not PEPS. Consistent with tfim-chain--peps and hubbard-1d-lieb-wu--peps (both UNSUITABLE quoting :32); LMG is a strictly stronger exclusion since those are genuine 1D LOCAL-lattice Hamiltonians whereas LMG has no lattice at all. The aklt-chain--peps ATTEMPT was justified by an exact D=2 local-tensor ground state, which LMG lacks. Gate fired before any software install, environment setup, oracle-scale validation, or Slurm submission: zero runs, zero core-hours, no deviations."
+}
