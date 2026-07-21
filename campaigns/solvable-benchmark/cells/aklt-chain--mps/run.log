@@ -1,0 +1,58 @@
+aklt-chain--mps — run log (autonomous worker, 2026-07-21)
+========================================================
+
+SETUP / ROUTING
+- Read brief, method-mps SKILL, oracle.py + ORACLE.md, AKLT MODEL.md, sibling cells.
+- Oracle (cd .knowledge/solvable && uv run python aklt-chain/oracle.py):
+    e0_per_site=-2/3, e0_total_pbc(L=8)=-16/3, szsz_r1=-4/9, szsz_r2=4/27, string_order=-4/9.
+  Note: szsz_r*/string_order are the INFINITE-chain closed forms (4/3)(-1/3)^r — matched
+  exactly by an infinite/uniform MPS (VUMPS), only approximately by finite-L PBC. This makes
+  VUMPS the natural route AND the honest "largest size" (thermodynamic limit).
+- Physics: AKLT ground state is an EXACT bond-dimension-2 VBS MPS (MODEL.md A3, oracle T5).
+  => D is a COST knob, not an accuracy knob (parallels toric-code--peps exact-representation cell).
+  "Largest size" = thermodynamic limit L=inf via VUMPS at D=2; finite-L DMRG shows the finite
+  axis is unbounded. No UNSUITABLE grounds — the method is exact for this model+observable.
+- Route: method-mps -> using-mpskit (MPSKit canonical Julia stack). Algorithm: VUMPS (infinite,
+  1-site uniform cell — AKLT is a uniform Haldane state) + finite DMRG (OBC) for the L axis.
+
+ENVIRONMENT (hpc2, remote /hpc2hdd/home/hzhou361/harness-runs/aklt-chain--mps/)
+- Reused the campaign's pinned MPS env (byte-identical to hubbard-1d-lieb-wu--mps): MPSKit 0.13.13,
+  MPSKitModels 0.4.7, TensorKit 0.17.1, Julia 1.11.6. Instantiated cell-private env against the
+  shared depot (already precompiled) -> `using MPSKit,MPSKitModels,TensorKit` loads in 3.75 s.
+- Script aklt_mps.jl: builds h = S.S + (1/3)(S.S)^2 from MPSKitModels S_x/S_y/S_z (manual, to
+  guarantee the oracle convention — NOT the ready-made bilinear_biquadratic_model, whose theta
+  normalization would rescale H). VUMPS per D; finite DMRG per L. Observables e0/site, ||B||
+  (calc_galerkin), xi (correlation_length), Schmidt spectrum, and — replicating oracle.py math —
+  szsz(r) and string order from the D=2 transfer matrices T, Tsz, Tu (Sz eigenvalues read off the
+  operator so basis ordering is irrelevant). Per-run try/catch + incremental JSON writes.
+
+SUBMISSION (only via scripts/harness_slurm.sh, HARNESS_CLUSTER_PROFILE=hpc2,
+             HARNESS_REPO_REMOTE=<cell workdir>; partition ratified via probe-partitions:
+             i64m512u saturated, debug free+instant+30min-cap — ideal for these sub-minute runs)
+
+- JOB 10019821  debug  4c  (VALIDATION / bug-gate: D_LIST="2", L_LIST="8"), elapsed 00:03:43:
+    VUMPS D=2:  e0/site=-0.666666666666667  rel_err 5.0e-16  ||B||=9.1e-13  xi=0.9102
+                szsz1=-0.4444444444  (rel_err 6.2e-16)   szsz2=0.1481481481 (1.3e-15)
+                string=-0.4444444444 (3.0e-15)           Schmidt={0.7071,0.7071}  lead_eval=1.0
+    DMRG L=8:   E=-14/3 exact (rel_err 0)  mid-bond Schmidt {0.71,0.70,~1e-16,~1e-16}
+  => convention + code + observable extraction all correct; bug-gate PASSED.
+
+- JOB 10019838  debug  4c  (FRONTIER: D_LIST="2 3 4 6 8", L_LIST="8 32 128 512"), elapsed 00:03:46:
+    VUMPS D-series (all e0/site=-2/3, all with exactly 2 non-zero Schmidt values):
+      D=2 5.0e-16 | D=3 1.7e-16 | D=4 3.3e-16 | D=6 3.3e-16 | D=8 1.7e-16     (cost-knob: flat)
+    Finite DMRG ladder (all E=-2(L-1)/3 exact):
+      L=8 3.8e-16 | L=32 3.4e-16 | L=128 1.0e-15 | L=512 2.5e-15  (wall 19s/0.6/0.7/3.0s: linear in L)
+  Benign warnings: KrylovKit "invariant subspace" / correlation_length "failed to converge" at D>2 —
+  the AKLT transfer matrix has only 2 non-trivial eigenvalues, so correlation_length requesting more
+  warns; energy/szsz/string unaffected, clean xi=1/ln3 comes from D=2.
+
+ACCOUNTING (sacct): 10019821 892 core-s = 0.2478 core-h; 10019838 904 core-s = 0.2511 core-h.
+  TOTAL 0.499 core-h (of 200 budget); largest single run 0.251 core-h (of 100 cap). Physics is
+  sub-second — walls are one-time Julia JIT.
+
+ARTIFACTS: result.json, worker-report.md, run.log, aklt_mps.jl, run_validate.sbatch,
+  run_frontier.sbatch, jobs.json, assemble_result.py, plot_aklt.py, aklt_mps.png/.pdf,
+  raw/{validate,frontier}/{manifest.json,slurm-*.out}.
+CLEANUP: remote workdir /hpc2hdd/home/hzhou361/harness-runs/aklt-chain--mps deleted after fetch.
+
+STATUS: COMPLETED. Largest size = thermodynamic limit L=inf (VUMPS D=2), e0/site rel_err 5.0e-16.

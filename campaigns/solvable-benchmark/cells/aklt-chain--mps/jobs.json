@@ -1,0 +1,4 @@
+{
+  "raw/frontier/manifest.json": {"slurm_job": 10019838, "core_h": 0.251111, "partition": "debug", "phase": "frontier"},
+  "__bug_gate__": {"slurm_job": 10019821, "core_h": 0.247778, "partition": "debug", "elapsed": "00:03:43", "note": "Independent D=2 + L=8 bug-gate run first; reproduced every oracle observable to machine precision (e0/site 5.0e-16, szsz_r1 6.2e-16, szsz_r2 1.3e-15, string 3.0e-15, E(L=8) exact) before the frontier sweep -- cross-job reproducibility."}
+}
