@@ -1,0 +1,140 @@
+[
+  {
+    "decision": "Hamiltonian and boundary convention",
+    "choice": "H=-t sum_<i,sigma>(c^dagger_i,sigma c_i+1,sigma+h.c.)+U sum_i n_i,up n_i,down with t=1, U=4, PBC, and bonds counted once",
+    "why": "This is the oracle convention and needs no sign or normalization translation.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:7"
+  },
+  {
+    "decision": "Conserved sector",
+    "choice": "Even L at half filling with N_up=N_down=L/2",
+    "why": "The oracle fixes half filling in the spin-balanced sector.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:9"
+  },
+  {
+    "decision": "ED algorithm route",
+    "choice": "Matrix-free Lanczos for one extremal ground-state eigenpair",
+    "why": "The target is one ground-state energy, so the route table selects Lanczos instead of a dense full spectrum.",
+    "card_ref": "skills/method-ed/SKILL.md:74"
+  },
+  {
+    "decision": "Software",
+    "choice": "XDiag.jl",
+    "why": "The Hubbard electron basis is unconstrained and the method card selects XDiag by default for research-grade Lanczos ED.",
+    "card_ref": "skills/method-ed/SKILL.md:88"
+  },
+  {
+    "decision": "XDiag Hilbert-space block",
+    "choice": "Electron(L,L/2,L/2)",
+    "why": "The XDiag card maps fixed spin-resolved particle numbers to an Electron block.",
+    "card_ref": "skills/using-xdiag/SKILL.md:29"
+  },
+  {
+    "decision": "XDiag basis backend",
+    "choice": "Package default for Electron in installed XDiag v0.5.0",
+    "why": "The documented auto backend keyword was rejected by the installed Electron constructor; the corrected constructor retains the package's automatic basis choice.",
+    "card_ref": "skills/using-xdiag/SKILL.md:47"
+  },
+  {
+    "decision": "Lanczos precision",
+    "choice": "precision=1e-12",
+    "why": "This is the XDiag card's starting convergence target.",
+    "card_ref": "skills/using-xdiag/SKILL.md:42"
+  },
+  {
+    "decision": "Lanczos iteration cap",
+    "choice": "max_iterations=1000",
+    "why": "This is the XDiag card's default cap.",
+    "card_ref": "skills/using-xdiag/SKILL.md:43"
+  },
+  {
+    "decision": "Lanczos random seed",
+    "choice": "random_seed=42",
+    "why": "The XDiag card requires a fixed random start for reproducibility.",
+    "card_ref": "skills/using-xdiag/SKILL.md:46"
+  },
+  {
+    "decision": "Pre-diagonalization diagnostics",
+    "choice": "Check D=binomial(L,L/2)^2, Hermiticity, matrix-free matvec rate, and three-vector memory estimate before eig0",
+    "why": "These are the XDiag card's required pre-diagonalization diagnostics and provide the measured cost rate for ladder projections.",
+    "card_ref": "skills/using-xdiag/SKILL.md:34"
+  },
+  {
+    "decision": "Smoke rung and oracle comparison",
+    "choice": "Start at L=6 and compare both to the exact finite-L ED anchor and to the thermodynamic Lieb-Wu value",
+    "why": "The oracle supplies a documented U=4 finite-size ED anchor at L=6.",
+    "card_ref": ".knowledge/solvable/hubbard-1d-lieb-wu/ORACLE.md:49"
+  },
+  {
+    "decision": "Ladder progression",
+    "choice": "L=6,10,12,14,16,18; project L=20 from the measured L=18 wall time using the card's z*D matvec work scaling",
+    "why": "The fixed-charge block dimension is the ED scale variable and Lanczos work scales as iterations times z*D.",
+    "card_ref": "skills/method-ed/SKILL.md:141"
+  },
+  {
+    "decision": "Partitions",
+    "choice": "debug for L=6 smoke; i64m512u for production rungs",
+    "why": "The campaign reserves confirmed debug for smoke tests and sets i64m512u as the default production partition.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/brief.md:60"
+  },
+  {
+    "decision": "Walltime and core requests",
+    "choice": "2 cores/20 min for initial smoke, 2 cores/5 min retry, then 4/10 min, 8/30 min, 16/1 h, 16/1 h, and 16/6 h through L=18",
+    "why": "Every request is at most 96 core-hours, below the binding 100 core-hour cap.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/brief.md:57"
+  },
+  {
+    "decision": "Monitoring cadence",
+    "choice": "Immediate status and first-log tail for every submission; 5-10 s smoke polling, 20-30 s intermediate polling, and 5 min polling for L=18",
+    "why": "The cluster card requires pending-to-running, startup-health, and periodic long-run pulses.",
+    "card_ref": "skills/using-slurm/SKILL.md:142"
+  },
+  {
+    "decision": "Environment isolation",
+    "choice": "One cell-local Julia Project.toml and Manifest.toml under harness-runs/hubbard-1d-lieb-wu--ed with a cell-local depot",
+    "why": "R15 requires one isolated environment per campaign cell and permits only shared read caches.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/brief.md:134"
+  },
+  {
+    "decision": "Close-pass salvage strategy",
+    "choice": "Salvage attempt2's oracle-validated U(1) ladder (L=6-18, 7 sacct-verified jobs) and attempt3's completed symmetry-validation job 10015168 as the record base; re-run only the never-executed scale probe and the L=20 production rung",
+    "why": "The close directive requires the least new compute that yields a defensible record; all salvaged results are oracle-validated and sacct-verifiable.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/reset-directive.md:3"
+  },
+  {
+    "decision": "Spatial symmetry reduction (supersedes attempt2 entry per reset directive)",
+    "choice": "Resolve translation (momentum) plus reflection parity for the L=20 target block",
+    "why": "R3-as-amended makes the symmetry inventory the size lever; each resolved symmetry divides D, making L=20 feasible under the caps.",
+    "card_ref": "skills/method-ed/SKILL.md:126"
+  },
+  {
+    "decision": "L=20 target sector",
+    "choice": "momentum k=pi (index 10), reflection parity +1, N_up=N_down=10",
+    "why": "Validation job 10015168 shows ground momentum k=pi for L==0 mod 4 (L=12) and parity +1 at every validated size; new rung job 10024040 (L=16, k=pi, parity +1) reproduces the accepted U(1) L=16 energy to 2.3e-13, proving the L==0 mod 4 ground state lives in this block.",
+    "card_ref": "skills/method-ed/SKILL.md:127"
+  },
+  {
+    "decision": "L=16 symmetry rung as validation extension",
+    "choice": "One 16-core debug run at L=16, k=pi, parity +1 before production",
+    "why": "Extends the symmetry-resolved validation ladder to a second L==0 mod 4 size and legalizes the half-dimension L=20 block on evidence rather than assumption.",
+    "card_ref": "skills/method-ed/SKILL.md:186"
+  },
+  {
+    "decision": "Partition for probe and production",
+    "choice": "a128m512u (plain-u Low tier) instead of default i64m512u",
+    "why": "Node census at submit time: zero i64m512u nodes with >=64 free CPUs (best 47) while a128m512u had two (68 and 64 free); the brief assigns queue navigation to the worker and the probe started 44 s after submission.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/brief.md:20"
+  },
+  {
+    "decision": "L=20 production geometry (wide-short per amended R2)",
+    "choice": "64 cores x 01:10:00 on a128m512u (74.67 core-h request)",
+    "why": "Measured smoke scaling (job 10024039): matvec 10.31/6.01/3.66/2.66 s at 8/16/32/64 threads - 3.88x speedup at 64c, so the kernel productively uses the full 64; walltime = pessimistic 150-effective-matvec model (43 min) + 50% margin.",
+    "card_ref": "campaigns/solvable-benchmark/cells/hubbard-1d-lieb-wu--ed/brief.md:60"
+  },
+  {
+    "decision": "Lanczos iteration budget for walltime pricing",
+    "choice": "Price walltime at ~150 effective matvecs (both eig0 passes) though L=16 measured 82",
+    "why": "Back-computing attempt2's L=18 U(1) wall (16959 s at 16c) with the probe's per-state rate implies ~157 effective matvecs at D=2.4e9; iteration count grows with block dimension.",
+    "card_ref": "skills/method-ed/SKILL.md:145"
+  }
+]

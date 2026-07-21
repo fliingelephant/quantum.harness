@@ -1,0 +1,13 @@
+{
+  "cpus": 16,
+  "immediate_status": "state:    RUNNING\nreason:   None\ncategory: queued\ntasks:    1",
+  "job_id": 10024040,
+  "mode": "target",
+  "momentum": 8,
+  "parity": 1,
+  "partition": "debug",
+  "size": 16,
+  "submitted": "2026-07-21T12:27:15Z",
+  "suffix": "L16sym",
+  "walltime": "00:30:00"
+}

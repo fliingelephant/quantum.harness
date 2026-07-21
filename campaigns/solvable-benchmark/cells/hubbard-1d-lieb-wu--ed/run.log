@@ -125,3 +125,351 @@
 2026-07-20T10:06:56.827664Z job=10015182 event=submitted note=submitted_at=2026-07-20T08:29:16Z
 2026-07-20T10:06:57.669572Z job=10015182 event=queue note=check=1 state=PENDING reason=Priority category=queued
 2026-07-20T10:11:59.060069Z job=10015182 event=queue note=check=2 state=PENDING reason=Priority category=queued
+
+================================================================================
+2026-07-21 CLOSE PASS (post-reset salvage; overrides reset-directive per new brief)
+================================================================================
+SALVAGE ASSESSMENT (from pre-reset artifacts + sacct):
+  attempt2  = oracle-validated U(1)-only Lanczos ladder L=6,10,12,14,16,18
+              (E0/L L18 = -0.5759016662968233, rel_err 3.786e-3), sacct-verified.
+              7 jobs, CPUTimeRAW: 400+68+144+288+1536+17856+271344 = 291636 s
+              = 81.010 core-h; largest single run L=18 job 10007982 = 75.373 core-h.
+  attempt3  job 10015168 (validate, debug, 16c) COMPLETED exit 0:0, CPUTimeRAW 3936 s
+              = 1.0933 core-h. Symmetry-resolved code proven: L=6/10/12/14 all match
+              accepted U(1) energies to <1e-12; dims reconstruct C(L,L/2)^2; ground
+              momentum in {0, L/2}. This IS the required oracle-scale validation run.
+  attempt3  job 10015182 (scale probe, i64m512u, 64c) CANCELLED, CPUTimeRAW 0 s = 0
+              core-h. Symmetry-resolved matvec RATE at scale was never measured.
+  FUSE spent so far = 81.010 + 1.0933 + 0 = 82.103 / 200 core-h. Remaining 117.897.
+GROUND-MOMENTUM PATTERN (from validation.tsv): L=6 k=0, L=10 k=0, L=12 k=pi, L=14 k=0
+  => L (mod 4)==2 -> k=0 ; L (mod 4)==0 -> k=pi. L=20 == 0 (mod4) -> k=pi (idx 10),
+  a REAL sector, momentum-only block D ~ C(20,10)^2/20 ~ 1.71e9 (~41 GB Lanczos vecs).
+  Parity=+1 is ground parity at every validated L.
+PLAN (size-first, budget-safe): (1) cheap scale probe of symmetry matvec rate + core
+  scaling at L=18 momentum-only block (D=1.31e8), i64m512u 64c; (2) project L=20
+  honestly; (3) if L=20 momentum-only projects <=100 core-h at wide-short geometry,
+  submit target(L=20, k=pi, momentum-only) and validate vs oracle; else fall to
+  momentum+parity=1 (validated pattern, ~half cost); else measured hard wall -> close
+  salvaged at L=18. Delete stale remote dir ~/harness-runs/hubbard-1d-lieb-wu--ed after
+  final fetch either way.
+2026-07-21T10:19:56.047878Z job=10023456 event=submitted note=submitted_at=2026-07-21T10:19:24Z
+2026-07-21T10:19:56.954027Z job=10023456 event=queue note=check=1 state=PENDING reason=Priority category=queued
+2026-07-21T10:20:13.568247Z job=10023456 event=queue note=check=2 state=PENDING reason=Priority category=queued
+2026-07-21T10:20:30.023544Z job=10023456 event=queue note=check=3 state=PENDING reason=Priority category=queued
+2026-07-21T10:20:46.671159Z job=10023456 event=queue note=check=4 state=PENDING reason=Priority category=queued
+2026-07-21T10:21:03.509453Z job=10023456 event=queue note=check=5 state=PENDING reason=Priority category=queued
+2026-07-21T10:21:19.926895Z job=10023456 event=queue note=check=6 state=PENDING reason=Priority category=queued
+2026-07-21T10:21:36.481539Z job=10023456 event=queue note=check=7 state=PENDING reason=Priority category=queued
+2026-07-21T10:21:52.973301Z job=10023456 event=queue note=check=8 state=PENDING reason=Priority category=queued
+2026-07-21T10:22:09.367732Z job=10023456 event=queue note=check=9 state=PENDING reason=Priority category=queued
+2026-07-21T10:22:25.954181Z job=10023456 event=queue note=check=10 state=PENDING reason=Priority category=queued
+2026-07-21T10:22:42.759154Z job=10023456 event=queue note=check=11 state=PENDING reason=Priority category=queued
+2026-07-21T10:22:58.901257Z job=10023456 event=queue note=check=12 state=PENDING reason=Priority category=queued
+2026-07-21T10:23:15.352548Z job=10023456 event=queue note=check=13 state=PENDING reason=Priority category=queued
+2026-07-21T10:23:31.793770Z job=10023456 event=queue note=check=14 state=PENDING reason=Priority category=queued
+2026-07-21T10:23:48.219482Z job=10023456 event=queue note=check=15 state=PENDING reason=Priority category=queued
+2026-07-21T10:24:04.760557Z job=10023456 event=queue note=check=16 state=PENDING reason=Priority category=queued
+2026-07-21T10:24:21.441659Z job=10023456 event=queue note=check=17 state=PENDING reason=Priority category=queued
+2026-07-21T10:24:37.732307Z job=10023456 event=queue note=check=18 state=PENDING reason=Priority category=queued
+2026-07-21T10:24:54.067343Z job=10023456 event=queue note=check=19 state=PENDING reason=Priority category=queued
+2026-07-21T10:25:10.401697Z job=10023456 event=queue note=check=20 state=PENDING reason=Priority category=queued
+2026-07-21T10:25:26.988178Z job=10023456 event=queue note=check=21 state=PENDING reason=Priority category=queued
+2026-07-21T10:25:43.276001Z job=10023456 event=queue note=check=22 state=PENDING reason=Priority category=queued
+2026-07-21T10:25:59.755505Z job=10023456 event=queue note=check=23 state=PENDING reason=Priority category=queued
+2026-07-21T10:26:16.373266Z job=10023456 event=queue note=check=24 state=PENDING reason=Priority category=queued
+2026-07-21T10:26:32.858728Z job=10023456 event=queue note=check=25 state=PENDING reason=Priority category=queued
+2026-07-21T10:26:49.355506Z job=10023456 event=queue note=check=26 state=PENDING reason=Priority category=queued
+2026-07-21T10:27:05.637439Z job=10023456 event=queue note=check=27 state=PENDING reason=Priority category=queued
+2026-07-21T10:27:21.905336Z job=10023456 event=queue note=check=28 state=PENDING reason=Priority category=queued
+2026-07-21T10:27:38.360865Z job=10023456 event=queue note=check=29 state=PENDING reason=Priority category=queued
+2026-07-21T10:27:54.821070Z job=10023456 event=queue note=check=30 state=PENDING reason=Priority category=queued
+2026-07-21T10:28:11.299696Z job=10023456 event=queue note=check=31 state=PENDING reason=Priority category=queued
+2026-07-21T10:28:27.948960Z job=10023456 event=queue note=check=32 state=PENDING reason=Priority category=queued
+2026-07-21T10:28:44.453269Z job=10023456 event=queue note=check=33 state=PENDING reason=Priority category=queued
+2026-07-21T10:29:01.012894Z job=10023456 event=queue note=check=34 state=PENDING reason=Priority category=queued
+2026-07-21T10:29:17.596992Z job=10023456 event=queue note=check=35 state=PENDING reason=Priority category=queued
+2026-07-21T10:29:34.042453Z job=10023456 event=queue note=check=36 state=PENDING reason=Priority category=queued
+2026-07-21T10:29:50.536160Z job=10023456 event=queue note=check=37 state=PENDING reason=Priority category=queued
+2026-07-21T10:30:07.130335Z job=10023456 event=queue note=check=38 state=PENDING reason=Priority category=queued
+2026-07-21T10:30:23.595997Z job=10023456 event=queue note=check=39 state=PENDING reason=Priority category=queued
+2026-07-21T10:30:40.370906Z job=10023456 event=queue note=check=40 state=PENDING reason=Priority category=queued
+2026-07-21T10:30:56.744056Z job=10023456 event=queue note=check=41 state=PENDING reason=Priority category=queued
+2026-07-21T10:31:13.222220Z job=10023456 event=queue note=check=42 state=PENDING reason=Priority category=queued
+2026-07-21T10:31:29.604883Z job=10023456 event=queue note=check=43 state=PENDING reason=Priority category=queued
+2026-07-21T10:31:46.213630Z job=10023456 event=queue note=check=44 state=PENDING reason=Priority category=queued
+2026-07-21T10:32:02.633052Z job=10023456 event=queue note=check=45 state=PENDING reason=Priority category=queued
+2026-07-21T10:32:19.206604Z job=10023456 event=queue note=check=46 state=PENDING reason=Priority category=queued
+2026-07-21T10:32:35.761069Z job=10023456 event=queue note=check=47 state=PENDING reason=Priority category=queued
+2026-07-21T10:32:52.318808Z job=10023456 event=queue note=check=48 state=PENDING reason=Priority category=queued
+2026-07-21T10:33:08.864322Z job=10023456 event=queue note=check=49 state=PENDING reason=Priority category=queued
+2026-07-21T10:33:25.413148Z job=10023456 event=queue note=check=50 state=PENDING reason=Priority category=queued
+2026-07-21T10:33:41.971662Z job=10023456 event=queue note=check=51 state=PENDING reason=Priority category=queued
+2026-07-21T10:33:58.808492Z job=10023456 event=queue note=check=52 state=PENDING reason=Priority category=queued
+2026-07-21T10:34:15.345868Z job=10023456 event=queue note=check=53 state=PENDING reason=Priority category=queued
+2026-07-21T10:34:31.820496Z job=10023456 event=queue note=check=54 state=PENDING reason=Priority category=queued
+2026-07-21T10:34:48.479693Z job=10023456 event=queue note=check=55 state=PENDING reason=Priority category=queued
+2026-07-21T10:35:04.976738Z job=10023456 event=queue note=check=56 state=PENDING reason=Priority category=queued
+2026-07-21T10:35:21.481052Z job=10023456 event=queue note=check=57 state=PENDING reason=Priority category=queued
+2026-07-21T10:35:37.932867Z job=10023456 event=queue note=check=58 state=PENDING reason=Priority category=queued
+2026-07-21T10:35:54.470229Z job=10023456 event=queue note=check=59 state=PENDING reason=Priority category=queued
+2026-07-21T10:36:11.117375Z job=10023456 event=queue note=check=60 state=PENDING reason=Priority category=queued
+2026-07-21T10:36:27.602722Z job=10023456 event=queue note=check=61 state=PENDING reason=Priority category=queued
+2026-07-21T10:36:44.140382Z job=10023456 event=queue note=check=62 state=PENDING reason=Priority category=queued
+2026-07-21T10:37:00.884662Z job=10023456 event=queue note=check=63 state=PENDING reason=Priority category=queued
+2026-07-21T10:37:17.347182Z job=10023456 event=queue note=check=64 state=PENDING reason=Priority category=queued
+2026-07-21T10:37:33.948885Z job=10023456 event=queue note=check=65 state=PENDING reason=Priority category=queued
+2026-07-21T10:37:50.428685Z job=10023456 event=queue note=check=66 state=PENDING reason=Priority category=queued
+2026-07-21T10:38:07.047761Z job=10023456 event=queue note=check=67 state=PENDING reason=Priority category=queued
+2026-07-21T10:38:23.713323Z job=10023456 event=queue note=check=68 state=PENDING reason=Priority category=queued
+2026-07-21T10:38:40.193014Z job=10023456 event=queue note=check=69 state=PENDING reason=Priority category=queued
+2026-07-21T10:38:56.687762Z job=10023456 event=queue note=check=70 state=PENDING reason=Priority category=queued
+2026-07-21T10:39:13.573332Z job=10023456 event=queue note=check=71 state=PENDING reason=Priority category=queued
+2026-07-21T10:39:30.680439Z job=10023456 event=queue note=check=72 state=PENDING reason=Priority category=queued
+2026-07-21T10:39:47.625583Z job=10023456 event=queue note=check=73 state=PENDING reason=Priority category=queued
+2026-07-21T10:40:04.367167Z job=10023456 event=queue note=check=74 state=PENDING reason=Priority category=queued
+2026-07-21T10:40:20.806823Z job=10023456 event=queue note=check=75 state=PENDING reason=Priority category=queued
+2026-07-21T10:40:37.281631Z job=10023456 event=queue note=check=76 state=PENDING reason=Priority category=queued
+2026-07-21T10:40:53.782808Z job=10023456 event=queue note=check=77 state=PENDING reason=Priority category=queued
+2026-07-21T10:41:10.444109Z job=10023456 event=queue note=check=78 state=PENDING reason=Priority category=queued
+2026-07-21T10:41:27.137637Z job=10023456 event=queue note=check=79 state=PENDING reason=Priority category=queued
+2026-07-21T10:41:43.528363Z job=10023456 event=queue note=check=80 state=PENDING reason=Priority category=queued
+2026-07-21T10:42:00.022530Z job=10023456 event=queue note=check=81 state=PENDING reason=Priority category=queued
+2026-07-21T10:42:16.820937Z job=10023456 event=queue note=check=82 state=PENDING reason=Priority category=queued
+2026-07-21T10:42:33.527042Z job=10023456 event=queue note=check=83 state=PENDING reason=Priority category=queued
+2026-07-21T10:42:50.048762Z job=10023456 event=queue note=check=84 state=PENDING reason=Priority category=queued
+2026-07-21T10:43:06.539976Z job=10023456 event=queue note=check=85 state=PENDING reason=Priority category=queued
+2026-07-21T10:43:23.178061Z job=10023456 event=queue note=check=86 state=PENDING reason=Priority category=queued
+2026-07-21T10:43:39.709230Z job=10023456 event=queue note=check=87 state=PENDING reason=Priority category=queued
+2026-07-21T10:43:56.342360Z job=10023456 event=queue note=check=88 state=PENDING reason=Priority category=queued
+2026-07-21T10:44:12.743393Z job=10023456 event=queue note=check=89 state=PENDING reason=Priority category=queued
+2026-07-21T10:44:29.227045Z job=10023456 event=queue note=check=90 state=PENDING reason=Priority category=queued
+2026-07-21T10:44:45.919749Z job=10023456 event=queue note=check=91 state=PENDING reason=Priority category=queued
+2026-07-21T10:45:02.587621Z job=10023456 event=queue note=check=92 state=PENDING reason=Priority category=queued
+2026-07-21T10:45:19.373635Z job=10023456 event=queue note=check=93 state=PENDING reason=Priority category=queued
+2026-07-21T10:45:36.041238Z job=10023456 event=queue note=check=94 state=PENDING reason=Priority category=queued
+2026-07-21T10:45:52.564824Z job=10023456 event=queue note=check=95 state=PENDING reason=Priority category=queued
+2026-07-21T10:46:09.350068Z job=10023456 event=queue note=check=96 state=PENDING reason=Priority category=queued
+2026-07-21T10:46:26.146924Z job=10023456 event=queue note=check=97 state=PENDING reason=Priority category=queued
+2026-07-21T10:46:42.525086Z job=10023456 event=queue note=check=98 state=PENDING reason=Priority category=queued
+2026-07-21T10:46:58.963795Z job=10023456 event=queue note=check=99 state=PENDING reason=Priority category=queued
+2026-07-21T10:47:15.479075Z job=10023456 event=queue note=check=100 state=PENDING reason=Priority category=queued
+2026-07-21T10:47:32.134655Z job=10023456 event=queue note=check=101 state=PENDING reason=Priority category=queued
+2026-07-21T10:47:48.762183Z job=10023456 event=queue note=check=102 state=PENDING reason=Priority category=queued
+2026-07-21T10:48:05.155314Z job=10023456 event=queue note=check=103 state=PENDING reason=Priority category=queued
+2026-07-21T10:48:21.437930Z job=10023456 event=queue note=check=104 state=PENDING reason=Priority category=queued
+2026-07-21T10:48:37.746772Z job=10023456 event=queue note=check=105 state=PENDING reason=Priority category=queued
+2026-07-21T10:48:54.195344Z job=10023456 event=queue note=check=106 state=PENDING reason=Priority category=queued
+2026-07-21T10:49:10.400726Z job=10023456 event=queue note=check=107 state=PENDING reason=Priority category=queued
+2026-07-21T10:49:26.772031Z job=10023456 event=queue note=check=108 state=PENDING reason=Priority category=queued
+2026-07-21T10:49:43.236139Z job=10023456 event=queue note=check=109 state=PENDING reason=Priority category=queued
+2026-07-21T10:49:59.610996Z job=10023456 event=queue note=check=110 state=PENDING reason=Priority category=queued
+2026-07-21T10:50:15.857365Z job=10023456 event=queue note=check=111 state=PENDING reason=Priority category=queued
+2026-07-21T10:50:32.241245Z job=10023456 event=queue note=check=112 state=PENDING reason=Priority category=queued
+2026-07-21T10:50:48.889395Z job=10023456 event=queue note=check=113 state=PENDING reason=Priority category=queued
+2026-07-21T10:51:05.258985Z job=10023456 event=queue note=check=114 state=PENDING reason=Priority category=queued
+2026-07-21T10:51:21.649426Z job=10023456 event=queue note=check=115 state=PENDING reason=Priority category=queued
+2026-07-21T10:51:38.232914Z job=10023456 event=queue note=check=116 state=PENDING reason=Priority category=queued
+2026-07-21T10:51:54.724409Z job=10023456 event=queue note=check=117 state=PENDING reason=Priority category=queued
+2026-07-21T10:52:11.157381Z job=10023456 event=queue note=check=118 state=PENDING reason=Priority category=queued
+2026-07-21T10:52:27.784397Z job=10023456 event=queue note=check=119 state=PENDING reason=Priority category=queued
+2026-07-21T10:52:44.017892Z job=10023456 event=queue note=check=120 state=PENDING reason=Priority category=queued
+2026-07-21T10:52:59.654032Z job=10023456 event=monitor-timeout note=still queued after 120 checks
+2026-07-21T12:20Z SESSION GAP NOTE: worker session cut ~2h by API limit while probe
+  10023456 (64c, i64m512u) pended. On resume: still PD reason=Priority. Node census:
+  i64m512u best node had 47 free CPUs (zero nodes >=64 free; 64c cannot start);
+  a128m512u had cpu3-5=68 free, cpu3-9=64 free. QUEUE NAVIGATION: scancel 10023456
+  (sacct CPUTimeRAW=0 -> 0 core-h, recorded as a run entry) and resubmit the probe to
+  a128m512u. Production will use the same partition/silicon as the measured rate.
+2026-07-21T12:27Z SUBMITTED 10024039 scale probe (L=18 m=0 p=0, D=1.313e8) a128m512u
+  64c 15min (request 16 core-h). SUBMITTED 10024040 L=16 validation rung (m=8 p=+1,
+  D=5177534) debug 16c 30min (request 8 core-h): extends symmetry-validated ladder to
+  a second L==0 mod4 size; matching attempt2's accepted L=16 energy proves the ground
+  state lives in the k=pi parity=+1 block, legalizing the half-size L=20 block.
+2026-07-21T12:27:33.012671Z job=10024039 event=submitted note=submitted_at=2026-07-21T12:27:11Z
+2026-07-21T12:27:33.767659Z job=10024039 event=queue note=check=1 state=PENDING reason=Priority category=queued
+2026-07-21T12:27:40.172716Z job=10024040 event=submitted note=submitted_at=2026-07-21T12:27:15Z
+2026-07-21T12:27:40.820753Z job=10024040 event=queue note=check=1 state=RUNNING reason=None category=queued
+2026-07-21T12:27:40.821084Z job=10024040 event=PD->R note=check=1 first RUNNING state
+2026-07-21T12:27:41.471967Z job=10024040 event=tail-progress note=PROGRESS t=2026-07-21T12:27:29Z stage=lanczos_start precision=1.0e-12 max_iterations=1000 random_seed=42
+2026-07-21T12:27:55.035497Z job=10024039 event=queue note=check=2 state=RUNNING reason=None category=queued
+2026-07-21T12:27:55.036140Z job=10024039 event=PD->R note=check=2 first RUNNING state
+2026-07-21T12:27:55.590817Z job=10024039 event=tail-progress note=PROGRESS stage=env_start env=/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ed/env
+2026-07-21T12:28:02.174610Z job=10024040 event=pulse note=check=2 state=RUNNING
+2026-07-21T12:28:02.757772Z job=10024040 event=tail-progress note=eigs: -9.2144261735091479 -8.2320684449226977 -PROGRESS stage=heartbeat mode=target L=16 pid=1489843 cpu_ticks=30840 rss_kb=732500
+2026-07-21T12:28:16.279046Z job=10024039 event=pulse note=check=3 state=RUNNING
+2026-07-21T12:28:23.436389Z job=10024040 event=queue note=check=3 state=not-in-queue (completed or purged — use: classify <run> 10024040) reason=None category=None
+2026-07-21T12:28:24.146341Z job=10024040 event=tail-progress note=PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-L16sym/cells/L16/manifest.json
+2026-07-21T12:28:24.146828Z job=10024040 event=left-queue note=check=3 scheduler entry left squeue
+2026-07-21T12:28:37.657538Z job=10024039 event=pulse note=check=4 state=RUNNING
+2026-07-21T12:28:58.805033Z job=10024039 event=pulse note=check=5 state=RUNNING
+2026-07-21T12:29:20.197770Z job=10024039 event=pulse note=check=6 state=RUNNING
+2026-07-21T12:29:41.659871Z job=10024039 event=pulse note=check=7 state=RUNNING
+2026-07-21T12:29:42.366062Z job=10024039 event=tail-progress note=PROGRESS stage=scale_threads_start threads=8
+2026-07-21T12:30:03.101055Z job=10024039 event=pulse note=check=8 state=RUNNING
+2026-07-21T12:30:03.664797Z job=10024039 event=tail-progress note=PROGRESS t=2026-07-21T12:29:46Z stage=operator L=18 momentum=0 parity=0 term_count=19 isreal=true vector_bytes=1050624544 solver_memory_estimate_bytes=3151873632
+2026-07-21T12:30:24.518705Z job=10024039 event=pulse note=check=9 state=RUNNING
+2026-07-21T12:30:25.175359Z job=10024039 event=tail-progress note=PROGRESS t=2026-07-21T12:30:23Z stage=scale_apply iteration=2 matvec_s=10.311197105
+2026-07-21T12:30:46.061443Z job=10024039 event=pulse note=check=10 state=RUNNING
+2026-07-21T12:30:46.646881Z job=10024039 event=tail-progress note=PROGRESS stage=heartbeat mode=scale L=18 pid=1887507 cpu_ticks=unavailable rss_kb=unavailable
+2026-07-21T12:31:07.423948Z job=10024039 event=pulse note=check=11 state=RUNNING
+2026-07-21T12:31:07.969990Z job=10024039 event=tail-progress note=PROGRESS t=2026-07-21T12:31:02Z stage=scale_apply iteration=2 matvec_s=6.567724678
+2026-07-21T12:31:28.709602Z job=10024039 event=pulse note=check=12 state=RUNNING
+2026-07-21T12:31:29.273906Z job=10024039 event=tail-progress note=PROGRESS t=2026-07-21T12:31:26Z stage=scale_apply iteration=1 matvec_s=3.957788128
+2026-07-21T12:31:50.123570Z job=10024039 event=pulse note=check=13 state=RUNNING
+2026-07-21T12:31:50.734538Z job=10024039 event=tail-progress note=PROGRESS t=2026-07-21T12:31:48Z stage=scale_apply iteration=1 matvec_s=2.658961805
+2026-07-21T12:32:11.353725Z job=10024039 event=pulse note=check=14 state=RUNNING
+2026-07-21T12:32:12.139910Z job=10024039 event=tail-progress note=PROGRESS stage=manifest_ready path=results/hubbard-1d-lieb-wu--ed-scale18/cells/scale/manifest.json
+2026-07-21T12:32:32.756296Z job=10024039 event=queue note=check=15 state=not-in-queue (completed or purged — use: classify <run> 10024039) reason=None category=None
+2026-07-21T12:32:33.312926Z job=10024039 event=left-queue note=check=15 scheduler entry left squeue
+2026-07-21T12:32Z PROBE 10024039 COMPLETE (a128m512u, wall ~4.6 min): symmetry matvec
+  on D=131,328,068: 10.311/6.007/3.663/2.659 s at 8/16/32/64 threads (eff 100/86/70/48%).
+  L16 rung 10024040 COMPLETE (debug 16c, ~80 s): e0/L=-0.57590193574855908 vs accepted
+  -0.5759019357483320 -> abs err 2.3e-13; D=5,177,534 = expected; N_matvec_eff=82.
+  PARITY+1 BLOCK LEGALIZED at L==0 mod 4 by direct evidence.
+2026-07-21T12:33Z DECISION: L=20 target = k=pi (m=10) parity=+1, D=853,386,956 (real,
+  6.8 GB/vec, ~20.5 GB solver), 64c x 01:10:00 on a128m512u = 74.67 core-h request
+  (<=100, <=3h). Projection: 17.28 s/matvec x 107-150 eff = 31-43 min wall, 33-46 core-h.
+  L=22 ARITHMETIC (hard wall, recorded): k=0 parity+1 D=11,309,934,110 = 86x probe D;
+  matvec@64c ~222 s x ~150 = 9.3 h wall = ~600 core-h >> 100 cap and > 3 h wall cap;
+  momentum-only needs 543 GB > 500G node. L=24 parity: 3.7 TB 3-vec > any node. L=20 is
+  the legal frontier.
+2026-07-21T12:33Z SUBMITTED 10024059 L=20 production (m=10 p=1) a128m512u 64c 01:10:00.
+2026-07-21T12:33:39.486218Z job=10024059 event=submitted note=submitted_at=2026-07-21T12:33:14Z
+2026-07-21T12:33:40.203992Z job=10024059 event=queue note=check=1 state=PENDING reason=Priority category=queued
+2026-07-21T12:34:41.521365Z job=10024059 event=queue note=check=2 state=PENDING reason=Priority category=queued
+2026-07-21T12:35:42.940794Z job=10024059 event=queue note=check=3 state=PENDING reason=Priority category=queued
+2026-07-21T12:36:44.501249Z job=10024059 event=queue note=check=4 state=PENDING reason=Priority category=queued
+2026-07-21T12:37:46.158355Z job=10024059 event=queue note=check=5 state=RUNNING reason=None category=queued
+2026-07-21T12:37:46.158592Z job=10024059 event=PD->R note=check=5 first RUNNING state
+2026-07-21T12:37:46.985368Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=2 rss_kb=51248
+2026-07-21T12:37:46Z JOB 10024059 PD->R after ~4.5 min Priority (backfill onto a128
+  node; whole-node 128c jobs ahead in priority could not use the 64-free node).
+2026-07-21T12:38:47.826815Z job=10024059 event=pulse note=check=6 state=RUNNING
+2026-07-21T12:38:48.502070Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=134459 rss_kb=20635040
+2026-07-21T12:39:49.427606Z job=10024059 event=pulse note=check=7 state=RUNNING
+2026-07-21T12:39:50.050187Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=280816 rss_kb=50748776
+2026-07-21T12:40:50.783249Z job=10024059 event=pulse note=check=8 state=RUNNING
+2026-07-21T12:40:51.348553Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=446187 rss_kb=53970748
+2026-07-21T12:41:52.091173Z job=10024059 event=pulse note=check=9 state=RUNNING
+2026-07-21T12:41:52.726556Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=607756 rss_kb=53970848
+2026-07-21T12:42:53.439740Z job=10024059 event=pulse note=check=10 state=RUNNING
+2026-07-21T12:42:53.963411Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=761605 rss_kb=53970848
+2026-07-21T12:43:54.741089Z job=10024059 event=pulse note=check=11 state=RUNNING
+2026-07-21T12:43:55.471896Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=916198 rss_kb=53970848
+2026-07-21T12:44:56.230887Z job=10024059 event=pulse note=check=12 state=RUNNING
+2026-07-21T12:44:56.945336Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=1062798 rss_kb=53970848
+2026-07-21T12:45:57.543479Z job=10024059 event=pulse note=check=13 state=RUNNING
+2026-07-21T12:45:58.205732Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=1204956 rss_kb=53970852
+2026-07-21T12:46:58.795102Z job=10024059 event=pulse note=check=14 state=RUNNING
+2026-07-21T12:46:59.653672Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=1359587 rss_kb=53970852
+2026-07-21T12:48:00.452960Z job=10024059 event=pulse note=check=15 state=RUNNING
+2026-07-21T12:48:00.957555Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=1510101 rss_kb=53970852
+2026-07-21T12:49:01.656960Z job=10024059 event=pulse note=check=16 state=RUNNING
+2026-07-21T12:49:02.208793Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=1662960 rss_kb=53970852
+2026-07-21T12:50:02.998355Z job=10024059 event=pulse note=check=17 state=RUNNING
+2026-07-21T12:50:03.699978Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=1815502 rss_kb=53970852
+2026-07-21T12:51:04.403116Z job=10024059 event=pulse note=check=18 state=RUNNING
+2026-07-21T12:51:05.182673Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=1969321 rss_kb=53970852
+2026-07-21T12:52:06.052078Z job=10024059 event=pulse note=check=19 state=RUNNING
+2026-07-21T12:52:06.598485Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=2123009 rss_kb=53970932
+2026-07-21T12:53:07.330132Z job=10024059 event=pulse note=check=20 state=RUNNING
+2026-07-21T12:53:07.991259Z job=10024059 event=tail-progress note=beta: PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=2272229 rss_kb=53970932
+2026-07-21T12:54:08.804348Z job=10024059 event=pulse note=check=21 state=RUNNING
+2026-07-21T12:54:09.637143Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=2426331 rss_kb=53970936
+2026-07-21T12:55:10.420216Z job=10024059 event=pulse note=check=22 state=RUNNING
+2026-07-21T12:55:11.113321Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=2581462 rss_kb=53970936
+2026-07-21T12:56:11.944582Z job=10024059 event=pulse note=check=23 state=RUNNING
+2026-07-21T12:56:12.646414Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=2737284 rss_kb=53970936
+2026-07-21T12:57:13.365494Z job=10024059 event=pulse note=check=24 state=RUNNING
+2026-07-21T12:57:14.094320Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=2889709 rss_kb=53970944
+2026-07-21T12:58:14.835978Z job=10024059 event=pulse note=check=25 state=RUNNING
+2026-07-21T12:58:15.562455Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=3117742 rss_kb=53970944
+2026-07-21T12:59:16.439155Z job=10024059 event=pulse note=check=26 state=RUNNING
+2026-07-21T12:59:17.389450Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=3270227 rss_kb=53970944
+2026-07-21T13:00:18.118129Z job=10024059 event=pulse note=check=27 state=RUNNING
+2026-07-21T13:00:18.731656Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=3423252 rss_kb=53970944
+2026-07-21T13:01:19.793549Z job=10024059 event=pulse note=check=28 state=RUNNING
+2026-07-21T13:01:20.692198Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=3576687 rss_kb=53970944
+2026-07-21T13:02:21.702652Z job=10024059 event=pulse note=check=29 state=RUNNING
+2026-07-21T13:02:22.769634Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=3730113 rss_kb=53970952
+2026-07-21T13:03:23.725763Z job=10024059 event=pulse note=check=30 state=RUNNING
+2026-07-21T13:03:24.213905Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=3883008 rss_kb=53970952
+2026-07-21T13:04:24.948463Z job=10024059 event=pulse note=check=31 state=RUNNING
+2026-07-21T13:04:26.476893Z job=10024059 event=tail-progress note=LanczosPROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=3991441 rss_kb=60638304
+2026-07-21T13:05:27.181021Z job=10024059 event=pulse note=check=32 state=RUNNING
+2026-07-21T13:05:27.804891Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=4095286 rss_kb=60638304
+2026-07-21T13:06:28.390421Z job=10024059 event=pulse note=check=33 state=RUNNING
+2026-07-21T13:06:28.884928Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=4181049 rss_kb=60638304
+2026-07-21T13:07:29.622249Z job=10024059 event=pulse note=check=34 state=RUNNING
+2026-07-21T13:07:30.290038Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=4269408 rss_kb=66930292
+2026-07-21T13:08:30.964170Z job=10024059 event=pulse note=check=35 state=RUNNING
+2026-07-21T13:08:31.512676Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=4375599 rss_kb=64477512
+2026-07-21T13:09:32.341204Z job=10024059 event=pulse note=check=36 state=RUNNING
+2026-07-21T13:09:33.011937Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=4481375 rss_kb=61114208
+2026-07-21T13:10:34.066768Z job=10024059 event=pulse note=check=37 state=RUNNING
+2026-07-21T13:10:34.982998Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=4583835 rss_kb=60638304
+2026-07-21T13:11:35.867515Z job=10024059 event=pulse note=check=38 state=RUNNING
+2026-07-21T13:11:36.808764Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=4678567 rss_kb=60638304
+2026-07-21T13:12:37.971850Z job=10024059 event=pulse note=check=39 state=RUNNING
+2026-07-21T13:12:38.915639Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=4764858 rss_kb=60638304
+2026-07-21T13:13:39.757806Z job=10024059 event=pulse note=check=40 state=RUNNING
+2026-07-21T13:13:40.574947Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=4855725 rss_kb=66646736
+2026-07-21T13:14:41.235923Z job=10024059 event=pulse note=check=41 state=RUNNING
+2026-07-21T13:14:41.813151Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=4962544 rss_kb=62883804
+2026-07-21T13:15:42.492170Z job=10024059 event=pulse note=check=42 state=RUNNING
+2026-07-21T13:15:43.047076Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=5065535 rss_kb=60638304
+2026-07-21T13:16:43.946246Z job=10024059 event=pulse note=check=43 state=RUNNING
+2026-07-21T13:16:44.642731Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=5153321 rss_kb=60638304
+2026-07-21T13:17:45.229298Z job=10024059 event=pulse note=check=44 state=RUNNING
+2026-07-21T13:17:45.971822Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=5237272 rss_kb=60638304
+2026-07-21T13:18:46.634263Z job=10024059 event=pulse note=check=45 state=RUNNING
+2026-07-21T13:18:47.168531Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=5338176 rss_kb=65143124
+2026-07-21T13:19:47.702255Z job=10024059 event=pulse note=check=46 state=RUNNING
+2026-07-21T13:19:48.295821Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=5444920 rss_kb=61492608
+2026-07-21T13:20:49.041186Z job=10024059 event=pulse note=check=47 state=RUNNING
+2026-07-21T13:20:49.716039Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=5594090 rss_kb=60638304
+2026-07-21T13:21:50.366915Z job=10024059 event=pulse note=check=48 state=RUNNING
+2026-07-21T13:21:50.980999Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=5679988 rss_kb=60638304
+2026-07-21T13:22:51.882631Z job=10024059 event=pulse note=check=49 state=RUNNING
+2026-07-21T13:22:52.466273Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=5768221 rss_kb=66698376
+2026-07-21T13:23:53.271512Z job=10024059 event=pulse note=check=50 state=RUNNING
+2026-07-21T13:23:53.767938Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=5875775 rss_kb=62540896
+2026-07-21T13:24:54.736680Z job=10024059 event=pulse note=check=51 state=RUNNING
+2026-07-21T13:24:55.423131Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=5978634 rss_kb=60638304
+2026-07-21T13:25:56.225103Z job=10024059 event=pulse note=check=52 state=RUNNING
+2026-07-21T13:25:56.811387Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=6069551 rss_kb=60638304
+2026-07-21T13:26:57.787493Z job=10024059 event=pulse note=check=53 state=RUNNING
+2026-07-21T13:26:58.361596Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=6152463 rss_kb=60638304
+2026-07-21T13:27:59.207633Z job=10024059 event=pulse note=check=54 state=RUNNING
+2026-07-21T13:27:59.976945Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=6259469 rss_kb=63249372
+2026-07-21T13:29:00.864837Z job=10024059 event=pulse note=check=55 state=RUNNING
+2026-07-21T13:29:01.677354Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=6362185 rss_kb=60638304
+2026-07-21T13:30:02.416974Z job=10024059 event=pulse note=check=56 state=RUNNING
+2026-07-21T13:30:03.083964Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=6433506 rss_kb=60638304
+2026-07-21T13:31:03.737369Z job=10024059 event=pulse note=check=57 state=RUNNING
+2026-07-21T13:31:04.302969Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=6532265 rss_kb=63568180
+2026-07-21T13:32:05.032842Z job=10024059 event=pulse note=check=58 state=RUNNING
+2026-07-21T13:32:05.592679Z job=10024059 event=tail-progress note=PROGRESS stage=heartbeat mode=target L=20 pid=1889073 cpu_ticks=6640997 rss_kb=60638304
+2026-07-21T13:33:06.294856Z job=10024059 event=pulse note=check=59 state=RUNNING
+2026-07-21T13:33:06.982469Z job=10024059 event=tail-progress note=Lanczos iteration 52
+2026-07-21T13:44:21Z JOB 10024059 COMPLETED exit 0:0 (sacct): 64c x 4004 s wall =
+  CPUTimeRAW 256256 s = 71.182 core-h (<=100 cap; wall 66.7 of 70 min request).
+  Timeline: block built by 12:37:52 (dimension 853386956 = expected), hermiticity
+  probe 5.99e-17 matvec 20.127 s, lanczos_start 12:39:16, lanczos_done 13:43:40
+  (solve 3864.25 s = 192 effective matvecs), residual 1.088e-5, manifest 13:44.
+  RESULT: E0 = -11.505034661684936 x ... e0/L = -0.57525173308424682 vs Lieb-Wu
+  thermodynamic -0.5737293678984545 -> rel_err 2.653e-3; sits between L=18
+  (-0.5759017) and the N->inf value, rising from below: correct finite-size sign.
+  MONITOR GAP: monitor process killed 13:33:06Z, 11 min before end; deviation
+  recorded; post-hoc verification from flushed slurm log + sacct.
+2026-07-21T13:50Z CLOSE-OUT: fresh sacct pull for all 13 cell jobs; assembling
+  result.json / accounting.tsv / ladder.png / worker-report.md; then remote cleanup
+  of harness-runs/hubbard-1d-lieb-wu--ed and this cell's results/ run dirs.
+2026-07-21T13:58Z REMOTE CLEANUP COMPLETE (evidence in cleanup-evidence.json):
+  harness-runs/hubbard-1d-lieb-wu--ed (314M env+depot) and all five
+  results/hubbard-1d-lieb-wu--ed-* run dirs deleted after fetch+verify; slug-prefixed
+  scripts kept per ship contract.
+2026-07-21T13:58Z CELL CLOSED: status_runtime=COMPLETED. Frontier L=20 k=pi parity=+1
+  D=853,386,956: E0/L=-0.5752517330842468, rel_err 2.6535e-3 vs Lieb-Wu, job 10024059,
+  71.182 core-h. Total 158.468/200 core-h over 13 sacct-verified submissions. L=22 is
+  an arithmetic hard wall (~910 core-h, 14.2 h wall, both caps exceeded).

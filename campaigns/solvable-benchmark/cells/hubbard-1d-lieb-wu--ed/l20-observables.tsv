@@ -1,0 +1,2 @@
+L	momentum	parity	block_dim	expected_dim	e0	e0_per_site	residual	hermiticity_error	vector_bytes	solver_memory_estimate_bytes	matvec_s	solve_wall_s	precision	max_iterations	random_seed	julia_threads	omp_threads
+20	10	1	853386956	853386956	-11.505034661684936	-0.57525173308424682	1.0878786608266672e-05	5.990217002982412e-17	6827095648	20481286944	20.127057244	3864.251114015	9.9999999999999998e-13	1000	42	64	64

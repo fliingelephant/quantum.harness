@@ -1,0 +1,13 @@
+{
+  "cpus": 64,
+  "immediate_status": "state:    PENDING\nreason:   None\ncategory: queued\ntasks:    1",
+  "job_id": 10024059,
+  "mode": "target",
+  "momentum": 10,
+  "parity": 1,
+  "partition": "a128m512u",
+  "size": 20,
+  "submitted": "2026-07-21T12:33:14Z",
+  "suffix": "L20",
+  "walltime": "01:10:00"
+}

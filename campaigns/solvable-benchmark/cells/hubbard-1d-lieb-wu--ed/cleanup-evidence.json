@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "removed": true,
+  "when": "2026-07-21T13:58Z",
+  "targets": {
+    "harness_runs_env": {
+      "path": "/hpc2hdd/home/hzhou361/harness-runs/hubbard-1d-lieb-wu--ed",
+      "size_before": "314M (env + depot)",
+      "verified_absent": true
+    },
+    "results_run_dirs": {
+      "paths": [
+        "results/hubbard-1d-lieb-wu--ed-validation",
+        "results/hubbard-1d-lieb-wu--ed-scaling",
+        "results/hubbard-1d-lieb-wu--ed-scale18",
+        "results/hubbard-1d-lieb-wu--ed-L16sym",
+        "results/hubbard-1d-lieb-wu--ed-L20"
+      ],
+      "verified_absent": true
+    }
+  },
+  "fetched_before_delete": [
+    "salvage-validation.tsv (job 10015168)",
+    "scale-{8,16,32,64}.tsv (job 10024039)",
+    "l16-observables.tsv (job 10024040)",
+    "l20-observables.tsv + manifest (job 10024059)",
+    "salvage/harness-runs/env/{Project,Manifest}.toml (R15 env manifests, fetched pre-reset)"
+  ],
+  "kept_per_ship_contract": "scripts/hubbard-1d-lieb-wu--ed_* in the shared remote checkout (R15 slug-prefixed scripts/ writes)"
+}
