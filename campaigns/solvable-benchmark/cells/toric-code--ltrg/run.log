@@ -1,0 +1,117 @@
+run.log — cell toric-code--ltrg (model: toric-code, method: ltrg)
+======================================================================
+
+[phase 0] Suitability + oracle derivation (local)
+  UNSUITABLE rejected: LTRG free energy expresses both oracle observables
+  (gsd via residual entropy, gap_pair via activation slope). Analytic oracle
+  Z = [(2cosh b)^N + (2sinh b)^N]^2 derived and ED-verified at L=2 (n=8).
+  Rank-2 row transfer matrix proven: Lam1=(4cosh b)^W, Lam2=(4sinh b)^W,
+  product-state eigenvectors -> LTRG exact at Dc=2.
+
+[phase 1] Local validation (bug gate, Mac): W=3 f_max_rel<=1e-11 gsd=4.0000000000
+  gap=3.998; W=10 f rel 0.0; W=20 (n=800) f 6.1e-15, disc ~1e-26. PASS.
+
+[phase 2] Cluster runs (hpc2, via scripts/harness_slurm.sh; sacct-exact ledger)
+
+----- slurm-10018718.out -----
+== node=cpu1-75 cpus=8 blas=8 start=2026-07-21T05:22:13+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=3 L=3 n_qubits=18 Dc=2 nsteps=20 engine=ltrg thermo=true
+PROGRESS f-point beta=0.500 f=-1.626736850373 rel_err=1.36e-16 disc=2.2e-16 t=9.6s
+PROGRESS f-point beta=1.000 f=-1.136115378765 rel_err=1.95e-16 disc=0.0e+00 t=10.1s
+PROGRESS f-point beta=2.000 f=-1.039175861526 rel_err=1.04e-12 disc=2.2e-16 t=10.1s
+PROGRESS grid beta=1.2/12 rel_err=0.0e+00 t=11.1s
+PROGRESS grid beta=2.4/12 rel_err=6.3e-12 t=11.4s
+PROGRESS grid beta=3.6/12 rel_err=2.6e-13 t=11.4s
+PROGRESS grid beta=4.8/12 rel_err=1.1e-15 t=11.4s
+PROGRESS grid beta=6.0/12 rel_err=0.0e+00 t=11.5s
+PROGRESS grid beta=7.2/12 rel_err=2.2e-16 t=11.5s
+PROGRESS grid beta=8.4/12 rel_err=2.2e-16 t=11.5s
+PROGRESS grid beta=9.6/12 rel_err=0.0e+00 t=11.5s
+PROGRESS grid beta=10.8/12 rel_err=2.2e-16 t=11.6s
+PROGRESS grid beta=12.0/12 rel_err=0.0e+00 t=11.6s
+RESULT W=3 L=3 n=18  f_max_rel_err=1.04e-12  gsd=4.0000000000  gap_pair=3.998451 (fit 40 pts)
+PROGRESS stage=done output=/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/res_3x3.json wall=13.3s
+PROGRESS stage=start model=toric-code method=ltrg W=10 L=10 n_qubits=200 Dc=2 nsteps=20 engine=ltrg thermo=true
+PROGRESS f-point beta=0.500 f=-1.626523375036 rel_err=0.00e+00 disc=8.9e-16 t=9.4s
+PROGRESS f-point beta=1.000 f=-1.126928011043 rel_err=0.00e+00 disc=4.4e-16 t=10.0s
+PROGRESS f-point beta=2.000 f=-1.009201556020 rel_err=8.80e-16 disc=2.2e-16 t=10.0s
+PROGRESS grid beta=1.2/12 rel_err=0.0e+00 t=11.3s
+PROGRESS grid beta=2.4/12 rel_err=2.4e-15 t=11.8s
+PROGRESS grid beta=3.6/12 rel_err=6.6e-12 t=12.1s
+PROGRESS grid beta=4.8/12 rel_err=4.3e-13 t=12.4s
+PROGRESS grid beta=6.0/12 rel_err=2.2e-15 t=12.7s
+PROGRESS grid beta=7.2/12 rel_err=0.0e+00 t=13.0s
+PROGRESS grid beta=8.4/12 rel_err=2.2e-16 t=13.3s
+PROGRESS grid beta=9.6/12 rel_err=0.0e+00 t=13.6s
+PROGRESS grid beta=10.8/12 rel_err=0.0e+00 t=13.9s
+PROGRESS grid beta=12.0/12 rel_err=2.2e-16 t=14.1s
+RESULT W=10 L=10 n=200  f_max_rel_err=8.80e-16  gsd=4.0000000001  gap_pair=3.985414 (fit 41 pts)
+PROGRESS stage=done output=/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/res_10x10.json wall=15.9s
+== frontier W=L=12 n=288 t=2026-07-21T05:23:06+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=12 L=12 n_qubits=288 Dc=2 nsteps=20 engine=ltrg thermo=false
+PROGRESS f-point beta=0.500 f=-1.626523375036 rel_err=1.37e-16 disc=6.7e-16 t=9.5s
+PROGRESS f-point beta=1.000 f=-1.126928011043 rel_err=1.97e-16 disc=0.0e+00 t=10.2s
+PROGRESS f-point beta=2.000 f=-1.009092680590 rel_err=2.20e-16 disc=2.2e-16 t=10.3s
+RESULT W=12 L=12 n=288  f_max_rel_err=2.20e-16  gsd=NaN  gap_pair=NaN (fit 0 pts)
+PROGRESS stage=done output=/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/res_12x12.json wall=11.5s
+== frontier W=L=16 n=512 t=2026-07-21T05:23:28+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=16 L=16 n_qubits=512 Dc=2 nsteps=20 engine=ltrg thermo=false
+PROGRESS f-point beta=0.500 f=-1.626523375036 rel_err=1.37e-16 disc=1.6e-15 t=11.6s
+PROGRESS f-point beta=1.000 f=-1.126928011043 rel_err=1.97e-16 disc=3.1e-15 t=14.4s
+PROGRESS f-point beta=2.000 f=-1.009075129008 rel_err=0.00e+00 disc=4.4e-16 t=16.9s
+RESULT W=16 L=16 n=512  f_max_rel_err=1.97e-16  gsd=NaN  gap_pair=NaN (fit 0 pts)
+PROGRESS stage=done output=/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/res_16x16.json wall=18.1s
+== frontier W=L=20 n=800 t=2026-07-21T05:23:56+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=20 L=20 n_qubits=800 Dc=2 nsteps=20 engine=ltrg thermo=false
+PROGRESS f-point beta=0.500 f=-1.626523375036 rel_err=1.23e-15 disc=6.7e-16 t=65.5s
+PROGRESS f-point beta=1.000 f=-1.126928011043 rel_err=1.18e-15 disc=6.7e-16 t=121.2s
+PROGRESS f-point beta=2.000 f=-1.009074964499 rel_err=2.20e-16 disc=1.6e-15 t=175.5s
+RESULT W=20 L=20 n=800  f_max_rel_err=1.23e-15  gsd=NaN  gap_pair=NaN (fit 0 pts)
+PROGRESS stage=done output=/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/res_20x20.json wall=176.7s
+== frontier W=L=22 n=968 t=2026-07-21T05:27:04+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=22 L=22 n_qubits=968 Dc=2 nsteps=20 engine=ltrg thermo=false
+PROGRESS f-point beta=0.500 f=-1.626523375036 rel_err=9.69e-15 disc=4.2e-15 t=357.9s
+PROGRESS f-point beta=1.000 f=-1.126928011043 rel_err=5.12e-15 disc=2.4e-14 t=705.8s
+PROGRESS f-point beta=2.000 f=-1.009074963979 rel_err=1.54e-15 disc=0.0e+00 t=1052.1s
+RESULT W=22 L=22 n=968  f_max_rel_err=9.69e-15  gsd=NaN  gap_pair=NaN (fit 0 pts)
+PROGRESS stage=done output=/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/res_22x22.json wall=1053.3s
+== frontier W=L=24 n=1152 t=2026-07-21T05:44:47+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=24 L=24 n_qubits=1152 Dc=2 nsteps=20 engine=ltrg thermo=false
+slurmstepd: error: *** JOB 10018718 ON cpu1-75 CANCELLED AT 2026-07-21T05:52:42 DUE TO TIME LIMIT ***
+
+----- slurm-10018781.out -----
+== FRONTIER node=cpu2-7 cpus=64 blas=64 start=2026-07-21T10:15:33+08:00 ==
+== frontier W=L=24 n=1152 t=2026-07-21T10:15:33+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=24 L=24 n_qubits=1152 Dc=2 nsteps=8 engine=ltrg thermo=false
+PROGRESS f-point beta=0.500 f=-1.626523375036 rel_err=2.73e-16 disc=0.0e+00 t=779.4s
+PROGRESS f-point beta=1.000 f=-1.126928011043 rel_err=9.85e-16 disc=1.7e-14 t=1575.2s
+PROGRESS f-point beta=2.000 f=-1.009074963959 rel_err=3.96e-14 disc=2.7e-14 t=2323.1s
+RESULT W=24 L=24 n=1152  f_max_rel_err=3.96e-14  gsd=NaN  gap_pair=NaN (fit 0 pts)
+PROGRESS stage=done output=/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/res_24x24_front.json wall=2324.3s
+== done W=L=24 t=2026-07-21T10:54:46+08:00 ==
+== frontier W=L=26 n=1352 t=2026-07-21T10:54:46+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=26 L=26 n_qubits=1352 Dc=2 nsteps=8 engine=ltrg thermo=false
+slurmstepd: error: *** JOB 10018781 ON cpu2-7 CANCELLED AT 2026-07-21T11:35:43 DUE TO TIME LIMIT ***
+
+----- slurm-10022430.out -----
+== W=26 rung node=gpu3-9 cpus=16 start=2026-07-21T16:02:39+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=26 L=26 n_qubits=1352 Dc=2 nsteps=4 engine=ltrg thermo=false
+PROGRESS f-point beta=1.000 f=-1.126928011043 rel_err=1.06e-14 disc=1.2e-13 t=421.2s
+RESULT W=26 L=26 n=1352  f_max_rel_err=1.06e-14  gsd=NaN  gap_pair=NaN (fit 0 pts)
+PROGRESS stage=done output=/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/res_26x26_front.json wall=423.0s
+== done W=26 t=2026-07-21T16:10:02+08:00 ==
+
+----- slurm-10022431.out -----
+== W=28 rung node=gpu3-9 cpus=16 start=2026-07-21T16:10:02+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=28 L=28 n_qubits=1568 Dc=2 nsteps=2 engine=ltrg thermo=false
+PROGRESS f-point beta=1.000 f=-1.126928011043 rel_err=3.23e-14 disc=2.4e-13 t=1357.2s
+RESULT W=28 L=28 n=1568  f_max_rel_err=3.23e-14  gsd=NaN  gap_pair=NaN (fit 0 pts)
+PROGRESS stage=done output=/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/res_28x28_front.json wall=1359.1s
+== done W=28 t=2026-07-21T16:32:58+08:00 ==
+
+----- 10020927 (no log: CANCELLED 00:00:00 while PENDING) -----
+  W=26/28 64-core ladder on i64m512r; est. start 1 week out; cancelled,
+  re-routed as two 16-core debug rungs (10022430/10022431, threaded apply).
+
+[phase 3] Totals: 4.0644 + 85.5111 + 0 + 1.9689 + 6.1156 = 97.66 core-h of 200.
+  Largest size n=1568 (W=L=28), f rel_err 3.2314e-14. Status COMPLETED.

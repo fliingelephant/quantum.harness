@@ -1,0 +1,6 @@
+== W=28 rung node=gpu3-9 cpus=16 start=2026-07-21T16:10:02+08:00 ==
+PROGRESS stage=start model=toric-code method=ltrg W=28 L=28 n_qubits=1568 Dc=2 nsteps=2 engine=ltrg thermo=false
+PROGRESS f-point beta=1.000 f=-1.126928011043 rel_err=3.23e-14 disc=2.4e-13 t=1357.2s
+RESULT W=28 L=28 n=1568  f_max_rel_err=3.23e-14  gsd=NaN  gap_pair=NaN (fit 0 pts)
+PROGRESS stage=done output=/hpc2hdd/home/hzhou361/harness-runs/toric-code--ltrg/res_28x28_front.json wall=1359.1s
+== done W=28 t=2026-07-21T16:32:58+08:00 ==

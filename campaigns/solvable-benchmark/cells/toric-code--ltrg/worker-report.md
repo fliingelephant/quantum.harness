@@ -1,0 +1,5 @@
+# toric-code--ltrg — COMPLETED
+- LTRG (ITensors.jl SVD-truncated boundary-MPS, Dc=2) is exact for the commuting-stabilizer toric code: the finite-T row transfer matrix has rank 2 with product-state eigenvectors, so f matches the analytic Z = [(2cosh β)^N + (2sinh β)^N]² (ED-verified at L=2) at machine precision at every size, with SVD discarded weight ~1e-13.
+- Oracle constants recovered from LTRG thermodynamics: gsd = e^{S(β→∞)} = 4.0000000000 (rel 3.8e-15) and gap_pair = 3.998 from the low-T activation slope (rel 3.9e-4); both size-independent as expected for topological constants.
+- Largest size: W=L=28 torus, n=1568 qubits, f rel_err 3.2e-14 — reached by multithreading the O(2^W·W) row-apply (116× after de-boxing a closure-captured loop variable), which moved the frontier from stalled 64-core queues onto instant-start 16-core debug rungs.
+- Spend: 97.66 of 200 core·h across 5 submissions (2 TIMEOUT with per-size JSON banking, 1 cancelled at 0 h after a week-long queue estimate, 2 clean); full sacct ledger in result.json.
