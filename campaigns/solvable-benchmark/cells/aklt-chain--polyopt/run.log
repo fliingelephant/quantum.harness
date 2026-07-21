@@ -1,0 +1,87 @@
+# aklt-chain--polyopt — run log
+
+Cell: aklt-chain (spin-1 AKLT chain) × polyopt (moment-SOHS / NPA hierarchy).
+Software: NCTSSoS.jl main + Clarabel 0.11.1 on Julia 1.12.6 (cell-private depot).
+Cluster: hpc2, partition i64m512u (general, 105 nodes) and debug; submitted via
+scripts/harness_slurm.sh (HARNESS_CLUSTER_PROFILE=hpc2). All runs 8 cpus/task.
+
+## Model and observable
+H = Σ_bond [ S_i·S_j + (1/3)(S_i·S_j)^2 ],  spin-1, PBC.
+Oracle (exact VBS/MPS ground state, frustration-free): e0/site = -2/3 for all L.
+Observable: certified LOWER bound on e0/site from the moment-SOHS SDP relaxation.
+
+## Encoding (spin-1 has no native NCTSSoS constructor)
+One free-NC label group per site {S^x_i, S^y_i, S^z_i}: different sites (groups)
+auto-commute, onsite operators do not. Onsite self-adjoint equality constraints:
+  Casimir   Σ_a (S^a_i)^2 = 2
+  cubic     (S^a_i)^3 = S^a_i          (eigenvalues -1,0,1)
+The su(2) commutators [S^a,S^b] = i ε^{abc} S^c are SKEW-Hermitian and rejected by
+NCTSSoS's self-adjoint moment-form invariant, so they are NOT imposed.
+
+## Key scientific finding: order-2/3 certifies -3/4, not -2/3
+Two spin-1 sites couple to total spin {0,1,2}, so x = S_i·S_j has eigenvalues
+{-2,-1,+1}. Bond energy h = x + x^2/3 = {-2/3, -2/3, +4/3} → physical min -2/3
+(the frustration-free VBS value). But the relaxation only sees the PARABOLA
+x + x^2/3, whose unconstrained vertex is x = -3/2 → h = -3/4. Pinning x to the
+three physical eigenvalues needs the su(2) commutators (rejected, skew-Hermitian);
+a real degree-6 bond-cubic quantization (x+2)(x+1)(x-1)=0 is too weakly localized
+at feasible orders (order 3 → still -3/4, order 4 → numerical failure). So the
+honest certified bound is e0/site ≥ -3/4. It is L-INDEPENDENT (per-bond decoupled,
+frustration-free) and valid (≤ -2/3), hence it scales to arbitrarily large L.
+
+Contrast: the COMMUTING frustration-free toric code hit its exact bound at order 2
+(1.1e-10). AKLT is NON-commuting frustration-free — order-2 moment-SOHS is not
+tight and plateaus at the -3/4 parabola vertex. That gap is the finding.
+
+## Validation (bug gate + rate)  — job 10022118, debug, 8 cpu, 00:05:14 (0.70 core·h)
+  L=64    e0_lb/site = -0.7499999996   OPTIMAL         valid (≤ -2/3)
+  L=4096  e0_lb/site = -0.7499999922   ALMOST_OPTIMAL  valid (≤ -2/3)
+Both reproduce -3/4 exactly; bug gate passed.
+
+## Frontier investigation — two ceilings, compute binds first
+Goal: largest L achievable under caps (≤3h wall/run, ≤100 core·h/run, ≤200 total).
+
+1. Encoding ceiling = 65535. NCTSSoS packs (operator,site) into one UInt word with
+   site in the low bitwidth/4 bits; for UInt64 that is 16 bits → max_sites = 2^16-1
+   = 65535. L=65536 overflows select_uint_type ("Cannot fit 196608 operators ×
+   65536 sites in any UInt type", job 10022319, failed at 35s). L=131072 identical.
+
+2. Compute ceiling ≈ 32768 under the 3h wall. NCTSSoS compute_sparsity scales
+   ~O(L^1.9) (near-quadratic): L=4096 assembled in 63 s, L=16384 took >15 min.
+   Modeling assembly ≈ 63·(L/4096)^1.9 s plus solve, L=32768 needs ~2.2 h (fits 3h)
+   but L≥40000 exceeds 3h. So the compute ceiling (~32768) binds well below the
+   encoding ceiling (65535). Since the -3/4 bound is L-independent, a larger L via a
+   riskier unvalidated encoding would add no science.
+
+Cluster note: the account was heavily contended by concurrent sibling workers;
+i64m512r (small reserved partition) estimated a 2-day start, so the frontier was
+routed to i64m512u (general, ~864 idle cpus) where short right-sized jobs backfill.
+Wall extension is denied for non-admin users, so under-walled jobs were resubmitted
+with a proper 3h wall rather than extended.
+
+## Frontier run — job 10022396, i64m512u, 8 cpu, 3h wall, --mem=64G
+  L=32768  e0_lb/site = -0.7499999920  ALMOST_OPTIMAL  valid (≤ -2/3)  rel_err 0.125
+  COMPLETED 02:20:58 elapsed (assembly 5058s + relax-build 1955s + solve 1341s),
+  MaxRSS 50.1 GB, 32766 cliques (max moment block 64), 1,523,686 unique moment
+  elements. 18.80 core·h — within the 3h-wall and 100 core·h per-run caps.
+
+## Exact accounting (sacct, elapsed × 8 cpus)
+  10022118  validation L=64,4096      COMPLETED  00:05:14   0.70 core·h
+  10022300  dbg L=16384 (under-wall)  CANCELLED  00:17:36   2.35 core·h
+  10022318  L=32768 (under-wall)      CANCELLED  00:13:27   1.79 core·h
+  10022319  L=65536 encoding probe    FAILED     00:00:35   0.08 core·h
+  10022320  L=131072 ladder job       CANCELLED  00:00:20   0.04 core·h
+  10022369  L=65535 ceiling probe     CANCELLED  00:01:09   0.15 core·h
+  10022396  FRONTIER L=32768          COMPLETED  02:20:58  18.80 core·h
+  TOTAL 23.91 core·h = 86072 core·s sacct-exact (cap 200). Remote workdir
+  deleted after final fetch.
+
+  10022320 (L=131072): right-sized ladder job; cancelled once the L=65536
+  overflow (job 10022319) proved 131072 > max_sites=65535 fails identically
+  in select_uint_type. Backfill had started it ~20s before scancel landed.
+  10022369 (L=65535): submitted as the exact encoding-ceiling frontier after
+  reading select_uint_type; cancelled ~69s in (still in startup) when the
+  ~O(L^1.9) assembly scaling measured at 16384/32768 projected ~6h for 65535,
+  over the 3h wall — superseded by the compute-bound frontier L=32768.
+  Both were cancelled from squeue-PENDING state, but backfill had briefly
+  started them; sacct shows CANCELLED with nonzero elapsed, so both count.

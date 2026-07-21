@@ -1,0 +1,18 @@
+PROGRESS phase=job-start run=aklt-val L_list=64,4096 order=2 cs=MMD ts=MMD bondcubic=0 cpus=8 node=gpu3-9
+PROGRESS phase=environment-reuse project=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--polyopt/env
+PROGRESS phase=environment-ready project=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--polyopt/env
+PROGRESS phase=size-start run=aklt-val L=64
+PROGRESS phase=build size=64 order=2 cs=MMD ts=MMD pbc=true bondcubic=false
+PROGRESS phase=ham-built size=64 bonds=64 terms=768 ham_build_s=2.58
+PROGRESS phase=assembled size=64 cliques=62 max_basis=64 assembly_s=5.92
+PROGRESS phase=relaxed size=64 relax_build_s=3.63
+PROGRESS phase=solved size=64 status=OPTIMAL e0_lb_per_site=-0.7499999995942251 e0_lb_per_bond=-0.7499999995942251 rel_err=0.12499999939133777 valid=true solve_wall_s=19.15
+PROGRESS phase=manifest path=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--polyopt/results/aklt-val/manifest-L64.json status=OPTIMAL e0_lb_per_site=-0.7499999995942251
+PROGRESS phase=size-start run=aklt-val L=4096
+PROGRESS phase=build size=4096 order=2 cs=MMD ts=MMD pbc=true bondcubic=false
+PROGRESS phase=ham-built size=4096 bonds=4096 terms=49152 ham_build_s=3.18
+PROGRESS phase=assembled size=4096 cliques=4094 max_basis=64 assembly_s=63.4
+PROGRESS phase=relaxed size=4096 relax_build_s=25.28
+PROGRESS phase=solved size=4096 status=ALMOST_OPTIMAL e0_lb_per_site=-0.7499999922133018 e0_lb_per_bond=-0.7499999922133018 rel_err=0.12499998831995279 valid=true solve_wall_s=158.9
+PROGRESS phase=manifest path=/hpc2hdd/home/hzhou361/harness-runs/aklt-chain--polyopt/results/aklt-val/manifest-L4096.json status=ALMOST_OPTIMAL e0_lb_per_site=-0.7499999922133018
+PROGRESS phase=run-complete run=aklt-val job=10022118
