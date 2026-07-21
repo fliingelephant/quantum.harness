@@ -1,0 +1,81 @@
+lmg--mcrg — worker run log
+==========================
+Cell: Lipkin-Meshkov-Glick (LMG) × Monte Carlo Renormalization Group (MCRG)
+Worktree: /Users/zhou/workflow/qh-cells/lmg--mcrg  (branch cell/lmg--mcrg)
+Verdict: UNSUITABLE (scope gate) — 0 runs, 0 core·h, no Slurm submissions, no remote dir, no deviations.
+
+1. INPUTS READ
+   - brief.md: method FIXED = mcrg; UNSUITABLE only if the method card's DOMAIN excludes the
+     model or CANNOT EXPRESS the observable, with a verbatim file:line quote; efficiency/routing
+     advice is not unsuitability (brief.md:11-13).
+   - skills/method-mcrg/SKILL.md (full card, 209 lines).
+   - .knowledge/solvable/lmg/ORACLE.md + oracle.py (conventions, benchmark observables).
+   - Banked precedents: campaigns/.../cells/{aklt-chain--mcrg, hubbard-1d-lieb-wu--mcrg} (same
+     method, both UNSUITABLE); lmg--peps (same model, UNSUITABLE by no-lattice domain exclusion);
+     lmg--ed (COMPLETED, observable = e0/N = -0.3125). ising-2d-onsager--mcrg = the home-domain
+     fit (not yet worked): classical model AT its critical point, oracle = critical-point data.
+
+2. ORACLE RUN (reference values; the oracle is invoked by the brief itself, not benchmark compute)
+   $ cd .knowledge/solvable && uv run python lmg/oracle.py --N 100 --h 0.5
+     e0_per_spin      = -0.3131789918192032
+     e0_thermodynamic = -0.3125            <- benchmark observable (ORACLE.md:38); lmg--ed matched it
+     gap              = 0.0
+     sx_order_thermo  = 0.4330127018922193 (= sqrt(3)/4, ORACLE.md:40)
+     phase            = broken
+   ORACLE.md Benchmarks table (:35-41): e0_thermodynamic, sx_order_thermo, critical-gap exponent ~= -1/3.
+   All benchmark quantities are ground-state / thermodynamic (energy, order parameter, gap).
+
+3. SCOPE ANALYSIS — two independent grounds
+   GROUND 1 (observable-inexpressibility). MCRG output space = {renormalized couplings K',
+     critical exponents from RG-Jacobian eigenvalues via y = ln(lambda)/ln(b)}. It never forms a
+     ground-state energy, an order parameter, or a gap. Disjoint from the LMG benchmark observable
+     -> no (value, oracle, rel_err) triple exists.
+     VERBATIM  skills/method-mcrg/SKILL.md:68:
+       "MCRG fits only when the target is critical-point data (exponents or renormalized
+        couplings), or a quantum model mapped to classical."
+     Reinforced verbatim: :13 "Target. The renormalized couplings K', and the critical exponents";
+       :44 "renormalized coupling constants of lattice models at/near a critical fixed point";
+       :10 "MCRG computes the critical behavior of a classical spin model".
+   GROUND 2 (domain-exclusion: no lattice for real-space block-spin RG). LMG H = -(J/N)S_x^2 - h S_z
+     is all-to-all / infinite-range collective spin with 1/N Kac scaling (ORACLE.md:7,9,13): the
+     complete graph K_N, permutation-symmetric (S_N), zero spatial dimension, no lattice geometry.
+     VERBATIM  skills/method-mcrg/SKILL.md:3 (description):
+       "real-space block-spin RG on lattice spin models".
+     Reinforced verbatim: :10 "coarsening the lattice ..."; :12 "Group the spins into blocks
+       (e.g. 3x3), replace each block by one coarse spin via a fixed rule (usually majority vote)";
+       :44 "... lattice models at/near a critical fixed point".
+     With no lattice there is no block map tau, no rescaling factor b, and no short-range coupling
+     flow, so MCRG's construction is undefined. The "quantum model mapped to classical" clause (:68)
+     does not rescue it: the Trotter/Suzuki mapping of LMG yields a (0+1)-D fully-connected classical
+     model (single collective spin + imaginary time), still not a d>=1 real-space lattice to block
+     (contrast the card's random-TFIM-chain example, SKILL.md:62, which maps to a 2D classical
+     lattice one then blocks).
+
+4. ADVERSARIAL CHECK (why LMG is NOT rescued the way one might argue)
+   Unlike aklt-chain--mcrg and hubbard-1d-lieb-wu--mcrg (both gapped -> no critical fixed point),
+   LMG HAS a second-order QPT at h=J, and the oracle even exposes a critical-gap exponent ~= -1/3
+   (ORACLE.md:41). This does not restore suitability: (a) that -1/3 is a finite-size gap-vs-N
+   scaling (dynamical/FSS) exponent, NOT a coupling-space RG-Jacobian eigenvalue that MCRG produces;
+   and (b) Ground 2 blocks constructing MCRG on a geometry-free collective Hamiltonian at all, so
+   even a critical exponent is unreachable. Line :15 ("applies to any classical spin model ... and
+   quantum models mapped to classical") is bounded by the block operation defined one sentence
+   earlier (:12) and by the output scope (:68) — it does not extend MCRG to a lattice-free model or
+   to a ground-state-energy observable.
+
+5. DECISION
+   UNSUITABLE. Gate fired BEFORE variant selection (Swendsen vs variational), tool/software choice
+   (/using-jax), env setup, or any Slurm submission — the correct place, matching the two MCRG
+   precedents and lmg--peps. Running MCRG would burn compute producing couplings/exponents with no
+   oracle counterpart. No deviation logged (running the provided oracle locally is not benchmark
+   execution; no raw sbatch, no local benchmark run).
+
+6. ARTIFACTS
+   - scope_gate.py    : runnable; re-runs the oracle and prints the two-ground ruling + references.
+                        $ cd campaigns/solvable-benchmark/cells/lmg--mcrg && python3 scope_gate.py
+   - result.json      : status UNSUITABLE, oracle_reference block, two-ground unsuitable block.
+   - worker-report.md : 5-line summary.
+   - run.log          : this file.
+
+7. ACCOUNTING
+   Slurm submissions: NONE. sacct rows: none. core·h this cell: 0.0 (cap 200 core·h untouched).
+   Remote workdir /hpc2hdd/home/hzhou361/harness-runs/lmg--mcrg/: NOT created (nothing to delete).
