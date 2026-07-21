@@ -1,0 +1,52 @@
+{
+  "cell": "toric-code--mcrg",
+  "model": "toric code (Z2 stabilizer, LxL square torus, qubits on edges)",
+  "method": "mcrg",
+  "status": "UNSUITABLE",
+  "software": "none (MCRG per skills/method-mcrg/SKILL.md; JAX from-scratch build per :83-101) — not run",
+  "method_route": "none (scope-gated before variant/tool/software selection, JAX env setup, or Slurm)",
+  "runs": [],
+  "core_hours_total": 0.0,
+  "largest_single_run_core_h": 0.0,
+  "oracle_reference": {
+    "note": "Exact values an MCRG route would have to reproduce; from oracle.compute(L), NOT attempted. Benchmark observables are gsd and gap_pair (ORACLE.md:33-34); n_qubits=2L^2 is a definitional size (ORACLE.md:27).",
+    "gsd": 4,
+    "gap_pair": 4.0,
+    "n_qubits_2Lsq": {"L2": 8, "L3": 18, "L4": 32},
+    "L_independent": {"gsd": true, "gap_pair": true},
+    "verified_by": "cd .knowledge/solvable && uv run python toric-code/oracle.py --L {2,3,4}"
+  },
+  "unsuitable": {
+    "primary_ground": "observable-inexpressibility",
+    "card_ref": "skills/method-mcrg/SKILL.md:68",
+    "quote": "MCRG fits only when the target is critical-point data (exponents or renormalized couplings), or a quantum model mapped to classical.",
+    "argument": "MCRG output space = {renormalized couplings K'_a = -J_min,a ; critical exponents y = ln(lambda)/ln(b) from RG-Jacobian dK'/dK eigenvalues (even=thermal/odd=magnetic)}. The oracle benchmark observables gsd (topological ground-state degeneracy, integer 4 = 2^{2g}) and gap_pair (excitation gap, 4.0 = minimal anyon-pair energy at J=1) — plus the definitional n_qubits=2L^2 — are DISJOINT from that set. No MCRG number can form a (value, oracle, rel_err) triple.",
+    "reinforcing_refs": [
+      {"ref": "skills/method-mcrg/SKILL.md:44", "quote": "renormalized coupling constants of lattice models at/near a critical fixed point"},
+      {"ref": "skills/method-mcrg/SKILL.md:13", "quote": "Target. The renormalized couplings K', and the critical exponents"},
+      {"ref": "skills/method-mcrg/SKILL.md:10", "quote": "MCRG computes the critical behavior of a classical spin model"},
+      {"ref": "skills/method-mcrg/SKILL.md:3", "quote": "real-space block-spin RG on lattice spin models, extracting renormalized coupling constants and critical exponents from the eigenvalues of the RG Jacobian"}
+    ],
+    "second_ground": "domain-exclusion (no critical fixed point: gapped, topologically ordered, no finite-T transition in 2D)",
+    "domain_refs": [
+      {"ref": ".knowledge/models/toric-code/MODEL.md:25", "quote": "B6 spectral gap | gapped (constant gap above the ground space)"},
+      {"ref": ".knowledge/models/toric-code/MODEL.md:26", "quote": "B7 ground-state order | intrinsic topological order (Z2 / long-range entangled) | No local order parameter; characterized by GSD, anyons, TEE - not symmetry breaking"},
+      {"ref": ".knowledge/models/toric-code/MODEL.md:32", "quote": "D13 regime | ground state (T=0); finite-T destroys the order in 2D (no thermal stability) | The 2D toric code has no finite-T topological order"},
+      {"ref": ".knowledge/models/toric-code/MODEL.md:31", "quote": "C12 sign problem | N/A - solved exactly; commuting projectors mean no Monte Carlo is needed"},
+      {"ref": ".knowledge/models/toric-code/MODEL.md:6", "quote": "This is a reference / conceptual card, not a compute target"}
+    ],
+    "quantum_to_classical_clause_rebuttal": "The ':68' escape ('or a quantum model mapped to classical') does not rescue the cell: the 2D toric code is off-critical at all temperatures (no thermal phase transition; MODEL.md:32), so any classical mapping (e.g. GS-norm -> 2D Ising partition function) flows to a trivial NON-critical fixed point carrying none of {gsd, gap_pair}; and even a critical exponent so obtained is still not gsd or gap_pair. TEE gamma=ln2 is not in oracle.compute() output and is not an RG-Jacobian eigenvalue or a renormalized coupling either.",
+    "moot_frontier_note": "gsd=4 and gap_pair=4 are L-INDEPENDENT (oracle at L=2,3,4), so the campaign 'largest size' goal adds nothing even in principle — the same point the same-model toric-code--qmc precedent made on observable grounds.",
+    "not_efficiency_or_routing": "Both grounds are domain/observable exclusions, not efficiency or routing advice (brief.md:11-13)."
+  },
+  "precedent_alignment": {
+    "same_method_UNSUITABLE": ["aklt-chain--mcrg", "hubbard-1d-lieb-wu--mcrg", "lmg--mcrg"],
+    "same_method_pattern": "two-pronged: observable-inexpressibility anchored on SKILL.md:68 + an independent domain exclusion",
+    "same_model_UNSUITABLE": "toric-code--qmc (gsd/gap are size-independent topological/spectral constants, not thermal <O>)",
+    "same_model_COMPLETED_contrast": "toric-code--ed (ED's output space DOES contain the spectrum -> gsd via degeneracy count, gap via lowest excitation)",
+    "home_turf_contrast": "ising-2d-onsager--mcrg (classical model AT its critical point whose oracle IS critical-point data)"
+  },
+  "runnable_scripts": ["scope_gate.py"],
+  "deviations": [],
+  "stop_reason": "UNSUITABLE on two independent grounds; the scope gate fired before any variant/tool/software selection, JAX env setup, or Slurm submission. (1) OBSERVABLE-INEXPRESSIBILITY (primary): MCRG's output space is {renormalized couplings K'_a=-J_min,a; critical exponents y=ln(lambda)/ln(b) from RG-Jacobian dK'/dK eigenvalues}, while the toric-code oracle's benchmark observables are gsd (topological ground-state degeneracy = 4 = 2^{2g}, an integer count) and gap_pair (excitation gap = 4.0 = minimal anyon-pair energy at J=1, a spectral constant), with n_qubits=2L^2 a definitional size; these sets are disjoint, so no MCRG value forms a (value, oracle, rel_err) triple. Exact scope quote skills/method-mcrg/SKILL.md:68: 'MCRG fits only when the target is critical-point data (exponents or renormalized couplings), or a quantum model mapped to classical.' (reinforced :44, :13, :10, :3). (2) DOMAIN-EXCLUSION (independent): the toric code is a gapped, exactly-solvable commuting-projector stabilizer model with intrinsic topological order and NO finite-T transition in 2D (MODEL.md:25,26,32,31,6), so it has no critical fixed point for MCRG's Jacobian-eigenvalue-to-exponent machinery (which operates 'at/near a critical fixed point', :44) to sit at. The 'quantum model mapped to classical' clause (:68) does not rescue it: the 2D toric code is off-critical at all T, so any classical mapping flows to a trivial non-critical fixed point carrying none of the oracle observables, and even a critical exponent so obtained is still not gsd or gap_pair. MOOT-FRONTIER: gsd=4 and gap_pair=4 are L-independent (oracle L=2,3,4), so the 'largest size' goal adds nothing in principle — matching the same-model toric-code--qmc observable ruling. Neither ground is efficiency or routing advice (brief.md:11-13). Consistent with aklt-chain--mcrg, hubbard-1d-lieb-wu--mcrg, lmg--mcrg (same method, UNSUITABLE) and toric-code--qmc (same model, UNSUITABLE); the home-domain COMPLETED fit is ising-2d-onsager--mcrg. Zero runs, zero core-hours, no Slurm submissions (sacct: none), no remote dir created (nothing to delete), no deviations."
+}
