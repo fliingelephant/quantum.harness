@@ -1,0 +1,93 @@
+toric-code x mcrg — worker run log
+==================================================================
+Verdict: UNSUITABLE (0 core*h). Gate fired on scope BEFORE any variant/tool/
+software selection, JAX env setup, or Slurm submission. No compute attempted.
+
+--- Timeline ---------------------------------------------------------------
+1. Read brief.md — method FIXED = MCRG on toric-code; UNSUITABLE only with a
+   verbatim method-card file:line proving DOMAIN exclusion or observable-
+   inexpressibility (brief.md:11-13); efficiency/routing advice does NOT count.
+2. Read skills/method-mcrg/SKILL.md in full. MCRG output space is exactly
+   {renormalized couplings K'_a = -J_min,a ; critical exponents y = ln(lambda)/ln(b)
+   from RG-Jacobian dK'/dK eigenvalues, even(thermal)/odd(magnetic) sectors}.
+3. Read .knowledge/solvable/toric-code/{ORACLE.md,oracle.py,INDEX.md} and
+   .knowledge/models/toric-code/MODEL.md. Oracle compute() returns exactly
+   {gsd, gap_pair, n_qubits}. Benchmark observables (ORACLE.md:33-34): gsd=4
+   (torus ground-state degeneracy = 2^{2g}), gap_pair=4 (minimal anyon-pair gap).
+4. Ran the oracle (sanctioned validation): `cd .knowledge/solvable && uv run
+   python toric-code/oracle.py --L {2,3}`  ->  gsd=4, gap_pair=4.0,
+   n_qubits={8,18}. Also L=4 via scope_gate.py: gsd=4, gap_pair=4.0. Both
+   benchmark observables are L-INDEPENDENT constants (n_qubits=2L^2 is a
+   definitional size, not a computed result).
+5. Reviewed banked precedents in the checkout:
+   - toric-code--qmc  = UNSUITABLE (same model): gsd/gap are "size-independent
+     topological/spectral constants", not thermal <O>; "the exact answers (4,4)
+     are L-independent, so [the method]'s large-size reach adds nothing even in
+     principle." Same observable-inexpressibility logic.
+   - aklt-chain--mcrg / hubbard-1d-lieb-wu--mcrg / lmg--mcrg = UNSUITABLE (same
+     method): two-pronged (observable-inexpressibility anchored on SKILL.md:68 +
+     an independent domain exclusion). This cell follows the identical pattern.
+   - toric-code--ed = COMPLETED: ED directly reaches the spectrum (gsd via
+     degeneracy count, gap via lowest excitation) — a method whose output space
+     DOES contain these observables. MCRG's does not.
+   - ising-2d-onsager--mcrg = MCRG home turf (classical model AT its critical
+     point whose oracle IS critical-point data) — the contrast case.
+
+--- Ruling -----------------------------------------------------------------
+GROUND 1 (primary) — OBSERVABLE-INEXPRESSIBILITY.
+  {gsd (topological degeneracy, integer 4), gap_pair (spectral gap 4),
+   n_qubits (definitional size 2L^2)}  is DISJOINT from MCRG's output space
+  {renormalized couplings, critical exponents}. No MCRG number can form a
+  (value, oracle, rel_err) triple.
+  Anchor — skills/method-mcrg/SKILL.md:68:
+    "MCRG fits only when the target is critical-point data (exponents or
+     renormalized couplings), or a quantum model mapped to classical."
+  Reinforced — SKILL.md:44 ("renormalized coupling constants of lattice models
+    at/near a critical fixed point"), :13 ("Target. The renormalized couplings
+    K', and the critical exponents"), :10 ("MCRG computes the critical behavior
+    of a classical spin model"), :3 (frontmatter, same scope).
+
+GROUND 2 (independent) — DOMAIN EXCLUSION (no critical fixed point).
+  The toric code is a gapped, exactly-solvable commuting-projector stabilizer
+  model with intrinsic topological order and NO finite-T transition in 2D, so
+  MCRG's Jacobian-eigenvalue-to-exponent machinery (which lives "at/near a
+  critical fixed point", :44) has no fixed point to sit at.
+  Model card — MODEL.md:25 (B6 "gapped (constant gap above the ground space)"),
+  :26 (B7 "intrinsic topological order ... No local order parameter ... not
+  symmetry breaking"), :32 (D13 "finite-T destroys the order in 2D ... no
+  finite-T topological order"), :31 (C12 "commuting projectors mean no Monte
+  Carlo is needed"), :6 ("not a compute target").
+  The "quantum model mapped to classical" clause (:68) does not rescue it: the
+  2D toric code is off-critical at all T, so any classical mapping flows to a
+  trivial (non-critical) fixed point carrying none of {gsd, gap_pair} — and even
+  a critical exponent so obtained would still not be gsd or gap_pair.
+
+MOOT-FRONTIER NOTE. Even setting expressibility aside, gsd=4 and gap_pair=4 are
+  L-independent (oracle at L=2,3,4), so the campaign's "largest size" goal adds
+  nothing in principle — exactly the toric-code--qmc precedent's point.
+
+Neither ground is efficiency or routing advice (brief.md:11-13).
+
+--- Reconsideration (first-principles stress test) -------------------------
+Tested three "could MCRG still apply?" routes, all fail:
+  (a) toric-code GS-wavefunction-norm -> 2D classical Ising partition function
+      (Castelnovo-Chamon-type map): lands at a NON-critical point and would still
+      yield exponents/couplings, not gsd or gap. Rejected.
+  (b) TEE gamma=ln2 as "critical data": not in oracle.compute() output, and not
+      an RG-Jacobian eigenvalue or a renormalized coupling. Rejected.
+  (c) RG flow "detecting" the topological phase: no tunable coupling ratio and no
+      critical fixed point in a commuting-stabilizer model; majority-rule block
+      map is undefined on the edge/loop d.o.f. Rejected.
+Verdict stands: UNSUITABLE on both grounds.
+
+--- Accounting -------------------------------------------------------------
+Slurm submissions: NONE. sacct: no jobs for this cell. core_h total = 0.0.
+No remote workdir created under harness-runs/toric-code--mcrg/ (nothing to
+delete). No local compute beyond the exact oracle (sanctioned validation) and
+scope_gate.py (record-keeping). No process deviation -> no deviations.jsonl entry.
+
+--- Artifacts --------------------------------------------------------------
+  scope_gate.py   — reproduces oracle reference + prints the two-pronged ruling
+  result.json     — structured verdict
+  worker-report.md— 5-line summary
+  run.log         — this file
