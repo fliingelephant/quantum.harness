@@ -1,0 +1,231 @@
+{
+  "status": "COMPLETED",
+  "software": "MPSKit.jl 0.13.13; MPSKitModels-free custom bond-3 long-range MPO; TensorKit.jl 0.17.1; Julia 1.11.6",
+  "method_route": "finite DMRG (DMRG2) on the physical N-spin chain via an explicit bond-dimension-3 long-range MPO for the all-to-all LMG coupling",
+  "model_setup": "H = -(J/N) S_x^2 - h S_z, S_a=(1/2) sum sigma^a; J=1, h=0.5 (broken phase); e0_per_spin vs exact j=N/2 collective-block oracle",
+  "size_lever": "N = number of physical spins",
+  "runs": [
+    {
+      "size": 64,
+      "D": 16,
+      "observable": "e0_per_spin",
+      "value": -0.313569210732822,
+      "oracle": -0.3135692107353161,
+      "rel_err": 7.953779989497823e-12,
+      "maxbond": 16,
+      "sweeps": 2,
+      "wall_physics_s": 0.560087363,
+      "slurm_job": 10022966,
+      "core_h": 0.001991
+    },
+    {
+      "size": 256,
+      "D": 4,
+      "observable": "e0_per_spin",
+      "value": -0.312763042919233,
+      "oracle": -0.3127630429225109,
+      "rel_err": 1.048038776712714e-11,
+      "maxbond": 4,
+      "sweeps": 2,
+      "wall_physics_s": 1.145572916,
+      "slurm_job": 10022966,
+      "core_h": 0.004073
+    },
+    {
+      "size": 256,
+      "D": 8,
+      "observable": "e0_per_spin",
+      "value": -0.31276304292140245,
+      "oracle": -0.3127630429225109,
+      "rel_err": 3.5440461808666483e-12,
+      "maxbond": 8,
+      "sweeps": 2,
+      "wall_physics_s": 2.081234086,
+      "slurm_job": 10022966,
+      "core_h": 0.0074
+    },
+    {
+      "size": 256,
+      "D": 16,
+      "observable": "e0_per_spin",
+      "value": -0.3127630429221988,
+      "oracle": -0.3127630429225109,
+      "rel_err": 9.97827906091361e-13,
+      "maxbond": 16,
+      "sweeps": 2,
+      "wall_physics_s": 3.841188769,
+      "slurm_job": 10022966,
+      "core_h": 0.013657
+    },
+    {
+      "size": 256,
+      "D": 32,
+      "observable": "e0_per_spin",
+      "value": -0.31276304292245016,
+      "oracle": -0.3127630429225109,
+      "rel_err": 1.9416999809035023e-13,
+      "maxbond": 32,
+      "sweeps": 2,
+      "wall_physics_s": 12.012550748,
+      "slurm_job": 10022966,
+      "core_h": 0.042709
+    },
+    {
+      "size": 256,
+      "D": 64,
+      "observable": "e0_per_spin",
+      "value": -0.31276304292239204,
+      "oracle": -0.3127630429225109,
+      "rel_err": 3.799981406868737e-13,
+      "maxbond": 64,
+      "sweeps": 2,
+      "wall_physics_s": 39.368849146,
+      "slurm_job": 10022966,
+      "core_h": 0.139972
+    },
+    {
+      "size": 1024,
+      "D": 16,
+      "observable": "e0_per_spin",
+      "value": -0.31256550263093724,
+      "oracle": -0.31256550263118726,
+      "rel_err": 7.999034539668948e-13,
+      "maxbond": 16,
+      "sweeps": 2,
+      "wall_physics_s": 19.135256272,
+      "slurm_job": 10022966,
+      "core_h": 0.068033
+    },
+    {
+      "size": 4096,
+      "D": 8,
+      "observable": "e0_per_spin",
+      "value": -0.3125163596471378,
+      "oracle": -0.3125163596471355,
+      "rel_err": 7.460308171851569e-15,
+      "maxbond": 8,
+      "sweeps": 2,
+      "wall_physics_s": 17.696130485,
+      "slurm_job": 10023105,
+      "core_h": 0.055915
+    },
+    {
+      "size": 4096,
+      "D": 16,
+      "observable": "e0_per_spin",
+      "value": -0.31251635964713564,
+      "oracle": -0.3125163596471355,
+      "rel_err": 5.328791551322549e-16,
+      "maxbond": 16,
+      "sweeps": 3,
+      "wall_physics_s": 169.282677182,
+      "slurm_job": 10022966,
+      "core_h": 0.601868
+    },
+    {
+      "size": 16384,
+      "D": 8,
+      "observable": "e0_per_spin",
+      "value": -0.31250408891299425,
+      "oracle": -0.31250408891297743,
+      "rel_err": 5.382290798682935e-14,
+      "maxbond": 8,
+      "sweeps": 2,
+      "wall_physics_s": 91.45660779,
+      "slurm_job": 10023105,
+      "core_h": 0.288976
+    },
+    {
+      "size": 16384,
+      "D": 16,
+      "observable": "e0_per_spin",
+      "value": -0.3125040889130007,
+      "oracle": -0.31250408891297743,
+      "rel_err": 7.442837771116005e-14,
+      "maxbond": 16,
+      "sweeps": 3,
+      "wall_physics_s": 699.4891778,
+      "slurm_job": 10022966,
+      "core_h": 2.486963
+    },
+    {
+      "size": 65536,
+      "D": 4,
+      "observable": "e0_per_spin",
+      "value": -0.3125010221666003,
+      "oracle": -0.3125010221658479,
+      "rel_err": 2.407666184813828e-12,
+      "maxbond": 4,
+      "sweeps": 2,
+      "wall_physics_s": 921.622978339,
+      "slurm_job": 10023264,
+      "core_h": 24.015556
+    },
+    {
+      "size": 65536,
+      "D": 8,
+      "observable": "e0_per_spin",
+      "value": -0.31250102216676234,
+      "oracle": -0.3125010221658479,
+      "rel_err": 2.9261830502020208e-12,
+      "maxbond": 8,
+      "sweeps": 2,
+      "wall_physics_s": 932.569070498,
+      "slurm_job": 10023105,
+      "core_h": 2.946643
+    },
+    {
+      "size": 131072,
+      "D": 8,
+      "observable": "e0_per_spin",
+      "value": -0.3125005110783078,
+      "oracle": -0.3125005110777248,
+      "rel_err": 1.8655269017645607e-12,
+      "maxbond": 8,
+      "sweeps": 2,
+      "wall_physics_s": 4031.185899015,
+      "slurm_job": 10023105,
+      "core_h": 12.737356
+    }
+  ],
+  "slurm_accounting": {
+    "10022904": {
+      "state": "CANCELLED by 203727",
+      "core_h": 0.0
+    },
+    "10022925": {
+      "state": "CANCELLED by 203727",
+      "core_h": 0.0
+    },
+    "10022966": {
+      "state": "TIMEOUT",
+      "core_h": 3.3666666666666667
+    },
+    "10023105": {
+      "state": "TIMEOUT",
+      "core_h": 16.02888888888889
+    },
+    "10023220": {
+      "state": "CANCELLED by 203727",
+      "core_h": 0.0
+    },
+    "10023225": {
+      "state": "CANCELLED by 203727",
+      "core_h": 0.0
+    },
+    "10023251": {
+      "state": "TIMEOUT",
+      "core_h": 16.022222222222222
+    },
+    "10023252": {
+      "state": "CANCELLED by 203727",
+      "core_h": 0.0
+    },
+    "10023264": {
+      "state": "TIMEOUT",
+      "core_h": 24.015555555555554
+    }
+  },
+  "core_hours_total": 59.433333,
+  "stop_reason": "wall-scaling limit, not budget: measured per-sweep DMRG cost grows ~N^2 (per-site rate doubles per 2x in N: 2.8/7.1/15.4 ms at N=16384/65536/131072, D-independent at D=4 vs D=8) because any bond bipartition of the all-to-all coupling has extensive effective-spectrum width, hardening the local Lanczos solves. Next rungs all wall-killed mid-sweep-1 with zero yield: N=262144 in 10023105 (2h), N=2^20 in 10023251 (2h, single sweep extrapolates to ~18h), N=2^21 in 10023264 (3h). Frontier: N=131072, internally converged (2 sweeps, dE<1e-11), rel_err 1.87e-12; only 59.4 of 200 core\u00b7h spent \u2014 additional budget cannot buy the next 4x rung under the 3h wall cap."
+}
