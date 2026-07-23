@@ -1,0 +1,18 @@
+host=gpu3-9 cpus=8 start=2026-07-21T14:48:50Z
+  bug-gate real 1: max|tr_ED - tr_TM| = 1.72e-13
+  bug-gate real 2: max|tr_ED - tr_TM| = 2.05e-13
+  bug-gate real 3: max|tr_ED - tr_TM| = 7.88e-14
+  bug-gate real 4: max|tr_ED - tr_TM| = 8.08e-14
+  bug-gate real 5: max|tr_ED - tr_TM| = 1.02e-13
+  bug-gate real 6: max|tr_ED - tr_TM| = 1.62e-13
+  [dense]  t=1 dimV0=2  K(L=8)=1.00000 K(L=128)=1.00000 nunit=1  BKP=1
+  [dense]  t=2 dimV0=6  K(L=8)=2.00391 K(L=128)=2.00000 nunit=2  BKP=-1
+  [dense]  t=3 dimV0=20  K(L=8)=5.01953 K(L=128)=5.00000 nunit=5  BKP=5
+  [dense]  t=4 dimV0=70  K(L=8)=6.31171 K(L=128)=7.00000 nunit=7  BKP=-1
+  [dense]  t=5 dimV0=252  K(L=8)=8.28088 K(L=128)=9.00000 nunit=9  BKP=9
+  [dense]  t=6 dimV0=924  K(L=8)=17.31294 K(L=128)=15.00000 nunit=15  BKP=-1
+  [dense]  t=7 dimV0=3432  K(L=8)=18.27941 K(L=128)=14.00000 nunit=14  BKP=14
+  [krylov] t=8 conv=42  K(L=64)=10.0272 K(L=128)=10.0004  BKP=-1  (29.3s)
+  [krylov] t=9 conv=41  K(L=64)=18.0000 K(L=128)=18.0000  BKP=18  (172.7s)
+WROTE manifest_validate.json
+end=2026-07-21T14:52:45Z exit=0

@@ -1,0 +1,12 @@
+host=bigmem-4 cpus=12 start=2026-07-21T15:02:51Z
+  [dense]  t=1 dimV0=2  K(L=8)=1.00000 K(L=128)=1.00000 nunit=1  BKP=1
+  [dense]  t=2 dimV0=6  K(L=8)=2.00391 K(L=128)=2.00000 nunit=2  BKP=-1
+  [dense]  t=3 dimV0=20  K(L=8)=5.01953 K(L=128)=5.00000 nunit=5  BKP=5
+  [dense]  t=4 dimV0=70  K(L=8)=6.31171 K(L=128)=7.00000 nunit=7  BKP=-1
+  [dense]  t=5 dimV0=252  K(L=8)=8.28088 K(L=128)=9.00000 nunit=9  BKP=9
+  [dense]  t=6 dimV0=924  K(L=8)=17.31294 K(L=128)=15.00000 nunit=15  BKP=-1
+  [dense]  t=7 dimV0=3432  K(L=8)=18.27941 K(L=128)=14.00000 nunit=14  BKP=14
+  [dense]  t=8 dimV0=12870  K(L=8)=38.28415 K(L=128)=18.00044 nunit=18  BKP=-1
+  [krylov] t=9 conv=43  K(L=64)=18.0000 K(L=128)=18.0000  BKP=18  (73.9s)
+  [krylov] t=10 conv=44  K(L=64)=15.0084 K(L=128)=15.0001  BKP=-1  (267.7s)
+slurmstepd: error: *** JOB 10025291 ON bigmem-4 CANCELLED AT 2026-07-21T23:53:14 DUE TO TIME LIMIT ***

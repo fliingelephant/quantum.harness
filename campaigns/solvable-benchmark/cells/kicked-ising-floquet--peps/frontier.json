@@ -1,0 +1,1 @@
+{"mode": "frontier", "tmax": 13, "tdense": 8, "matvec": "dense", "out": "manifest_frontier.json"}
