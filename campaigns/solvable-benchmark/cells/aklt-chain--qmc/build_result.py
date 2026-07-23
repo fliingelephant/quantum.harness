@@ -45,7 +45,21 @@ def load(pattern):
             rows += json.load(fh)
     return rows
 
+# R11 remediation: L=14/16 frontier probes re-run ON hpc2 (identical physics
+# parameters); these rows are cluster-primary with sacct CPUTimeRaw accounting.
+# The original local frontier numbers are demoted to run.log cross-check history
+# but their spend stays in the local ledger below.
+RERUN_JOBS = {  # L -> {job, cputime_raw_s (sacct CPUTimeRaw), partition, cpus}
+    14: {"job": 10048006, "cputime_raw_s": 7424, "partition": "i64m512u", "cpus": 8},
+    16: {"job": 10048007, "cputime_raw_s": 5208, "partition": "i64m512u", "cpus": 8},
+}
+LOCAL_FRONTIER_HISTORY_CORE_H = 4.2889   # demoted local L=14 (2.1917) + L=16 (2.0972)
+PRIOR_CLUSTER_CPUTIME_S = 486            # sacct-exact: 10020697=166s + 10020849=320s
+                                         # + 9 cancelled/failed submissions at 0s
+
 def core_h(L):
+    if L in RERUN_JOBS:
+        return round(RERUN_JOBS[L]["cputime_raw_s"] / 3600.0, 4)
     for drv in ("prod/hi_ladder_driver.log", "prod/frontier_driver.log"):
         if os.path.exists(drv):
             m = re.search(rf"LADDER L={L}\b.*?core_s=(\d+)", open(drv).read(), re.S)
@@ -98,7 +112,10 @@ def extrapolate(betas, e, err, signs):
     return E0, E0_err, method, monotonic, len(bk)
 
 def main():
-    rows = load("prod/aklt_hi_L*.summary.json")
+    # local-primary for the controlled ladder; cluster-primary for the frontier
+    rows = (load("prod/aklt_hi_L8.summary.json") + load("prod/aklt_hi_L10.summary.json")
+            + load("prod/aklt_hi_L12.summary.json")
+            + load("cluster_rerun/L14.summary.json") + load("cluster_rerun/L16.summary.json"))
     by_L = {}
     for r in rows:
         by_L.setdefault(int(r["L"]), []).append(r)
@@ -125,8 +142,11 @@ def main():
             "usable_beta_points": usable, "monotonic": monotonic,
             "min_sign": min(signs.values()), "signs": signs,
             "controlled": ok,
-            "slurm_job": CLUSTER_JOBS.get(L),
-            "compute": "local 10-rank MPI; cross-checked on hpc2" if L in CLUSTER_JOBS else "local 10-rank MPI",
+            "slurm_job": RERUN_JOBS[L]["job"] if L in RERUN_JOBS else CLUSTER_JOBS.get(L),
+            "compute": (f"hpc2 {RERUN_JOBS[L]['partition']} {RERUN_JOBS[L]['cpus']} cores — "
+                        "R11 remediation re-run; original local values in run.log history"
+                        if L in RERUN_JOBS else
+                        "local 10-rank MPI; cross-checked on hpc2"),
             "core_h": core_h(L),
         })
         print(f"L={L:2d}: E0={E0:.4f} ± {E0_err:.4f}  rel_err={rel*100:.2f}%  "
@@ -134,29 +154,48 @@ def main():
               f"usable={usable} mono={monotonic} min_sign={min(signs.values())}")
 
     largest = max(controlled) if controlled else None
-    local_ch = round(sum(r["core_h"] or 0 for r in runs), 3)
-    total_ch = round(local_ch + CLUSTER_XCHECK["total_core_h"], 3)
+    # ledgers: local = ladder rows (8/10/12) + demoted local frontier history;
+    # cluster = prior jobs (incl. cancelled/failed at 0 s) + the two re-run jobs,
+    # all sacct CPUTimeRaw to the second.
+    local_ch = round(sum(r["core_h"] or 0 for r in runs if r["size"] not in RERUN_JOBS)
+                     + LOCAL_FRONTIER_HISTORY_CORE_H, 3)
+    rerun_s = sum(v["cputime_raw_s"] for v in RERUN_JOBS.values())
+    cluster_ch = round((PRIOR_CLUSTER_CPUTIME_S + rerun_s) / 3600.0, 3)
+    total_ch = round(local_ch + cluster_ch, 3)
     result = {
         "status": "COMPLETED",
         "software": "StochasticSeriesExpansion.jl 0.1.2 / Carlo.jl 0.3.4 (abstract-loop SSE); "
                     "custom AKLTChain <: AbstractModel supplying the spin-1 bilinear-biquadratic "
-                    "bond h = S.S + (1/3)(S.S)^2 in a sublattice-gauged Sz basis. Local 10-rank MPI; "
-                    "hpc2 cluster pipeline validated + cross-checked (jobs 10020697, 10020849).",
+                    "bond h = S.S + (1/3)(S.S)^2 in a sublattice-gauged Sz basis. L=8-12 ladder local "
+                    "10-rank MPI cross-checked on hpc2 (jobs 10020697, 10020849); L=14/16 frontier "
+                    "cluster-primary on hpc2 (R11 remediation jobs 10048006, 10048007).",
         "method_route": "method-qmc -> SSE (using-sse). AKLT energy e0/site is a thermal observable "
                         "(beta->large ground-state projection), so it IS expressible by SSE. The "
                         "bilinear part is sign-free after a sublattice z-rotation, but the biquadratic "
                         "double-spin-flip <+1,-1|h|-1,+1>=+1/3 is an IRREDUCIBLE positive off-diagonal "
                         "(no single-site basis removes it), giving an exponential sign problem "
-                        "<sign> ~ exp(-0.08*beta*L).",
+                        "<sign> ~ exp(-a*beta*L), within-size slope a = 0.071-0.077 (cluster refit; "
+                        "global mixed-L weighted fit 0.057 due to a weak L-dependent prefactor).",
         "runs": runs,
         "cluster_cross_check": CLUSTER_XCHECK,
+        "r11_remediation": {
+            "what": "L=14/16 frontier probes re-run on hpc2 with identical physics "
+                    "parameters (beta ladders 4,5,6 / 4,5; 30M sweeps; 2M therm; "
+                    "binsize 5000; gauge on; Carlo default per-run seeding); rows "
+                    "above are cluster-primary; local originals in run.log history",
+            "jobs": {str(L): v for L, v in RERUN_JOBS.items()},
+            "validation": "rerun_validation.json",
+        },
         "largest_controlled_size": largest,
         "local_core_h": local_ch,
-        "cluster_core_h": CLUSTER_XCHECK["total_core_h"],
+        "cluster_core_h": cluster_ch,
         "total_core_h": total_ch,
         "stop_reason": (
             f"Exponential sign problem from the biquadratic term caps the reachable size. "
-            f"<sign> ~ exp(-0.08*beta*L) collapses to O(1e-3) by L~12-14 at the beta~6-7 needed for "
+            f"<sign> ~ exp(-a*beta*L) (within-size a = 0.071-0.077, re-confirmed on hpc2 by R11 "
+            f"remediation jobs 10048006/10048007: all L=14/16 energies and signs within 1.6 sigma of "
+            f"the local originals, usability-floor crossings at (L=14, beta=6) and (L=16, beta=5) "
+            f"reproduced) collapses to O(1e-3) by L~12-14 at the beta~6-7 needed for "
             f"ground-state projection, so the beta-extrapolated e0/site stays consistent with the exact "
             f"-2/3 (rel_err <~1%) only up to L={largest}; beyond that the sign variance makes the "
             f"estimate uncontrolled. This is a sign-problem limit, NOT observable-inexpressibility "
@@ -168,7 +207,7 @@ def main():
     with open("result.json", "w") as fh:
         json.dump(result, fh, indent=2)
     print(f"\nlargest controlled L = {largest}   "
-          f"core_h: local={local_ch} + cluster={CLUSTER_XCHECK['total_core_h']} = {total_ch}")
+          f"core_h: local={local_ch} + cluster={cluster_ch} = {total_ch}")
     print("wrote result.json")
 
 if __name__ == "__main__":

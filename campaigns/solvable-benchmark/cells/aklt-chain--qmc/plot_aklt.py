@@ -48,7 +48,7 @@ ax1.legend(fontsize=8, ncol=2)
 
 # reference exponential guide
 bl = np.linspace(min(r["beta"] * r["L"] for r in rows), max(r["beta"] * r["L"] for r in rows), 50)
-ax2.semilogy(bl, np.exp(-0.09 * bl), ls=":", color="grey", lw=1, label=r"$e^{-0.09\,\beta L}$")
+ax2.semilogy(bl, 2.2 * np.exp(-0.074 * bl), ls=":", color="grey", lw=1, label=r"$\propto e^{-0.074\,\beta L}$")
 ax2.set_xlabel(r"$\beta L$")
 ax2.set_ylabel(r"$\langle \mathrm{sign}\rangle$")
 ax2.set_title("Exponential sign problem (biquadratic)")

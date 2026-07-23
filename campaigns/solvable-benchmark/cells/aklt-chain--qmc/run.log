@@ -50,3 +50,34 @@ ARTIFACTS
   build_result.py, plot_aklt.py, sign_probe.py, inspect_vertices.jl,
   result.json, worker-report.md, aklt_qmc_benchmark.png, prod/aklt_hi_L{8,10,12,14,16}.summary.json.
   Remote workdir /hpc2hdd/home/hzhou361/harness-runs/aklt-chain--qmc/ deleted after final fetch.
+
+R11 REMEDIATION RE-RUN (2026-07-23, supervisor-approved via coordinator)
+  - Why: campaign intent is that every benchmark run lands on hpc2; the 2026-07-21
+    frontier probes (L=14/16) had run locally (see deviations.jsonl retroactive entry).
+  - Remote env rebuilt (the original was deleted after the first fetch per the brief):
+    files re-shipped, depot re-instantiated on the login node (bootstrap_env.sh).
+  - Jobs (submitted via scripts/harness_slurm.sh, partition i64m512u, 8 cores, 1:30:00):
+      10048006  aklt-qmc-L14  COMPLETED  elapsed 15:28  CPUTimeRaw 7424 s = 2.0622 core-h
+      10048007  aklt-qmc-L16  COMPLETED  elapsed 10:51  CPUTimeRaw 5208 s = 1.4467 core-h
+    No cancelled/failed submissions in this re-run (both scheduled first try; PD->R < 1 min).
+  - Identical physics parameters to the local frontier: L=14 beta=4,5,6 / L=16 beta=4,5;
+    30,000,000 sweeps; 2,000,000 therm; binsize 5000; sublattice gauge; Carlo default seeding.
+  - Validation (rerun_validation.json): all 10 (L,beta) energy+sign pairs consistent within
+    2 sigma of the local originals, max distance 1.53 sigma (L=14 beta=6 sign). Sign-wall
+    re-confirmed on cluster-only data: within-size collapse slopes a(L) = 0.071-0.077
+    (global mixed-L weighted fit 0.0567(7); the earlier "~0.08" was the rough local small-L
+    characterization of the same collapse); usability-floor crossings (<sign> < 0.004 at
+    L=14 beta=6 and L=16 beta=5) reproduced -> L=12 remains the largest controlled size.
+  - result.json rows for L=14/16 are now cluster-primary (jobs above, sacct-exact core_h).
+
+  LOCAL FRONTIER ORIGINALS (2026-07-21) — demoted to cross-check history; spend kept in
+  the local ledger (4.2889 core-h):
+    L=14 beta=4  e0/site=-0.63862 ± 0.00172   <sign>=0.01891   (cluster: -0.63629 ± 0.00245, d=0.78s)
+    L=14 beta=5  e0/site=-0.65928 ± 0.00467   <sign>=0.00701   (cluster: -0.65578 ± 0.00469, d=0.53s)
+    L=14 beta=6  e0/site=-0.63687 ± 0.01620   <sign>=0.00216   (cluster: -0.65379 ± 0.01196, d=0.84s)
+    L=16 beta=4  e0/site=-0.63685 ± 0.00262   <sign>=0.01145   (cluster: -0.63585 ± 0.00332, d=0.24s)
+    L=16 beta=5  e0/site=-0.65306 ± 0.00984   <sign>=0.00364   (cluster: -0.65322 ± 0.00780, d=0.01s)
+
+  Ledger after remediation: local 6.753 core-h (ladder 2.464 + demoted frontier 4.289)
+  + cluster 3.644 core-h (prior 486 s incl. 9 zero-time cancelled/failed submissions,
+  + re-run 12,632 s) = 10.397 core-h total, well under the 200 core-h cap.
