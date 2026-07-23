@@ -1,0 +1,655 @@
+10006123|wrap|debug|COMPLETED|0|
+10006164|tfim-mps-d4|debug|COMPLETED|1420|
+10006168_1|tfim-ed-L8|debug|FAILED|368|
+10006178_1|tfim-ed-L8-retry|debug|FAILED|24|
+10006180_1|tfim-ed-L8-retry2|debug|FAILED|20|
+10006182_1|tfim-ed-L8-retry3|debug|FAILED|20|
+10006185|tfim-mps-d8|i64m512u|FAILED|736|
+10006242_1|tfim-ed-L8-residual|debug|COMPLETED|20|
+10006253_1|tfim-ed-L20|i64m512u|FAILED|480|
+10006257|tfim-qmc|debug|FAILED|946|
+10006258_1|tfim-ed-L20-retry|i64m512u|COMPLETED|496|
+10006260|tfim-mps-d8|i64m512u|COMPLETED|712|
+10006261_1|tfim-ed-L24|i64m512u|COMPLETED|608|
+10006265_1|tfim-ed-L28|i64m512u|COMPLETED|3968|
+10006269|tfim-mps-d16|i64m512u|COMPLETED|720|
+10006280_1|tfim-ed-L30|i64m512u|COMPLETED|16624|
+10006281|tfim-mps-d32|i64m512u|COMPLETED|768|
+10006282_1|tfim-vmc-L8|debug|COMPLETED|6348|
+10006285|tfim-qmc|debug|FAILED|32|
+10006290|tfim-qmc|debug|FAILED|92|
+10006297|tfim-mps-d64|i64m512u|COMPLETED|1108|
+10006300|tfim-vmc-L8|debug|CANCELLED by 203727|1280|
+10006302|tfim-qmc|debug|FAILED|34|
+10006310|tfim-qmc|debug|FAILED|124|
+10006316|tfim-qmc|debug|COMPLETED|572|
+10006317|tfim-mps-d128|i64m512u|COMPLETED|5104|
+10006330|tfim-qmc|debug|COMPLETED|578|
+10006341_1|tfim-ed-L32|i64m512u|COMPLETED|82832|
+10006365|tfim-qmc|debug|COMPLETED|1140|
+10006379|tfim-qmc|debug|COMPLETED|1176|
+10006381_1|tfim-vmc-L16|i64m512u|COMPLETED|1976|
+10006382|tfim-vmc-L16|i64m512u|FAILED|652|
+10006387|tfim-mps-d256|i64m512u|TIMEOUT|72032|
+10006388_1|harness-array|debug|FAILED|52|
+10006394|tfim-polyopt-L4-d2|debug|FAILED|620|
+10006397_1|harness-array|debug|COMPLETED|24|
+10006399|tfim-mcrg|debug|TIMEOUT|7288|
+10006400_1|harness-array|i64m512u|COMPLETED|368|
+10006401|tfim-ltrg-LL4|debug|FAILED|313|
+10006403_1|harness-array|i64m512u|COMPLETED|15344|
+10006408|tfim-qmc|i64m512u|COMPLETED|1228|
+10006415_1|tfim-vmc-L32|i64m512u|COMPLETED|8680|
+10006422|tfim-ltrg-L4|debug|COMPLETED|38|
+10006424|tfim-polyopt-L4-d2|debug|FAILED|32|
+10006427|tfim-ltrg-L8|i64m512u|COMPLETED|828|
+10006430|tfim-qmc|i64m512u|COMPLETED|1824|
+10006436|tfim-qmc|i64m512u|COMPLETED|1344|
+10006446|tfim-qmc|i64m512u|COMPLETED|2208|
+10006447|tfim-ltrg-L16|i64m512u|COMPLETED|2900|
+10006452|tfim-qmc|i64m512u|COMPLETED|25344|
+10006453|tfim-polyopt-L4-d2|debug|FAILED|960|
+10006470_1|harness-array|i64m512u|COMPLETED|243040|
+10006490|tfim-polyopt-L4-d2|debug|COMPLETED|100|
+10006492_1|tfim-vmc-L64|i64m512u|COMPLETED|71360|
+10006495|tfim-ltrg-L32|i64m512u|COMPLETED|10332|
+10006496|tfim-vmc-L64|i64m512u|CANCELLED by 203727|16456|
+10006497|tfim-polyopt-L4-d2|debug|FAILED|100|
+10006513|tfim-polyopt-L4-d2|debug|COMPLETED|98|
+10006516|tfim-polyopt-L4-d3|debug|COMPLETED|98|
+10006550|tfim-polyopt-L8-d3|i64m512u|COMPLETED|64|
+10006554|tfim-mcrg|debug|FAILED|3400|
+10006560|tfim-polyopt-L16-d3|i64m512u|COMPLETED|49|
+10006562|tfim-polyopt-L32-d3|i64m512u|COMPLETED|48|
+10006565|tfim-polyopt-L64-d3|i64m512u|COMPLETED|49|
+10006572|tfim-polyopt-L128-d3|i64m512u|COMPLETED|49|
+10006575|tfim-polyopt-L256-d3|i64m512u|COMPLETED|50|
+10006577|tfim-polyopt-L512-d3|i64m512u|COMPLETED|52|
+10006580|tfim-polyopt-L1024-d3|i64m512u|COMPLETED|55|
+10006582|tfim-polyopt-L2048-d3|i64m512u|COMPLETED|63|
+10006604|tfim-polyopt-L4096-d3|i64m512u|COMPLETED|87|
+10006622|tfim-polyopt-L8192-d3|i64m512u|COMPLETED|161|
+10006630|tfim-polyopt-L16384-d3|i64m512u|COMPLETED|418|
+10006633|tfim-qcs-L4|debug|COMPLETED|232|
+10006637|tfim-qcs-L4|debug|COMPLETED|24|
+10006643|tfim-qcs-L8|i64m512u|COMPLETED|156|
+10006660|tfim-polyopt-L32768-d3|i64m512u|COMPLETED|1367|
+10006661|tfim-qcs-L12|i64m512u|COMPLETED|332|
+10006673|tfim-qcs-L12|i64m512u|COMPLETED|1824|
+10006686|tfim-mcrg|i64m512u|COMPLETED|2624|
+10006694|tfim-qcs-L16|i64m512u|COMPLETED|6388|
+10006705|tfim-ltrg-L64|i64m512u|COMPLETED|28340|
+10006740|tfim-polyopt-L65536-d3|i64m512u|COMPLETED|5555|
+10006748_1|ising-ed-L2|debug|FAILED|352|
+10006755_1|ising-ed-L2|debug|COMPLETED|28|
+10006757_1|ising-ed-L3|i64m512u|COMPLETED|272|
+10006761_1|ising-ed-L4|i64m512u|COMPLETED|3088|
+10006774|tfim-qcs-L16|i64m512u|COMPLETED|19512|
+10006789|tfim-vmc-L128|i64m512u|COMPLETED|168432|
+10006811_1|ising-ftlm-L4|debug|FAILED|232|
+10006816_1|ising-peps-c20|debug|FAILED|1904|
+10006819_1|ising-ftlm-L4|debug|COMPLETED|340|
+10006825_1|ising-ftlm-L4|debug|COMPLETED|584|
+10006830_1|ising-peps-c20|debug|FAILED|400|
+10006839_1|ising-ftlm-L4|debug|COMPLETED|336|
+10006840_1|ising-peps-c20|debug|FAILED|672|
+10006847_1|ising-tpq-L4|debug|COMPLETED|72|
+10006849_1|ising-tpq-L5|i64m512u|COMPLETED|588|
+10006851_1|ising-peps-c20|debug|FAILED|1056|
+10006859_1|ising-peps-c40|i64m512u|FAILED|24712|
+10006890|ising2d-qmc|debug|FAILED|714|
+10006924|ising2d-qmc|debug|COMPLETED|82|
+10006928|ising2d-qmc|i64m512u|COMPLETED|592|
+10006931|ising2d-qmc|i64m512u|COMPLETED|752|
+10006935|tfim-polyopt-L131072-d3|i64m512u|COMPLETED|22909|
+10006939|ising2d-qmc|i64m512u|COMPLETED|58048|
+10006946|tfim-qcs-L16|i64m512u|COMPLETED|17668|
+10006957_1|ising-peps-c80|i64m512u|CANCELLED by 203727|17928|
+10006965|tfim-ltrg-L128|i64m512u|COMPLETED|68404|
+10007129|ising2d-qmc|i64m512u|COMPLETED|87168|
+10007132|ising-peps-Ediag|debug|COMPLETED|1068|
+10007178|tfim-qcs-L20|i64m512u|CANCELLED by 203727|97970|
+10007193_1|ising-peps-redo-c20|debug|COMPLETED|1248|
+10007203_1|ising-peps-redo-c40|i64m512u|COMPLETED|26960|
+10007322|ising-ltrg-Dc4|debug|COMPLETED|476|
+10007330|ising-ltrg-Dc8|i64m512u|FAILED|156|
+10007331|tfim-chain--mps-run-d256-retry.sbatch|i64m512u|FAILED|0|
+10007333|mcrg-L18|debug|COMPLETED|7248|
+10007334|ising-ltrg-Dc8|i64m512u|COMPLETED|128|
+10007335|tfim-chain--mps-collect-accounting.sbatch|debug|COMPLETED|0|
+10007337|ising-ltrg-Dc16|i64m512u|COMPLETED|132|
+10007388|ising-ltrg-Dc32|i64m512u|FAILED|164|
+10007394|ising-ltrg-Dc64|i64m512u|FAILED|236|
+10007398|ising-ltrg-Dc64|i64m512u|COMPLETED|248|
+10007399|tfim-chain--mps-diagnose-retry.sbatch|i64m512u|COMPLETED|1|
+10007401|tfim-chain--mps-run-d256-retry.sbatch|i64m512u|COMPLETED|123816|
+10007450|ising-ltrg-Dc128|i64m512u|COMPLETED|628|
+10007454|mcrg-L45|debug|COMPLETED|464|
+10007459|ising-ltrg-Dc256|i64m512u|COMPLETED|2252|
+10007461|mcrg-L45|debug|COMPLETED|4296|
+10007482_1|ising-peps-redo-c80|i64m512u|CANCELLED by 203727|34352|
+10007484|ising-ltrg-Dc512|i64m512u|COMPLETED|2160|
+10007487|mcrg-L45|i64m1tga40u|CANCELLED by 203727|0|
+10007509|ising-ltrg-Dc1024|i64m512u|COMPLETED|2144|
+10007526_1|ising-mf-L8|debug|COMPLETED|52|
+10007530_1|ising-mf-L1024|i64m512u|COMPLETED|352|
+10007532_1|ising-mf-L8192|i64m512u|COMPLETED|12080|
+10007562|ising-ltrg-Dc256|i64m512u|COMPLETED|2596|
+10007565_1|ising-mf-L32768|i64m512u|COMPLETED|182144|
+10007579|ising-ltrg-Dc256|i64m512u|COMPLETED|4720|
+10007611|ising-ltrg-Dc256|i64m512u|COMPLETED|5104|
+10007626_1|ising-peps-warmstart-smoke-c20|debug|COMPLETED|1000|
+10007644_1|ising-peps-redo-warmstart-c80|i64m512u|COMPLETED|13592|
+10007657|ising-ltrg-Dc256|i64m512u|COMPLETED|10160|
+10007696_1|ising-peps-redo-warmstart-c160|i64m512u|COMPLETED|64912|
+10007733|ising-ltrg-Dc4|i64m512u|COMPLETED|96|
+10007734|ising-ltrg-Dc8|i64m512u|COMPLETED|78|
+10007737|ising-ltrg-Dc16|i64m512u|COMPLETED|86|
+10007740|ising-ltrg-Dc32|i64m512u|COMPLETED|126|
+10007745|ising-ltrg-Dc128|i64m512u|COMPLETED|2640|
+10007746|ising-ltrg-Dc512|i64m512u|COMPLETED|13880|
+10007747|ising-ltrg-Dc1024|i64m512u|COMPLETED|15664|
+10007748|ising-ltrg-Dc64|i64m512u|COMPLETED|880|
+10007771|tfim-ltrg-L256|i64m512u|COMPLETED|150644|
+10007837|mcrg-L45|debug|FAILED|8|
+10007839|ising-2d-onsager--mcrg-probe-cpu2b-L45|debug|COMPLETED|28|
+10007843|ising-2d-onsager--mcrg-L45-cpu|i64m512u|CANCELLED by 203727|78944|
+10007892|ising-qcs-L2|debug|COMPLETED|106|
+10007895|ising-qcs-L2|debug|COMPLETED|32|
+10007897|ising-qcs-L3|i64m512u|COMPLETED|716|
+10007901|ising-qcs-L3|i64m512u|COMPLETED|780|
+10007904|ising-mf-acct|debug|COMPLETED|0|
+10007907|ising-mf-cleanup|debug|COMPLETED|0|
+10007908|ising-qcs-L4|i64m512u|CANCELLED by 203727|63632|
+10007921|tfim-polyopt-L262144-d3|i64m512u|CANCELLED by 203727|36545|
+10007933_1|hubbard-ed-L6|debug|FAILED|400|
+10007938_1|hubbard-ed-L6|debug|COMPLETED|68|
+10007941_1|hubbard-ed-L10|i64m512u|COMPLETED|144|
+10007943_1|hubbard-ed-L12|i64m512u|COMPLETED|288|
+10007946_1|hubbard-ed-L14|i64m512u|COMPLETED|1536|
+10007952_1|hubbard-ed-L16|i64m512u|COMPLETED|17856|
+10007972|hubbard-mps-d4|debug|COMPLETED|1312|
+10007982_1|hubbard-ed-L18|i64m512u|COMPLETED|271344|
+10007984|hubbard-mps-d8|i64m512u|COMPLETED|576|
+10007989|hubbard-mps-d16|i64m512u|COMPLETED|576|
+10007993|hubbard-mps-d32|i64m512u|COMPLETED|568|
+10007998|hubbard-mps-d64|i64m512u|COMPLETED|828|
+10008070|hubbard-mps-d128|i64m512u|COMPLETED|3036|
+10008221|hubbard-mps-d256|i64m512u|FAILED|18756|
+10008425|hubbard-mps-d256-r2|i64m512u|TIMEOUT|86436|
+10008464_1|hubbard-qmc-L6|debug|FAILED|75|
+10008471_1|hubbard-qmc-L6|debug|FAILED|45|
+10008482_1|hubbard-qmc-L6|debug|COMPLETED|45|
+10008486_1|hubbard-qmc-L6|i64m512u|COMPLETED|489|
+10008525_1|hubbard-qmc-L14|i64m512u|COMPLETED|936|
+10008596_1|hubbard-qmc-L14|i64m512u|COMPLETED|1764|
+10008671_1|hubbard-qmc-L30|i64m512u|COMPLETED|3874|
+10008925|tfim-chain--mps-collect-accounting.sbatch|i64m512u|COMPLETED|1|
+10008952|tfim-chain--mps-collect-accounting.sbatch|debug|COMPLETED|1|
+10008955|tfim-chain--mps-cleanup-remote.sbatch|debug|COMPLETED|3|
+10008985|tfim-chain--mps-cleanup-remote.sbatch|debug|COMPLETED|1|
+10008990_1|hubbard-qmc-L62|i64m512u|COMPLETED|10266|
+10009004|hubbard-vmc-L6|debug|COMPLETED|3136|
+10009018|hubbard-vmc-L12|i64m512u|COMPLETED|6112|
+10009042|hubbard-vmc-L24|i64m512u|CANCELLED by 203727|4264|
+10009046|hubbard-ed-acct|debug|COMPLETED|1|
+10009095|hubbard-ed-cleanup|debug|COMPLETED|3|
+10009125|hubbard-vmc-L24|i64m512u|COMPLETED|27736|
+10009159|hubbard-ltrg-L4|debug|COMPLETED|341|
+10009399|hubbard-ltrg-L4|i64m512u|COMPLETED|12896|
+10011696|hubbard-vmc-remedy|i64m512u|COMPLETED|50784|
+10011777|hubbard-ltrg-L8|i64m512u|COMPLETED|28772|
+10014990_1|hubbard-qmc-L62|i64m512u|CANCELLED by 203727|8060|
+10015132|hub-mps-d256-r2|i64m512u|FAILED|8|
+10015146|tfim-qcs-L4|debug|COMPLETED|532|
+10015159_1|tfim-ed-reset-L8|debug|COMPLETED|442|
+10015160|tfim-qcs-L16|debug|COMPLETED|24|
+10015163|hubbard-vmc-c8|i64m512u|FAILED|2224|
+10015165|tfim-qcs-L16|debug|COMPLETED|120|
+10015167|tfim-qcs-L32|i64m512u|COMPLETED|589|
+10015168_1|hubbard-ed-validation|debug|COMPLETED|3936|
+10015175_1|tfim-ed-probe8|debug|COMPLETED|744|
+10015178|hubbard-vmc-retry|i64m512u|COMPLETED|1936|
+10015182_[1]|hubbard-ed-scaling|i64m512u|CANCELLED by 203727|0|
+10015184_1|tfim-ed-probe16|debug|COMPLETED|976|
+10015187_[1]|tfim-ed-probe32|i64m512u|CANCELLED by 203727|0|
+10015194|hubbard-vmc-c16|i64m512u|CANCELLED by 203727|0|
+10015199|tfim-qcs-L32|i64m512u|COMPLETED|75|
+10015206|hubbard-ltrg-L8|i64m512u|CANCELLED by 203727|22100|
+10015212|tfim-qcs-L32|i64m512u|COMPLETED|176|
+10015232|hubbard-ltrg-L4|debug|COMPLETED|587|
+10015235|tfim-qcs-L64|i64m512u|COMPLETED|433|
+10015266|tfim-ltrg-L512|i64m512u|CANCELLED by 203727|0|
+10015268_1|tfim-ed-probe32r|a128m512u|COMPLETED|5280|
+10015283_1|tfim-ed-probe64|a128m512u|COMPLETED|2176|
+10015295|hubbard-ltrg-L4|debug|COMPLETED|611|
+10015296|tfim-qcs-L64|i64m512u|COMPLETED|228|
+10015299_1|tfim-ed-L34|a128m512u|COMPLETED|134112|
+10015316|tfim-qcs-L64|i64m512u|COMPLETED|114|
+10015324|hubbard-vmc-c8|a128m512u|COMPLETED|1192|
+10015329|tfim-qcs-L128|i64m512u|COMPLETED|458|
+10015333|hubbard-vmc-c16|a128m512u|COMPLETED|2448|
+10015337|hubbard-ltrg-L4|i64m512u|CANCELLED by 203727|14896|
+10015342|hubbard-vmc-c32|a128m512u|COMPLETED|3616|
+10015355|hubbard-vmc-extension|a128m512u|COMPLETED|11392|
+10015387|tfim-qcs-L256|i64m512u|TIMEOUT|1802|
+10015398|hub-mps-acct|debug|COMPLETED|0|
+10015405|hubbard-mps-d256-r3|i64m512u|CANCELLED by 203727|0|
+10015466|hub-mps-acct|debug|COMPLETED|0|
+10015474|hubbard-vmc-extension|a128m512u|COMPLETED|12528|
+10015516|tfim-qcs-L256|i64m512u|CANCELLED by 203727|1022|
+10015522|tfim-ltrg-cores|i64m512u|CANCELLED by 203727|0|
+10015525_1|hubbard-qmc-L62|i64m512u|COMPLETED|56|
+10015525_2|hubbard-qmc-L62|i64m512u|COMPLETED|49|
+10015525_3|hubbard-qmc-L62|i64m512u|COMPLETED|49|
+10015525_4|hubbard-qmc-L62|i64m512u|COMPLETED|56|
+10015525_5|hubbard-qmc-L62|i64m512u|COMPLETED|48|
+10015525_6|hubbard-qmc-L62|i64m512u|COMPLETED|60|
+10015525_7|hubbard-qmc-L62|i64m512u|COMPLETED|57|
+10015525_8|hubbard-qmc-L62|i64m512u|COMPLETED|58|
+10015525_9|hubbard-qmc-L62|i64m512u|COMPLETED|48|
+10015525_10|hubbard-qmc-L62|i64m512u|COMPLETED|49|
+10015525_11|hubbard-qmc-L62|i64m512u|COMPLETED|55|
+10015525_12|hubbard-qmc-L62|i64m512u|COMPLETED|52|
+10015525_13|hubbard-qmc-L62|i64m512u|COMPLETED|55|
+10015525_14|hubbard-qmc-L62|i64m512u|COMPLETED|57|
+10015525_15|hubbard-qmc-L62|i64m512u|COMPLETED|55|
+10015525_16|hubbard-qmc-L62|i64m512u|COMPLETED|68|
+10015525_17|hubbard-qmc-L62|i64m512u|COMPLETED|55|
+10015525_18|hubbard-qmc-L62|i64m512u|COMPLETED|89|
+10015525_19|hubbard-qmc-L62|i64m512u|COMPLETED|80|
+10015525_20|hubbard-qmc-L62|i64m512u|COMPLETED|80|
+10015525_21|hubbard-qmc-L62|i64m512u|COMPLETED|80|
+10015525_22|hubbard-qmc-L62|i64m512u|COMPLETED|80|
+10015525_23|hubbard-qmc-L62|i64m512u|COMPLETED|89|
+10015525_24|hubbard-qmc-L62|i64m512u|COMPLETED|110|
+10015525_25|hubbard-qmc-L62|i64m512u|COMPLETED|110|
+10015525_26|hubbard-qmc-L62|i64m512u|COMPLETED|76|
+10015525_27|hubbard-qmc-L62|i64m512u|COMPLETED|77|
+10015525_28|hubbard-qmc-L62|i64m512u|COMPLETED|76|
+10015525_29|hubbard-qmc-L62|i64m512u|COMPLETED|77|
+10015525_30|hubbard-qmc-L62|i64m512u|COMPLETED|78|
+10015525_31|hubbard-qmc-L62|i64m512u|COMPLETED|76|
+10015525_32|hubbard-qmc-L62|i64m512u|COMPLETED|76|
+10015529|hub-mps-thread-probe|i64m512u|CANCELLED by 203727|0|
+10015565|tfim-polyopt-L4-d2|debug|COMPLETED|52|
+10015566|ising-2d-onsager--mcrg-wideprobe-L300|a128m512u|CANCELLED by 203727|0|
+10015568_1|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_2|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_3|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_4|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_5|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_6|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_7|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_8|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_9|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_10|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_11|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_12|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_13|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_14|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_15|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_16|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_17|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_18|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_19|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_20|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_21|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_22|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_23|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_24|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_25|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_26|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_27|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_28|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_29|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_30|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_31|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015568_32|hubbard-qmc-L254|i64m512u|CANCELLED by 203727|722|
+10015574|tfim-ltrg-cancel-probe|debug|COMPLETED|0|
+10015609|tfim-ltrg-cores|i64m512u|CANCELLED by 203727|0|
+10015610|tfim-polyopt-L1024-d2|debug|TIMEOUT|2468|
+10015611|tfim-polyopt-L1024-d2|debug|CANCELLED by 203727|1176|
+10015612|tfim-polyopt-L1024-d2|debug|CANCELLED by 203727|543|
+10015613|tfim-polyopt-L1024-d2|debug|CANCELLED by 203727|232|
+10015615|tfim-ltrg-cancel-probe32|debug|CANCELLED by 203727|0|
+10015822|hubbard-vmc-confirm|a128m512u|COMPLETED|13480|
+10015835|hubbard-mps-d64|i64m512u|COMPLETED|948|
+10015836|hub-mps-thread-probe|i64m512u|CANCELLED by 203727|0|
+10015845|tfim-qcs-L256|i64m512u|COMPLETED|708|
+10015847|tfim-ltrg-val|debug|COMPLETED|16480|
+10015848|tfim-qcs-L128|i64m512u|CANCELLED by 203727|0|
+10015877_1|hub-qmc-hubbard-1d-lieb-wu--qmc-calib-r3|i64m512u|COMPLETED|386|
+10015877_2|hub-qmc-hubbard-1d-lieb-wu--qmc-calib-r3|i64m512u|COMPLETED|861|
+10015877_3|hub-qmc-hubbard-1d-lieb-wu--qmc-calib-r3|i64m512u|COMPLETED|1712|
+10015879|tfim-quspin-probe|i64m512u|CANCELLED by 203727|0|
+10015881|tfim-polyopt-L8192-d2|i64m512u|TIMEOUT|9029|
+10015884|tfim-quspin-probe|a128m512u|CANCELLED by 203727|49024|
+10015900|hubfront-frontier-smoke-U0|i64m512u|CANCELLED by 203727|0|
+10015901|hubfront-frontier-smoke-U4|i64m512u|CANCELLED by 203727|0|
+10015911|hubfront-frontier-smoke-U0|a128m512u|COMPLETED|7424|
+10015912|hubfront-frontier-smoke-U4|a128m512u|CANCELLED by 203727|24000|
+10015913|hubfront-frontier-probe32|a128m512u|CANCELLED by 203727|23616|
+10015914|tfim-qcs-L256|i64m512u|COMPLETED|495|
+10015931|tfim-ltrg-v2|i64m512u|CANCELLED by 203727|0|
+10015942|tfim-ltrg-v2|debug|COMPLETED|2272|
+10015984|tfim-qcs-L512|i64m512u|COMPLETED|2535|
+10015985|tfim-qcs-L1024|i64m512u|TIMEOUT|10528|
+10015989|tfim-ltrg-v3|debug|COMPLETED|1872|
+10016055|tfim-ltrg-frontier|i64m512u|CANCELLED by 203727|0|
+10016058|hubfront-frontier-U4-main|a128m512u|COMPLETED|332480|
+10016059|hubfront-frontier-U4-deep|a128m512u|COMPLETED|322208|
+10016107|tfim-ltrg-frontier|a128m512u|COMPLETED|136060|
+10016146_1|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6624|
+10016146_2|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6714|
+10016146_3|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6684|
+10016146_4|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6737|
+10016146_5|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6121|
+10016146_6|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6121|
+10016146_7|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6126|
+10016146_8|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6186|
+10016146_9|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6129|
+10016146_10|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6158|
+10016146_11|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6077|
+10016146_12|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6100|
+10016146_13|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6290|
+10016146_14|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6320|
+10016146_15|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6350|
+10016146_16|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|3210|
+10016146_17|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|3200|
+10016146_18|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|3200|
+10016146_19|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|3230|
+10016146_20|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|3201|
+10016146_21|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|8327|
+10016146_22|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|8259|
+10016146_23|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|8358|
+10016146_24|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|8267|
+10016146_25|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|8095|
+10016146_26|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6129|
+10016146_27|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|5987|
+10016146_28|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6099|
+10016146_29|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6768|
+10016146_30|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|6806|
+10016146_31|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|9066|
+10016146_32|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|9036|
+10016146_33|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|9036|
+10016146_34|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|9028|
+10016146_35|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-frontier-r3|i64m512u|COMPLETED|8998|
+10016155_1|hub-qmc-hubbard-1d-lieb-wu--qmc-a128-probe|a128m512u|COMPLETED|489|
+10016304|sbatch_bench.sh|a128m512u|COMPLETED|9600|
+10016329|sbatch_frontier.sh|a128m512u|COMPLETED|233472|
+10016696|tfim-polyopt-L114688-d3|i64m512u|COMPLETED|10349|
+10016697|tfim-polyopt-L4096-d2|i64m512u|TIMEOUT|10820|
+10016709|hub-polyopt|i64m512u|FAILED|784|
+10016768|hub-polyopt|i64m512u|COMPLETED|2720|
+10016782_1|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|3397|
+10016782_2|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|3391|
+10016782_3|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|3367|
+10016782_4|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|3397|
+10016782_5|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|3397|
+10016782_6|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|3248|
+10016782_7|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|3218|
+10016782_8|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|3218|
+10016782_9|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6352|
+10016782_10|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6352|
+10016782_11|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6352|
+10016782_12|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6404|
+10016782_13|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6412|
+10016782_14|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6374|
+10016782_15|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6382|
+10016782_16|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6412|
+10016782_17|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6352|
+10016782_18|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6593|
+10016782_19|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6533|
+10016782_20|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|6563|
+10016782_21|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8665|
+10016782_22|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8642|
+10016782_23|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8672|
+10016782_24|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8763|
+10016782_25|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8642|
+10016782_26|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8672|
+10016782_27|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8733|
+10016782_28|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8672|
+10016782_29|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8703|
+10016782_30|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8246|
+10016782_31|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8246|
+10016782_32|hub-qmc-hubbard-1d-lieb-wu--qmc-L254-walkerline-r4|i64m512u|COMPLETED|8240|
+10016790|tfim-qcs-L1024|i64m512u|CANCELLED by 203727|0|
+10016828|hub-polyopt|i64m512u|CANCELLED by 203727|0|
+10016835|hub-polyopt|i64m512u|CANCELLED by 203727|0|
+10016857|hub-polyopt|a128m512u|COMPLETED|2560|
+10016858|hub-polyopt|a128m512u|COMPLETED|2728|
+10016862|tfim-qcs-L1024|i64m512u|CANCELLED by 203727|0|
+10016867|tfim-qcs-L1024|a128m512u|COMPLETED|40488|
+10016882|hub-polyopt|a128m512u|CANCELLED by 203727|16984|
+10017109|hub-qcs-hub-qcs-val-L6|debug|COMPLETED|5904|
+10017153|hub-polyopt|a128m512u|COMPLETED|66320|
+10017222|hub-mps-smoke-resume|debug|COMPLETED|1096|
+10017246|hub-polyopt|a128m512u|TIMEOUT|86536|
+10017262|hub-mps-d256-frontier|i64m512r|FAILED|153968|
+10017306|hub-qcs-val2|debug|COMPLETED|5008|
+10017343|hub-qcs-frontier|i64m512r|TIMEOUT|345856|
+10017710|tfim-polyopt-L2048-d2|i64m512u|FAILED|5930|
+10017832|tc-ed-val|debug|COMPLETED|36|
+10017836|tc-ed-front|i64m512u|FAILED|4720|
+10017899|tc-ed-front2|i64m512u|COMPLETED|49976|
+10018118|tc-mps-val|i64m512u|CANCELLED by 203727|0|
+10018124|tc-mps-val|i64m512u|CANCELLED by 203727|0|
+10018135|tc-mps-dbg|debug|FAILED|768|
+10018145|tc-mps-dbg|debug|COMPLETED|976|
+10018160|tc-mps-dbg|debug|COMPLETED|3136|
+10018184|tc-mps-dbg|debug|CANCELLED by 203727|4688|
+10018199|tc-mps-dbg|debug|CANCELLED by 203727|6928|
+10018225|tc-mps-dbg|debug|CANCELLED by 203727|4944|
+10018320|tc-mps-front|debug|COMPLETED|111104|
+10018572|validation.sbatch|debug|COMPLETED|2896|
+10018588|frontier.sbatch|i96m3tu|CANCELLED by 203727|0|
+10018604|frontier_debug.sbatch|debug|CANCELLED by 203727|8400|
+10018635|frontier_debug.sbatch|debug|COMPLETED|13232|
+10018641|toric-peps|debug|CANCELLED by 203727|0|
+10018643|toric-peps|debug|TIMEOUT|14504|
+10018661|tcvmc-val|debug|CANCELLED by 203727|0|
+10018668|tcvmc-val|debug|TIMEOUT|13544|
+10018678|toric-toric-val-d2|debug|CANCELLED by 203727|0|
+10018696|toric-toric-val-d2|i64m512u|COMPLETED|2224|
+10018718|job_toric.sh|debug|TIMEOUT|14632|
+10018781|front_hpc.sh|i64m512r|TIMEOUT|307840|
+10018787|tcvmc-front|i64m512u|CANCELLED by 203727|0|
+10018792|tcvmc-probe|debug|TIMEOUT|13960|
+10018806|toric-qcs-calib|debug|CANCELLED by 203727|0|
+10018808|toric-peps2|debug|CANCELLED by 203727|0|
+10018812|toric-toric-val2-d2|debug|CANCELLED by 203727|0|
+10018816|toric-toric-val2-d2|debug|COMPLETED|3256|
+10018826|toric-peps2|debug|TIMEOUT|14624|
+10018837|toric-qcs-probe|i96m3tu|COMPLETED|14272|
+10018936|tcvmc-gpu|debug|CANCELLED by 203727|1776|
+10018955|tcvmc-gpu2|debug|TIMEOUT|14064|
+10018989|toric-qcs-frontier|i96m3tu|CANCELLED by 203727|0|
+10019046|toric-qcs-frontier|i96m3tu|CANCELLED by 203727|0|
+10019056|toric-qcs-frontier|i96m3tu|CANCELLED by 203727|0|
+10019096|toric-qcs-frontier|i64m512r|COMPLETED|84128|
+10019099|tcvmc-d5|debug|TIMEOUT|28288|
+10019100|tcvmc-d6|debug|TIMEOUT|28304|
+10019101|tcvmc-d7|debug|CANCELLED by 203727|0|
+10019102|tcvmc-big|i96m3tu|CANCELLED by 203727|41200|
+10019183|aklt-validate|debug|CANCELLED by 203727|0|
+10019235|tcvmc-d7b|debug|TIMEOUT|27840|
+10019236|tcvmc-d6b|debug|TIMEOUT|28288|
+10019258|aklt-ladder1|i64m512u|CANCELLED by 203727|0|
+10019283|aklt-ladder1|a128m512u|CANCELLED by 203727|0|
+10019311|aklt-cal|i64m512u|CANCELLED by 203727|0|
+10019321|aklt-cal|i64m512r|COMPLETED|16000|
+10019347|tcvmc-d6c|debug|CANCELLED by 203727|0|
+10019370|aklt-frontier|i64m512r|COMPLETED|146240|
+10019443|tcvmc-d6c|debug|CANCELLED by 203727|4208|
+10019444|tcvmc-d6d|debug|CANCELLED by 203727|0|
+10019448|toric-qcs-frontier|i64m512r|COMPLETED|98000|
+10019567|tcvmc-d6d|debug|TIMEOUT|27904|
+10019821|aklt-mps-val|debug|COMPLETED|892|
+10019838|aklt-mps-front|debug|COMPLETED|904|
+10020158|aklt-peps-val|debug|COMPLETED|2992|
+10020208|aklt-peps-fro|debug|TIMEOUT|29152|
+10020262|toric-toric-frontier-L112|i64m512r|TIMEOUT|86432|
+10020376|aklt-qmc|debug|CANCELLED by 203727|0|
+10020398|aklt-qmc|i64m512u|CANCELLED by 203727|0|
+10020451|job_validate.sh|debug|CANCELLED by 203727|6832|
+10020463|aklt-qmc|i64m512u|CANCELLED by 203727|0|
+10020511|aklt-qmc|i96m3tu|CANCELLED by 203727|0|
+10020523|aklt-qmc|i96m3tu|CANCELLED by 203727|0|
+10020537|aklt-qmc|i64m512u|CANCELLED by 203727|0|
+10020583|job_validate.sh|debug|CANCELLED by 203727|1392|
+10020593|job_stab.sh|debug|COMPLETED|5008|
+10020633|aklt-qmc|i64m512u|FAILED|0|
+10020647|job_cal.sh|debug|COMPLETED|25584|
+10020676|job_rate.sh|i64m512r|CANCELLED by 203727|0|
+10020680|aklt-ltrg-aklt-ltrg-val|i64m512r|CANCELLED by 203727|0|
+10020682|aklt-qmc|i64m512u|CANCELLED by 203727|0|
+10020697|aklt-qmc|i64m512u|COMPLETED|166|
+10020703|job_rate.sh|i64m512u|CANCELLED by 203727|0|
+10020720|job_rate.sh|i64m512r|CANCELLED by 203727|0|
+10020755|job_frontier.sh|i64m512r|CANCELLED by 203727|0|
+10020758|aklt-ltrg-aklt-ltrg-val|i64m512u|CANCELLED by 203727|0|
+10020813|aklt-ltrg-aklt-ltrg-val|debug|COMPLETED|10320|
+10020849|aklt-qmc|i64m512u|COMPLETED|320|
+10020850|job_frontier.sh|i64m512r|CANCELLED by 203727|0|
+10020882|job_frontier.sh|i96m3tu|CANCELLED by 203727|0|
+10020921|job_frontier.sh|i96m3tu|CANCELLED by 203727|0|
+10020927|front2_hpc.sh|i64m512r|CANCELLED by 203727|0|
+10020935|job_frontier.sh|i64m512r|CANCELLED by 203727|0|
+10020942|aklt-ltrg-aklt-ltrg-f1|debug|COMPLETED|13136|
+10020943|aklt-ltrg-aklt-ltrg-f2|debug|TIMEOUT|14600|
+10020944|aklt-ltrg-aklt-ltrg-f3|debug|CANCELLED by 203727|0|
+10020945|aklt-ltrg-aklt-ltrg-f4|debug|COMPLETED|7680|
+10021018|aklt-ltrg-aklt-ltrg-f3|debug|TIMEOUT|29248|
+10021126|job_frontier.sh|debug|CANCELLED by 203727|0|
+10021160|job_frontier.sh|debug|CANCELLED by 203727|0|
+10021196|job_frontier.sh|debug|COMPLETED|26320|
+10021272|aklt-mf-cal|i64m512r|CANCELLED by 203727|0|
+10021277|aklt-mf-cal|debug|CANCELLED by 203727|0|
+10021291|aklt-mf|i64m512u|CANCELLED by 203727|0|
+10021306|aklt-mf|i64m512u|CANCELLED by 203727|0|
+10021325|hub-mps-d256-cont|i64m512r|CANCELLED by 203727|0|
+10021376|aklt-mf|i64m512u|CANCELLED by 203727|0|
+10021495|hub-qcs-salvage|i64m512r|CANCELLED by 203727|0|
+10021525|toric-toric-frontier2|i64m512r|COMPLETED|53832|
+10021802|job_frontier.sh|debug|COMPLETED|20192|
+10021994|run_val.sbatch|debug|COMPLETED|672|
+10022021|run_frontier.sbatch|a128m512u|CANCELLED by 203727|0|
+10022081|run_frontier_debug.sbatch|debug|COMPLETED|7760|
+10022118|aklt-polyopt|debug|COMPLETED|2512|
+10022121|run_frontier.sbatch|i64m512u|CANCELLED by 203727|0|
+10022122|run_frontier.sbatch|i64m512r|CANCELLED by 203727|0|
+10022126|lmg-ed-scale|i64m512u|FAILED|8280|
+10022129|run_frontier.sbatch|i64m512u|CANCELLED by 203727|0|
+10022133|run_frontier_1h.sbatch|i64m512u|CANCELLED by 203727|0|
+10022159|run_frontier_debug.sbatch|debug|CANCELLED by 203727|464|
+10022179|run_frontier_debug.sbatch|debug|COMPLETED|14008|
+10022213|aklt-polyopt|i64m512r|CANCELLED by 203727|0|
+10022259|aklt-polyopt|a128m512u|CANCELLED by 203727|0|
+10022299|aklt-polyopt|i64m512u|CANCELLED by 203727|0|
+10022300|aklt-polyopt|debug|CANCELLED by 203727|8448|
+10022318|aklt-polyopt|i64m512u|CANCELLED by 203727|6456|
+10022319|aklt-polyopt|i64m512u|COMPLETED|280|
+10022320|aklt-polyopt|i64m512u|CANCELLED by 203727|160|
+10022369|aklt-polyopt|i64m512u|CANCELLED by 203727|552|
+10022371|lmg-ed-val64|i64m512u|CANCELLED by 203727|0|
+10022389|run_frontier_push.sbatch|i64m512u|CANCELLED by 203727|0|
+10022391|lmg-ed-val64|i64m512u|FAILED|7944|
+10022395|toric-toric-frontier3|i64m512r|COMPLETED|56496|
+10022396|aklt-polyopt|i64m512u|COMPLETED|67664|
+10022428|hub-mps-d256-leg|debug|FAILED|24320|
+10022430|front26_debug.sh|debug|COMPLETED|7088|
+10022431|front28_debug.sh|debug|COMPLETED|22016|
+10022434|hub-qcs-zeroshot14|debug|COMPLETED|18368|
+10022435|hub-qcs-opt14|i96m3tu|CANCELLED by 203727|0|
+10022494|lmg-ed-frontier|i96m3tu|CANCELLED by 203727|0|
+10022513|lmg-ed-frontier|i64m512u|CANCELLED by 203727|0|
+10022523|lmg-ed-frontier|i64m512u|CANCELLED by 203727|0|
+10022536|hub-mps-d256-leg|debug|FAILED|26608|
+10022537|hub-mps-d256-leg|debug|FAILED|26944|
+10022538|hub-mps-d256-leg|debug|COMPLETED|6704|
+10022541|lmg-ed-anchor|i64m512u|COMPLETED|3868|
+10022542|lmg-ed-frontier|i64m512u|CANCELLED by 203727|0|
+10022564|lmg-ed-frontier|i96m3tu|CANCELLED by 203727|0|
+10022602|lmg-ed-dbgfront|debug|CANCELLED by 203727|0|
+10022648|lmg-ed-frontier|i64m512u|CANCELLED by 203727|0|
+10022904|lmg-mps-selftest|debug|CANCELLED by 203727|0|
+10022925|lmg-mps-selftest|i64m512u|CANCELLED by 203727|0|
+10022966|lmg-mps-ladder|i64m512u|TIMEOUT|12120|
+10023105|lmg-mps-frontier|i64m512u|TIMEOUT|57704|
+10023219|run_frontier_push8.sbatch|i64m512u|COMPLETED|24520|
+10023220|lmg-mps-A|debug|CANCELLED by 203727|0|
+10023225|lmg-mps-A|i64m512u|CANCELLED by 203727|0|
+10023229|job_run.sbatch|debug|CANCELLED by 203727|0|
+10023251|lmg-mps-E|i64m512u|TIMEOUT|57680|
+10023252|lmg-mps-F|i64m512u|CANCELLED by 203727|0|
+10023256|lmg-buggate|i64m512u|CANCELLED by 203727|0|
+10023260|job_run.sbatch|i64m512u|CANCELLED by 203727|0|
+10023264|lmg-mps-F|i64m512u|TIMEOUT|86456|
+10023271|job_run.sbatch|i64m512r|COMPLETED|1696|
+10023273|lmg-buggate|debug|CANCELLED by 203727|0|
+10023287|lmg-buggate|a128m512u|TIMEOUT|1513|
+10023306|job_run.sbatch|i64m512r|CANCELLED by 203727|21248|
+10023328|lmg-mf-smoke|debug|CANCELLED by 203727|0|
+10023331|lmg-mf-smoke|i64m512r|COMPLETED|888|
+10023381|lmg-mf-front|i64m512r|CANCELLED by 203727|184|
+10023385|job_run.sbatch|i64m512r|CANCELLED by 203727|7456|
+10023398|lmg-mf-front|i64m512r|COMPLETED|8037|
+10023407|job_run.sbatch|i64m512r|CANCELLED by 203727|2752|
+10023420|job_run.sbatch|i64m512r|CANCELLED by 203727|10944|
+10023452|job_run.sbatch|i64m512r|COMPLETED|124864|
+10023456_[1]|hubbard-ed-scale18|i64m512u|CANCELLED by 203727|0|
+10024039_1|hubbard-ed-scale18|a128m512u|COMPLETED|17600|
+10024040_1|hubbard-ed-L16sym|debug|COMPLETED|1056|
+10024050_1|lmg-canary3e4|a128m512u|TIMEOUT|9628|
+10024051_1|lmg-anchor168k|a128m512u|CANCELLED by 203727|40|
+10024052_[1]|lmg-frontier5e5|i96m3tu|CANCELLED by 203727|0|
+10024057_1|lmg-anchor166k|i64m512u|TIMEOUT|28848|
+10024058_[1]|lmg-frontier5e5|i96m3tu|CANCELLED by 203727|0|
+10024059_1|hubbard-ed-L20|a128m512u|COMPLETED|256256|
+10024065_1|lmg-frontier41e4|i96m3tu|TIMEOUT|230720|
+10024070|job_run.sbatch|i64m512r|COMPLETED|33184|
+10024086|lmg-polyopt-val|i64m512u|COMPLETED|79|
+10024110|lmg-qcs-ladder|i64m512u|TIMEOUT|72048|
+10024116|lmg-polyopt-frontier|i64m512u|CANCELLED by 203727|0|
+10024184|lmg-polyopt-frontier|debug|COMPLETED|70|
+10024185|ising-2d-onsager--mcrg-val|i64m512u|CANCELLED by 203727|0|
+10024190|lmg-polyopt-ext|debug|COMPLETED|58|
+10024193|job_B1.sbatch|i64m512r|TIMEOUT|158848|
+10024194|job_B2.sbatch|i64m512r|COMPLETED|108816|
+10024218|kif-mf-sff|i64m512u|CANCELLED by 203727|0|
+10024236|kif-mf-sff|i96m3tu|CANCELLED by 203727|27520|
+10024253|ising-2d-onsager--mcrg-val2|a128m512u|COMPLETED|4592|
+10024275|kif-mf-sff|i96m3tu|COMPLETED|5248|
+10024279|kicked_ising_floquet_ed_smoke.sbatch|debug|COMPLETED|3872|
+10024338|kicked_ising_floquet_ed_probe.sbatch|i96m3tu|CANCELLED by 203727|66720|
+10024363|kif_mps_val|i64m512u|CANCELLED by 203727|0|
+10024373|ising-2d-onsager--mcrg-prod|i64m512u|CANCELLED by 203727|0|
+10024374|ising-2d-onsager--mcrg-prod2|a128m512u|COMPLETED|328448|
+10024377|kif_mps_val|debug|TIMEOUT|14416|
+10024430|kif_mps_front|i64m512u|COMPLETED|4960|
+10024486|kicked_ising_floquet_ed_L18_full.sbatch|i96m3tu|CANCELLED by 203727|39648|
+10024515|kif-smoke|i64m512u|CANCELLED by 203727|0|
+10024524_1|lmg-frontier3e5|i96m3tu|TIMEOUT|327393|
+10024553|kif-smoke|i64m512r|COMPLETED|3872|
+10024564|kicked_ising_floquet_ed_L18_full.sbatch|i64m512u|CANCELLED by 203727|0|
+10024623|kif-frontier|i64m512r|COMPLETED|30272|
+10024754|kicked_ising_floquet_ed_L18_full.sbatch|i96m3tu|CANCELLED by 203727|20424|
+10024884|kif-prod|i64m512r|COMPLETED|12096|
+10024961|kicked_ising_floquet_ed_L18_full.sbatch|i96m3tu|CANCELLED by 203727|124992|
+10025101|run_validate.sbatch|i64m512u|CANCELLED by 203727|0|
+10025112|kicked_ising_floquet_ed_L18_full.sbatch|i96m3tu|COMPLETED|328800|
+10025183|run_validate.sbatch|debug|COMPLETED|1880|
+10025266|run_frontier.sbatch|i96m3tu|CANCELLED by 203727|0|
+10025291|run_frontier.sbatch|i96m3tu|TIMEOUT|36288|
+10025511|lmg-qcs-frontier|i96m3tu|COMPLETED|10900|
+10047543|lmg-qcs-frontier|i96m3tu|COMPLETED|2064|
+10047583|run_t11.sbatch|i64m512u|CANCELLED by 203727|0|
+10047600|run_t11.sbatch|i96m3tu|COMPLETED|16254|
+10047867|aklt-mf-val|debug|COMPLETED|2544|
+10047910|aklt-mf-front|i96m3tu|CANCELLED by 203727|0|
+10047943|aklt-mf-front|i64m512u|CANCELLED by 203727|0|
+10047952|aklt-mf-frdbg|debug|COMPLETED|12992|
+10048006|aklt-qmc-L14|i64m512u|COMPLETED|7424|
+10048007|aklt-qmc-L16|i64m512u|COMPLETED|5208|
+10048428|toric-qcs-l3|debug|COMPLETED|13|

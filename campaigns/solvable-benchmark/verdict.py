@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Synthesize the 70-cell solvable-benchmark matrix: MATRIX.md + verdict.json.
+
+Reads cells/*/result.json (tolerates legacy `status_runtime` and new `status`),
+joins recorded slurm job ids against the account-wide sacct sweep for the
+authoritative core·h + partition split, prices CNY at the profile's Low tier.
+"""
+import json, glob, re, os
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODELS = ["tfim-chain", "ising-2d-onsager", "toric-code", "aklt-chain",
+          "hubbard-1d-lieb-wu", "lmg", "kicked-ising-floquet"]
+METHODS = ["ed", "mps", "peps", "ltrg", "mcrg", "qmc", "vmc", "mf", "polyopt", "qcs"]
+GLYPH = {"COMPLETED": "✓", "UNSUITABLE": "∅", "FAILED": "✗"}
+CNY_PER_CORE_H = 0.02  # hpc2 profile: Low tier (plain-u partitions); r/debug assumed same
+
+def fnum(x):
+    try: return float(x)
+    except (TypeError, ValueError): return 0.0
+
+# --- sacct sweep: jobid -> (partition, cpu_s), array tasks keyed by base id too
+sweep = {}
+sweep_arrays = defaultdict(list)
+for line in open(os.path.join(HERE, "sacct_sweep_2026-07-23.txt")):
+    f = line.rstrip("\n").split("|")
+    if len(f) < 5 or not f[0]: continue
+    jid, part, cpu = f[0], f[2], int(f[4])
+    sweep[jid] = (part, cpu)
+    m = re.match(r"(\d+)_", jid)   # plain and bracketed ([1-48]) array forms
+    if m: sweep_arrays[m.group(1)].append((part, cpu))
+
+def sweep_lookup(tok):
+    """One recorded job token -> list of (partition, cpu_s); '' if unknown."""
+    tok = str(tok).strip()
+    if tok in sweep: return [sweep[tok]]
+    if tok in sweep_arrays: return sweep_arrays[tok]
+    return []
+
+cells = {}
+campaign_jobs = {}          # jobid-token -> set of cells claiming it
+for p in sorted(glob.glob(os.path.join(HERE, "cells/*/result.json"))):
+    cell = p.split("/")[-2]
+    d = json.load(open(p))
+    status = d.get("status") or d.get("status_runtime") or "?"
+    runs = d.get("runs", [])
+    sizes = [(fnum(r.get("size")), str(r.get("size"))) for r in runs]
+    # numeric max when sizes parse; else an explicit L=inf/thermodynamic row; else the final run
+    inf_rows = [s for _, s in sizes if re.search(r"thermodynamic|L\s*(->|=)\s*inf", s, re.I)]
+    frontier = (max(sizes)[1] if max(sizes)[0] > 0 else (inf_rows[-1] if inf_rows else sizes[-1][1])) if sizes else None
+    rel = [fnum(r.get("rel_err")) for r in runs if r.get("rel_err") is not None]
+    # collect every slurm job token anywhere in the record
+    toks = set()
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if "slurm" in str(k).lower() or str(k).lower() in ("job", "jobid", "job_id"):
+                    for t in re.split(r"[+,\s]+", str(v)):
+                        if re.match(r"^10\d{6}(_\d+)?$", t): toks.add(t)
+                walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(d)
+    for t in toks: campaign_jobs.setdefault(t, set()).add(cell)
+    cells[cell] = {"status": status, "frontier": frontier,
+                   "best_rel_err": min(rel) if rel else None,
+                   "n_runs": len(runs), "jobs": sorted(toks),
+                   "stop": (d.get("stop_reason") or "").strip()}
+
+# --- authoritative spend: dedupe job ids globally, expand arrays via sweep
+part_cpu = defaultdict(int); matched = set(); unmatched = []
+for tok in campaign_jobs:
+    base = tok.split("_")[0]
+    if base in matched: continue
+    hits = sweep_lookup(base) or sweep_lookup(tok)
+    if hits:
+        matched.add(base)
+        for part, cpu in hits: part_cpu[part] += cpu
+    else:
+        unmatched.append(tok)
+total_core_h = sum(part_cpu.values()) / 3600
+cny = total_core_h * CNY_PER_CORE_H
+
+# --- MATRIX.md
+short = {"tfim-chain": "tfim", "ising-2d-onsager": "onsager", "toric-code": "toric",
+         "aklt-chain": "aklt", "hubbard-1d-lieb-wu": "hubbard", "lmg": "lmg",
+         "kicked-ising-floquet": "kicked"}
+L = ["# Solvable-Benchmark Campaign — Final Matrix (70 cells)", "",
+     "Status: ✓ COMPLETED · ∅ UNSUITABLE (method cannot express the observable/model) · ✗ FAILED (software route broke)", "",
+     "| model \\ method | " + " | ".join(METHODS) + " |",
+     "|---|" + "---|" * len(METHODS)]
+for m in MODELS:
+    row = [f"**{short[m]}**"]
+    for meth in METHODS:
+        c = cells.get(f"{m}--{meth}")
+        row.append(f"{GLYPH.get(c['status'],'?')} {c['frontier']}" if c and c["frontier"] else GLYPH.get(c["status"], "?") if c else "—")
+    L.append("| " + " | ".join(row) + " |")
+st = defaultdict(int)
+for c in cells.values(): st[c["status"]] += 1
+L += ["", f"**{len(cells)} cells:** " + ", ".join(f"{v} {k}" for k, v in sorted(st.items())), "",
+      "## Spend (sacct-joined, deduped job ids)", "",
+      "| partition | core·h |", "|---|---|"]
+for p, s in sorted(part_cpu.items(), key=lambda kv: -kv[1]):
+    L.append(f"| {p} | {s/3600:.1f} |")
+L += [f"| **TOTAL** | **{total_core_h:.1f}** |", "",
+      f"**≈ {cny:.2f} CNY** at the Low-tier rate {CNY_PER_CORE_H} CNY/core·h "
+      "(plain-u partitions; r-pool and debug priced at the same rate — profile lists no separate multiplier).", ""]
+if unmatched:
+    L += [f"Unmatched job tokens (recorded but outside the sweep window/format): {', '.join(sorted(unmatched))}", ""]
+L += ["## Per-cell frontiers", "", "| cell | status | frontier | best rel_err | runs |", "|---|---|---|---|---|"]
+for name in sorted(cells):
+    c = cells[name]
+    be = f"{c['best_rel_err']:.2e}" if c["best_rel_err"] is not None else "—"
+    L.append(f"| {name} | {c['status']} | {c['frontier'] or '—'} | {be} | {c['n_runs']} |")
+L += ["", "## Residuals (disclosed, non-blocking)", "",
+      "- toric-code--mf submitted via raw sbatch (jobs ran on hpc2, physics audited; submission path bypassed harness_slurm.sh — logged deviation, re-run declined as unnecessary spend).",
+      "- 2 FAILED cells (hubbard-1d-lieb-wu--vmc, ising-2d-onsager--qcs): software route genuinely broke; recorded as the benchmark answer.",
+      "- Queue-access-capped frontiers (aklt-chain--vmc, aklt-chain--mf): method had headroom; scheduler never granted larger allocations (cancelled-at-0s evidence in records).",
+      "- Full deviation ledger: deviations.jsonl (114 entries)."]
+open(os.path.join(HERE, "MATRIX.md"), "w").write("\n".join(L) + "\n")
+json.dump({"cells": cells, "spend_core_h": round(total_core_h, 2),
+           "spend_by_partition": {p: round(s/3600, 2) for p, s in part_cpu.items()},
+           "cny_low_tier": round(cny, 2), "statuses": dict(st)},
+          open(os.path.join(HERE, "verdict.json"), "w"), indent=1)
+print(f"cells={len(cells)} statuses={dict(st)} total={total_core_h:.1f} core_h ≈ {cny:.2f} CNY; unmatched={len(unmatched)}")

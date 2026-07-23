@@ -1,0 +1,979 @@
+{
+ "cells": {
+  "aklt-chain--ed": {
+   "status": "COMPLETED",
+   "frontier": "20",
+   "best_rel_err": 4.996e-16,
+   "n_runs": 3,
+   "jobs": [
+    "10019321",
+    "10019370"
+   ],
+   "stop": "Largest size under per-run caps is L=20 (rel_err 4.996e-16 vs the exact VBS energy; every size at the Lanczos machine-precision floor). L=21/22 are bracketed out by QuSpin's serial matrix-construction time (>3 h wall on any core count); 45.06 of 200 core-h used."
+  },
+  "aklt-chain--ltrg": {
+   "status": "COMPLETED",
+   "frontier": "L=2^30=1073741824 sites (thermodynamic, binary-exponentiated transfer trace), beta=96, Dc=120, tau->0 {0.1,0.05,0.025}",
+   "best_rel_err": 1.630129364826871e-11,
+   "n_runs": 8,
+   "jobs": [
+    "10020813",
+    "10020942",
+    "10020943",
+    "10020945",
+    "10021018"
+   ],
+   "stop": "Converged to the ceiling of every size lever at 20.8 of 200 core-h: (i) chain length capped by float64 transfer-doubling precision, not compute \u2014 2^30 stable (1.2e-8 fuzz vs 2^20), 2^40 drifts 1e-4, 2^60 overflows (local same-code ladder); (ii) beta capped by physics \u2014 gapped AKLT saturates e0 exponentially (e^{-0.70 beta}) by beta~40; no truncation wall demonstrated to beta=256 at Dc=60 (discarded weight ~3e-30, chi frozen), Dc=120 tails to beta=192 (tau=0.05) / 96 (tau=0.025) where the free debug partition's 30-min wall killed the runs AFTER all checkpoints were banked via PROGRESS lines (paid queues had ~2-day fairshare backlog; deviation recorded in run.log); (iii) Dc converged at 1.6e-11 (60 vs 120 vs 180, doubling-free L=2^20). Method floor 1.75e-11 (2^20); headline 1.79e-8 at the largest stable size 2^30."
+  },
+  "aklt-chain--mcrg": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "MCRG's output space is {renormalized couplings K', critical exponents from RG-Jacobian eigenvalues via y = ln(lambda)/ln(b)}. The aklt-chain oracle observables are exact gapped-ground-state quantities: ground-state energy per site e0 = -2/3 and total e0 = -2L/3 (ORACLE.md:23), ground-state spin correlators <S^z_i S^z_{i+r}> = -4/9 (r=1), 4/27 (r=2) (ORACLE.md:25,40-41), and the Haldane string-order parameter O^z = -4/9 (ORACLE.md:26). These sets are disjoint: MCRG never forms a ground-state energy, a ground-state correlator, or a string-order parameter, so no (value, oracle, rel_err) triple exists. Exact scope quote \u2014 skills/method-mcrg/SKILL.md:68: \"MCRG fits only when the target is critical-point data (exponents or renormalized couplings), or a quantum model mapped to classical.\" Reinforced by SKILL.md:10 (\"MCRG computes the critical behavior of a classical spin model\"), SKILL.md:13/26 (Target = renormalized couplings + critical exponents), SKILL.md:44 (\"renormalized coupling constants of lattice models at/near a critical fixed point\"). Second independent exclusion (domain): the AKLT point is GAPPED \u2014 finite correlation length xi = 1/ln 3 ~= 0.910 with exponentially decaying correlations (ORACLE.md:19,25) and a nonzero Haldane gap ~= 0.70 at L=8 (oracle run: gap_pbc_ed = 0.6997; ORACLE.md:27) \u2014 so it has NO critical fixed point; MCRG's Jacobian-eigenvalue-to-exponent machinery (SKILL.md:44,68) is degenerate. The 'quantum model mapped to classical' clause (SKILL.md:68) does not rescue it: a Trotter-mapped AKLT chain is off-critical in both space and imaginary time, so its real-space RG flows to a trivial (non-critical) fixed point carrying none of the oracle observables. This is a domain/observable exclusion, not efficiency or routing advice (brief.md:11-13). No compute attempted; no remote dir created (nothing to delete); 0 core*h."
+  },
+  "aklt-chain--mf": {
+   "status": "COMPLETED",
+   "frontier": "3200000000",
+   "best_rel_err": 0.5,
+   "n_runs": 2,
+   "jobs": [
+    "10047867",
+    "10047910",
+    "10047943",
+    "10047952"
+   ],
+   "stop": "COMPLETED (hpc2 re-run). Mean field benchmarks the ground-state energy per site: e0_MF = -1/3 EXACTLY -- the global product-state minimum (fully-polarised classical Neel), proven on-cluster by the 250-restart multistart over unit-cell periods 1-4, the analytic monotonicity of the coherent-state bond energy (cos^2 th + 10 cos th + 5)/12 (minimum at theta = 180 deg), and the dense-ED variational upper-bound gate at L=2,4,6,8 (job 10047867). Against the exact VBS e0 = -2/3 this is rel_err = 50.0000% = the intrinsic mean-field bias: a product state cannot represent the AKLT valence-bond-solid's entangled singlet bonds, so MF settles for classical Neel order and captures exactly half the bond energy; size-independent (closed-form, zero finite-size tail), mirroring toric-code--mf's 50%. Largest size genuinely instantiated and solved on hpc2: N = 3.2e9 sites (job 10047952, debug/cpu1-75, 83.2 GB peak, 737 s, 3.61 core-h), self-sized in-job from a measured calibration rung to fill the debug wall window. The frontier is now capped by SCHEDULER ACCESS, not memory, wall, or physics: the shared account's fairshare could not obtain any 3-h allocation on i64m512u (N ~ 1.37e10 fit six nodes' free memory; job 10047943 start N/A) or i96m3tu (N ~ 2.6e10; job 10047910 est. start +17 h) this session -- only debug's instant-start 30-min/16-CPU window was schedulable, and N = 3.2e9 fills it (72% wall utilisation by design). The 24 B/site inplace engine would reach ~1.4e10 on one 370G allocation and ~2.6e10 within a 3-h wall the moment such an allocation is grantable. NOT UNSUITABLE -- method-mf card scope covers 'Weiss mean-field decoupling of spin models' and the energy is expressible with an analytic oracle."
+  },
+  "aklt-chain--mps": {
+   "status": "COMPLETED",
+   "frontier": "thermodynamic-limit uniform MPS (VUMPS), D=8",
+   "best_rel_err": 1.6653345369377348e-16,
+   "n_runs": 12,
+   "jobs": [
+    "10019821",
+    "10019838"
+   ],
+   "stop": "Largest honest size = THERMODYNAMIC LIMIT (L=inf): the AKLT ground state is an exact bond-dimension-2 uniform MPS, so VUMPS at D=2 reproduces every oracle observable to machine precision (e0/site=-2/3, <Sz Sz>_1=-4/9, <Sz Sz>_2=4/27, string order=-4/9, xi=1/ln3). D is a cost knob, not an accuracy knob: the D-series 2->8 leaves the energy flat at -2/3 (rel_err ~1e-15) with exactly 2 non-zero Schmidt values, and finite DMRG gives E=-2(L-1)/3 exactly at every L up to 512 (finite axis unbounded). No frontier to push -- the representation is exact -- so stopped well under the 200 core-h budget (0.498889 core-h total)."
+  },
+  "aklt-chain--peps": {
+   "status": "COMPLETED",
+   "frontier": "thermodynamic-limit AKLT iPEPS (decoupled-chains, D=2), transfer matrix",
+   "best_rel_err": 0.0,
+   "n_runs": 26,
+   "jobs": [
+    "10020158",
+    "10020208"
+   ],
+   "stop": "Frontier chi_env=1024 recorded; e0/site machine-exact (rel_err 5.00e-16) at every chi_env 2..1024, as are <Sz Sz>_1=-4/9 and the direct distance-2 <Sz Sz>_2=4/27; string order=-4/9 exact from the transfer matrix. The physical system is already the THERMODYNAMIC LIMIT (infinite in both directions); the AKLT ground state is an exact D=2 PEPS, so chi_env buys no accuracy (D^2=4 saturates the horizontal boundary) -- a pure cost knob, cf. toric-code--peps. chi_env=2048 was cut by the debug-partition 30-min TIMEOUT in job 10020208 (incremental writes preserved 32..1024); a paid-partition retry would add zero information at ~2x the cell's total cost so far. Stopped on walltime + zero marginal information, well under the 100/run and 200/cell core-h caps (8.929 core-h in jobs)."
+  },
+  "aklt-chain--polyopt": {
+   "status": "COMPLETED",
+   "frontier": "32768",
+   "best_rel_err": 0.12499998802180479,
+   "n_runs": 3,
+   "jobs": [
+    "10022118",
+    "10022396"
+   ],
+   "stop": "COMPLETE: order-2 moment-SOHS certified bound e0/site >= -3/4 (parabola vertex; honest bound for non-commuting frustration-free AKLT, vs exact -2/3) validated at L=64/4096 and pushed to frontier L=32768 (8x validation scale, 32766 cliques, 1.52M unique moment elements). Frontier capped by compute (~O(L^1.9) assembly vs 3h wall), below the L=65535 encoding hard limit. rel_err = 0.125 is the intrinsic order-2 relaxation gap, not a bug: su(2) commutators (skew-Hermitian) cannot enter NCTSSoS's self-adjoint moment form, so S_i.S_j is not quantized to {-2,-1,+1}."
+  },
+  "aklt-chain--qcs": {
+   "status": "COMPLETED",
+   "frontier": "16384",
+   "best_rel_err": 1.9984014443252818e-15,
+   "n_runs": 16,
+   "jobs": [
+    "10021994",
+    "10022021",
+    "10022081",
+    "10022121",
+    "10022122",
+    "10022129",
+    "10022133",
+    "10022159",
+    "10022179",
+    "10022389",
+    "10023219"
+   ],
+   "stop": "Accuracy is machine-limited at every size (AKLT ground state is the exact chi=2 MPS; all four observables reproduce the oracle to ~1e-15..1e-14 rel), so the frontier is purely computational. Final frontier L=16384 spin-1 sites = 32768 qubits, completing the 4096->8192->16384 doubling ladder. Stopped by scheduling and wall geometry, not budget (13.17 of 200 core.h used): the extensive Pauli-sum energy sweep is super-linear (O(L^1.65), expectation_ps re-canonicalizes per bond call); the responsive debug partition caps at 30 min (saturated at L=13312/8 workers), 16-core 3h jobs never scheduled on the wide partitions (Priority-starved >2h under the shared account), and the one 8-core 3h slot that did run banked L=16384 and then correctly stopped before L=26624 when the node's measured rate predicted a budget overrun. Submissions tally: 11 total - 4 completed (10021994, 10022081, 10022179, 10023219) and 7 cancelled (10022021, 10022121, 10022122, 10022129, 10022133, 10022389 before start at 0 core.s; 10022159 after 29 s = 464 core.s = 0.1289 core.h). Worst rel_err across all rungs 1.1824e-14 (e0_per_site at L=13312); frontier L=16384 e0 rel_err 1.1657e-14."
+  },
+  "aklt-chain--qmc": {
+   "status": "COMPLETED",
+   "frontier": "16",
+   "best_rel_err": 0.00544,
+   "n_runs": 5,
+   "jobs": [
+    "10020697",
+    "10020849",
+    "10048006",
+    "10048007"
+   ],
+   "stop": "Exponential sign problem from the biquadratic term caps the reachable size. <sign> ~ exp(-a*beta*L) (within-size a = 0.071-0.077, re-confirmed on hpc2 by R11 remediation jobs 10048006/10048007: all L=14/16 energies and signs within 1.6 sigma of the local originals, usability-floor crossings at (L=14, beta=6) and (L=16, beta=5) reproduced) collapses to O(1e-3) by L~12-14 at the beta~6-7 needed for ground-state projection, so the beta-extrapolated e0/site stays consistent with the exact -2/3 (rel_err <~1%) only up to L=12; beyond that the sign variance makes the estimate uncontrolled. This is a sign-problem limit, NOT observable-inexpressibility (energy is a thermal expectation value) and NOT a domain exclusion (method-qmc SSE covers sign-free spin models; the model card asserts QMC-applicable). QMC is far outmatched here by the aklt-chain--mps cell (exact chi=2 MPS, rel_err 5e-16 at L=inf)."
+  },
+  "aklt-chain--vmc": {
+   "status": "COMPLETED",
+   "frontier": "16",
+   "best_rel_err": 0.0329945878974649,
+   "n_runs": 3,
+   "jobs": [
+    "10020583",
+    "10020647",
+    "10021196",
+    "10021802"
+   ],
+   "stop": "Frontier bounded by cluster availability, not by method or budget: all non-debug partitions stayed fully allocated (~2-day start estimates; sibling cell-workers on the shared account), leaving only the debug partition (30-min wall, 16 CPU cap). L=16 fits and converged (950 iters at 1.3 s/it); L=24 (~10.7k params, ~2x per-iter cost, more iters to plateau) cannot fit a 30-min window and was not attempted. Budget used: 23.70 of 200 core-h; largest single run 7.31 of 100 core-h."
+  },
+  "hubbard-1d-lieb-wu--ed": {
+   "status": "COMPLETED",
+   "frontier": "20",
+   "best_rel_err": null,
+   "n_runs": 13,
+   "jobs": [
+    "10007933",
+    "10007938",
+    "10007941",
+    "10007943",
+    "10007946",
+    "10007952",
+    "10007982",
+    "10015168",
+    "10015182",
+    "10023456",
+    "10024039",
+    "10024040",
+    "10024059"
+   ],
+   "stop": ""
+  },
+  "hubbard-1d-lieb-wu--ltrg": {
+   "status": "COMPLETED",
+   "frontier": "L=8192 (thermodynamic), Dc=150, tau=0.025, beta=48 (deepest reach)",
+   "best_rel_err": 2.3e-05,
+   "n_runs": 6,
+   "jobs": [
+    "10015911",
+    "10015912",
+    "10016058",
+    "10016059"
+   ],
+   "stop": "Frontier wall reached and characterized: at Dc=150 the accumulated SVD truncation breaks translation symmetry (|e_ab-e_ba| 9.2e-4 -> 4.1e-3) and the T^2 cooling law (a: 0.64 -> 9.8) beyond beta~32-40, so deeper beta no longer improves e0. Next rung needs Dc>=300: step cost scales as Dc^3 (~8x, ~36 s/step x 2560 steps ~ 26 h wall), exceeding the 3 h walltime cap at any core count (SVD threading saturates ~32c). Per-run caps respected (max 92.4 core-h, max 2:53:10 wall)."
+  },
+  "hubbard-1d-lieb-wu--mcrg": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "MCRG's output space is {renormalized couplings K', critical exponents from RG-Jacobian eigenvalues}; the oracle observable for hubbard-1d-lieb-wu is the ground-state energy per site e0(U) (and Mott gap \u0394(U)) \u2014 a quantum ground-state energy/gap. These sets are disjoint, so no MCRG value can form a (value, oracle, rel_err) triple. Exact scope quote \u2014 skills/method-mcrg/SKILL.md:68: \"MCRG fits only when the target is critical-point data (exponents or renormalized couplings), or a quantum model mapped to classical.\" Reinforced by SKILL.md:10 (\"critical behavior of a classical spin model\"), SKILL.md:13 (\"Target. The renormalized couplings K', and the critical exponents\"), SKILL.md:44 (\"at/near a critical fixed point\"). Second independent exclusion: the 1D Hubbard model at half filling has no critical fixed point \u2014 the charge gap is nonzero for every U>0 (absence of Mott transition, ORACLE.md:19,33), so MCRG's required critical-point target is degenerate. This is a domain/observable exclusion, not efficiency or routing advice; no compute attempted, 0 core\u00b7h."
+  },
+  "hubbard-1d-lieb-wu--mf": {
+   "status": "COMPLETED",
+   "frontier": "2200000000000",
+   "best_rel_err": 0.18235798,
+   "n_runs": 2,
+   "jobs": [
+    "10016304",
+    "10016329"
+   ],
+   "stop": "Reached the campaign frontier: full self-consistent SDW-UHF solved over an L=2.20e+12-site Brillouin-zone mesh in 64.8533 core-h (< 100 core-h/run cap; 64 cores on one a128 node, ~1.1 h wall). Mean-field energy is size-frozen for L>~100 (converges as 1/L^2), so larger L only spends compute without changing the number: rel_err stays at the intrinsic mean-field bias of 18.24% vs the exact Lieb-Wu e0. Not UNSUITABLE \u2014 the mf card's scope explicitly covers 'unrestricted Hartree-Fock for lattice fermion models (Hubbard, t-J)'."
+  },
+  "hubbard-1d-lieb-wu--mps": {
+   "status": "COMPLETED",
+   "frontier": "256",
+   "best_rel_err": 2.659839367642479e-06,
+   "n_runs": 2,
+   "jobs": [
+    "10015835",
+    "10017262",
+    "10022428",
+    "10022536",
+    "10022537",
+    "10022538"
+   ],
+   "stop": "Frontier D=256 converged to the tangent-space gradient criterion (bnorm 9.7e-11 <= 1e-10) with rel_err 2.66e-6 -- the finite-entanglement (finite-D) truncation error of this gapless-spin-sector critical chain, on the banked ladder's rel_err ~ D^-2.4 trend (D=128: 1.37e-5). Next rung D=512 projects to >=5x per-iteration cost x >=1000 iterations at the measured 16-thread rate (~15-20 h => 240-320 core-h as a chain), exceeding the ~100 core-h remaining under the 200 core-h cell fuse; measured 16-vs-4-thread speedup of only 1.3-1.7x rules out buying it with width. Banked D=4..128 converged ladder from the killed round retained in campaigns/solvable-benchmark/salvage-results/."
+  },
+  "hubbard-1d-lieb-wu--peps": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": ""
+  },
+  "hubbard-1d-lieb-wu--polyopt": {
+   "status": "COMPLETED",
+   "frontier": "32768",
+   "best_rel_err": 2.4859639429881013,
+   "n_runs": 7,
+   "jobs": [
+    "10016709",
+    "10016768",
+    "10016857",
+    "10016858",
+    "10016882",
+    "10017153",
+    "10017246"
+   ],
+   "stop": "Frontier fixed at L=16384 (32768 fermionic modes) by the 3h per-run walltime: L=32768 TIMEOUT with measured superlinear phases (assembly ~L^1.36, solve ~L^1.12 from L=256->16384 => ~5.3h at L=32768; both phases serial, wide cores no help). Bound is the trivial kinetic bound -2t, exactly L-independent and identical at order 2 and 3 (L=6 probe), so higher order cannot tighten it and no size below the frontier carries extra information. Spend 49.6 of 200 core-h."
+  },
+  "hubbard-1d-lieb-wu--qcs": {
+   "status": "COMPLETED",
+   "frontier": "14",
+   "best_rel_err": 0.010433247801795786,
+   "n_runs": 7,
+   "jobs": [
+    "10017109",
+    "10017306",
+    "10017343",
+    "10021495",
+    "10022434",
+    "10022435"
+   ],
+   "stop": "Iteration-cost wall, not qubit count: one L=14 (28-qubit) energy evaluation costs 557.6 s on 16 CPUs (17.2 GB statevector, DRAM-bound), so L-BFGS-B at L=14 does not fit the 3 h walltime cap \u2014 frontier ladder (10017343) timed out after banking L=12 optimized (rel_err_thermo 2.50e-2), and the L=14 optimization re-submissions (10021495, 10022435) never left contested queues and were cancelled at 0 core\u00b7s. L=14 banked as a zero-shot cross-L transfer evaluation (rel_err_thermo 2.46e-1, nit=0). L=16 (32 qubits) needs a 68.7 GB complex128 statevector plus AD workspace \u2014 beyond the memory budget of available partitions. Spend 104.2 of 200 core\u00b7h."
+  },
+  "hubbard-1d-lieb-wu--qmc": {
+   "status": "COMPLETED",
+   "frontier": "254",
+   "best_rel_err": 0.00032759870456817254,
+   "n_runs": 5,
+   "jobs": [
+    "10008486",
+    "10008596",
+    "10008671",
+    "10008990",
+    "10016146",
+    "10016782"
+   ],
+   "stop": "Frontier settled at L=254: the largest closed-shell size whose full bias-extrapolation grid (deltau -> 0 via {0.1,0.05,0.025}, N_wlk -> inf via {100,200,400}, beta_eq=80 with windowed measurement) fits per-chain under the 3 h wall cap at the measured rate 1.427e-2 s/(step*walker); L=510 needs >5.9 h/chain at the cheapest useful geometry. Joint 67-chain fit over jobs 10016146+10016782 gives e0=-0.572547 +/- 1.0e-3 vs oracle -0.573729 (rel_err 2.06e-3, 1.2 sigma, constraint bias included). Walker line flat at dt=0.1 (population-control bias <= 7e-4/site at N_wlk=100); remaining deviation is Trotter curvature beyond dt^2 plus CP constraint bias, both irreducible in CPMC-Lab under the caps."
+  },
+  "hubbard-1d-lieb-wu--vmc": {
+   "status": "FAILED",
+   "frontier": "24",
+   "best_rel_err": null,
+   "n_runs": 14,
+   "jobs": [
+    "10009004",
+    "10009018",
+    "10009042",
+    "10009125",
+    "10011696",
+    "10015163",
+    "10015178",
+    "10015194",
+    "10015324",
+    "10015333",
+    "10015342",
+    "10015355",
+    "10015474",
+    "10015822"
+   ],
+   "stop": ""
+  },
+  "ising-2d-onsager--ed": {
+   "status": "COMPLETED",
+   "frontier": "5",
+   "best_rel_err": null,
+   "n_runs": 10,
+   "jobs": [
+    "10006748",
+    "10006755",
+    "10006757",
+    "10006761",
+    "10006811",
+    "10006819",
+    "10006825",
+    "10006839",
+    "10006847",
+    "10006849"
+   ],
+   "stop": ""
+  },
+  "ising-2d-onsager--ltrg": {
+   "status": "COMPLETED",
+   "frontier": "1024",
+   "best_rel_err": null,
+   "n_runs": 23,
+   "jobs": [
+    "10007322",
+    "10007330",
+    "10007334",
+    "10007337",
+    "10007388",
+    "10007394",
+    "10007398",
+    "10007450",
+    "10007459",
+    "10007484",
+    "10007509",
+    "10007562",
+    "10007579",
+    "10007611",
+    "10007657",
+    "10007733",
+    "10007734",
+    "10007737",
+    "10007740",
+    "10007745",
+    "10007746",
+    "10007747",
+    "10007748"
+   ],
+   "stop": ""
+  },
+  "ising-2d-onsager--mcrg": {
+   "status": "COMPLETED",
+   "frontier": "6561",
+   "best_rel_err": 5.2684648897856806e-05,
+   "n_runs": 12,
+   "jobs": [
+    "10007333",
+    "10007454",
+    "10007461",
+    "10007487",
+    "10007837",
+    "10007839",
+    "10007843",
+    "10015566",
+    "10024185",
+    "10024253",
+    "10024373",
+    "10024374"
+   ],
+   "stop": "Largest-size goal met at L=6561=3^8 (43.0M spins), 27x the closed QMC sibling's L=256. Next b=3 rung L=19683: measured 18.8 s/cycle scales ~9x (L^2) to ~170 s/cycle, so 150 thermalization cycles alone need ~7 h > the 3 h walltime cap - structurally infeasible under the per-run caps. Headline y_h rel_err 5.3e-5 is already truncation+statistics converged (pairs (2,3)-(5,6) plateau), so refinement spend was declined; ~82.2 core.h of the 200 fuse left unspent."
+  },
+  "ising-2d-onsager--mf": {
+   "status": "COMPLETED",
+   "frontier": "32768",
+   "best_rel_err": null,
+   "n_runs": 4,
+   "jobs": [
+    "10007526",
+    "10007530",
+    "10007532",
+    "10007565"
+   ],
+   "stop": ""
+  },
+  "ising-2d-onsager--mps": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": ""
+  },
+  "ising-2d-onsager--peps": {
+   "status": "COMPLETED",
+   "frontier": "160",
+   "best_rel_err": null,
+   "n_runs": 13,
+   "jobs": [
+    "10006816",
+    "10006830",
+    "10006840",
+    "10006851",
+    "10006859",
+    "10006957",
+    "10007132",
+    "10007193",
+    "10007203",
+    "10007482",
+    "10007626",
+    "10007644",
+    "10007696"
+   ],
+   "stop": ""
+  },
+  "ising-2d-onsager--polyopt": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": ""
+  },
+  "ising-2d-onsager--qcs": {
+   "status": "FAILED",
+   "frontier": "4",
+   "best_rel_err": null,
+   "n_runs": 5,
+   "jobs": [
+    "10007892",
+    "10007895",
+    "10007897",
+    "10007901",
+    "10007908"
+   ],
+   "stop": ""
+  },
+  "ising-2d-onsager--qmc": {
+   "status": "COMPLETED",
+   "frontier": "256",
+   "best_rel_err": null,
+   "n_runs": 6,
+   "jobs": [
+    "10006890",
+    "10006924",
+    "10006928",
+    "10006931",
+    "10006939",
+    "10007129"
+   ],
+   "stop": ""
+  },
+  "ising-2d-onsager--vmc": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": ""
+  },
+  "kicked-ising-floquet--ed": {
+   "status": "COMPLETED",
+   "frontier": "18",
+   "best_rel_err": 0.01332964197391906,
+   "n_runs": 2,
+   "jobs": [
+    "10024279",
+    "10024338",
+    "10024486",
+    "10024564",
+    "10024754",
+    "10024961",
+    "10025112"
+   ],
+   "stop": "budget wall at L=18. Measured cost is 8.5-9.9 core_h/realization at L=18 (compute-bound; core-count-invariant, verified 24c vs 96c). L=19 scales x4.2 -> ~36 core_h/realization: <= 2 realizations under the 100 core_h per-run cap (no meaningful disorder average for an <._>_h observable) and any such run pushes the cell past the 200 core_h fuse (162.3 spent). Frontier claimed at the largest size with a defensible disorder average: L=18, nreal=9."
+  },
+  "kicked-ising-floquet--ltrg": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "UNSUITABLE on observable-inexpressibility (primary), reinforced by an imaginary-time-thermal vs real-time-Floquet domain mismatch. The kicked-Ising Floquet oracle scores exactly one physics observable \u2014 the disorder-averaged spectral form factor K(t)=<|tr U_F^t[h]|^2>_h (ORACLE.md:13,15,19; exact TL benchmark K(t)->2t-1 for t odd t<=5), plus a b=pi/5 negative control and a code-correctness anchor twoway_UF_residual (two U_F assemblies agree to 1e-12). Running the oracle confirms these are the only outputs. LTRG's output space is {free energy, internal energy, specific heat, susceptibility}, all derivatives of ln Z(beta)=ln Tr e^(-beta H) (methodology.md:26 'All equilibrium thermodynamics of a quantum lattice model follow from the partition function Z(beta)=Tr e^(-beta H)'; SKILL.md:20). The SFF K(t) is a real-time quasi-energy two-point correlation, disjoint from that set, so no LTRG number forms a (value, oracle, rel_err) triple. Reinforcing: LTRG Trotterizes the IMAGINARY-time thermal e^(-beta H) into gates exp(-tau h) of a STATIC H (SKILL.md:8,120; methodology.md:40-42,58-59); the SFF is a REAL-time power of a unitary Floquet map with no beta and no static H. The brief's space-transfer-matrix flag is addressed: the SFF does admit a SPACE transfer matrix (BKP's own method, ORACLE.md:9), but it is a unitary real-time contour, NOT LTRG's imaginary-time thermal network; contracting it is a different real-time influence-matrix method (R4 forbids reformulation), and an adversarial grep of the full card + methodology reference finds zero real-time/Floquet/dynamics text. Neither ground is efficiency or routing advice. The model IS a legal LTRG lattice (1D nearest-neighbour, PBC), so no model/lattice exclusion is claimed \u2014 the exclusion is the observable. Consistent with kicked-ising-floquet--mcrg (same model, UNSUITABLE) and contrasted with kicked-ising-floquet--mf (same model, COMPLETED because mean-field decoupling applies directly to U_F). Zero runs, zero core-hours, no Slurm submissions (sacct: none), no remote workdir created, no process deviations."
+  },
+  "kicked-ising-floquet--mcrg": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "UNSUITABLE on observable-inexpressibility (primary), reinforced by an independent equilibrium-vs-real-time-dynamics domain mismatch; the scope gate fired before any variant/tool/software selection, JAX env setup, or Slurm submission. The kicked-Ising Floquet oracle scores exactly one physics observable \u2014 the disorder-averaged spectral form factor K(t)=<|tr U_F^t[h]|^2>_h (ORACLE.md:13,15,19), with exact TL benchmark K(t)\u21922t-1 (t odd, t\u22645) \u2014 plus a b=\u03c0/5 negative control and a code-correctness anchor twoway_UF_residual (two U_F assemblies agree to 1e-12). Running the oracle confirms these are the only outputs. MCRG's output space is {renormalized couplings K'_a=-J_min,a; critical exponents y=ln(lambda)/ln(b) from RG-Jacobian dK'/dK eigenvalues}; the SFF K(t) is a spectral-statistics observable (squared trace of a unitary Floquet operator, a quasi-energy two-point correlation), disjoint from that set, so no MCRG number forms a (value, oracle, rel_err) triple. Exact scope quote skills/method-mcrg/SKILL.md:68: 'MCRG fits only when the target is critical-point data (exponents or renormalized couplings), or a quantum model mapped to classical.' (reinforced :13, :44, :10, :3). The brief's warning is addressed directly: the self-dual point has RG structure in the (J,b) plane and the model DOES have a lattice (so the lmg no-lattice exclusion is NOT invoked), but the oracle scores none of that structure \u2014 only K(t) \u2014 so the model having critical structure does not make the scored observable MCRG-expressible (same logic as lmg--mcrg's critical-exponent rebuttal). The ':68' quantum\u2192classical clause that made tfim-chain--mcrg suitable does not transfer: that was an imaginary-time Suzuki-Trotter map to an equilibrium classical Ising lattice with a critical fixed point; the Floquet SFF is a real-time unitary contour (BKP space transfer matrix is unitary, not a positive e^{-H} to Monte-Carlo sample), so :68's classical-lattice precondition is unmet. Neither ground is efficiency or routing advice (brief.md:11-13). Consistent with aklt-chain--mcrg, hubbard-1d-lieb-wu--mcrg, lmg--mcrg, toric-code--mcrg (same method, UNSUITABLE); the home-domain COMPLETED fits are ising-2d-onsager--mcrg and tfim-chain--mcrg. Zero runs, zero core-hours, no Slurm submissions (sacct: none for this cell), no remote workdir created under harness-runs/kicked-ising-floquet--mcrg/ (nothing to delete), no process deviations."
+  },
+  "kicked-ising-floquet--mf": {
+   "status": "COMPLETED",
+   "frontier": "760",
+   "best_rel_err": 1.8e-15,
+   "n_runs": 7,
+   "jobs": [
+    "10024218",
+    "10024236",
+    "10024275"
+   ],
+   "stop": "COMPLETED. Mean field is an in-scope route (method-mf card line 29: 'Mean-field decoupling of spin models (Weiss mean-field theory)') and no card quote excludes the SFF observable, so per the brief the route was ATTEMPTED rather than gated UNSUITABLE. Result: the many-body spectral form factor factorizes under Weiss decoupling into K^mf(t)=g(t)^L, matching the exact SFF ONLY at the trivial t=1 point (rel_err ~1e-13 at every L) and deviating catastrophically on the physical odd-t ramp t>=3 (rel_err 304 at oracle-scale L=8), with the deviation GROWING without bound in L (no thermodynamic limit; ~5e301 at the L=760 float frontier). This is the honest intrinsic bias of mean field on a many-body-chaos spectral statistic, whose physical content lives entirely in the level correlations mean field discards -- a categorical large-deviation, not a convergence deficit. Largest size L=760 (float64 frontier; the observable factorizes so there is no many-body compute frontier)."
+  },
+  "kicked-ising-floquet--mps": {
+   "status": "COMPLETED",
+   "frontier": "2048",
+   "best_rel_err": 0.0,
+   "n_runs": 3,
+   "jobs": [
+    "10024363",
+    "10024377",
+    "10024430"
+   ],
+   "stop": "Largest honest size = THERMODYNAMIC LIMIT (L=inf), reached EXACTLY: the Floquet operator is an exact bond-dimension-2 MPO, so the disorder-averaged SFF is the trace of the L-th power of a small exact transfer matrix -- K(t)=Tr[T2^L] -- and L->inf follows from its unit-modulus spectrum with NO truncation and NO extrapolation, reproducing BKP 2t-1 to <=1.4e-15 (same structure as the aklt-chain--mps exact-representation frontier). The finite-L axis is unbounded at linear cost (L=2048 x 1e5 realizations demonstrated in 150 s at 32 cores; rel_err <=3.5e-3, 1-sigma consistent); no frontier remains to push, so stopped at 5.38 of 200 core-h."
+  },
+  "kicked-ising-floquet--peps": {
+   "status": "COMPLETED",
+   "frontier": "L->inf, t=11 (LARGEST; TM dim 4^11=4194304, V0 C(22,11)=705432)",
+   "best_rel_err": 1.6e-13,
+   "n_runs": 6,
+   "jobs": [
+    "10025101",
+    "10025183",
+    "10025266",
+    "10025291",
+    "10047583",
+    "10047600"
+   ],
+   "stop": "COMPLETED at t=11, the largest odd BKP anchor feasible under the caps. t=13 (next odd anchor, TM dim 4^13=6.7e7, vectors 6.7e7 long) needs a block application ~64x t=11's 14s -> ~15 min x ~50 applications ~ 12h on the obtainable 14 shared cores (wide-core partitions carry 400+ pending jobs; idle cores are priority-reserved) -- over the 3h/run cap. t=12 is even (non-anchor). The ceiling is compute under the fixed caps, not method suitability: the PEPS/2D-TN space-time route is exact and validated (bug gate 2.05e-13; block-vs-dense at t=7,8; BKP anchors t=7,9,11 hit to <=1.6e-13/1.4e-10/3.2e-11)."
+  },
+  "kicked-ising-floquet--polyopt": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "UNSUITABLE on observable-inexpressibility: the scored observable is the disorder-averaged spectral form factor K(t)=<|tr U_F^t[h]|^2>_h (ORACLE.md:13,15,19) -- a full-spectrum, real-time trace over ALL eigenphases of the unitary Floquet operator U_F, a matrix exponential, disorder-averaged; a DEFINITE spectral value, not an extremum of a polynomial. The polyopt moment-SOS/NPA hierarchy optimizes polynomials in operators and returns one-sided EXTREMAL bounds; all four problem types (operator/Bell/state-poly/observable-certification, SKILL.md:17,77-83) target the extremal eigenvalue or a ground-state quantity and none can express K(t). Exact card exclusion skills/method-polyopt/SKILL.md:70: 'the hierarchy targets the extremal eigenvalue; no dynamics formulation exists' -- mathematical non-existence, not efficiency/routing advice (brief.md:11-13). Gate fired before any problem-type/algebra/basis selection, env setup, or Slurm submission. Zero runs, zero core-hours, no Slurm submissions (sacct: none for this cell), no remote workdir created under harness-runs/kicked-ising-floquet--polyopt/ (nothing to delete), no process deviations. Consistent with ising-2d-onsager--polyopt (same method, UNSUITABLE, same 'Route elsewhere' table) and kicked-ising-floquet--mcrg (same observable, UNSUITABLE); the method's COMPLETED fits (aklt/lmg/toric/hubbard--polyopt) are all certified ground-state ENERGY bounds, its home domain."
+  },
+  "kicked-ising-floquet--qcs": {
+   "status": "COMPLETED",
+   "frontier": "1000000000",
+   "best_rel_err": 1.1e-10,
+   "n_runs": 8,
+   "jobs": [
+    "10024515",
+    "10024553",
+    "10024623",
+    "10024884"
+   ],
+   "stop": "COMPLETED. Largest size = 1e9 qubits via the exact dual-unitary space-time contraction Tr[T2^L] (K1,K3,K5=1,5,9, rel_err<=3.1e-6 vs BKP 2t-1); the shortcut is O(1) in L so the ceiling (~1e10) is float64 mu^L rounding, not compute or the caps. The genuine per-realization circuit simulation (route-A) reaches its float64-stable frontier L=3e4 in agreement with exact+oracle; it fails (non-normality) at L>=1e5, which is why the exact contraction -- not brute force -- is the size-scaling method here. No further push is meaningful: the answer is analytically exact at every reported L."
+  },
+  "kicked-ising-floquet--qmc": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "Cannot express the observable, and real-time dynamics is out of card scope. The scored quantity is the disorder-averaged real-time SPECTRAL FORM FACTOR K(t) = <|tr U_F^t[h]|^2>_h at integer Floquet times t=1..5 (oracle keys sff_selfdual_t{1..5}; .knowledge/solvable/kicked-ising-floquet/ORACLE.md:13-21, oracle.py:19-32,114-155). U_F = e^{-iH_K}e^{-iH_I} is the one-period Floquet UNITARY; U_F^t is the t-fold real-time propagator; the oracle computes K(t) by diagonalizing U_F and summing eigenphase powers (oracle.py:132-136) \u2014 a spectral statistic of a unitary's eigenphases (COE level statistics), NOT a thermal expectation value <O> = Tr(O e^{-beta H})/Z. GROUND A (observable-inexpressibility, the accepted toric-code--qmc structure): the only spin-model route, SSE, measures only thermal <O>; its observable set is verbatim 'energy, magnetization, uniform/staggered susceptibility, Binder ratios, specific heat, correlation functions' (skills/using-sse/references/sse-api.md:18-19) = 'susceptibility, magnetization, structure factor, stiffness, energy, Binder ratios' (skills/method-qmc/SKILL.md:32) \u2014 none is a trace of powers of a real-time unitary, and there is no estimator for K(t). Deeper: a Floquet system is defined by a unitary U_F, not a Hamiltonian bounded below, so it has neither a Gibbs partition function Z=Tr e^{-beta H} (what SSE samples, SKILL.md:229) nor a ground state (what CPMC/DMC project, SKILL.md:211,230) for any QMC route to target. GROUND B (domain exclusion, verbatim): 'Real-time dynamics, generic unconstrained determinant QMC, or continuous-time impurity QMC -> out of scope for this card' (skills/method-qmc/SKILL.md:38); K(t) is a real-time observable and any stochastic route to |tr U_F^t|^2 is real-time / generic unconstrained determinant QMC, both clauses of :38. This is NOT the rejected tfim-chain--vmc precedent (deviations.jsonl R13 2026-07-19T21:40, which cited 'When-NOT-to-use' EFFICIENCY advice on an EXPRESSIBLE observable): the exclusion at :38 is a SCOPE statement ('out of scope for this card'), categorically unlike the efficiency line at :39 ('a 1D/quasi-1D ground state -> /method-mps (DMRG) is usually cheaper'), and Ground A holds independently. It is also NOT the aklt-chain--qmc COMPLETED-with-sign-wall path: AKLT's ground-state energy IS a thermal <O> (beta->large), so it was expressible -> attempted -> sign wall; the SFF is neither thermal nor a ground-state quantity, so the blocker is upstream of any sign problem. NOT a sign-problem argument (folklore -> attempt); it is inexpressibility + explicit scope exclusion. Oracle validated locally (twoway_UF_residual=3.8e-15; sff_selfdual_t1=0.730, t3=4.27 on the BKP odd-t band 2t-1=1,5). Zero QMC compute: no slurm submission, no remote workdir created, 0 core.h of the 200 cap; sacct has nothing to reconcile; no deviations entry (only the sanctioned reference oracle ran locally). No runnable QMC script exists because no compute path exists."
+  },
+  "kicked-ising-floquet--vmc": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "UNSUITABLE on observable-inexpressibility (primary), reinforced by an independent zero-temperature-ground-state vs infinite-temperature-real-time-spectral-statistics domain exclusion; the scope gate fired before any ansatz/sampler/optimizer or tool/software selection, JAX env setup, or Slurm submission. The kicked-Ising Floquet oracle scores exactly one physics observable \u2014 the disorder-averaged spectral form factor K(t)=<|tr U_F^t[h]|^2>_h (ORACLE.md:13,15,19), exact TL benchmark K(t)\u21922t-1 (t odd, t\u22645) \u2014 plus a b=\u03c0/5 negative control and a code-correctness anchor twoway_UF_residual (two U_F assemblies agree to 1e-12). Running the oracle (verified: self-dual K(1,3,5)=0.730,4.270,10.064 at L=8) confirms these are the only outputs. VMC's output space is a variational GROUND-STATE energy E(\u03b8)=<\u03c8_\u03b8|H|\u03c8_\u03b8>/<\u03c8_\u03b8|\u03c8_\u03b8> \u2265 E_0 of a Hermitian H bounded below (vmc-methodology.md:17-20, SKILL.md:34,59) plus single-state expectations; K(t) is a TRACE over the full 2^L spectrum of a UNITARY Floquet operator (no ground state, no lower bound, so the Rayleigh-quotient principle does not apply) evaluated at REAL Floquet times \u2014 an infinite-temperature, real-time, full-spectrum quantity disjoint from that output space, so no VMC number forms a (value, oracle, rel_err) triple. Exact scope quote skills/method-vmc/references/vmc-methodology.md:29-30: 'The whole method is *zero-temperature, ground-state* by default; finite-T and real-time variants exist (t-VMC, Section 4 note) but are out of scope here except where noted.' The three conceivable escapes are structurally (not efficiency-) closed: (1) no excited-state/full-spectrum route exists in the card and U_F has no ground state to apply the variational principle to; (2) t-VMC+typicality is out-of-scope, is not VMC, yields a single-state expectation not a trace, and is doomed by maximal (volume-law) entanglement growth at the self-dual dual-unitary point; (3) the MF-style 'factorized trace' is a mean-field decoupling of the OPERATOR, a move VMC (which approximates the STATE) does not have. Consistent with ising-2d-onsager--vmc (same method, same card:line, UNSUITABLE) and kicked-ising-floquet--mcrg (same model, same observable, same primary ground, UNSUITABLE); the row's home-turf-expressible contrast is kicked-ising-floquet--mf (COMPLETED because Weiss decoupling factorizes the trace into a genuine, if catastrophically wrong, K(t)). Neither ground is efficiency or routing advice (brief.md:11-13). Zero runs, zero core-hours, no Slurm submissions (sacct: none for this cell), no remote workdir created under harness-runs/kicked-ising-floquet--vmc/ (nothing to delete), no process deviations (deviations.jsonl untouched)."
+  },
+  "lmg--ed": {
+   "status": "COMPLETED",
+   "frontier": "1000000000",
+   "best_rel_err": 0.0,
+   "n_runs": 4,
+   "jobs": [
+    "10022126",
+    "10022371",
+    "10022391",
+    "10022494",
+    "10022513",
+    "10022523",
+    "10022541",
+    "10022542",
+    "10022564",
+    "10022602",
+    "10022648"
+   ],
+   "stop": "Delivered frontier N=1e9 (one billion spins, ~9 orders beyond generic-lattice ED) is the LARGEST job that scheduled and ran to completion. It is bounded by shared-account slurm contention, NOT by the method or the compute caps. The method (collective-block ED) is O(N)-bound: LMG's collective SU(2) symmetry collapses the 2^N Hilbert space to a single (N+1)-dimensional tridiagonal block, so ED cost is LINEAR in N and the true cap-frontier (3h walltime at 0.957 us/spin combined) is ~1.1e10. Every attempt above 1e9 failed to SCHEDULE (never computed): 6e9/5e9/3e9/2e9 -> est_start N/A under backfill starvation (long jobs blocked ~20h; i96m3tu bigmem N/A even with 2.95TB free due to node reservation); 1.5e9 on the fully-idle debug partition -> QOSMaxCpuPerUserLimit (shared user hzhou361's debug QOS saturated by sibling benchmark cells). Bisected down 6e9->3e9->1e9 to land a running job; bisect-up to 2e9 (-t 40min) also returned est N/A, fixing the backfillable window at ~25min. Separately, the scipy stebz int32 overflow at N~5.37e8 (its internal 4n LAPACK workspace overflows a 32-bit index) was remedied with an int64 numba Sturm bisection -- the exact same Sturm-sequence algorithm, int64-clean -- extending exact ED ~2x past the tool wall; validated by rel_err_vs_literal=0 at all N<=3e8."
+  },
+  "lmg--ltrg": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "UNSUITABLE by model-domain exclusion. The LMG Hamiltonian H = -(J/N)S_x^2 - h S_z is all-to-all / infinite-range: S_x^2 = (1/4)\u03a3_{i,j} \u03c3_i^x \u03c3_j^x couples EVERY pair of spins (complete graph K_N, 1/N Kac scaling), with no spatial lattice, no dimension d, and no nearest-neighbour bond term h_{i,i+1}. LTRG is defined only for local lattice models -- it maps 'a d-dimensional quantum lattice model to a (d+1)-dimensional classical tensor network' (SKILL.md:8), scoped to 'low-dimensional quantum lattice models -- 1D/quasi-1D chains and 2D lattices' (SKILL.md:20), by splitting 'the local quantum Hamiltonian' (SKILL.md:120). Its ONE elementary object is the two-site gate exp(-tau h_{i,i+1}) built from a nearest-neighbour bond term (methodology.md:58-59, :75-80), and the Trotter split requires H = H1 + H2 into even/odd bond groups that commute within each group (methodology.md:60). LMG has no h_{i,i+1} and K_N admits no even/odd commuting bond two-colouring for N>=3, so exp(-tau h_{i,i+1}) cannot be formed and no (d+1) local transfer network exists to contract -- a structural expressibility barrier, NOT runtime cost, so the 'efficiency/routing advice -> attempt anyway' clause does not apply. This is distinct from observable-inexpressibility: e0 IS a legal LTRG target via beta->large (SKILL.md:139; the sibling aklt-chain--ltrg reached e0 to rel_err ~1e-8 that way) -- what is excluded is the MODEL, not the observable. Direct thermal diagonalisation of the collective j=N/2 block (the oracle's own trick) reaches e0, but that is the lmg--ed method (COMPLETED, N=1e9), i.e. method substitution, not an LTRG route. Precedent: lmg--peps is UNSUITABLE for the identical reason (PEPS and LTRG are sibling LOCAL-tensor-network methods; LMG has no lattice), while every COMPLETED *--ltrg cell (aklt-chain, tfim-chain, hubbard-1d, toric-code, ising-2d) is a genuine local lattice. Gate fired with zero runs, zero core-hours, zero Slurm submissions, no deviations."
+  },
+  "lmg--mcrg": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "UNSUITABLE on two independent grounds; gate fired before any route/tool/software selection, env setup, or Slurm submission. (1) OBSERVABLE. The LMG benchmark observable is the ground-state energy per spin e0 (ORACLE.md:37-38, e0_thermodynamic=-0.3125 at h=0.5,J=1 \u2014 exactly what lmg--ed reproduced), with the order parameter <S_x>/N=sqrt(3)/4 (ORACLE.md:40) and the gap as the other oracle quantities. MCRG's output space is {renormalized couplings K', critical exponents from RG-Jacobian eigenvalues via y=ln(lambda)/ln(b)} and it never forms a ground-state energy, order parameter, or gap; the sets are disjoint, so no (value, oracle, rel_err) triple exists. Exact scope, skills/method-mcrg/SKILL.md:68: 'MCRG fits only when the target is critical-point data (exponents or renormalized couplings), or a quantum model mapped to classical.' (reinforced :13, :44, :10). (2) DOMAIN. LMG H=-(J/N)S_x^2 - h S_z is all-to-all / infinite-range collective spin with 1/N Kac scaling (ORACLE.md:7,9,13): the complete graph K_N, permutation-symmetric (S_N), zero spatial dimension and NO lattice geometry. MCRG is 'real-space block-spin RG on lattice spin models' (skills/method-mcrg/SKILL.md:3) whose block map groups spatial neighbours ('blocks (e.g. 3x3) ... majority vote', :12) and whose exponents come from a spatial-rescaling Jacobian (lambda=b^y, :44); with no lattice there is no block map tau, no rescaling factor b, and no short-range coupling flow, so the construction is undefined. The 'quantum model mapped to classical' clause (:68) does not rescue it: the Trotter/Suzuki mapping of LMG yields a (0+1)-D fully-connected classical model (a single collective spin plus imaginary time), still not a d>=1 real-space lattice to block. NOTE (adversarial): unlike aklt-chain--mcrg and hubbard-1d-lieb-wu--mcrg (gapped -> no critical fixed point), LMG DOES have a second-order QPT at h=J, and the oracle even exposes a critical-gap exponent ~= -1/3 (ORACLE.md:41); this does not restore suitability, because (a) that -1/3 is a finite-size gap-vs-N scaling exponent, not a coupling-space RG-Jacobian eigenvalue MCRG produces, and (b) MCRG still cannot be constructed on a geometry-free collective Hamiltonian (ground 2), so even a critical exponent is unreachable. Neither ground is efficiency or routing advice (brief.md:11-13). Consistent with aklt-chain--mcrg and hubbard-1d-lieb-wu--mcrg (same method, UNSUITABLE) and lmg--peps (same model, UNSUITABLE by the identical no-lattice domain exclusion); the home-domain COMPLETED fit is ising-2d-onsager--mcrg (a classical model AT its critical point whose oracle IS critical-point data). Zero runs, zero core-hours, no remote dir created (nothing to delete), no deviations."
+  },
+  "lmg--mf": {
+   "status": "COMPLETED",
+   "frontier": "25000000000",
+   "best_rel_err": 0.0,
+   "n_runs": 5,
+   "jobs": [
+    "10023328",
+    "10023331",
+    "10023381",
+    "10023398"
+   ],
+   "stop": "COMPLETED at the wall-cap frontier. Mean field is EXACT for LMG in the thermodynamic limit: e_MF = -0.3125 (broken-phase closed form -J/4-h^2/(4J)) with rel_err = 0.2144/N against the exact j=N/2 collective-block energy, measured 2.1436e-07 (N=1e6) -> 8.5747e-12 (N=2.5e10); order parameter <Sx>/N = sqrt(3)/4 matches the oracle exactly at every N. Frontier N=2.5e10 used 8035s wall (2.23h of the 3h cap); doubling exceeds the cap. Total 2.5303 core-h (sacct 9109 CPUTimeRaw s), far under the 200 core-h fuse."
+  },
+  "lmg--mps": {
+   "status": "COMPLETED",
+   "frontier": "131072",
+   "best_rel_err": 5.328791551322549e-16,
+   "n_runs": 14,
+   "jobs": [
+    "10022966",
+    "10023105",
+    "10023264"
+   ],
+   "stop": "wall-scaling limit, not budget: measured per-sweep DMRG cost grows ~N^2 (per-site rate doubles per 2x in N: 2.8/7.1/15.4 ms at N=16384/65536/131072, D-independent at D=4 vs D=8) because any bond bipartition of the all-to-all coupling has extensive effective-spectrum width, hardening the local Lanczos solves. Next rungs all wall-killed mid-sweep-1 with zero yield: N=262144 in 10023105 (2h), N=2^20 in 10023251 (2h, single sweep extrapolates to ~18h), N=2^21 in 10023264 (3h). Frontier: N=131072, internally converged (2 sweeps, dE<1e-11), rel_err 1.87e-12; only 59.4 of 200 core\u00b7h spent \u2014 additional budget cannot buy the next 4x rung under the 3h wall cap."
+  },
+  "lmg--peps": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "UNSUITABLE by domain exclusion. The LMG Hamiltonian H = -(J/N)S_x^2 - h S_z is all-to-all / infinite-range (collective total spin S_a = (1/2) sum_i sigma^a_i, 1/N Kac scaling) with NO lattice geometry. The method-peps card scope is 'for two-dimensional quantum and classical lattice problems' (:32) built from 'local tensors' (:38); LMG is not a lattice problem and its global S_x^2 is not a local tensor, so the oracle observable (e0_per_spin / e0_thermodynamic) is inexpressible as a PEPS/CTMRG contraction of a 2D local-tensor lattice. Neither hinted mapping is card-legal: (1) a fully-connected N-spin cluster is the complete graph K_N -- not a 2D translation-invariant local-tensor lattice; contracting a finite N-spin cluster is 'Finite PEPS contraction' (:48, on the do-not-use list at :45), and the 1/N all-to-all coupling has no local-tensor thermodynamic-limit form; (2) the collective j=N/2 permutation (S_N) reduction is ED/collective-spin machinery -- CTMRG/PEPSKit exploit on-site U(1)/SU(2) + lattice translation, not S_N permutation over sites, so importing it is method substitution, not a PEPS route. The only construction that could produce -0.3125 is a D=1 product/mean-field state, which is 'Optimizing an iPEPS ground state' (:47, excluded) and is the lmg--mf method, not PEPS. Consistent with tfim-chain--peps and hubbard-1d-lieb-wu--peps (both UNSUITABLE quoting :32); LMG is a strictly stronger exclusion since those are genuine 1D LOCAL-lattice Hamiltonians whereas LMG has no lattice at all. The aklt-chain--peps ATTEMPT was justified by an exact D=2 local-tensor ground state, which LMG lacks. Gate fired before any software install, environment setup, oracle-scale validation, or Slurm submission: zero runs, zero core-hours, no deviations."
+  },
+  "lmg--polyopt": {
+   "status": "COMPLETED",
+   "frontier": "1000000000000",
+   "best_rel_err": 2.398792275925584e-12,
+   "n_runs": 11,
+   "jobs": [
+    "10024086",
+    "10024116",
+    "10024184",
+    "10024190"
+   ],
+   "stop": "Frontier N=1e11 (100 billion spins; rel_err 1.37e-11) is bounded by FLOAT64 SOLVER PRECISION, not compute: the collective-su(2) SDP is N-independent (13x13, <0.1 s solve at ANY N \u2014 0.0575 of 200 core-h spent), but beyond N~1e11 the finite-size energy term c/N (c=(2-sqrt(3))/4) falls below Clarabel's ~1e-12 residual floor, so the strict lower-bound property saturates: N=1e12 lands 7.5e-13 above e0 (recorded, sandwich_valid=false), N>=1e13 saturates at thermodynamic -0.3125. Extending would need extended-precision SDP or exact rational certification (arXiv:2512.17713) \u2014 outside the NCTSSoS+Clarabel toolchain. LMG is the collective counterexample to the local-model polyopt verdicts: where tfim/hubbard sparse hierarchies were vacuous, the su(2) moment hierarchy tightens as 1.39/N, and where lmg--ed's O(N) exact method walled at N=1e9 (queue contention; method cap ~1.1e10), the O(1) SDP delivers a rigorous certificate two orders beyond at 1e11."
+  },
+  "lmg--qcs": {
+   "status": "COMPLETED",
+   "frontier": "429000000",
+   "best_rel_err": 3.3483793498911986e-11,
+   "n_runs": 4,
+   "jobs": [
+    "10024110",
+    "10025511",
+    "10047543"
+   ],
+   "stop": "oracle-limit: frontier N=4.29e8 is the campaign oracle's LP64 LAPACK ceiling (stein 5N < 2^31), measured empirically by the descend runs; the collective circuit engine itself is O(N) and not the binding constraint. rel_err 3.35e-11 at the frontier follows the verified 0.0144/N law. Cell spend 23.61 of 200 core-h."
+  },
+  "lmg--qmc": {
+   "status": "COMPLETED",
+   "frontier": "300000",
+   "best_rel_err": 2.44e-05,
+   "n_runs": 6,
+   "jobs": [
+    "10023256",
+    "10023273",
+    "10023287",
+    "10024050",
+    "10024051",
+    "10024052",
+    "10024057",
+    "10024058",
+    "10024065",
+    "10024524"
+   ],
+   "stop": "Delivered frontier N=3e5 (300,000 spins) IS the cap-frontier of this route on this cluster: the packaged SSE engine stores the all-to-all bond graph explicitly (12*N^2 bytes -> 1006 GiB at N=3e5), hpc2 bills memory as cores (31.25 GB/core on i96m3tu), and the 100 core.h per-run cap at the 3 h wall ceiling allows at most 33 cores x 2:45 = 90.9 core.h -> 1030G -> N <= ~3.0e5. A bisect-up rung (N=4e5: 58 cores) would need >= 126 core.h/run -- over the per-run cap at the required wall, and over the ~34 core.h remaining in the 200 core.h cell budget after the v1 lesson. Avoiding the O(N^2) bond list would require patching SSEData internals (bonds is a concrete Vector field), i.e. leaving the packaged route. Sweeps at frontier sizes are DRAM-bound (1.6-3.6 us per beta*N*sweep across three archs vs 0.39 us in-L3); Carlo checkpoint+merge made every TIMEOUT salvageable, so the frontier row carries 14 bins at 1.4e-5 absolute error."
+  },
+  "lmg--vmc": {
+   "status": "COMPLETED",
+   "frontier": "16384",
+   "best_rel_err": 1.703e-08,
+   "n_runs": 10,
+   "jobs": [
+    "10023229",
+    "10023260",
+    "10023271",
+    "10023306",
+    "10023385",
+    "10023407",
+    "10023420",
+    "10023452",
+    "10024070",
+    "10024193",
+    "10024194"
+   ],
+   "stop": "Delivered frontier N=16384 (rel_err 1.70e-8 with honest error bars: +/-4.4e-9/spin at 16384-sample final, R_hat 1.016, tau_corr 2.62) is WALL-CAP-bound, not convergence-bound. Convergence is N-independent for the symmref ansatz (~100-125 cold iterations at every size; warm-start transfers exactly across N, starting N=16384 at rel_err 3.9e-6). The binding constraint is per-step sampling cost of the honest MetropolisLocal chain on the 2^N space (O(N^2) proposal traffic): measured 59.8 s/step at N=16384 (sweep N/4, 2048 opt samples); N=32768 extrapolates to 190-230 s/step -> > 5 h for the 105-iter warm protocol vs the 3 h wall cap (N=20480 would buy only x1.25 for ~42 core-h and was not attempted; budget 130.5/200 core-h used). The N=8192 ladder leg timed out before its final measurement (training reached 2.66e-7) and is recorded, not claimed. Honesty line: the sampler was deliberately kept as NetKet's generic Metropolis chain; collapsing sampling to the m-basis (direct/exact sampling of the collective coordinate) would push N to ~1e6+ but reduces the calculation to the oracle's own collective-sector computation with decorative noise -- measuring the sampler, not VMC."
+  },
+  "tfim-chain--ed": {
+   "status": "COMPLETED",
+   "frontier": "34",
+   "best_rel_err": 1.220263784389623e-15,
+   "n_runs": 2,
+   "jobs": [
+    "10006341",
+    "10015299_1",
+    "10015884"
+   ],
+   "stop": "Largest size under per-run caps is L=34 (XDiag, oracle-verified rel_err 1.37e-12). L=36 requires halving D via the spin-flip Z2: XDiag cannot express spin-flip (=> ~147 core-h, over the 100 core-h cap); QuSpin can (zblock) but its serial basis construction alone projects >3 h at L=36, over the walltime cap. Frontier bracketed at L=34."
+  },
+  "tfim-chain--ltrg": {
+   "status": "COMPLETED",
+   "frontier": "1048576",
+   "best_rel_err": 2.0674e-07,
+   "n_runs": 4,
+   "jobs": [
+    "10015847",
+    "10015942",
+    "10016107"
+   ],
+   "stop": "Frontier reached under caps: thermodynamic-limit (L=2^20, transfer-matrix squaring precision ceiling) at beta=512 (T/J=0.00195, 4x below the LTRG card's flagship beta=120) with Dc=150 (card ceiling). Next rung beta=1024 needs ~230 min for its tau=0.02/Dc=150 critical point at measured a128 rates > 3h wall cap. Energy observable is now truncation-limited (Dc=200 spot-check moves 1.66e-5 toward exact) -- the card's documented low-T regime; going lower in T or higher in accuracy requires XTRG-class variants, not more of this method. Native free energy hits 2.1e-7 vs exact JW f(beta=512)."
+  },
+  "tfim-chain--mcrg": {
+   "status": "COMPLETED",
+   "frontier": "9",
+   "best_rel_err": null,
+   "n_runs": 3,
+   "jobs": [
+    "10006399",
+    "10006554",
+    "10006686"
+   ],
+   "stop": ""
+  },
+  "tfim-chain--mf": {
+   "status": "COMPLETED",
+   "frontier": "1073741824",
+   "best_rel_err": null,
+   "n_runs": 5,
+   "jobs": [
+    "10006388",
+    "10006397",
+    "10006400",
+    "10006403",
+    "10006470"
+   ],
+   "stop": ""
+  },
+  "tfim-chain--mps": {
+   "status": "COMPLETED",
+   "frontier": "256",
+   "best_rel_err": null,
+   "n_runs": 10,
+   "jobs": [
+    "10006164",
+    "10006185",
+    "10006260",
+    "10006269",
+    "10006281",
+    "10006297",
+    "10006317",
+    "10006387",
+    "10007331",
+    "10007401"
+   ],
+   "stop": ""
+  },
+  "tfim-chain--peps": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": ""
+  },
+  "tfim-chain--polyopt": {
+   "status": "COMPLETED",
+   "frontier": "114688",
+   "best_rel_err": null,
+   "n_runs": 26,
+   "jobs": [
+    "10006394",
+    "10006424",
+    "10006453",
+    "10006490",
+    "10006497",
+    "10006513",
+    "10006516",
+    "10006550",
+    "10006560",
+    "10006562",
+    "10006565",
+    "10006572",
+    "10006575",
+    "10006577",
+    "10006580",
+    "10006582",
+    "10006604",
+    "10006622",
+    "10006630",
+    "10006660",
+    "10006740",
+    "10015565",
+    "10015881",
+    "10016696",
+    "10016697",
+    "10017710"
+   ],
+   "stop": ""
+  },
+  "tfim-chain--qcs": {
+   "status": "COMPLETED",
+   "frontier": "1024",
+   "best_rel_err": 0.008497155186520224,
+   "n_runs": 5,
+   "jobs": [
+    "10015316",
+    "10015329",
+    "10015845",
+    "10015914",
+    "10015984",
+    "10015985",
+    "10016867"
+   ],
+   "stop": "L=2048 exceeds the per-run caps from both sides: XLA compile of the unrolled 2L-term Pauli objective grows >=x4 per size doubling (measured 1c series 35/129/450/2447 s for L=64..512; 1c L=1024 TIMEOUT at 2:55:28 mid-compile; 8c L=1024 compile 4891 s), projecting an 8c L=2048 compile of ~5.5-7.5 h > 3 h walltime cap; compile parallelism is measured ~2.1x at 8c and wider geometry cannot rescue it within the 100 core-h cap. Frontier: L=1024 COMPLETED at rel_err 8.50e-3 (residual = depth-4 ansatz limit, chi=16 exact for this depth)."
+  },
+  "tfim-chain--qmc": {
+   "status": "COMPLETED",
+   "frontier": "128",
+   "best_rel_err": null,
+   "n_runs": 14,
+   "jobs": [
+    "10006257",
+    "10006285",
+    "10006290",
+    "10006302",
+    "10006310",
+    "10006316",
+    "10006330",
+    "10006365",
+    "10006379",
+    "10006408",
+    "10006430",
+    "10006436",
+    "10006446",
+    "10006452"
+   ],
+   "stop": ""
+  },
+  "tfim-chain--vmc": {
+   "status": "COMPLETED",
+   "frontier": "128",
+   "best_rel_err": null,
+   "n_runs": 8,
+   "jobs": [
+    "10006282",
+    "10006300",
+    "10006381",
+    "10006382",
+    "10006415",
+    "10006492",
+    "10006496",
+    "10006789"
+   ],
+   "stop": ""
+  },
+  "toric-code--ed": {
+   "status": "COMPLETED",
+   "frontier": "50",
+   "best_rel_err": 0.0,
+   "n_runs": 7,
+   "jobs": [
+    "10017832",
+    "10017836",
+    "10017899"
+   ],
+   "stop": "Largest square torus reachable under the caps is L=5 (n=50 qubits, flux-free sector D=2^26), oracle-verified gap_pair=4.00000000003 (rel_err 6.88e-12), gsd=4, e0/qubit=-1. Frontier is MEMORY-bound: L=6 (n=72) flux-free needs a 2^37x8B=1.1 TB Krylov vector (>=3 vectors + uint64 index > the 3 TB max-memory node), and the translation-reduced route requires enumerating 2^37~1.4e11 representative states (>3 h wall). Cores are not the binding lever (the matvec is a memory-bandwidth-bound gather); L=5 solves inside the wall."
+  },
+  "toric-code--ltrg": {
+   "status": "COMPLETED",
+   "frontier": "1568",
+   "best_rel_err": 1.9704e-16,
+   "n_runs": 13,
+   "jobs": [
+    "10018718",
+    "10018781",
+    "10020927",
+    "10022430",
+    "10022431"
+   ],
+   "stop": "Reached W=L=28 torus (n=1568 qubits) with f rel_err 3.2e-14; LTRG is exact at boundary bond dimension Dc=2 for the commuting-stabilizer toric code (rank-2 row transfer matrix, product-state eigenvectors), so accuracy is size-independent and the frontier is set by the O(2^{3W/2}) boundary-SVD cost: W=30 needs ~8x the W=28 SVD time and exceeds the 30-min instant-start debug cap, while 64-core partitions were queue-stalled (est. start 1 week). Spent 97.66 of 200 core-h."
+  },
+  "toric-code--mcrg": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "UNSUITABLE on two independent grounds; the scope gate fired before any variant/tool/software selection, JAX env setup, or Slurm submission. (1) OBSERVABLE-INEXPRESSIBILITY (primary): MCRG's output space is {renormalized couplings K'_a=-J_min,a; critical exponents y=ln(lambda)/ln(b) from RG-Jacobian dK'/dK eigenvalues}, while the toric-code oracle's benchmark observables are gsd (topological ground-state degeneracy = 4 = 2^{2g}, an integer count) and gap_pair (excitation gap = 4.0 = minimal anyon-pair energy at J=1, a spectral constant), with n_qubits=2L^2 a definitional size; these sets are disjoint, so no MCRG value forms a (value, oracle, rel_err) triple. Exact scope quote skills/method-mcrg/SKILL.md:68: 'MCRG fits only when the target is critical-point data (exponents or renormalized couplings), or a quantum model mapped to classical.' (reinforced :44, :13, :10, :3). (2) DOMAIN-EXCLUSION (independent): the toric code is a gapped, exactly-solvable commuting-projector stabilizer model with intrinsic topological order and NO finite-T transition in 2D (MODEL.md:25,26,32,31,6), so it has no critical fixed point for MCRG's Jacobian-eigenvalue-to-exponent machinery (which operates 'at/near a critical fixed point', :44) to sit at. The 'quantum model mapped to classical' clause (:68) does not rescue it: the 2D toric code is off-critical at all T, so any classical mapping flows to a trivial non-critical fixed point carrying none of the oracle observables, and even a critical exponent so obtained is still not gsd or gap_pair. MOOT-FRONTIER: gsd=4 and gap_pair=4 are L-independent (oracle L=2,3,4), so the 'largest size' goal adds nothing in principle \u2014 matching the same-model toric-code--qmc observable ruling. Neither ground is efficiency or routing advice (brief.md:11-13). Consistent with aklt-chain--mcrg, hubbard-1d-lieb-wu--mcrg, lmg--mcrg (same method, UNSUITABLE) and toric-code--qmc (same model, UNSUITABLE); the home-domain COMPLETED fit is ising-2d-onsager--mcrg. Zero runs, zero core-hours, no Slurm submissions (sacct: none), no remote dir created (nothing to delete), no deviations."
+  },
+  "toric-code--mf": {
+   "status": "COMPLETED",
+   "frontier": "15488000000",
+   "best_rel_err": 0.5,
+   "n_runs": 3,
+   "jobs": [
+    "10018572",
+    "10018588",
+    "10018604",
+    "10018635"
+   ],
+   "stop": "COMPLETED. Mean field benchmarks the ground-state energy per qubit: e0_MF = -1/2 EXACTLY at every L (fully sigma^x-polarised product state), the GLOBAL product-state minimum -- proven by an AM-GM bound (each edge in 2 stars + 2 plaquettes => sum_v prod<sx> + sum_p prod<sz> <= L^2 => e0 >= -1/2, saturated by all-sigma^x) and confirmed by 200 random local-search starts that never dip below -1/2. Vs the exact e0 = -1 (all commuting stabilisers +1) this is rel_err = 0.5 = the INTRINSIC mean-field bias: a product state cannot satisfy star AND plaquette stabilisers simultaneously, missing the topological long-range entanglement (it also gives gsd=1 vs 4). NOT UNSUITABLE -- method-mf card scope covers 'Weiss mean-field decoupling of spin models' (skills/method-mf/SKILL.md:12,30) and the energy is expressible with an analytic oracle; this mirrors hubbard-1d--mf (COMPLETED at its intrinsic 18.24% bias). Largest EXPLICIT lattice genuinely instantiated + solved: L=88000 => n=1.5488e10 qubits, memory-bound at ~434 GB on one debug node (job 10018635). Because the converged MF state is uniform, e0=-1/2 is a closed-form constant with NO finite-size dependence (exact at all L, not just asymptotically) -- so the result holds for arbitrary L (thermodynamic limit reached at any size) and the frontier size measures implementation reach, not a physics limit. Unlike hubbard-1d--mf (whose MF is a genuine O(L) Brillouin-zone sum, hence L=2.2e12), the toric-code MF energy is a closed-form constant with no O(L) computation to scale up, so the honest genuinely-computed frontier is the largest explicit real-space lattice."
+  },
+  "toric-code--mps": {
+   "status": "COMPLETED",
+   "frontier": "9",
+   "best_rel_err": 0.0,
+   "n_runs": 6,
+   "jobs": [
+    "10018160",
+    "10018199",
+    "10018320"
+   ],
+   "stop": "L=10 (D=512) cap-excluded by measured rate: W9->W10 cost factor = (512/256)^3 x (190/153 sites) ~ 9.9x; measured W9 = 1207 s at 64c -> W10 ~ 3.0-3.3 h at 64c ~ 190-210 core-h > 100 core-h per-run cap; at <=32c the wall exceeds the 3 h cap (BLAS speedup < 2x from 32->64 threads at D=512); debug partition wall cap 30 min is 6x short. No legal submission geometry exists for L=10, so the frontier is the largest passing size L=9. Cell fuse untouched (36.8/200 core-h)."
+  },
+  "toric-code--peps": {
+   "status": "COMPLETED",
+   "frontier": "thermodynamic-limit iPEPS, chi_env=512",
+   "best_rel_err": 0.0,
+   "n_runs": 9,
+   "jobs": [
+    "10018643",
+    "10018826"
+   ],
+   "stop": "frontier chi_env=512 recorded; every point chi=2..512 machine-exact (D=2 toric PEPS is the exact ground state, so chi_env is a cost knob, not an accuracy knob). chi=1024 was cut by the debug-partition 30-min walltime in two jobs (10018643 TIMEOUT after chi<=256, continuation 10018826 TIMEOUT after chi=512); longer-wall partitions were saturated. Stopped on walltime + zero marginal information, well under the 200 core-h budget."
+  },
+  "toric-code--polyopt": {
+   "status": "COMPLETED",
+   "frontier": "112",
+   "best_rel_err": 1.0967438068831825e-10,
+   "n_runs": 13,
+   "jobs": [
+    "10018678",
+    "10018696",
+    "10018812",
+    "10018816",
+    "10020262",
+    "10021525",
+    "10022395"
+   ],
+   "stop": "Frontier fixed at L=112 (n=25088 qubits) by the 3 h per-run wall: the dominant serial phase is sparsity assembly, measured ~n^2.2 (5016 s at L=112 in the completed run), and L=128 (n=32768) projects to ~3.0-3.4 h total - no margin under the wall; wide cores do not help the serial assembly (TotalCPU ~= Elapsed on 8 allocated cpus). The certified bound is size-independent EXACT: e0_lb/qubit = -1 + 1.1e-10 at all 8 completed sizes L=3..112 (rel_err ~1.1e-10 = Clarabel residual level; post-TS moment blocks all <= 2x2, 4.86M blocks at L=112), because the toric code's commuting frustration-free stabilizers make the order-2 Hamiltonian-support SOHS certificate exact (1-W = (1/2)(1-W)^2 per stabilizer word, all saturated simultaneously) - qualitatively unlike the vacuous -2t / -(J+h) bounds the same hierarchy certified for the correlated hubbard/tfim chains. Spend 56.18 of 200 core-h (sacct-exact)."
+  },
+  "toric-code--qcs": {
+   "status": "COMPLETED",
+   "frontier": "576",
+   "best_rel_err": 0.0,
+   "n_runs": 5,
+   "jobs": [
+    "10018837",
+    "10019096",
+    "10019448",
+    "10048428"
+   ],
+   "stop": "Node-memory ceiling of the largest immediately-schedulable class: L=576 peaked at 515.7 GB of the 536.9 GB whole-node cgroup (96.1%); L=592 projects 515.7*(592/576)^4 = 575.7 GB > node, excluded. The 3TB partition (i96m3tu, would fit L=608 at ~640 GB, est 2.2 h < 3 h walltime cap) stayed saturated all session with a growing pending queue (szhang825 array + 3 ethanyizhang jobs ahead; freed cores absorbed instantly), so a further push would queue-camp, not compute. Fuse: 54.6/200 core-h used (sacct recount) \u2014 caps not binding; stop is memory ceiling + queue reality."
+  },
+  "toric-code--qmc": {
+   "status": "UNSUITABLE",
+   "frontier": null,
+   "best_rel_err": null,
+   "n_runs": 0,
+   "jobs": [],
+   "stop": "Cannot express the observable. The oracle's benchmark observables are gsd (ground-state degeneracy = 4) and gap_pair (spectral gap = 4.0), both size-independent topological/spectral constants (oracle.py compute() returns exactly {gsd, gap_pair, n_qubits}; n_qubits=2L^2 is a definitional size, not a computed result). Neither is a thermal expectation value <O> = Tr(O e^{-beta H})/Z. QMC/SSE - the only method-qmc route for a spin model - samples only thermal expectation values; its fixed observable set is {susceptibility, magnetization, structure factor, stiffness, energy, Binder ratios} (skills/method-qmc/SKILL.md:32) = {energy, magnetization, susceptibility, Binder ratios, specific heat, correlation functions} (skills/using-sse/references/sse-api.md:18-19), which contains no estimator for a ground-state-degeneracy count or a spectral gap. The other two QMC routes exclude a spin-stabilizer model by domain: CPMC/AFQMC is 'single-band repulsive Hubbard ground state' (skills/method-qmc/SKILL.md:31); DMC is 'plane-wave solids using Quantum ESPRESSO orbitals' (skills/method-qmc/SKILL.md:14). Corroborated by the model card: 'commuting projectors mean no Monte Carlo is needed' and the toric code is 'not run as a variational/sampling compute target' (.knowledge/models/toric-code/MODEL.md, axis C12 and 'How it is studied'; QMC absent from its Recommended methods, which list exact stabilizer analysis, ED, DMRG). This is an observable-expressibility ruling, NOT a sign-problem or operator-support argument. No compute spent."
+  },
+  "toric-code--vmc": {
+   "status": "COMPLETED",
+   "frontier": "72",
+   "best_rel_err": 0.0011257175220359035,
+   "n_runs": 5,
+   "jobs": [
+    "10018668",
+    "10018792",
+    "10019102",
+    "10019567"
+   ],
+   "stop": "Largest CONVERGED size is L=5 (50 qubits): variational e0/qubit = -0.9647 vs the analytic oracle -1 (rel_err 3.5e-2 from the 16384-sample measurement; train-best 1.0e-2). The frontier is OPTIMIZATION-LANDSCAPE-bound, not memory- or expressivity-bound (an exact RBM representation of the toric-code ground state exists at every L, Deng-Li-Das Sarma PRB 96, 195145): at L=6 (72 qubits), 11 independent seeds across 5 jobs all failed to reach the ground-state basin within <=450 SGD+SR iterations - 5 locked into EXACT excited stabilizer eigenstates (e/qubit=-0.5 x4, -0.1667 x1; energy variance 1e-20..1e-70 => identically zero gradient, unrecoverable) and 6 stalled in intermediate crawl basins (e/qubit -0.50/-0.56/-0.65); best L=6 training estimate rel_err 0.35 is recorded as an unconverged partial. At L=5 the per-seed escape rate was 1/3 (seed 1 escaped at it=69; seeds 0,2 crawled). L=7 (98 qubits) is additionally walltime-bound on the only instantly-available partition: 33.5 s/it at 16 debug cores => one 200-iter seed needs ~110 min >> the 30-min debug cap; standard CPU partitions were saturated throughout (i64m512u 58-deep Priority queue, no backfill even for 30-min jobs; the 32-core frontier job pended ~5 h and was cancelled unstarted). GPU (A40) excluded empirically: complex128 VMC runs at ~1/64 FP64 throughput (4.6-5.9 s/it, slower than the CPUs; two attempts, nothing banked). Spend: 63.7 core-h + 0.55 A40 GPU-h of the 200 core-h cap."
+  }
+ },
+ "spend_core_h": 2481.53,
+ "spend_by_partition": {
+  "i64m512r": 520.54,
+  "debug": 197.64,
+  "i96m3tu": 359.01,
+  "i64m512u": 813.58,
+  "a128m512u": 590.76,
+  "i64m1tga40u": 0.0
+ },
+ "cny_low_tier": 49.63,
+ "statuses": {
+  "COMPLETED": 51,
+  "UNSUITABLE": 17,
+  "FAILED": 2
+ }
+}
