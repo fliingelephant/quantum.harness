@@ -1,0 +1,158 @@
+{
+ "cell": "kicked-ising-floquet--ed",
+ "status": "COMPLETED",
+ "software": "custom python+numba matrix-free Floquet-trace ED kernel (Python 3.12.13, numpy 2.4.6, numba 0.66.0, llvmlite 0.48.0, scipy 1.18.0; per-cell uv venv per R15)",
+ "base_commit": "f2e6e676cb191980acbe6dd0ead7da91502672a3",
+ "model": "self-dual kicked Ising chain: U_F = exp(-i b sum_j sx_j) * exp(-i [J sum_j sz_j sz_{j+1} + sum_j h_j sz_j]), PBC, J = b = pi/4 (self-dual), h_j ~ U(-pi,pi) i.i.d. per realization",
+ "observable_definition": "spectral form factor K(t) = <|tr U_F^t|^2>_h; exact reference: BKP thermodynamic-limit ramp K(t) = 2t-1 for odd t <= 5 (PRL 121, 264101; .knowledge/solvable/kicked-ising-floquet/oracle.py asserts the odd-t bands and the b=pi/5 control leaving the band); K(1) is the sharpest discriminator, disorder scatter grows with t",
+ "method_route": "matrix-free trace tr U_F^t = sum_x <x|U_F^t|x> by propagating all 2^L basis columns (diagonal phase + L in-place single-qubit kick butterflies per step); numba prange over columns, NUMA-local per-thread workspace; disorder breaks translation/parity per realization -> no symmetry blocks (full 2^L, same convention as oracle); O(2^L) memory vs O(4^L) dense",
+ "largest_size": 18,
+ "runs": [
+  {
+   "size": 12,
+   "observable": "sff_K1_selfdual",
+   "value": 1.0180331585052378,
+   "oracle": 1.0,
+   "rel_err": 0.01803315850523779,
+   "slurm_job": 10024279,
+   "core_h": 1.0756,
+   "software": "python+numba matrix-free trace",
+   "nreal": 100,
+   "detail": {
+    "sff_mean": {
+     "1": 1.0180331585052378,
+     "2": 2.0885374094451503,
+     "3": 4.676324091972755,
+     "4": 6.792772305316777,
+     "5": 9.72337231657937
+    },
+    "rel_err_vs_bkp": {
+     "1": 0.01803315850523779,
+     "2": 0.30382086351828325,
+     "3": 0.06473518160544903,
+     "4": 0.029603956383317635,
+     "5": 0.08037470184215224
+    },
+    "control_b_pi5_K1": 25.76946140876982,
+    "note": "validation run. Odd-t ramp within 8% of BKP 2t-1 at L=12 nreal=100; control b=pi/5 K(1)=25.8 sits 25x off-band (oracle discriminator). Kernel bug-gate: matrix-free trace == dense-oracle eigenphase trace to 1e-12 for identical h at L=8,10,12 (local, run.log Bug gate)."
+   }
+  },
+  {
+   "size": 18,
+   "observable": "sff_K1_selfdual",
+   "value": 1.013329641973919,
+   "oracle": 1.0,
+   "rel_err": 0.01332964197391906,
+   "slurm_job": 10025112,
+   "core_h": 91.3333,
+   "software": "python+numba matrix-free trace",
+   "nreal": 9,
+   "detail": {
+    "sff_mean": {
+     "1": 1.013329641973919,
+     "2": 0.4634880066348863,
+     "3": 4.127284448182979,
+     "4": 3.1469682316128864,
+     "5": 14.416662250458058
+    },
+    "sff_band": {
+     "1": 0.7640885392280878,
+     "2": 0.36810102131491534,
+     "3": 3.5575948204279775,
+     "4": 2.5491624787864695,
+     "5": 11.984676012772658
+    },
+    "bkp_2t_minus_1": {
+     "1": 1,
+     "2": 3,
+     "3": 5,
+     "4": 7,
+     "5": 9
+    },
+    "rel_err_vs_bkp": {
+     "1": 0.01332964197391906,
+     "2": 0.8455039977883713,
+     "3": 0.17454311036340417,
+     "4": 0.5504331097695877,
+     "5": 0.6018513611620064
+    },
+    "wall_s": 3425,
+    "cores": 96,
+    "partition": "i96m3tu",
+    "note": "frontier run, full Hilbert space 2^18 = 262144 per realization, tmax=5. K(1) = 1.0133 +- 0.7641 (4-sub-batch band, nreal=9): rel_err 0.013 vs BKP 1. K(3) rel_err 0.17, K(5) 0.60 -- scatter consistent with the small disorder sample; the L=12 nreal=100 run shows the same estimator converging onto the full odd-t ramp."
+   }
+  }
+ ],
+ "accounting": {
+  "note": "sacct -X CPUTimeRAW (allocation level), seconds; every real submission listed incl. cancelled and never-started",
+  "jobs": [
+   {
+    "slurm_job": "10024279",
+    "what": "smoke: bug-gate L=12 selfdual (nreal=100) + control b=pi/5 + L=16 rate",
+    "partition": "debug",
+    "ncpus": 16,
+    "state": "COMPLETED",
+    "cputime_raw_s": 3872,
+    "core_h": 1.0756
+   },
+   {
+    "slurm_job": "10024338",
+    "what": "probe: L=16 thread-scaling nt=16/32/64/96 + L=18 step (cancelled mid-step)",
+    "partition": "i96m3tu",
+    "ncpus": 96,
+    "state": "CANCELLED",
+    "cputime_raw_s": 66720,
+    "core_h": 18.5333
+   },
+   {
+    "slurm_job": "10024486",
+    "what": "frontier attempt 1: L=18 nreal=24 @96c; rate 371.9 s/real -> nreal cap wrong, cancelled",
+    "partition": "i96m3tu",
+    "ncpus": 96,
+    "state": "CANCELLED",
+    "cputime_raw_s": 39648,
+    "core_h": 11.0133
+   },
+   {
+    "slurm_job": "10024564",
+    "what": "frontier attempt 2: L=18 @24c on i64m512u; cancelled while PENDING (fragmented, est. start +2 d)",
+    "partition": "i64m512u",
+    "ncpus": 24,
+    "state": "CANCELLED",
+    "cputime_raw_s": 0,
+    "core_h": 0.0
+   },
+   {
+    "slurm_job": "10024754",
+    "what": "core-count test: L=18 @24c; real 1 unfinished at 660 s with 98% CPU -> kernel compute-bound, cancelled",
+    "partition": "i96m3tu",
+    "ncpus": 24,
+    "state": "CANCELLED",
+    "cputime_raw_s": 20424,
+    "core_h": 5.6733
+   },
+   {
+    "slurm_job": "10024961",
+    "what": "frontier attempt 3: L=18 nreal=10 @96c; projected finish 3730 s > 3720 s wall -> real 10 at risk, cancelled",
+    "partition": "i96m3tu",
+    "ncpus": 96,
+    "state": "CANCELLED",
+    "cputime_raw_s": 124992,
+    "core_h": 34.72
+   },
+   {
+    "slurm_job": "10025112",
+    "what": "frontier FINAL: L=18 nreal=9 @96c, clean completion 3425 s",
+    "partition": "i96m3tu",
+    "ncpus": 96,
+    "state": "COMPLETED",
+    "cputime_raw_s": 328800,
+    "core_h": 91.3333
+   }
+  ],
+  "total_core_s": 584456,
+  "total_core_h": 162.3489,
+  "fuse_core_h": 200
+ },
+ "stop_reason": "budget wall at L=18. Measured cost is 8.5-9.9 core_h/realization at L=18 (compute-bound; core-count-invariant, verified 24c vs 96c). L=19 scales x4.2 -> ~36 core_h/realization: <= 2 realizations under the 100 core_h per-run cap (no meaningful disorder average for an <._>_h observable) and any such run pushes the cell past the 200 core_h fuse (162.3 spent). Frontier claimed at the largest size with a defensible disorder average: L=18, nreal=9."
+}

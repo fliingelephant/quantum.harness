@@ -1,0 +1,9 @@
+[sbatch] host=bigmem-5 partition=i96m3tu cpus=96 tag=kif_ed_L18_full start=2026-07-21T22:18:22+08:00
+kicked-ising-floquet ED SFF (matrix-free trace, numba=True)
+L=18 nreal=10 tmax=5 seed=7 J=0.785398 b=0.785398 nthreads=96
+  [ 370.2s] real 1/10  (370.2s/real)  K(1)=0.458  K(2)=0.177  K(3)=1.010  K(4)=0.373  K(5)=3.443
+  [ 738.3s] real 2/10  (369.2s/real)  K(1)=1.294  K(2)=0.191  K(3)=4.470  K(4)=2.808  K(5)=10.811
+  [1120.9s] real 3/10  (373.6s/real)  K(1)=1.685  K(2)=0.127  K(3)=5.707  K(4)=3.314  K(5)=7.437
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** STEP 10024961.0 ON bigmem-5 CANCELLED AT 2026-07-21T22:40:04 ***
+slurmstepd: error: *** JOB 10024961 ON bigmem-5 CANCELLED AT 2026-07-21T22:40:04 ***

@@ -1,0 +1,72 @@
+[probe] host=bigmem-5 cpus=96 start=2026-07-21T21:26:39+08:00
+[probe] === L=16 nthreads=16 (scaling) ===
+kicked-ising-floquet ED SFF (matrix-free trace, numba=True)
+L=16 nreal=5 tmax=5 seed=7 J=0.785398 b=0.785398 nthreads=16
+  [  30.1s] real 1/5  (30.1s/real)  K(1)=0.887  K(2)=0.580  K(3)=6.713  K(4)=1.565  K(5)=5.805
+  [  57.5s] real 2/5  (28.7s/real)  K(1)=1.982  K(2)=0.290  K(3)=12.870  K(4)=13.047  K(5)=8.008
+  [  84.9s] real 3/5  (28.3s/real)  K(1)=2.122  K(2)=0.195  K(3)=11.277  K(4)=10.324  K(5)=11.955
+  [ 111.6s] real 4/5  (27.9s/real)  K(1)=1.781  K(2)=0.349  K(3)=8.490  K(4)=8.176  K(5)=13.043
+  [ 139.0s] real 5/5  (27.8s/real)  K(1)=1.513  K(2)=0.915  K(3)=9.652  K(4)=6.768  K(5)=12.100
+
+RESULT L=16 b=0.78540 nreal=5 wall=139.1s core_h=0.62
+  K(1) = 1.5132 +- 0.8176   (BKP 2t-1 = 1, rel_err=0.513)
+  K(2) = 0.9148 +- 1.2503   (BKP 2t-1 = 3, rel_err=0.695)
+  K(3) = 9.6517 +- 5.5323   (BKP 2t-1 = 5, rel_err=0.930)
+  K(4) = 6.7679 +- 4.7495   (BKP 2t-1 = 7, rel_err=0.033)
+  K(5) = 12.1002 +- 5.1113   (BKP 2t-1 = 9, rel_err=0.344)
+wrote /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--ed/out/probe_L16_nt16.json
+[probe] === L=16 nthreads=32 (scaling) ===
+kicked-ising-floquet ED SFF (matrix-free trace, numba=True)
+L=16 nreal=5 tmax=5 seed=7 J=0.785398 b=0.785398 nthreads=32
+  [  16.1s] real 1/5  (16.1s/real)  K(1)=0.887  K(2)=0.580  K(3)=6.713  K(4)=1.565  K(5)=5.805
+  [  29.7s] real 2/5  (14.9s/real)  K(1)=1.982  K(2)=0.290  K(3)=12.870  K(4)=13.047  K(5)=8.008
+  [  43.7s] real 3/5  (14.6s/real)  K(1)=2.122  K(2)=0.195  K(3)=11.277  K(4)=10.324  K(5)=11.955
+  [  57.8s] real 4/5  (14.4s/real)  K(1)=1.781  K(2)=0.349  K(3)=8.490  K(4)=8.176  K(5)=13.043
+  [  71.4s] real 5/5  (14.3s/real)  K(1)=1.513  K(2)=0.915  K(3)=9.652  K(4)=6.768  K(5)=12.100
+
+RESULT L=16 b=0.78540 nreal=5 wall=71.4s core_h=0.63
+  K(1) = 1.5132 +- 0.8176   (BKP 2t-1 = 1, rel_err=0.513)
+  K(2) = 0.9148 +- 1.2503   (BKP 2t-1 = 3, rel_err=0.695)
+  K(3) = 9.6517 +- 5.5323   (BKP 2t-1 = 5, rel_err=0.930)
+  K(4) = 6.7679 +- 4.7495   (BKP 2t-1 = 7, rel_err=0.033)
+  K(5) = 12.1002 +- 5.1113   (BKP 2t-1 = 9, rel_err=0.344)
+wrote /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--ed/out/probe_L16_nt32.json
+[probe] === L=16 nthreads=64 (scaling) ===
+kicked-ising-floquet ED SFF (matrix-free trace, numba=True)
+L=16 nreal=5 tmax=5 seed=7 J=0.785398 b=0.785398 nthreads=64
+  [  10.3s] real 1/5  (10.3s/real)  K(1)=0.887  K(2)=0.580  K(3)=6.713  K(4)=1.565  K(5)=5.805
+  [  18.7s] real 2/5  (9.3s/real)  K(1)=1.982  K(2)=0.290  K(3)=12.870  K(4)=13.047  K(5)=8.008
+  [  27.1s] real 3/5  (9.0s/real)  K(1)=2.122  K(2)=0.195  K(3)=11.277  K(4)=10.324  K(5)=11.955
+  [  35.6s] real 4/5  (8.9s/real)  K(1)=1.781  K(2)=0.349  K(3)=8.490  K(4)=8.176  K(5)=13.043
+  [  43.8s] real 5/5  (8.8s/real)  K(1)=1.513  K(2)=0.915  K(3)=9.652  K(4)=6.768  K(5)=12.100
+
+RESULT L=16 b=0.78540 nreal=5 wall=43.8s core_h=0.78
+  K(1) = 1.5132 +- 0.8176   (BKP 2t-1 = 1, rel_err=0.513)
+  K(2) = 0.9148 +- 1.2503   (BKP 2t-1 = 3, rel_err=0.695)
+  K(3) = 9.6517 +- 5.5323   (BKP 2t-1 = 5, rel_err=0.930)
+  K(4) = 6.7679 +- 4.7495   (BKP 2t-1 = 7, rel_err=0.033)
+  K(5) = 12.1002 +- 5.1113   (BKP 2t-1 = 9, rel_err=0.344)
+wrote /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--ed/out/probe_L16_nt64.json
+[probe] === L=16 nthreads=96 (scaling) ===
+kicked-ising-floquet ED SFF (matrix-free trace, numba=True)
+L=16 nreal=5 tmax=5 seed=7 J=0.785398 b=0.785398 nthreads=96
+  [   8.6s] real 1/5  (8.6s/real)  K(1)=0.887  K(2)=0.580  K(3)=6.713  K(4)=1.565  K(5)=5.805
+  [  15.7s] real 2/5  (7.9s/real)  K(1)=1.982  K(2)=0.290  K(3)=12.870  K(4)=13.047  K(5)=8.008
+  [  22.5s] real 3/5  (7.5s/real)  K(1)=2.122  K(2)=0.195  K(3)=11.277  K(4)=10.324  K(5)=11.955
+  [  29.4s] real 4/5  (7.3s/real)  K(1)=1.781  K(2)=0.349  K(3)=8.490  K(4)=8.176  K(5)=13.043
+  [  37.4s] real 5/5  (7.5s/real)  K(1)=1.513  K(2)=0.915  K(3)=9.652  K(4)=6.768  K(5)=12.100
+
+RESULT L=16 b=0.78540 nreal=5 wall=37.4s core_h=1.00
+  K(1) = 1.5132 +- 0.8176   (BKP 2t-1 = 1, rel_err=0.513)
+  K(2) = 0.9148 +- 1.2503   (BKP 2t-1 = 3, rel_err=0.695)
+  K(3) = 9.6517 +- 5.5323   (BKP 2t-1 = 5, rel_err=0.930)
+  K(4) = 6.7679 +- 4.7495   (BKP 2t-1 = 7, rel_err=0.033)
+  K(5) = 12.1002 +- 5.1113   (BKP 2t-1 = 9, rel_err=0.344)
+wrote /hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--ed/out/probe_L16_nt96.json
+[probe] === L=18 nthreads=96 (frontier-scale rate) ===
+kicked-ising-floquet ED SFF (matrix-free trace, numba=True)
+L=18 nreal=2 tmax=5 seed=7 J=0.785398 b=0.785398 nthreads=96
+  [ 374.2s] real 1/2  (374.2s/real)  K(1)=0.458  K(2)=0.177  K(3)=1.010  K(4)=0.373  K(5)=3.443
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** STEP 10024338.4 ON bigmem-5 CANCELLED AT 2026-07-21T21:38:13 ***
+slurmstepd: error: *** JOB 10024338 ON bigmem-5 CANCELLED AT 2026-07-21T21:38:14 ***
