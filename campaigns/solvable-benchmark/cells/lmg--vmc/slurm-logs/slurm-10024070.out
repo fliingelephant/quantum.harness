@@ -1,0 +1,90 @@
+[sbatch] host=cpu2-26 cpus=16 job=10024070 2026-07-21T20:36:27+08:00
+[sbatch] jax devices [CpuDevice(id=0)]
++ python lmg_vmc.py --N 200 --ansatz symmref --op fused --op_gate --n_iter 150 --n_samples 4096 --n_chains 32 --lr 0.05 --lr_final 0.005 --diag_shift 0.01 --progress_every 25 --out fA_N200.json
+[setup] LMG VMC  N=200 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312837192405
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[graph] complete K_200: 19900 edges (built in 0.0s)
+[op] fused collective operator: 3 connected configs/sample (vs 201 generic)
+[ansatz] symmref  n_parameters=1185
+[op_gate] mean(ising)=-5.621481709705e+01 mean(fused)=-5.621481709705e+01 rel_diff=0.000e+00; var rel_diff=1.204e-15
+[op_gate] PASS: fused == generic Ising on identical samples
+[run] n_iter=150 n_samples=4096 n_chains=32 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2810884914 rel_err=1.015e-01 var=1.133e+01 R_hat=1.0184
+[step   25] e0/N=-0.3126006644 rel_err=7.561e-04 var=4.330e-02 R_hat=1.0086
+[step   50] e0/N=-0.3128270921 rel_err=3.229e-05 var=4.749e-03 R_hat=1.0046
+[step   75] e0/N=-0.3128321682 rel_err=1.606e-05 var=1.566e-03 R_hat=1.0028
+[step  100] e0/N=-0.3128294533 rel_err=2.474e-05 var=3.305e-03 R_hat=1.0117
+[step  125] e0/N=-0.3128353212 rel_err=5.981e-06 var=1.011e-03 R_hat=1.0019
+[step  149] e0/N=-0.3128371082 rel_err=2.693e-07 var=4.444e-04 R_hat=1.0027
+[rate] steady-state 695.5 ms/step (n_samples=4096, 32 chains)
+[final] e0_per_spin=-0.312835312678 +/- 1.15e-06  oracle=-0.312837192405  rel_err=6.009e-06  var=1.112e-03  R_hat=1.0010  n_samples_final=16384
+[time] wall=113.7s
+[out] wrote fA_N200.json
++ python lmg_vmc.py --N 1024 --ansatz symmref --op fused --op_gate --n_iter 150 --n_samples 4096 --n_chains 32 --lr 0.05 --lr_final 0.005 --diag_shift 0.01 --progress_every 25 --save_params pf1024.mpack --out fA_N1024.json
+[setup] LMG VMC  N=1024 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312565502631
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[graph] complete K_1024: 523776 edges (built in 0.2s)
+[op] fused collective operator: 3 connected configs/sample (vs 1025 generic)
+[ansatz] symmref  n_parameters=1185
+[op_gate] mean(ising)=-2.729117376991e+02 mean(fused)=-2.729117376991e+02 rel_diff=4.166e-16; var rel_diff=5.353e-15
+[op_gate] PASS: fused == generic Ising on identical samples
+[run] n_iter=150 n_samples=4096 n_chains=32 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2661930818 rel_err=1.484e-01 var=9.952e+01 R_hat=1.0334
+[step   25] e0/N=-0.3123015724 rel_err=8.444e-04 var=1.977e-01 R_hat=1.0104
+[step   50] e0/N=-0.3125587622 rel_err=2.156e-05 var=4.692e-03 R_hat=1.0174
+[step   75] e0/N=-0.3125655917 rel_err=2.851e-07 var=2.890e-04 R_hat=1.0115
+[step  100] e0/N=-0.3125655550 rel_err=1.675e-07 var=9.329e-05 R_hat=1.0059
+[step  125] e0/N=-0.3125656411 rel_err=4.429e-07 var=6.050e-05 R_hat=1.0085
+[step  149] e0/N=-0.3125651156 rel_err=1.238e-06 var=2.154e-04 R_hat=1.0041
+[rate] steady-state 5255.2 ms/step (n_samples=4096, 32 chains)
+[final] e0_per_spin=-0.312565407957 +/- 9.48e-08  oracle=-0.312565502631  rel_err=3.029e-07  var=9.205e-05  R_hat=1.0022  n_samples_final=16384
+[time] wall=824.1s
+[out] wrote fA_N1024.json
+[out] saved params -> pf1024.mpack
++ python lmg_vmc.py --N 2048 --ansatz symmref --op fused --n_iter 5 --n_samples 4096 --n_chains 32 --lr 0.02 --progress_every 1 --n_samples_final 4096 --out probe_N2048.json
+[setup] LMG VMC  N=2048 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312532729957
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[op] fused collective operator: 3 connected configs/sample (vs 2049 generic)
+[ansatz] symmref  n_parameters=1185
+[run] n_iter=5 n_samples=4096 n_chains=32 lr=0.02 diag_shift=0.01
+[step    0] e0/N=-0.2629197978 rel_err=1.587e-01 var=3.236e+02 R_hat=1.0289
+[step    1] e0/N=-0.2909644518 rel_err=6.901e-02 var=1.112e+02 R_hat=1.0397
+[step    2] e0/N=-0.2939819680 rel_err=5.936e-02 var=6.156e+01 R_hat=1.0291
+[step    3] e0/N=-0.2960969888 rel_err=5.259e-02 var=3.951e+01 R_hat=1.0138
+[step    4] e0/N=-0.2974653605 rel_err=4.821e-02 var=3.280e+01 R_hat=1.0135
+[rate] steady-state 12702.5 ms/step (n_samples=4096, 32 chains)
+[final] e0_per_spin=-0.298722239400 +/- 5.45e-05  oracle=-0.312532729957  rel_err=4.419e-02  var=2.660e+01  R_hat=1.0080  n_samples_final=4096
+[time] wall=79.5s
+[out] wrote probe_N2048.json
++ python lmg_vmc.py --N 4096 --ansatz symmref --op fused --n_iter 5 --n_samples 4096 --n_chains 32 --lr 0.02 --progress_every 1 --n_samples_final 4096 --out probe_N4096.json
+[setup] LMG VMC  N=4096 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312516359647
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[op] fused collective operator: 3 connected configs/sample (vs 4097 generic)
+[ansatz] symmref  n_parameters=1185
+[run] n_iter=5 n_samples=4096 n_chains=32 lr=0.02 diag_shift=0.01
+[step    0] e0/N=-0.2597443439 rel_err=1.689e-01 var=9.692e+02 R_hat=1.0216
+[step    1] e0/N=-0.2971021998 rel_err=4.932e-02 var=1.190e+02 R_hat=1.0227
+[step    2] e0/N=-0.2977494756 rel_err=4.725e-02 var=6.500e+01 R_hat=1.0122
+[step    3] e0/N=-0.2989830331 rel_err=4.330e-02 var=5.382e+01 R_hat=1.0101
+[step    4] e0/N=-0.3000028246 rel_err=4.004e-02 var=4.552e+01 R_hat=1.0102
+[rate] steady-state 41482.2 ms/step (n_samples=4096, 32 chains)
+[final] e0_per_spin=-0.300826007111 +/- 2.72e-05  oracle=-0.312516359647  rel_err=3.741e-02  var=4.048e+01  R_hat=1.0109  n_samples_final=4096
+[time] wall=252.8s
+[out] wrote probe_N4096.json
++ python lmg_vmc.py --N 8192 --ansatz symmref --op fused --n_iter 5 --n_samples 4096 --n_chains 32 --lr 0.02 --progress_every 1 --n_samples_final 4096 --out probe_N8192.json
+[setup] LMG VMC  N=8192 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312508178492
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[op] fused collective operator: 3 connected configs/sample (vs 8193 generic)
+[ansatz] symmref  n_parameters=1185
+[run] n_iter=5 n_samples=4096 n_chains=32 lr=0.02 diag_shift=0.01
+[step    0] e0/N=-0.2575138823 rel_err=1.760e-01 var=3.451e+03 R_hat=1.0261
+[step    1] e0/N=-0.3008496580 rel_err=3.731e-02 var=9.556e+01 R_hat=1.0132
+[step    2] e0/N=-0.3016899711 rel_err=3.462e-02 var=7.574e+01 R_hat=1.0128
+[step    3] e0/N=-0.3024085118 rel_err=3.232e-02 var=7.039e+01 R_hat=1.0077
+[step    4] e0/N=-0.3030523632 rel_err=3.026e-02 var=5.990e+01 R_hat=1.0088
+[rate] steady-state 132254.1 ms/step (n_samples=4096, 32 chains)

@@ -1,0 +1,60 @@
+[sbatch] host=cpu2-26 cpus=32 job=10023452 2026-07-21T18:19:02+08:00
+[sbatch] jax devices [CpuDevice(id=0)]
++ python lmg_vmc.py --N 200 --ansatz symmref --n_iter 150 --n_samples 4096 --n_chains 32 --lr 0.05 --lr_final 0.005 --diag_shift 0.01 --progress_every 25 --save_params p200.mpack --out conv_N200.json
+[setup] LMG VMC  N=200 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312837192405
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[graph] complete K_200: 19900 edges (built in 0.0s)
+[ansatz] symmref  n_parameters=1185
+[run] n_iter=150 n_samples=4096 n_chains=32 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2823240855 rel_err=9.754e-02 var=1.180e+01 R_hat=1.0301
+[step   25] e0/N=-0.3126452875 rel_err=6.134e-04 var=4.450e-02 R_hat=1.0184
+[step   50] e0/N=-0.3128306170 rel_err=2.102e-05 var=1.554e-03 R_hat=1.0054
+[step   75] e0/N=-0.3128342940 rel_err=9.265e-06 var=2.370e-03 R_hat=1.0033
+[step  100] e0/N=-0.3128372331 rel_err=1.301e-07 var=1.135e-03 R_hat=1.0043
+[step  125] e0/N=-0.3128359239 rel_err=4.055e-06 var=9.441e-04 R_hat=1.0058
+[step  149] e0/N=-0.3128348325 rel_err=7.544e-06 var=1.179e-03 R_hat=1.0033
+[rate] steady-state 1087.7 ms/step (n_samples=4096, 32 chains)
+[final] e0_per_spin=-0.312834911680 +/- 1.20e-06  oracle=-0.312837192405  rel_err=7.290e-06  var=1.094e-03  R_hat=1.0006  n_samples_final=16384
+[time] wall=172.7s
+[out] wrote conv_N200.json
+[out] saved params -> p200.mpack
++ python lmg_vmc.py --N 800 --ansatz symmref --n_iter 150 --n_samples 4096 --n_chains 32 --lr 0.05 --lr_final 0.005 --diag_shift 0.01 --chunk_size 2048 --progress_every 25 --save_params p800.mpack --out conv_N800.json
+[setup] LMG VMC  N=800 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312583874035
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[graph] complete K_800: 319600 edges (built in 0.1s)
+[ansatz] symmref  n_parameters=1185
+[run] n_iter=150 n_samples=4096 n_chains=32 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2686293757 rel_err=1.406e-01 var=8.024e+01 R_hat=1.0298
+[step   25] e0/N=-0.3123059856 rel_err=8.890e-04 var=1.923e-01 R_hat=1.0140
+[step   50] e0/N=-0.3125726839 rel_err=3.580e-05 var=4.413e-03 R_hat=1.0161
+[step   75] e0/N=-0.3125831227 rel_err=2.404e-06 var=5.164e-04 R_hat=1.0114
+[step  100] e0/N=-0.3125833974 rel_err=1.525e-06 var=2.377e-04 R_hat=1.0038
+[step  125] e0/N=-0.3125839295 rel_err=1.774e-07 var=1.074e-04 R_hat=1.0033
+[step  149] e0/N=-0.3125838587 rel_err=4.906e-08 var=1.286e-04 R_hat=1.0036
+[rate] steady-state 10878.2 ms/step (n_samples=4096, 32 chains)
+[final] e0_per_spin=-0.312583803064 +/- 1.46e-07  oracle=-0.312583874035  rel_err=2.270e-07  var=1.833e-04  R_hat=1.0012  n_samples_final=16384
+[time] wall=1664.6s
+[out] wrote conv_N800.json
+[out] saved params -> p800.mpack
++ python lmg_vmc.py --N 1024 --ansatz symmref --n_iter 150 --n_samples 4096 --n_chains 32 --lr 0.05 --lr_final 0.005 --diag_shift 0.01 --chunk_size 1024 --progress_every 25 --save_params p1024.mpack --out conv_N1024.json
+[setup] LMG VMC  N=1024 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312565502631
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[graph] complete K_1024: 523776 edges (built in 0.2s)
+[ansatz] symmref  n_parameters=1185
+[run] n_iter=150 n_samples=4096 n_chains=32 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2667595095 rel_err=1.465e-01 var=1.142e+02 R_hat=1.0220
+[step   25] e0/N=-0.3123173946 rel_err=7.938e-04 var=2.222e-01 R_hat=1.0150
+[step   50] e0/N=-0.3125607178 rel_err=1.531e-05 var=5.486e-03 R_hat=1.0168
+[step   75] e0/N=-0.3125650037 rel_err=1.596e-06 var=3.163e-04 R_hat=1.0089
+[step  100] e0/N=-0.3125651868 rel_err=1.010e-06 var=1.376e-04 R_hat=1.0050
+[step  125] e0/N=-0.3125655380 rel_err=1.132e-07 var=1.061e-04 R_hat=1.0045
+[step  149] e0/N=-0.3125655382 rel_err=1.137e-07 var=8.002e-05 R_hat=1.0078
+[rate] steady-state 13476.7 ms/step (n_samples=4096, 32 chains)
+[final] e0_per_spin=-0.312565347252 +/- 7.23e-08  oracle=-0.312565502631  rel_err=4.971e-07  var=1.325e-04  R_hat=1.0014  n_samples_final=16384
+[time] wall=2061.6s
+[out] wrote conv_N1024.json
+[out] saved params -> p1024.mpack
+[sbatch] DONE 2026-07-21T19:24:04+08:00

@@ -1,0 +1,32 @@
+[sbatch] host=cpu2-26 cpus=32 job=10023420 2026-07-21T18:11:26+08:00
+[sbatch] jax devices [CpuDevice(id=0)]
++ python lmg_vmc.py --N 200 --ansatz symm --n_iter 130 --n_samples 4096 --n_chains 32 --lr 0.06 --lr_final 0.005 --diag_shift 0.01 --progress_every 30 --save_params p.mpack --out conv_N200.json
+[setup] LMG VMC  N=200 J=1.0 h=0.5 ansatz=symm dtype=real seed=0
+[oracle] e0_per_spin = -0.312837192405
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[graph] complete K_200: 19900 edges (built in 0.0s)
+[ansatz] symm  n_parameters=1185
+[run] n_iter=130 n_samples=4096 n_chains=32 lr=0.06 diag_shift=0.01
+[step    0] e0/N=-0.2512349350 rel_err=1.969e-01 var=1.146e-01 R_hat=1.0038
+[step   30] e0/N=-0.2720078713 rel_err=1.305e-01 var=1.712e+00 R_hat=1.0220
+[step   60] e0/N=-0.3059781423 rel_err=2.193e-02 var=8.421e-01 R_hat=1.0995
+[step   90] e0/N=-0.3119118377 rel_err=2.958e-03 var=1.324e-01 R_hat=1.0134
+[step  120] e0/N=-0.3124967036 rel_err=1.088e-03 var=5.544e-02 R_hat=1.0130
+[step  129] e0/N=-0.3125374788 rel_err=9.580e-04 var=4.987e-02 R_hat=1.0091
+[rate] steady-state 926.5 ms/step (n_samples=4096, 32 chains)
+[final] e0_per_spin=-0.312534257945 +/- 1.35e-05  oracle=-0.312837192405  rel_err=9.683e-04  var=5.153e-02  R_hat=1.0029  n_samples_final=16384
+[time] wall=128.8s
+[out] wrote conv_N200.json
+[out] saved params -> p.mpack
++ python lmg_vmc.py --N 800 --ansatz symm --init_params p.mpack --polarize 0.93 --n_iter 150 --n_samples 4096 --n_chains 32 --lr 0.03 --lr_final 0.004 --diag_shift 0.01 --chunk_size 2048 --progress_every 25 --save_params p.mpack --out conv_N800.json
+[setup] LMG VMC  N=800 J=1.0 h=0.5 ansatz=symm dtype=real seed=0
+[oracle] e0_per_spin = -0.312583874035
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[graph] complete K_800: 319600 edges (built in 0.1s)
+[ansatz] symm  n_parameters=1185
+[warm-start] loaded p.mpack
+[polarize] chains seeded at up-fraction 0.93 (shape (32, 800))
+[init] e0/N=-0.25032841 (oracle -0.31258387, R_hat 1.004)
+[run] n_iter=150 n_samples=4096 n_chains=32 lr=0.03 diag_shift=0.01
+[step    0] e0/N=-0.2503160315 rel_err=1.992e-01 var=1.120e-01 R_hat=1.0059
+slurmstepd: error: *** JOB 10023420 ON cpu2-26 CANCELLED AT 2026-07-21T18:17:07 ***

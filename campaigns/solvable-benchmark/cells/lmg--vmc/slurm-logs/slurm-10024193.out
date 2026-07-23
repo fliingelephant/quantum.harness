@@ -1,0 +1,55 @@
+[sbatch] host=cpu2-15 cpus=16 job=10024193 2026-07-21T09:02:17-04:00
++ python lmg_vmc.py --N 1024 --ansatz symmref --op fused --sweep_size 256 --n_iter 150 --n_samples 4096 --n_chains 32 --lr 0.05 --lr_final 0.005 --diag_shift 0.01 --progress_every 25 --out sw_N1024.json
+[setup] LMG VMC  N=1024 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312565502631
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[op] fused collective operator: 3 connected configs/sample (vs 1025 generic)
+[sampler] MetropolisLocal sweep_size=256 (default 1024)
+[ansatz] symmref  n_parameters=1185
+[run] n_iter=150 n_samples=4096 n_chains=32 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2757772531 rel_err=1.177e-01 var=4.276e+02 R_hat=1.1530
+[step   25] e0/N=-0.3109385258 rel_err=5.205e-03 var=1.439e+00 R_hat=1.0532
+[step   50] e0/N=-0.3125232699 rel_err=1.351e-04 var=2.954e-02 R_hat=1.0610
+[step   75] e0/N=-0.3125611148 rel_err=1.404e-05 var=1.685e-03 R_hat=1.0517
+[step  100] e0/N=-0.3125662644 rel_err=2.437e-06 var=2.878e-04 R_hat=1.0406
+[step  125] e0/N=-0.3125652133 rel_err=9.257e-07 var=1.997e-04 R_hat=1.0228
+[step  149] e0/N=-0.3125654093 rel_err=2.986e-07 var=2.424e-04 R_hat=1.0308
+[rate] steady-state 1460.0 ms/step (n_samples=4096, 32 chains)
+[final] e0_per_spin=-0.312565384949 +/- 1.86e-07  oracle=-0.312565502631  rel_err=3.765e-07  var=1.889e-04  R_hat=1.0050  tau_corr=1.07  n_samples_final=16384
+[time] wall=243.4s
+[out] wrote sw_N1024.json
++ python lmg_vmc.py --N 4096 --ansatz symmref --op fused --sweep_size 1024 --n_iter 150 --n_samples 4096 --n_chains 32 --lr 0.05 --lr_final 0.005 --diag_shift 0.01 --progress_every 25 --save_params pf4096.mpack --out conv_N4096.json
+[setup] LMG VMC  N=4096 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312516359647
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[op] fused collective operator: 3 connected configs/sample (vs 4097 generic)
+[sampler] MetropolisLocal sweep_size=1024 (default 4096)
+[ansatz] symmref  n_parameters=1185
+[run] n_iter=150 n_samples=4096 n_chains=32 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2709826827 rel_err=1.329e-01 var=7.627e+03 R_hat=1.1697
+[step   25] e0/N=-0.3096375419 rel_err=9.212e-03 var=7.622e+00 R_hat=1.0433
+[step   50] e0/N=-0.3124262482 rel_err=2.883e-04 var=3.075e-01 R_hat=1.0530
+[step   75] e0/N=-0.3125112958 rel_err=1.620e-05 var=1.605e-02 R_hat=1.0575
+[step  100] e0/N=-0.3125160079 rel_err=1.126e-06 var=2.407e-03 R_hat=1.0658
+[step  125] e0/N=-0.3125157424 rel_err=1.975e-06 var=8.709e-04 R_hat=1.0557
+[step  149] e0/N=-0.3125160836 rel_err=8.835e-07 var=5.788e-04 R_hat=1.0580
+[rate] steady-state 14575.4 ms/step (n_samples=4096, 32 chains)
+[final] e0_per_spin=-0.312516365610 +/- 1.19e-07  oracle=-0.312516359647  rel_err=1.908e-08  var=5.195e-04  R_hat=1.0163  tau_corr=3.26  n_samples_final=16384
+[time] wall=2238.3s
+[out] wrote conv_N4096.json
+[out] saved params -> pf4096.mpack
++ python lmg_vmc.py --N 8192 --ansatz symmref --op fused --sweep_size 2048 --n_iter 150 --n_samples 4096 --n_chains 32 --lr 0.05 --lr_final 0.005 --diag_shift 0.01 --progress_every 25 --save_params pf8192.mpack --out conv_N8192.json
+[setup] LMG VMC  N=8192 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312508178492
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[op] fused collective operator: 3 connected configs/sample (vs 8193 generic)
+[sampler] MetropolisLocal sweep_size=2048 (default 8192)
+[ansatz] symmref  n_parameters=1185
+[run] n_iter=150 n_samples=4096 n_chains=32 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2698338923 rel_err=1.366e-01 var=3.229e+04 R_hat=1.1874
+[step   25] e0/N=-0.3108148382 rel_err=5.419e-03 var=9.767e+00 R_hat=1.0659
+[step   50] e0/N=-0.3124671969 rel_err=1.311e-04 var=2.987e-01 R_hat=1.0579
+[step   75] e0/N=-0.3125055200 rel_err=8.507e-06 var=1.504e-02 R_hat=1.0574
+[step  100] e0/N=-0.3125076619 rel_err=1.653e-06 var=2.307e-03 R_hat=1.0599
+[step  125] e0/N=-0.3125080954 rel_err=2.660e-07 var=8.133e-04 R_hat=1.0452
+slurmstepd: error: *** JOB 10024193 ON cpu2-15 CANCELLED AT 2026-07-21T11:47:44 DUE TO TIME LIMIT ***
