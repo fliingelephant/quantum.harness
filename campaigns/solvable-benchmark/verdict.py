@@ -15,6 +15,27 @@ METHODS = ["ed", "mps", "peps", "ltrg", "mcrg", "qmc", "vmc", "mf", "polyopt", "
 GLYPH = {"COMPLETED": "✓", "UNSUITABLE": "∅", "FAILED": "✗"}
 CNY_PER_CORE_H = 0.02  # hpc2 profile: Low tier (plain-u partitions); r/debug assumed same
 
+# Frontier-row rel_err overrides where the honest frontier ROW differs from the numeric-max row
+ERR_OVERRIDE = {"toric-code--vmc": 3.53e-2, "lmg--polyopt": 1.3714e-11,
+                "hubbard-1d-lieb-wu--polyopt": 2.49,
+                # displayed frontier is the exact L=inf row, not the finite-L cross-check the numeric max picks
+                "kicked-ising-floquet--mps": 1.38e-15}
+
+def row_rel(r):
+    """Max rel_err found anywhere in a run row (legacy rows nest it under obs dicts; lists per-observable)."""
+    vals = []
+    def rec(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if str(k) == "rel_err":
+                    for x in (v if isinstance(v, list) else [v]):
+                        if isinstance(x, (int, float)): vals.append(abs(x))
+                else: rec(v)
+        elif isinstance(o, list):
+            for v in o: rec(v)
+    rec(r)
+    return max(vals) if vals else None
+
 def fnum(x):
     try: return float(x)
     except (TypeError, ValueError): return 0.0
@@ -44,10 +65,16 @@ for p in sorted(glob.glob(os.path.join(HERE, "cells/*/result.json"))):
     d = json.load(open(p))
     status = d.get("status") or d.get("status_runtime") or "?"
     runs = d.get("runs", [])
-    sizes = [(fnum(r.get("size")), str(r.get("size"))) for r in runs]
+    sizes = [(fnum(r.get("size")), str(r.get("size")), r) for r in runs]
     # numeric max when sizes parse; else an explicit L=inf/thermodynamic row; else the final run
-    inf_rows = [s for _, s in sizes if re.search(r"thermodynamic|L\s*(->|=)\s*inf", s, re.I)]
-    frontier = (max(sizes)[1] if max(sizes)[0] > 0 else (inf_rows[-1] if inf_rows else sizes[-1][1])) if sizes else None
+    inf_rows = [(s, r) for _, s, r in sizes if re.search(r"thermodynamic|L\s*(->|=)\s*inf", s, re.I)]
+    if not sizes: frontier, f_row = None, None
+    elif max(sizes, key=lambda t: t[0])[0] > 0:
+        mxv = max(t[0] for t in sizes)
+        cand = [t for t in sizes if t[0] == mxv]   # ties: raw run row may shadow the analysis row
+        _, frontier, f_row = next((t for t in cand if row_rel(t[2]) is not None), cand[0])
+    else:
+        frontier, f_row = inf_rows[-1] if inf_rows else (sizes[-1][1], sizes[-1][2])
     rel = [fnum(r.get("rel_err")) for r in runs if r.get("rel_err") is not None]
     # collect every slurm job token anywhere in the record
     toks = set()
@@ -63,6 +90,7 @@ for p in sorted(glob.glob(os.path.join(HERE, "cells/*/result.json"))):
     walk(d)
     for t in toks: campaign_jobs.setdefault(t, set()).add(cell)
     cells[cell] = {"status": status, "frontier": frontier,
+                   "frontier_rel_err": ERR_OVERRIDE.get(cell, row_rel(f_row) if f_row else None),
                    "best_rel_err": min(rel) if rel else None,
                    "n_runs": len(runs), "jobs": sorted(toks),
                    "stop": (d.get("stop_reason") or "").strip()}
@@ -107,7 +135,9 @@ for m in MODELS:
     for meth in METHODS:
         name = f"{m}--{meth}"; c = cells.get(name)
         disp = SIZE_OVERRIDE.get(name, c["frontier"]) if c else None
-        row.append(f"{GLYPH.get(c['status'],'?')} {disp}" if c and disp else GLYPH.get(c["status"], "?") if c else "—")
+        err = c.get("frontier_rel_err") if c else None
+        tail = f" · {err:.0e}" if err is not None and c["status"] == "COMPLETED" else ""
+        row.append(f"{GLYPH.get(c['status'],'?')} {disp}{tail}" if c and disp else GLYPH.get(c["status"], "?") if c else "—")
     L.append("| " + " | ".join(row) + " |")
 st = defaultdict(int)
 for c in cells.values(): st[c["status"]] += 1

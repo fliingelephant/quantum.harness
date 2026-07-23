@@ -3,6 +3,7 @@
   "aklt-chain--ed": {
    "status": "COMPLETED",
    "frontier": "20",
+   "frontier_rel_err": 4.996e-16,
    "best_rel_err": 4.996e-16,
    "n_runs": 3,
    "jobs": [
@@ -14,6 +15,7 @@
   "aklt-chain--ltrg": {
    "status": "COMPLETED",
    "frontier": "L=2^30=1073741824 sites (thermodynamic, binary-exponentiated transfer trace), beta=96, Dc=120, tau->0 {0.1,0.05,0.025}",
+   "frontier_rel_err": 1.7880052938235025e-08,
    "best_rel_err": 1.630129364826871e-11,
    "n_runs": 8,
    "jobs": [
@@ -28,6 +30,7 @@
   "aklt-chain--mcrg": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -36,6 +39,7 @@
   "aklt-chain--mf": {
    "status": "COMPLETED",
    "frontier": "3200000000",
+   "frontier_rel_err": 0.5000000000000325,
    "best_rel_err": 0.5,
    "n_runs": 2,
    "jobs": [
@@ -49,6 +53,7 @@
   "aklt-chain--mps": {
    "status": "COMPLETED",
    "frontier": "thermodynamic-limit uniform MPS (VUMPS), D=8",
+   "frontier_rel_err": 1.6653345369377348e-16,
    "best_rel_err": 1.6653345369377348e-16,
    "n_runs": 12,
    "jobs": [
@@ -60,6 +65,7 @@
   "aklt-chain--peps": {
    "status": "COMPLETED",
    "frontier": "thermodynamic-limit AKLT iPEPS (decoupled-chains, D=2), transfer matrix",
+   "frontier_rel_err": 1.6237011735142914e-15,
    "best_rel_err": 0.0,
    "n_runs": 26,
    "jobs": [
@@ -71,6 +77,7 @@
   "aklt-chain--polyopt": {
    "status": "COMPLETED",
    "frontier": "32768",
+   "frontier_rel_err": 0.12499998802180479,
    "best_rel_err": 0.12499998802180479,
    "n_runs": 3,
    "jobs": [
@@ -82,6 +89,7 @@
   "aklt-chain--qcs": {
    "status": "COMPLETED",
    "frontier": "16384",
+   "frontier_rel_err": 1.1657341758564144e-14,
    "best_rel_err": 1.9984014443252818e-15,
    "n_runs": 16,
    "jobs": [
@@ -102,6 +110,7 @@
   "aklt-chain--qmc": {
    "status": "COMPLETED",
    "frontier": "16",
+   "frontier_rel_err": 0.04622,
    "best_rel_err": 0.00544,
    "n_runs": 5,
    "jobs": [
@@ -115,6 +124,7 @@
   "aklt-chain--vmc": {
    "status": "COMPLETED",
    "frontier": "16",
+   "frontier_rel_err": 0.07753018440208209,
    "best_rel_err": 0.0329945878974649,
    "n_runs": 3,
    "jobs": [
@@ -128,6 +138,7 @@
   "hubbard-1d-lieb-wu--ed": {
    "status": "COMPLETED",
    "frontier": "20",
+   "frontier_rel_err": 0.0026534552194332544,
    "best_rel_err": null,
    "n_runs": 13,
    "jobs": [
@@ -150,6 +161,7 @@
   "hubbard-1d-lieb-wu--ltrg": {
    "status": "COMPLETED",
    "frontier": "L=8192 (thermodynamic), Dc=150, tau=0.025, beta=48 (deepest reach)",
+   "frontier_rel_err": 0.00844,
    "best_rel_err": 2.3e-05,
    "n_runs": 6,
    "jobs": [
@@ -163,6 +175,7 @@
   "hubbard-1d-lieb-wu--mcrg": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -171,6 +184,7 @@
   "hubbard-1d-lieb-wu--mf": {
    "status": "COMPLETED",
    "frontier": "2200000000000",
+   "frontier_rel_err": 0.18235798,
    "best_rel_err": 0.18235798,
    "n_runs": 2,
    "jobs": [
@@ -182,6 +196,7 @@
   "hubbard-1d-lieb-wu--mps": {
    "status": "COMPLETED",
    "frontier": "256",
+   "frontier_rel_err": 2.659839367642479e-06,
    "best_rel_err": 2.659839367642479e-06,
    "n_runs": 2,
    "jobs": [
@@ -197,6 +212,7 @@
   "hubbard-1d-lieb-wu--peps": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -205,6 +221,7 @@
   "hubbard-1d-lieb-wu--polyopt": {
    "status": "COMPLETED",
    "frontier": "32768",
+   "frontier_rel_err": 2.49,
    "best_rel_err": 2.4859639429881013,
    "n_runs": 7,
    "jobs": [
@@ -221,6 +238,7 @@
   "hubbard-1d-lieb-wu--qcs": {
    "status": "COMPLETED",
    "frontier": "14",
+   "frontier_rel_err": 0.24642077914565208,
    "best_rel_err": 0.010433247801795786,
    "n_runs": 7,
    "jobs": [
@@ -236,6 +254,7 @@
   "hubbard-1d-lieb-wu--qmc": {
    "status": "COMPLETED",
    "frontier": "254",
+   "frontier_rel_err": 0.0020609850228313848,
    "best_rel_err": 0.00032759870456817254,
    "n_runs": 5,
    "jobs": [
@@ -251,6 +270,7 @@
   "hubbard-1d-lieb-wu--vmc": {
    "status": "FAILED",
    "frontier": "24",
+   "frontier_rel_err": 0.06532127520151687,
    "best_rel_err": null,
    "n_runs": 14,
    "jobs": [
@@ -274,6 +294,7 @@
   "ising-2d-onsager--ed": {
    "status": "COMPLETED",
    "frontier": "5",
+   "frontier_rel_err": 0.002363988988513908,
    "best_rel_err": null,
    "n_runs": 10,
    "jobs": [
@@ -293,6 +314,7 @@
   "ising-2d-onsager--ltrg": {
    "status": "COMPLETED",
    "frontier": "1024",
+   "frontier_rel_err": 0.001973347889449415,
    "best_rel_err": null,
    "n_runs": 23,
    "jobs": [
@@ -325,6 +347,7 @@
   "ising-2d-onsager--mcrg": {
    "status": "COMPLETED",
    "frontier": "6561",
+   "frontier_rel_err": 0.000978320562024848,
    "best_rel_err": 5.2684648897856806e-05,
    "n_runs": 12,
    "jobs": [
@@ -346,6 +369,7 @@
   "ising-2d-onsager--mf": {
    "status": "COMPLETED",
    "frontier": "32768",
+   "frontier_rel_err": 0.762747174039086,
    "best_rel_err": null,
    "n_runs": 4,
    "jobs": [
@@ -359,6 +383,7 @@
   "ising-2d-onsager--mps": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -367,6 +392,7 @@
   "ising-2d-onsager--peps": {
    "status": "COMPLETED",
    "frontier": "160",
+   "frontier_rel_err": 0.000205237012702649,
    "best_rel_err": null,
    "n_runs": 13,
    "jobs": [
@@ -389,6 +415,7 @@
   "ising-2d-onsager--polyopt": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -397,6 +424,7 @@
   "ising-2d-onsager--qcs": {
    "status": "FAILED",
    "frontier": "4",
+   "frontier_rel_err": 0.022024128335963407,
    "best_rel_err": null,
    "n_runs": 5,
    "jobs": [
@@ -411,6 +439,7 @@
   "ising-2d-onsager--qmc": {
    "status": "COMPLETED",
    "frontier": "256",
+   "frontier_rel_err": 0.0015805951282045064,
    "best_rel_err": null,
    "n_runs": 6,
    "jobs": [
@@ -426,6 +455,7 @@
   "ising-2d-onsager--vmc": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -434,6 +464,7 @@
   "kicked-ising-floquet--ed": {
    "status": "COMPLETED",
    "frontier": "18",
+   "frontier_rel_err": 0.01332964197391906,
    "best_rel_err": 0.01332964197391906,
    "n_runs": 2,
    "jobs": [
@@ -450,6 +481,7 @@
   "kicked-ising-floquet--ltrg": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -458,6 +490,7 @@
   "kicked-ising-floquet--mcrg": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -466,6 +499,7 @@
   "kicked-ising-floquet--mf": {
    "status": "COMPLETED",
    "frontier": "760",
+   "frontier_rel_err": 1.14e-13,
    "best_rel_err": 1.8e-15,
    "n_runs": 7,
    "jobs": [
@@ -478,6 +512,7 @@
   "kicked-ising-floquet--mps": {
    "status": "COMPLETED",
    "frontier": "2048",
+   "frontier_rel_err": 1.38e-15,
    "best_rel_err": 0.0,
    "n_runs": 3,
    "jobs": [
@@ -490,6 +525,7 @@
   "kicked-ising-floquet--peps": {
    "status": "COMPLETED",
    "frontier": "L->inf, t=11 (LARGEST; TM dim 4^11=4194304, V0 C(22,11)=705432)",
+   "frontier_rel_err": 3.2e-11,
    "best_rel_err": 1.6e-13,
    "n_runs": 6,
    "jobs": [
@@ -505,6 +541,7 @@
   "kicked-ising-floquet--polyopt": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -513,6 +550,7 @@
   "kicked-ising-floquet--qcs": {
    "status": "COMPLETED",
    "frontier": "1000000000",
+   "frontier_rel_err": 3.11e-06,
    "best_rel_err": 1.1e-10,
    "n_runs": 8,
    "jobs": [
@@ -526,6 +564,7 @@
   "kicked-ising-floquet--qmc": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -534,6 +573,7 @@
   "kicked-ising-floquet--vmc": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -542,6 +582,7 @@
   "lmg--ed": {
    "status": "COMPLETED",
    "frontier": "1000000000",
+   "frontier_rel_err": 0.0,
    "best_rel_err": 0.0,
    "n_runs": 4,
    "jobs": [
@@ -562,6 +603,7 @@
   "lmg--ltrg": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -570,6 +612,7 @@
   "lmg--mcrg": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -578,6 +621,7 @@
   "lmg--mf": {
    "status": "COMPLETED",
    "frontier": "25000000000",
+   "frontier_rel_err": 8.574652e-12,
    "best_rel_err": 0.0,
    "n_runs": 5,
    "jobs": [
@@ -591,6 +635,7 @@
   "lmg--mps": {
    "status": "COMPLETED",
    "frontier": "131072",
+   "frontier_rel_err": 1.8655269017645607e-12,
    "best_rel_err": 5.328791551322549e-16,
    "n_runs": 14,
    "jobs": [
@@ -603,6 +648,7 @@
   "lmg--peps": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -611,6 +657,7 @@
   "lmg--polyopt": {
    "status": "COMPLETED",
    "frontier": "1000000000000",
+   "frontier_rel_err": 1.3714e-11,
    "best_rel_err": 2.398792275925584e-12,
    "n_runs": 11,
    "jobs": [
@@ -624,6 +671,7 @@
   "lmg--qcs": {
    "status": "COMPLETED",
    "frontier": "429000000",
+   "frontier_rel_err": 3.3483793498911986e-11,
    "best_rel_err": 3.3483793498911986e-11,
    "n_runs": 4,
    "jobs": [
@@ -636,6 +684,7 @@
   "lmg--qmc": {
    "status": "COMPLETED",
    "frontier": "300000",
+   "frontier_rel_err": 2.44e-05,
    "best_rel_err": 2.44e-05,
    "n_runs": 6,
    "jobs": [
@@ -655,6 +704,7 @@
   "lmg--vmc": {
    "status": "COMPLETED",
    "frontier": "16384",
+   "frontier_rel_err": 1.703e-08,
    "best_rel_err": 1.703e-08,
    "n_runs": 10,
    "jobs": [
@@ -675,6 +725,7 @@
   "tfim-chain--ed": {
    "status": "COMPLETED",
    "frontier": "34",
+   "frontier_rel_err": 1.3702447497196346e-12,
    "best_rel_err": 1.220263784389623e-15,
    "n_runs": 2,
    "jobs": [
@@ -687,6 +738,7 @@
   "tfim-chain--ltrg": {
    "status": "COMPLETED",
    "frontier": "1048576",
+   "frontier_rel_err": 3.4172e-05,
    "best_rel_err": 2.0674e-07,
    "n_runs": 4,
    "jobs": [
@@ -699,6 +751,7 @@
   "tfim-chain--mcrg": {
    "status": "COMPLETED",
    "frontier": "9",
+   "frontier_rel_err": 0.21985384145449338,
    "best_rel_err": null,
    "n_runs": 3,
    "jobs": [
@@ -711,6 +764,7 @@
   "tfim-chain--mf": {
    "status": "COMPLETED",
    "frontier": "1073741824",
+   "frontier_rel_err": 0.018252296485601425,
    "best_rel_err": null,
    "n_runs": 5,
    "jobs": [
@@ -725,6 +779,7 @@
   "tfim-chain--mps": {
    "status": "COMPLETED",
    "frontier": "256",
+   "frontier_rel_err": 3.721904474225011e-12,
    "best_rel_err": null,
    "n_runs": 10,
    "jobs": [
@@ -744,6 +799,7 @@
   "tfim-chain--peps": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -752,6 +808,7 @@
   "tfim-chain--polyopt": {
    "status": "COMPLETED",
    "frontier": "114688",
+   "frontier_rel_err": 0.570796325019838,
    "best_rel_err": null,
    "n_runs": 26,
    "jobs": [
@@ -787,6 +844,7 @@
   "tfim-chain--qcs": {
    "status": "COMPLETED",
    "frontier": "1024",
+   "frontier_rel_err": 0.008497155186520224,
    "best_rel_err": 0.008497155186520224,
    "n_runs": 5,
    "jobs": [
@@ -803,6 +861,7 @@
   "tfim-chain--qmc": {
    "status": "COMPLETED",
    "frontier": "128",
+   "frontier_rel_err": 5.985677546336448e-05,
    "best_rel_err": null,
    "n_runs": 14,
    "jobs": [
@@ -826,6 +885,7 @@
   "tfim-chain--vmc": {
    "status": "COMPLETED",
    "frontier": "128",
+   "frontier_rel_err": 0.003371330462930409,
    "best_rel_err": null,
    "n_runs": 8,
    "jobs": [
@@ -843,6 +903,7 @@
   "toric-code--ed": {
    "status": "COMPLETED",
    "frontier": "50",
+   "frontier_rel_err": 6.88160639583657e-12,
    "best_rel_err": 0.0,
    "n_runs": 7,
    "jobs": [
@@ -855,6 +916,7 @@
   "toric-code--ltrg": {
    "status": "COMPLETED",
    "frontier": "1568",
+   "frontier_rel_err": 3.2314e-14,
    "best_rel_err": 1.9704e-16,
    "n_runs": 13,
    "jobs": [
@@ -869,6 +931,7 @@
   "toric-code--mcrg": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -877,6 +940,7 @@
   "toric-code--mf": {
    "status": "COMPLETED",
    "frontier": "15488000000",
+   "frontier_rel_err": 0.5,
    "best_rel_err": 0.5,
    "n_runs": 3,
    "jobs": [
@@ -890,6 +954,7 @@
   "toric-code--mps": {
    "status": "COMPLETED",
    "frontier": "9",
+   "frontier_rel_err": 5.522e-12,
    "best_rel_err": 0.0,
    "n_runs": 6,
    "jobs": [
@@ -902,6 +967,7 @@
   "toric-code--peps": {
    "status": "COMPLETED",
    "frontier": "thermodynamic-limit iPEPS, chi_env=512",
+   "frontier_rel_err": 2.220446049250313e-16,
    "best_rel_err": 0.0,
    "n_runs": 9,
    "jobs": [
@@ -913,6 +979,7 @@
   "toric-code--polyopt": {
    "status": "COMPLETED",
    "frontier": "112",
+   "frontier_rel_err": 1.0989953391771223e-10,
    "best_rel_err": 1.0967438068831825e-10,
    "n_runs": 13,
    "jobs": [
@@ -929,6 +996,7 @@
   "toric-code--qcs": {
    "status": "COMPLETED",
    "frontier": "576",
+   "frontier_rel_err": 0.0,
    "best_rel_err": 0.0,
    "n_runs": 5,
    "jobs": [
@@ -942,6 +1010,7 @@
   "toric-code--qmc": {
    "status": "UNSUITABLE",
    "frontier": null,
+   "frontier_rel_err": null,
    "best_rel_err": null,
    "n_runs": 0,
    "jobs": [],
@@ -950,6 +1019,7 @@
   "toric-code--vmc": {
    "status": "COMPLETED",
    "frontier": "72",
+   "frontier_rel_err": 0.0353,
    "best_rel_err": 0.0011257175220359035,
    "n_runs": 5,
    "jobs": [
@@ -965,8 +1035,8 @@
  "spend_by_partition": {
   "i64m512r": 520.54,
   "debug": 197.64,
-  "i64m512u": 813.58,
   "i96m3tu": 359.01,
+  "i64m512u": 813.58,
   "a128m512u": 590.76,
   "i64m1tga40u": 0.0
  },
