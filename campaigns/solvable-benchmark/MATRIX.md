@@ -4,13 +4,13 @@ Status: ✓ COMPLETED · ∅ UNSUITABLE (method cannot express the observable/mo
 
 | model \ method | ed | mps | peps | ltrg | mcrg | qmc | vmc | mf | polyopt | qcs |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **tfim** | ✓ 34 | ✓ 256 | ∅ | ✓ 1048576 | ✓ 9 | ✓ 128 | ✓ 128 | ✓ 1073741824 | ✓ 114688 | ✓ 1024 |
-| **onsager** | ✓ 5 | ∅ | ✓ 160 | ✓ 1024 | ✓ 6561 | ✓ 256 | ∅ | ✓ 32768 | ∅ | ✗ 4 |
-| **toric** | ✓ 50 | ✓ 9 | ✓ thermodynamic-limit iPEPS, chi_env=512 | ✓ 1568 | ∅ | ∅ | ✓ 72 | ✓ 15488000000 | ✓ 112 | ✓ 576 |
-| **aklt** | ✓ 20 | ✓ thermodynamic-limit uniform MPS (VUMPS), D=8 | ✓ thermodynamic-limit AKLT iPEPS (decoupled-chains, D=2), transfer matrix | ✓ L=2^30=1073741824 sites (thermodynamic, binary-exponentiated transfer trace), beta=96, Dc=120, tau->0 {0.1,0.05,0.025} | ∅ | ✓ 16 | ✓ 16 | ✓ 3200000000 | ✓ 32768 | ✓ 16384 |
-| **hubbard** | ✓ 20 | ✓ 256 | ∅ | ✓ L=8192 (thermodynamic), Dc=150, tau=0.025, beta=48 (deepest reach) | ∅ | ✓ 254 | ✗ 24 | ✓ 2200000000000 | ✓ 32768 | ✓ 14 |
-| **lmg** | ✓ 1000000000 | ✓ 131072 | ∅ | ∅ | ∅ | ✓ 300000 | ✓ 16384 | ✓ 25000000000 | ✓ 1000000000000 | ✓ 429000000 |
-| **kicked** | ✓ 18 | ✓ 2048 | ✓ L->inf, t=11 (LARGEST; TM dim 4^11=4194304, V0 C(22,11)=705432) | ∅ | ∅ | ∅ | ∅ | ✓ 760 | ∅ | ✓ 1000000000 |
+| **tfim** (L sites) | ✓ 34 | ✓ 256 | ∅ | ✓ 1048576 | ✓ 9 | ✓ 128 | ✓ 128 | ✓ 1073741824 | ✓ 114688 | ✓ 1024 |
+| **onsager** (L (L×L)) | ✓ 5 | ∅ | ✓ 160 | ✓ 1024 | ✓ 6561 | ✓ 256 | ∅ | ✓ 32768 | ∅ | ✗ 4 |
+| **toric** (L (L×L, 2L² qubits)) | ✓ 5 | ✓ 9 | ✓ ∞ | ✓ 28 | ∅ | ∅ | ✓ 5 | ✓ 88000 | ✓ 112 | ✓ 576 |
+| **aklt** (L sites) | ✓ 20 | ✓ ∞ | ✓ ∞ | ✓ 1073741824 | ∅ | ✓ 16 | ✓ 16 | ✓ 3200000000 | ✓ 32768 | ✓ 16384 |
+| **hubbard** (L sites) | ✓ 20 | ✓ 256 | ∅ | ✓ 8192 | ∅ | ✓ 254 | ✗ 24 | ✓ 2200000000000 | ✓ 16384 | ✓ 14 |
+| **lmg** (N spins) | ✓ 1000000000 | ✓ 131072 | ∅ | ∅ | ∅ | ✓ 300000 | ✓ 16384 | ✓ 25000000000 | ✓ 100000000000 | ✓ 429000000 |
+| **kicked** (L qubits) | ✓ 18 | ✓ ∞ | ✓ ∞ (t=11) | ∅ | ∅ | ∅ | ∅ | ✓ 760 | ∅ | ✓ 1000000000 |
 
 **70 cells:** 51 COMPLETED, 2 FAILED, 17 UNSUITABLE
 

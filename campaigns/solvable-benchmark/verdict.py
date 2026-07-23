@@ -85,15 +85,29 @@ cny = total_core_h * CNY_PER_CORE_H
 short = {"tfim-chain": "tfim", "ising-2d-onsager": "onsager", "toric-code": "toric",
          "aklt-chain": "aklt", "hubbard-1d-lieb-wu": "hubbard", "lmg": "lmg",
          "kicked-ising-floquet": "kicked"}
+UNIT = {"tfim-chain": "L sites", "ising-2d-onsager": "L (L×L)", "toric-code": "L (L×L, 2L² qubits)",
+        "aklt-chain": "L sites", "hubbard-1d-lieb-wu": "L sites", "lmg": "N spins",
+        "kicked-ising-floquet": "L qubits"}
+# Uniform-unit display overrides: qubit/mode counts -> linear L / sites; string labels -> L;
+# lmg--polyopt: rigorous frontier N=1e11 (its 1e12 rows are residual-saturated, non-rigorous).
+SIZE_OVERRIDE = {
+    "toric-code--ed": "5", "toric-code--ltrg": "28", "toric-code--vmc": "5",
+    "toric-code--mf": "88000", "toric-code--peps": "∞",
+    "aklt-chain--mps": "∞", "aklt-chain--peps": "∞", "aklt-chain--ltrg": "1073741824",
+    "hubbard-1d-lieb-wu--polyopt": "16384", "hubbard-1d-lieb-wu--ltrg": "8192",
+    "kicked-ising-floquet--mps": "∞", "kicked-ising-floquet--peps": "∞ (t=11)",
+    "lmg--polyopt": "100000000000",
+}
 L = ["# Solvable-Benchmark Campaign — Final Matrix (70 cells)", "",
      "Status: ✓ COMPLETED · ∅ UNSUITABLE (method cannot express the observable/model) · ✗ FAILED (software route broke)", "",
      "| model \\ method | " + " | ".join(METHODS) + " |",
      "|---|" + "---|" * len(METHODS)]
 for m in MODELS:
-    row = [f"**{short[m]}**"]
+    row = [f"**{short[m]}** ({UNIT[m]})"]
     for meth in METHODS:
-        c = cells.get(f"{m}--{meth}")
-        row.append(f"{GLYPH.get(c['status'],'?')} {c['frontier']}" if c and c["frontier"] else GLYPH.get(c["status"], "?") if c else "—")
+        name = f"{m}--{meth}"; c = cells.get(name)
+        disp = SIZE_OVERRIDE.get(name, c["frontier"]) if c else None
+        row.append(f"{GLYPH.get(c['status'],'?')} {disp}" if c and disp else GLYPH.get(c["status"], "?") if c else "—")
     L.append("| " + " | ".join(row) + " |")
 st = defaultdict(int)
 for c in cells.values(): st[c["status"]] += 1
