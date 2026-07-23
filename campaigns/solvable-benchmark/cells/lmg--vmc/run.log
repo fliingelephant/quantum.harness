@@ -1,0 +1,122 @@
+# lmg--vmc run log (chronological)
+
+Model: LMG H = -(J/N) S_x^2 - h S_z, J=1, h=0.5 (broken phase). Observable: e0_per_spin.
+Construction: global spin rotation x<->z (spectrum-preserving) => fully-connected TFIM
+H' = -J/4 - (J/(2N)) sum_{i<j} sz_i sz_j - (h/2) sum_i sx_i, i.e. NetKet Ising on the
+complete graph K_N with J_nk=-J/(2N), h_nk=h/2, E0 shifted by -J/4. Stoquastic, GS
+positive & permutation-symmetric => real ansatz; collective sector => O(1)-parameter
+permutation-invariant ansatz.
+
+Software: NetKet 3.22.3 / JAX 0.10.2, CPU, cell-private uv venv (python 3.11.15) at
+hpc2:~/harness-runs/lmg--vmc. All benchmark compute via scripts/harness_slurm.sh on
+partition i64m512r (idle capacity; same default billing weights as i64m512u — checked
+via scontrol: no TRESBillingWeights on either; debug 16-CPU QOS was saturated by
+sibling cells, i64m512u backlogged ~21 h).
+
+## Timeline (all times cluster-side)
+
+1. Job 10023229 (debug, 16c): validation seq. PENDING on QOSMaxCpuPerUserLimit
+   (sibling cell held the full 16-CPU debug QOS with a dependency chain) -> cancelled
+   before start (0 core-h).
+2. Job 10023260 (i64m512u, 16c): same seq as a queue race. est start next-day
+   -> cancelled before start (0 core-h).
+3. Job 10023271 (i64m512r, 16c, COMPLETED, 1:46): bug gate + rate probes.
+   - N=12 (ansatz `symm`): exact-diag of the NetKet-built H' == oracle to rel_err 0
+     (BUG GATE PASS); VMC converged, rel_err 2.9e-4.
+   - N=100: rel_err 3.8e-5. N=200 (60 iters): NOT converged (2.6e-2) — iteration
+     shortfall at the cold-start ordering plateau, diagnosed below.
+4. Job 10023306 (i64m512r, 32c, CANCELLED 11:04): cold `symm` ladder. N=200 with 350
+   iters converged to rel_err 1.3e-6 (931 ms/step steady-state) but N=400 showed the
+   cold-start ordering phase slows with N (step 50 still at 1.2e-1). Cancelled to
+   redesign; N=200 banked.
+5. Job 10023385 (i64m512r, 32c, CANCELLED 3:53): warm-start ladder (params from
+   N=200). Transfer FAILED for the unscaled `symm` ansatz: at N=800 the loaded
+   params gave a disordered init (-0.250) — a symmetric per-config log-amplitude is
+   extensive (log psi ~ N phi(m)), so O(1)-output params do not transfer across N.
+6. Job 10023407 (i64m512r, 32c, CANCELLED 1:26): polarized-chain test with COLD
+   ansatz: chains washed back to m~0 (entropy wins when |psi|^2 is flat) — polarize
+   helps only paired with an ordered ansatz.
+7. Job 10023420 (i64m512r, 32c, CANCELLED 5:42): warm+polarize together: N=200
+   cold re-banked (9.7e-4), but N=800 init still disordered — confirms the ansatz
+   SCALE, not the chains, is the blocker. => designed `symmref`:
+   log psi = -1/2 log C(N,k) + N * MLP(m, m^2)  (exact Dicke/binomial reference
+   cancels the entropic density of states; N-scaled MLP = O(1) collective rate
+   function, N-transferable by construction).
+8. Job 10023452 (i64m512r, 32c, COMPLETED 1:05:02): cold `symmref` ladder, 150 iters,
+   4096 samples, 32 chains, lr 0.05->0.005 cosine, diag_shift 0.01.
+   - N=200:  rel_err 7.3e-6  (1.09 s/step)
+   - N=800:  rel_err 2.3e-7  (10.9 s/step)
+   - N=1024: rel_err 5.0e-7  (13.5 s/step)
+   N-INDEPENDENT convergence (~100-125 iters at every size): the entropic ordering
+   bottleneck is gone; cost is per-step only. (Session gap: API limit reset here.)
+9. Job 10024070 (i64m512r, 16c, COMPLETED ~35 min): fused-operator validation+rates.
+   Fused op = grouped connected configs (3 vs N+1): all k up-flips share one
+   amplitude under a permutation-symmetric ansatz (exact identity; the standard
+   symmetric-ansatz local-energy grouping, cf. Carleo-Troyer App. C cached updates).
+   - op_gate N=200: mean(ising) == mean(fused) rel_diff 0.0 (bit-identical), var
+     rel_diff 1.2e-15. PASS.
+   - op_gate N=1024: rel_diff 4.2e-16. PASS.
+   - fused N=200 converged 6.0e-6 (0.70 s/step); N=1024 converged 3.0e-7
+     (5.26 s/step vs 13.5 generic).
+   - rate probes (full sweep, 4096 samples): N=2048 12.7 s, N=4096 41.5 s,
+     N=8192 132.3 s/step -> sampler O(N^2) dominates; exponent ~1.7 in this range.
+10. Job 10024193 (i64m512r, 16c): sweep_size=N/4 ladder (matches the m-random-walk
+    decorrelation length (sigma_m*N/2)^2 = N/4).
+    - N=1024 sweep=256 A/B GATE: rel_err 3.77e-7 +/- 1.9e-7, tau_corr 1.07,
+      R_hat 1.005 — statistically identical to full-sweep (3.03e-7), 3.6x faster
+      (1.46 s/step). PASS.
+    - N=4096 sweep=1024, N=8192 sweep=2048: cold 150-iter protocol (results below).
+11. Job 10024194 (i64m512r, 16c): N=16384 frontier. Warm-start pf1024 + polarized
+    chains: [init] e0/N = -0.31390 (ORDERED — N-scaled params transferred 1024->16384)
+    and step 0 already at rel_err 3.9e-6; 105 iters, 2048 opt samples, sweep 4096,
+    16384-sample final.
+
+## Final outcomes (jobs 10024193 / 10024194)
+
+- Job 10024193 TIMEOUT 2:45:28: N=1024 sweep-gate + N=4096 BANKED
+  (4096: rel_err 1.908e-8 +/- 1.19e-7/spin, R_hat 1.016, tau 3.26, 14.6 s/step).
+  N=8192 leg ran ~56 s/step (vs ~35 estimated), hit the wall at step 125/150 with
+  training rel_err 2.66e-7 BEFORE its final measurement -> no JSON, recorded as a
+  timeout attempt, not claimed.
+- Job 10024194 COMPLETED 1:53:21: N=16384 FRONTIER banked. 59.8 s/step; final at
+  16384 samples: e0/N = -0.312504094236 vs oracle -0.312504088913 ->
+  rel_err 1.703e-8, err_of_mean 4.43e-9/spin, R_hat 1.016, tau_corr 2.62,
+  var 1.4e-5; value-oracle = -5.3e-9 +/- 4.4e-9 (1.2 sigma; variational bound
+  respected within statistics).
+
+## Final ladder (banked, converged protocol)
+
+  N=12    2.86e-4   (symm, bug-gate job)
+  N=100   3.79e-5   (symm)
+  N=200   6.01e-6   (symmref, fused)
+  N=800   2.27e-7   (symmref, generic)
+  N=1024  3.03e-7   (symmref, fused; generic 4.97e-7; sweep-gate 3.77e-7)
+  N=4096  1.91e-8   (symmref, fused, sweep N/4)
+  N=16384 1.70e-8   (symmref, fused, warm, FRONTIER)
+
+## Accounting (sacct-exact)
+
+  11 submissions, total CPUTimeRAW 469,808 s = 130.502 core-h (cap 200).
+  Largest single run 44.124 core-h (cap 100); longest wall 2:45:28 (cap 3 h).
+  Per-job rows in result.json slurm_accounting (TIMEOUT counted in full).
+
+## Stop reason (short)
+
+  Frontier is WALL-CAP-bound, not convergence-bound: N=32768 extrapolates to
+  190-230 s/step -> >5 h vs the 3 h cap. Convergence is N-independent (~100-125
+  cold iters at every size; warm-start transfers exactly). The m-basis direct-
+  sampling continuation (N ~ 1e6+) was deliberately not taken: it collapses VMC
+  into the oracle's own collective computation.
+
+## Process deviations
+- Login-node mechanism smokes (recorded): N=10/N=60/N=300 short optimizations +
+  msgpack save/load check (~3 min total CPU) while debugging the slow-import login
+  environment; plus seconds-scale API/source inspections (DiscreteJaxOperator
+  contract, sampler attr names). No benchmark data was taken from login runs; every
+  recorded number comes from a slurm job.
+- active.toml symlink absent in the sparse checkout: profile passed explicitly via
+  HARNESS_CLUSTER_PROFILE=hpc2 to harness_slurm.sh (same profile file).
+- i64m512r is on the profile's unusual_partitions list; used deliberately after
+  probing: debug QOS saturated by siblings, i64m512u ~21h backlog, r idle with
+  identical default billing (scontrol TRESBillingWeights unset on both) — recorded
+  here as the profile card asks.

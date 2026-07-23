@@ -1,0 +1,48 @@
+[sbatch] host=cpu2-15 cpus=16 job=10023271 2026-07-21T05:42:57-04:00
+[sbatch] jax devices [CpuDevice(id=0)]
++ python lmg_vmc.py --N 12 --ansatz symm --n_iter 120 --n_samples 2048 --n_chains 16 --lr 0.05 --diag_shift 0.01 --bug_gate --progress_every 40 --out val_N12.json
+[setup] LMG VMC  N=12 J=1.0 h=0.5 ansatz=symm dtype=real seed=0
+[oracle] e0_per_spin = -0.319204098151
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[graph] complete K_12: 66 edges (built in 0.0s)
+[bug_gate] exact-diag e0/N = -0.319204098151  oracle = -0.319204098151  rel_err = 0.000e+00
+[bug_gate] PASS: rotated-TFIM construction == LMG oracle
+[ansatz] symm  n_parameters=1185
+[run] n_iter=120 n_samples=2048 n_chains=16 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2744186391 rel_err=1.403e-01 var=1.400e-01 R_hat=1.0036
+[step   40] e0/N=-0.3172571274 rel_err=6.099e-03 var=1.455e-02 R_hat=1.0214
+[step   80] e0/N=-0.3190902775 rel_err=3.566e-04 var=2.844e-04 R_hat=1.0072
+[step  119] e0/N=-0.3191037027 rel_err=3.145e-04 var=1.042e-04 R_hat=1.0161
+[final] e0_per_spin=-0.319112933927 +/- 1.25e-05  oracle=-0.319204098151  rel_err=2.856e-04  var=1.087e-04  R_hat=1.0074  n_samples_final=8192
+[time] wall=19.8s
+[out] wrote val_N12.json
++ python lmg_vmc.py --N 100 --ansatz symm --n_iter 100 --n_samples 2048 --n_chains 16 --lr 0.05 --diag_shift 0.01 --progress_every 25 --out rate_N100.json
+[setup] LMG VMC  N=100 J=1.0 h=0.5 ansatz=symm dtype=real seed=0
+[oracle] e0_per_spin = -0.313178991819
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[graph] complete K_100: 4950 edges (built in 0.0s)
+[ansatz] symm  n_parameters=1185
+[run] n_iter=100 n_samples=2048 n_chains=16 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2527347857 rel_err=1.930e-01 var=1.480e-01 R_hat=1.0038
+[step   25] e0/N=-0.2713459242 rel_err=1.336e-01 var=1.127e+00 R_hat=1.0273
+[step   50] e0/N=-0.3082007407 rel_err=1.590e-02 var=3.116e-01 R_hat=1.0052
+[step   75] e0/N=-0.3129885787 rel_err=6.080e-04 var=1.547e-02 R_hat=1.0285
+[step   99] e0/N=-0.3131540977 rel_err=7.949e-05 var=2.962e-03 R_hat=1.0132
+[final] e0_per_spin=-0.313167106775 +/- 5.36e-06  oracle=-0.313178991819  rel_err=3.795e-05  var=1.765e-03  R_hat=1.0017  n_samples_final=8192
+[time] wall=32.1s
+[out] wrote rate_N100.json
++ python lmg_vmc.py --N 200 --ansatz symm --n_iter 60 --n_samples 2048 --n_chains 16 --lr 0.05 --diag_shift 0.01 --progress_every 20 --out rate_N200.json
+[setup] LMG VMC  N=200 J=1.0 h=0.5 ansatz=symm dtype=real seed=0
+[oracle] e0_per_spin = -0.312837192405
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[graph] complete K_200: 19900 edges (built in 0.0s)
+[ansatz] symm  n_parameters=1185
+[run] n_iter=60 n_samples=2048 n_chains=16 lr=0.05 diag_shift=0.01
+[step    0] e0/N=-0.2512622930 rel_err=1.968e-01 var=1.107e-01 R_hat=1.0012
+[step   20] e0/N=-0.2530933284 rel_err=1.910e-01 var=3.446e-01 R_hat=1.0084
+[step   40] e0/N=-0.2800005954 rel_err=1.050e-01 var=1.565e+00 R_hat=1.0106
+[step   59] e0/N=-0.3039438598 rel_err=2.843e-02 var=7.786e-01 R_hat=1.0094
+[final] e0_per_spin=-0.304792759351 +/- 6.41e-05  oracle=-0.312837192405  rel_err=2.571e-02  var=7.923e-01  R_hat=1.0046  n_samples_final=8192
+[time] wall=44.9s
+[out] wrote rate_N200.json
+[sbatch] DONE 2026-07-21T05:44:43-04:00

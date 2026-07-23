@@ -1,0 +1,27 @@
+[sbatch] host=cpu2-26 cpus=16 job=10024194 2026-07-21T21:02:19+08:00
++ python lmg_vmc.py --N 16384 --ansatz symmref --op fused --sweep_size 4096 --init_params pf1024.mpack --polarize 0.93 --n_iter 105 --n_samples 2048 --n_chains 32 --lr 0.03 --lr_final 0.004 --diag_shift 0.01 --progress_every 15 --n_samples_final 16384 --save_params pf16384.mpack --out front_N16384.json
+[setup] LMG VMC  N=16384 J=1.0 h=0.5 ansatz=symmref dtype=real seed=0
+[oracle] e0_per_spin = -0.312504088913
+[env] netket 3.22.3 jax 0.10.2 devices=[CpuDevice(id=0)]
+[op] fused collective operator: 3 connected configs/sample (vs 16385 generic)
+[sampler] MetropolisLocal sweep_size=4096 (default 16384)
+[ansatz] symmref  n_parameters=1185
+[warm-start] loaded pf1024.mpack
+[polarize] chains seeded at up-fraction 0.93 (shape (32, 16384))
+[init] e0/N=-0.31390480 (oracle -0.31250409, R_hat 0.999)
+[run] n_iter=105 n_samples=2048 n_chains=32 lr=0.03 diag_shift=0.01
+[step    0] e0/N=-0.3125028856 rel_err=3.850e-06 var=7.500e-03 R_hat=1.1057
+[step   15] e0/N=-0.3125039848 rel_err=3.331e-07 var=1.630e-03 R_hat=1.0981
+[step   30] e0/N=-0.3125041277 rel_err=1.240e-07 var=3.445e-04 R_hat=1.0978
+[step   45] e0/N=-0.3125040837 rel_err=1.665e-08 var=9.636e-05 R_hat=1.1049
+[step   60] e0/N=-0.3125040812 rel_err=2.469e-08 var=4.411e-05 R_hat=1.0728
+[step   75] e0/N=-0.3125040809 rel_err=2.569e-08 var=2.469e-05 R_hat=1.0980
+[step   90] e0/N=-0.3125040767 rel_err=3.895e-08 var=1.580e-05 R_hat=1.0955
+[step  104] e0/N=-0.3125040884 rel_err=1.600e-09 var=1.382e-05 R_hat=1.1122
+[rate] steady-state 59849.5 ms/step (n_samples=2048, 32 chains)
+[final] e0_per_spin=-0.312504094236 +/- 4.43e-09  oracle=-0.312504088913  rel_err=1.703e-08  var=1.385e-05  R_hat=1.0164  tau_corr=2.62  n_samples_final=16384
+[time] wall=6799.6s
+[out] wrote front_N16384.json
+[out] saved params -> pf16384.mpack
++ set +x
+[sbatch] DONE 2026-07-21T22:55:40+08:00

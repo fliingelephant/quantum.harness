@@ -1,0 +1,60 @@
+{
+  "status": "COMPLETED",
+  "cell": "lmg--vmc",
+  "model": "Lipkin-Meshkov-Glick",
+  "method": "vmc",
+  "software": "NetKet 3.22.3 / JAX 0.10.2 (CPU, python 3.11.15 uv venv); custom permutation-invariant Flax ansatz 'symmref' (exact Dicke/binomial reference -1/2 log C(N,k) + N-scaled MLP(m,m^2), 1185 params at every N) + custom NetKet DiscreteJaxOperator 'fused' (grouped connected configs, 3 vs N+1 -- an exact identity for a permutation-symmetric ansatz, equality-gated bit-identical against the generic Ising operator); sampler = stock MetropolisLocal on the full 2^N space; SR (diag_shift 0.01) + SGD cosine lr",
+  "hamiltonian": "H = -(J/N) S_x^2 - h S_z, J=1, h=0.5 (broken phase). Built as the spectrum-equivalent (global x<->z rotation) fully-connected TFIM H' = -J/4 - (J/(2N)) sum_{i<j} sz_i sz_j - (h/2) sum_i sx_i = NetKet Ising(complete graph K_N, J_nk=-J/(2N), h_nk=h/2) + const; e0_per_spin = (E_Ising - J/4)/N. Stated explicitly: all-to-all coupling expressed via a complete-graph NetKet Ising operator (generic route) and via the fused collective operator (validated identical).",
+  "observable": "e0_per_spin",
+  "largest_size": 16384,
+  "largest_size_rel_err": 1.703e-08,
+  "runs": [
+    {"size": 12,    "observable": "e0_per_spin", "value": -0.319112933927, "oracle": -0.319204098151, "rel_err": 2.856e-04, "slurm_job": 10023271, "core_h": 0.471, "note": "bug gate: NetKet-built H' exact-diag == oracle rel_err 0; ansatz 'symm', converged"},
+    {"size": 100,   "observable": "e0_per_spin", "value": -0.313167106775, "oracle": -0.313178991819, "rel_err": 3.795e-05, "slurm_job": 10023271, "core_h": 0.471, "note": "rate probe, converged; ansatz 'symm'"},
+    {"size": 200,   "observable": "e0_per_spin", "value": -0.312834911680, "oracle": -0.312837192405, "rel_err": 7.290e-06, "slurm_job": 10023452, "core_h": 34.684, "note": "symmref cold, generic Ising op, full sweep"},
+    {"size": 200,   "observable": "e0_per_spin", "value": -0.312835312678, "oracle": -0.312837192405, "rel_err": 6.009e-06, "slurm_job": 10024070, "core_h": 9.218, "note": "fused op + op_gate PASS (mean bit-identical to generic, rel_diff 0.0)"},
+    {"size": 800,   "observable": "e0_per_spin", "value": -0.312583803064, "oracle": -0.312583874035, "rel_err": 2.270e-07, "slurm_job": 10023452, "core_h": 34.684, "note": "symmref cold, generic op"},
+    {"size": 1024,  "observable": "e0_per_spin", "value": -0.312565347252, "oracle": -0.312565502631, "rel_err": 4.971e-07, "slurm_job": 10023452, "core_h": 34.684, "note": "symmref cold, generic op, 13.5 s/step"},
+    {"size": 1024,  "observable": "e0_per_spin", "value": -0.312565407957, "oracle": -0.312565502631, "rel_err": 3.029e-07, "slurm_job": 10024070, "core_h": 9.218, "note": "fused op + op_gate PASS (rel_diff 4.2e-16), 5.26 s/step; cross-op loop closure vs generic"},
+    {"size": 1024,  "observable": "e0_per_spin", "value": -0.312565384949, "oracle": -0.312565502631, "rel_err": 3.765e-07, "slurm_job": 10024193, "core_h": 44.124, "note": "sweep-size gate: sweep N/4=256, tau_corr 1.07, agrees with full-sweep within error bars; 1.46 s/step"},
+    {"size": 4096,  "observable": "e0_per_spin", "value": -0.312516365610, "oracle": -0.312516359647, "rel_err": 1.908e-08, "slurm_job": 10024193, "core_h": 44.124, "note": "fused, sweep 1024, cold 150 iters; err_of_mean 1.19e-7/spin, R_hat 1.016, tau 3.26; value-oracle = -6.0e-9 (0.05 sigma, variational bound within statistics)"},
+    {"size": 16384, "observable": "e0_per_spin", "value": -0.312504094236, "oracle": -0.312504088913, "rel_err": 1.703e-08, "slurm_job": 10024194, "core_h": 30.227, "note": "FRONTIER: warm-start from converged N=1024 params (N-transferable symmref) + polarized chains -> init already ordered (step 0 rel_err 3.9e-6); 105 iters, 2048 opt samples, sweep 4096, final at 16384 samples: err_of_mean 4.43e-9/spin, R_hat 1.016, tau_corr 2.62, var 1.4e-5; value-oracle = -5.3e-9 +/- 4.4e-9 (1.2 sigma, consistent with variational bound within statistics); 59.8 s/step"}
+  ],
+  "verification": {
+    "bug_gate": "N=12: exact diagonalization of the NetKet-built rotated Hamiltonian equals the oracle collective block to rel_err 0 (job 10023271).",
+    "oracle_loop_closure": "embedded tridiagonal oracle in lmg_vmc.py matches .knowledge/solvable/lmg/oracle.py digit-for-digit at N = 1024, 2048, 4096, 8192, 16384.",
+    "operator_equality_gate": "expect(H_fused) vs expect(H_ising) on identical cached sample batches: mean rel_diff 0.0 at N=200 (bit-identical) and 4.2e-16 at N=1024; variance rel_diff ~1e-15 (job 10024070).",
+    "sweep_gate": "N=1024 at sweep_size N/4: rel_err 3.77e-7 +/- 1.9e-7 vs full-sweep 3.03e-7 +/- 9.5e-8 (agree within error bars); tau_corr 1.07 (job 10024193).",
+    "cross_op_consistency": "N=1024 three ways: generic 4.97e-7, fused 3.03e-7, fused+sweep/4 3.77e-7 -- all converged to the oracle within their error bars.",
+    "variational_bound": "every banked value >= oracle within MC statistics; the two below-oracle means (N=4096: -0.05 sigma, N=16384: -1.2 sigma) are statistical fluctuations of the estimator, not bound violations.",
+    "diagnostics": "R_hat 1.00-1.02 and tau_corr <= 3.3 at every banked point; final measurements at 16384 samples; energy variance -> 1.4e-5 at the frontier (zero-variance property near the eigenstate)."
+  },
+  "slurm_accounting": {
+    "note": "Every real submission, matching sacct exactly (CPUTimeRAW seconds; TIMEOUT counts its full elapsed). core_h = CPUTimeRAW/3600. runs[].core_h reuses the owning job's total; total_core_h below is the authoritative no-double-count sum.",
+    "jobs": [
+      {"job": 10023229, "state": "CANCELLED", "alloc_cpus": 16, "elapsed": "00:00:00", "cputime_raw_s": 0,      "core_h": 0.0,    "note": "debug partition; PENDING on QOSMaxCpuPerUserLimit (16-CPU debug QOS held by sibling cell with dependency chain); cancelled before start"},
+      {"job": 10023260, "state": "CANCELLED", "alloc_cpus": 16, "elapsed": "00:00:00", "cputime_raw_s": 0,      "core_h": 0.0,    "note": "i64m512u queue race; est start next-day; cancelled before start"},
+      {"job": 10023271, "state": "COMPLETED", "alloc_cpus": 16, "elapsed": "00:01:46", "cputime_raw_s": 1696,   "core_h": 0.471,  "note": "validation: N=12 bug gate PASS + N=100/200 rate probes (i64m512r, instant start)"},
+      {"job": 10023306, "state": "CANCELLED", "alloc_cpus": 32, "elapsed": "00:11:04", "cputime_raw_s": 21248,  "core_h": 5.902,  "note": "cold 'symm' ladder; N=200 converged 1.3e-6 (banked in log; JSON later superseded), N=400 showed cold-start ordering slows with N; cancelled to redesign"},
+      {"job": 10023385, "state": "CANCELLED", "alloc_cpus": 32, "elapsed": "00:03:53", "cputime_raw_s": 7456,   "core_h": 2.071,  "note": "warm-start test: unscaled 'symm' params do NOT transfer across N (extensive log-amplitude); cancelled after diagnosis"},
+      {"job": 10023407, "state": "CANCELLED", "alloc_cpus": 32, "elapsed": "00:01:26", "cputime_raw_s": 2752,   "core_h": 0.764,  "note": "polarized-chains-with-cold-ansatz test: chains wash back to m=0; cancelled after diagnosis"},
+      {"job": 10023420, "state": "CANCELLED", "alloc_cpus": 32, "elapsed": "00:05:42", "cputime_raw_s": 10944,  "core_h": 3.040,  "note": "warm+polarize test: N=800 init still disordered -> ansatz scale identified as blocker; led to symmref design; N=200 re-banked 9.7e-4"},
+      {"job": 10023452, "state": "COMPLETED", "alloc_cpus": 32, "elapsed": "01:05:02", "cputime_raw_s": 124864, "core_h": 34.684, "note": "cold symmref ladder N=200/800/1024: N-INDEPENDENT convergence (~100-125 iters); rates 1.09/10.9/13.5 s/step"},
+      {"job": 10024070, "state": "COMPLETED", "alloc_cpus": 16, "elapsed": "00:34:34", "cputime_raw_s": 33184,  "core_h": 9.218,  "note": "fused-operator validation: op_gate PASS at N=200/1024, converged fused runs, rate probes N=2048/4096/8192 (12.7/41.5/132.3 s/step full sweep)"},
+      {"job": 10024193, "state": "TIMEOUT",   "alloc_cpus": 16, "elapsed": "02:45:28", "cputime_raw_s": 158848, "core_h": 44.124, "note": "sweep-N/4 ladder: N=1024 gate + N=4096 (1.91e-8) BANKED; N=8192 leg hit the wall at step 125/150 (training rel_err 2.66e-7, ~56 s/step vs ~35 estimated) BEFORE its final measurement -> no JSON, not claimed"},
+      {"job": 10024194, "state": "COMPLETED", "alloc_cpus": 16, "elapsed": "01:53:21", "cputime_raw_s": 108816, "core_h": 30.227, "note": "FRONTIER N=16384 warm run, completed clean"}
+    ]
+  },
+  "total_core_h": 130.502,
+  "total_cputime_raw_s": 469808,
+  "caps": {"per_run_core_h": 100, "per_run_walltime_h": 3, "cell_core_h": 200},
+  "rate": {"fused_full_sweep_s_per_step": {"200": 0.70, "1024": 5.26, "2048": 12.7, "4096": 41.5, "8192": 132.3}, "sweep_quarter_s_per_step": {"1024": 1.46, "4096": 14.6, "16384_2048samples": 59.8}, "generic_ising_s_per_step": {"200": 1.09, "800": 10.9, "1024": 13.5}, "measured_at": "i64m512r 16-32 CPUs (JAX CPU; core count beyond ~16 does not change rate)"},
+  "stop_reason": "Delivered frontier N=16384 (rel_err 1.70e-8 with honest error bars: +/-4.4e-9/spin at 16384-sample final, R_hat 1.016, tau_corr 2.62) is WALL-CAP-bound, not convergence-bound. Convergence is N-independent for the symmref ansatz (~100-125 cold iterations at every size; warm-start transfers exactly across N, starting N=16384 at rel_err 3.9e-6). The binding constraint is per-step sampling cost of the honest MetropolisLocal chain on the 2^N space (O(N^2) proposal traffic): measured 59.8 s/step at N=16384 (sweep N/4, 2048 opt samples); N=32768 extrapolates to 190-230 s/step -> > 5 h for the 105-iter warm protocol vs the 3 h wall cap (N=20480 would buy only x1.25 for ~42 core-h and was not attempted; budget 130.5/200 core-h used). The N=8192 ladder leg timed out before its final measurement (training reached 2.66e-7) and is recorded, not claimed. Honesty line: the sampler was deliberately kept as NetKet's generic Metropolis chain; collapsing sampling to the m-basis (direct/exact sampling of the collective coordinate) would push N to ~1e6+ but reduces the calculation to the oracle's own collective-sector computation with decorative noise -- measuring the sampler, not VMC.",
+  "deviations": [
+    "Custom code within the sanctioned tool's public extension APIs (NetKet custom Flax module + custom DiscreteJaxOperator): the 'symmref' collective ansatz (exact binomial reference + N-scaled MLP) and the 'fused' grouped-connected-configs operator (3 vs N+1 conns, exact identity for a symmetric ansatz, cf. Carleo-Troyer App. C cached updates). Both validated by gates: op_gate bit-identical vs generic Ising; ladder cross-op consistency at N=1024. Same deviation class as lmg--ed's sanctioned custom build (no stock NetKet operator expresses the collective grouping).",
+    "Sampler protocol changes, diagnostics-gated: sweep_size N/4 at N>=4096 (A/B gate at N=1024: agrees with full sweep within error bars, tau_corr 1.07; tau_corr <= 3.3 at all banked points); 2048 optimization samples at the N=16384 frontier (SR sample space still > 1185 params; final measurement at 16384 samples).",
+    "Login-node mechanism smokes (~3 min total: N=10/60/300 short runs for save/load + API checks, plus seconds-scale source inspections). No benchmark number originates from a login run; every recorded value comes from a slurm job via scripts/harness_slurm.sh (no raw sbatch).",
+    "skills/using-slurm/profiles/active.toml symlink absent in this sparse checkout; profile passed explicitly as HARNESS_CLUSTER_PROFILE=hpc2.",
+    "Partition i64m512r (profile 'unusual' list) used deliberately: debug 16-CPU QOS saturated by sibling cells, i64m512u backlogged ~21 h, i64m512r idle with identical default billing weights (scontrol: TRESBillingWeights unset on both); instant starts throughout."
+  ]
+}
