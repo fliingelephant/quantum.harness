@@ -1,0 +1,126 @@
+# run.log — ising-2d-onsager × mcrg (attempt 2, post-reset)
+
+## 2026-07-21 (UTC) — attempt 2 worker
+
+### Method route and observable choice
+- Method card skills/method-mcrg/SKILL.md covers BOTH Swendsen classic MCRG and
+  variational MCRG (frontmatter description; Options & trade-offs table).
+  Attempt 1 (pre-reset) implemented variational MCRG: its bias potential
+  forbids parallel within-lattice updates (SKILL.md "breaking the simple
+  checkerboard", Cost table) -> sequential single-spin updates -> per-walker
+  serial wall ~ L^2, killed by the reset's wide-and-short caps at L=45.
+- Attempt 2 routes to Swendsen MCRG evaluated at the EXACT critical coupling
+  Kc = ln(1+sqrt(2))/2 (oracle tc). Zero-bias limit collapses the variational
+  estimator to Swendsen's formulae (SKILL.md Details step 7). Sampling is the
+  card's "(Metropolis/Wolff)" route (SKILL.md Select software - Route); the
+  card's own worked example uses Metropolis+Wolff (SKILL.md Worked examples,
+  1810.09579 row). Wolff removes critical slowing down at the unbiased fixed
+  point -> per-cycle cost O(L^2), walkers process-parallel (RESET.md "go wide").
+- Observables vs oracle/card:
+  - y_t (thermal RG eigenvalue exponent), exact 1.0; y_h (magnetic), exact
+    15/8 = 1.875 (both exact from the Onsager solution; ORACLE.md "everything
+    about this model is exact").
+  - beta_exponent = (2 - y_h)/y_t, exact 1/8 (stated verbatim ORACLE.md:27).
+  - internal_energy_per_site at Kc vs the SAME-L exact value from the beta
+    derivative of Kaufman logZ_finite (oracle.py partition_function_finite,
+    central difference h=1e-6): u(81) = -1.4218976109, u(2187) = -1.4144981697,
+    u(6561) = -1.4143084277. This kills the finite-size ambiguity in the bug
+    gate (pure sampler correctness).
+  - Validation extra leg at T = 2.0: u_exact = -1.7455645753 and Yang
+    |m| = 0.911319377877496 directly from oracle.py fields.
+- "size" = L (linear), matching sibling cells (qmc ladder L=4..256).
+
+### Local development validation (laptop, numpy prototype — dev only, no
+### recorded runs; recorded runs are cluster-only)
+- Estimator chain validated at L=81: pair(0,1) y_t = 1.0017, y_h = 1.8575;
+  pair(1,2) y_h = 1.8712 (3000 samples, 1 walker). A = J^T B solve orientation
+  verified against exact exponents.
+- BUG 1 found by oracle gate: synchronous checkerboard METROPOLIS is
+  non-ergodic. min(1, e^dact) auto-accepts (prob 1) every locally-unhappy
+  site -> deterministic blinker 2-cycles; observed L=81 trajectory locks at
+  u = +0.02408 with sigma_u = 0 (every site s.nn <= 0, whole sublattices flip
+  in anti-phase forever). Small-L (24/48) runs passed by luck (reached the
+  ordered basin first).
+- BUG 2 found by oracle gate: L = 3^k is ODD, so the 2-color checkerboard is
+  inconsistent across the periodic seam (same-color neighbors) -> synchronous
+  update of interacting pairs -> measured bias Delta_u = +0.0027(7) at L=81
+  (3 seeds). FIX for both: 3-coloring (i+j) mod 3 (seam-consistent independent
+  sets for L % 3 == 0, verified for all 4 wrap directions) + HEAT-BATH
+  (Glauber) conditional resampling (strictly stochastic, ergodic blocked
+  Gibbs). Validated: Delta_u = -0.00024/-0.00025/-0.00031 vs exact finite-L,
+  blocked SE ~ 0.0007, 3 seeds -> unbiased.
+- Wolff engine validated standalone: u = -1.42221 / -1.42169 vs exact
+  -1.42190 (30000 clusters each).
+
+### Cluster runs (hpc2, all via scripts/harness_slurm.sh; remote env = the
+### pre-reset cell venv /hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/.venv,
+### jax 0.4.38 numpy 2.4.6, verified before use)
+- 10024185 i64m512u 8c 00:55 REQUESTED, pending ~25 min (fragmented mix
+  nodes; whole-node reservations ahead), CANCELLED before start after the
+  a128 twin started. 0 core.h (sacct CPUTimeRaw 0).
+- 10024253 a128m512u 8c 00:55 validation job (4 legs), COMPLETED, wall
+  ~12 min:
+  - smoke2187 (rate probe): compile 10.7 s, cycle 0.952 s, RSS 0.55 GB/walker.
+  - smoke6561 (rate probe): compile ~30 s, cycle 9.82 s median (on a hot,
+    unequilibrated config: Wolff clusters tiny, so this is the JAX
+    sweep+measure floor), RSS 2.46 GB/walker. Reduce step crashed
+    (ZeroDivisionError) because meas=8 < the 10-sample walker skip threshold
+    - my parameter choice, not a physics failure; walker npz data intact and
+    fetched, meta extracted locally. Physics numbers from both smokes are
+    meaningless by design (rate probes).
+  - L81-kc: u = -1.422091(159) vs exact -1.421898 -> 1.2 sigma, rel_err
+    1.4e-4. Exponents: pair(0,1) y_t = 0.9545(16), y_h = 1.85853(4);
+    pair(1,2) y_t = 0.9982, y_h = 1.8733. 160k samples, 8 walkers.
+  - L81-T2: u = -1.745592(51) vs exact -1.745565 -> 0.5 sigma; |m| =
+    0.911303(27) vs Yang 0.911319 -> 0.6 sigma. VALIDATION GATE PASSED.
+- Production L=6561 = 3^8 (43.05M spins), 32 walkers, 32 cores, 03:00:00
+  (96 core.h request <= 100 cap; walltime <= 3 h cap): dual-queued
+  10024373 (i64m512u) + 10024374 (a128m512u), loser cancelled at first
+  start. Cold start (equilibrium at Tc is closer to ordered,
+  |m| ~ L^{-1/8} ~ 0.33), therm 150 cycles, deadline-driven measurement
+  (max-wall-s 10500, 240 s reduce margin), wolff-per-cycle 3.
+- Projection at 12-15 s/cycle equilibrium: ~650-900 measured cycles/walker
+  -> 21-29k aggregate samples; headline pair (4,5) (fine 81 -> coarse 27,
+  deepest with coarse >= 27, rule pre-registered before production).
+
+### Contention notes
+- None so far. Oracle and card consistent; card's "single-spin Metropolis"
+  knob (SKILL.md Method setup) belongs to the variational variant (bias-based
+  decorrelation); the Swendsen route legitimately uses Metropolis/Wolff per
+  the card's software Route line and worked example.
+
+### 2026-07-23 close-out (after overnight session gap)
+- Production 10024374 COMPLETED: 32 CPUs, ElapsedRaw 10264 s (2:51:04, internal
+  deadline exit), CPUTimeRaw 328448 s = 91.2356 core.h (sacct re-verified this
+  session). 32/32 walkers reported, 12,672 samples (367-437 per walker),
+  cycle median 18.78 s (equilibrium Wolff clusters ~12.6% of lattice),
+  RSS max 2.58 GB/walker, compile median 39 s.
+- Physics: u(Kc) = -1.4142899(265) vs same-L exact -1.4143084 -> 0.7 sigma,
+  rel_err 1.3e-5. |m| = 0.33643(215) vs L^{-1/8} = 0.33333 (amplitude 1.009).
+  Headline pair (4,5): y_h = 1.87490(23) [rel_err 5.3e-5], y_t = 0.9998(121)
+  [rel_err 1.9e-4], beta = 0.12512(153) vs 1/8 [rel_err 9.8e-4]. Ladder
+  (pairs 0-5): y_h 1.85836/1.87331/1.87482/1.87496/1.87490/1.87502 - plateau
+  at exact from k=2; y_t 0.960/0.982/0.977/0.998/1.000/0.975 - converges
+  with depth, coarse-9 pair noisier as expected.
+- Refinement declined: headline rel_err is truncation+statistics converged;
+  a second 6561 run (~82.2 core.h remaining fuse) would not move it. Next rung
+  L=19683 infeasible under caps (see stop_reason).
+- Accounting total: 424,028 core-s = 117.7856 core.h across 12 sacct rows
+  (8 attempt-1 + 4 attempt-2). No pre-reset physics reused; pre-reset jobs
+  listed for accounting only. Deviations file untouched (no raw sbatch, no
+  local recorded runs; all submissions via scripts/harness_slurm.sh submit).
+- Remote cleanup: rm -rf of harness-runs/ising-2d-onsager--mcrg (incl.
+  attempt-1 stale subdirs + cell venv) and repo results/{val-L81,prod-L6561}
+  after fetch verification (32/32 walker npz + manifests local).
+
+### 2026-07-23 audit fix (coordinator re-audit)
+- Audit caught 7 surviving attempt-1 dirs under the remote repo results/
+  (my first cleanup covered harness-runs + my own val/prod results dirs but
+  not attempt-1's repo-side results dirs). Verification listing found EIGHT
+  stale ising-2d-onsager--mcrg-* dirs (the audit's 7 plus
+  ising-2d-onsager--mcrg-L45, attempt-1's GPU-rung run id); all 8 deleted by
+  explicit name, remote now has 0 *mcrg* entries under results/ and sibling
+  dirs untouched (48 unrelated entries intact).
+- stop_reason arithmetic corrected: unspent fuse 200 - 117.785556 = ~82.2
+  core.h (was ~77, a stale projection); result.json regenerated, physics
+  and accounting fields unchanged.

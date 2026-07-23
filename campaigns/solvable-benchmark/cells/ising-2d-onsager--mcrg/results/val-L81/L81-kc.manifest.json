@@ -1,0 +1,100 @@
+{
+  "config": {
+    "size": 81,
+    "walkers": 8,
+    "kappa": 0.44068679350977147,
+    "therm_cycles": 500,
+    "meas_cycles": 20000,
+    "wolff_per_cycle": 3,
+    "max_wall_s": 700.0,
+    "seed": 103,
+    "u_exact": -1.4218976109,
+    "output": "/hpc2hdd/home/hzhou361/quantum.harness/results/val-L81/L81-kc.manifest.json",
+    "run_dir": "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/val-L81/L81-kc"
+  },
+  "kc_exact": 0.44068679350977147,
+  "walkers_reporting": 8,
+  "samples_per_walker": [
+    20000,
+    20000,
+    20000,
+    20000,
+    20000,
+    20000,
+    20000,
+    20000
+  ],
+  "samples_total": 160000,
+  "pairs": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "fine_L": 81,
+      "coarse_L": 27,
+      "lambda_even": 2.8536727212891773,
+      "lambda_even_se": 0.004863437129978852,
+      "y_t": 0.9544830779751555,
+      "y_t_se": 0.0015512960610074094,
+      "lambda_odd": 7.704453301037854,
+      "lambda_odd_se": 0.0003486112974955702,
+      "y_h": 1.8585250989125273,
+      "y_h_se": 4.1186527509096654e-05
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "fine_L": 27,
+      "coarse_L": 9,
+      "lambda_even": 2.9941785901023157,
+      "lambda_even_se": 0.013712368143365393,
+      "y_t": 0.9982319921806009,
+      "y_t_se": 0.004168600836068661,
+      "lambda_odd": 7.830512502051287,
+      "lambda_odd_se": 0.0006946625061013096,
+      "y_h": 1.8732977800586403,
+      "y_h_se": 8.074938417564322e-05
+    }
+  ],
+  "headline_pair": [
+    0,
+    1
+  ],
+  "observables": {
+    "y_t": {
+      "value": 0.9544830779751555,
+      "sigma": 0.0015512960610074094,
+      "exact": 1.0
+    },
+    "y_h": {
+      "value": 1.8585250989125273,
+      "sigma": 4.1186527509096654e-05,
+      "exact": 1.875
+    },
+    "beta_exponent": {
+      "value": 0.14822148695144832,
+      "sigma": 0.0002447345601965002,
+      "exact": 0.125
+    },
+    "internal_energy_per_site": {
+      "value": -1.4220905464106082,
+      "sigma": 0.00015924932908871858,
+      "exact": -1.4218976109
+    },
+    "abs_magnetization": {
+      "value": 0.5830272862368542,
+      "sigma": 0.0005390458923212664
+    }
+  },
+  "cluster_mean_fraction": 0.36445401473104805,
+  "runtime": {
+    "wall_s": 240.2559490497224,
+    "compile_s_median": 3.118684103479609,
+    "cycle_s_median": 0.011026700284764828,
+    "rss_max_kb": 338556,
+    "walker_elapsed_s_max": 231.27982483012602
+  }
+}
