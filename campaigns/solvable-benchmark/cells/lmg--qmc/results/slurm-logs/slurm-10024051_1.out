@@ -1,0 +1,2 @@
+host=cpu3-9 task=1 threads=8 start=2026-07-21T20:32:38+08:00
+slurmstepd: error: *** JOB 10024051 ON cpu3-9 CANCELLED AT 2026-07-21T20:32:42 ***

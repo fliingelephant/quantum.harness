@@ -1,0 +1,3 @@
+host=bigmem-6 task=1 threads=64 start=2026-07-21T20:35:40+08:00
+== lmg_run == Ns=[410000] betas=[16.0] sweeps=800 therm=250 seed=1
+slurmstepd: error: *** JOB 10024065 ON bigmem-6 CANCELLED AT 2026-07-21T21:35:44 DUE TO TIME LIMIT ***

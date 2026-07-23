@@ -1,0 +1,828 @@
+[
+ {
+  "parameters": {
+   "J": 1.0,
+   "N": 100.0,
+   "T": 0.08333333333333333,
+   "binsize": 150.0,
+   "h": 0.5,
+   "model": "Main.LMGSSE.LMGModel",
+   "seed": 1.0,
+   "sweeps": 15000.0,
+   "thermalization": 3000.0
+  },
+  "results": {
+   "Energy": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.00016829460265918047,
+    "internal_bin_len": 150.0,
+    "mean": -0.31050839002267683,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "OperatorCount": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 0.20195352319097445,
+    "internal_bin_len": 150.0,
+    "mean": 822.610068027211,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "Sign": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.0,
+    "internal_bin_len": 150.0,
+    "mean": 1.0,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignEnergy": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 0.00016829460265915027,
+    "internal_bin_len": 150.0,
+    "mean": -0.31050839002267566,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 0.20195352319097445,
+    "internal_bin_len": 150.0,
+    "mean": 822.610068027211,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount2": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 336.8509474393963,
+    "internal_bin_len": 150.0,
+    "mean": 677508.126122449,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SpecificHeat": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.10290817233836469,
+    "internal_bin_len": 150.0,
+    "mean": -0.017671800870766086,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "WormLengthFraction": {
+    "autocorr_time": 0.03824476398536791,
+    "covariance": null,
+    "error": 0.0174371142900115,
+    "internal_bin_len": 150.0,
+    "mean": 2.9824627368513235,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_measure_time": {
+    "autocorr_time": 0.0009123812573800238,
+    "covariance": null,
+    "error": 5.7815625460128005e-6,
+    "internal_bin_len": 150.0,
+    "mean": 1.4299505102040822e-5,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_sweep_time": {
+    "autocorr_time": 0.05097652274246278,
+    "covariance": null,
+    "error": 4.924052756887086e-7,
+    "internal_bin_len": 150.0,
+    "mean": 0.00018482044972789117,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   }
+  },
+  "task": "results/buggate/buggate.data/task0001",
+  "version": {
+   "carlo_version": "0.3.4",
+   "mc_package": "StochasticSeriesExpansion",
+   "mc_version": "0.1.2"
+  }
+ },
+ {
+  "parameters": {
+   "J": 1.0,
+   "N": 100.0,
+   "T": 0.05,
+   "binsize": 150.0,
+   "h": 0.5,
+   "model": "Main.LMGSSE.LMGModel",
+   "seed": 1.0,
+   "sweeps": 15000.0,
+   "thermalization": 3000.0
+  },
+  "results": {
+   "Energy": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.00019225016315392224,
+    "internal_bin_len": 150.0,
+    "mean": -0.31090802721088373,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "OperatorCount": {
+    "autocorr_time": 0.15951026493657694,
+    "covariance": null,
+    "error": 0.38450032630789893,
+    "internal_bin_len": 150.0,
+    "mean": 1371.8160544217687,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "Sign": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.0,
+    "internal_bin_len": 150.0,
+    "mean": 1.0,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignEnergy": {
+    "autocorr_time": 0.15951026494473186,
+    "covariance": null,
+    "error": 0.00019225016315394672,
+    "internal_bin_len": 150.0,
+    "mean": -0.31090802721088445,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount": {
+    "autocorr_time": 0.15951026493657694,
+    "covariance": null,
+    "error": 0.38450032630789893,
+    "internal_bin_len": 150.0,
+    "mean": 1371.8160544217687,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount2": {
+    "autocorr_time": 0.15571795969182756,
+    "covariance": null,
+    "error": 1054.1700779211988,
+    "internal_bin_len": 150.0,
+    "mean": 1.8832586299319728e6,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SpecificHeat": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.14442916100203848,
+    "internal_bin_len": 150.0,
+    "mean": 0.07674548749238985,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "WormLengthFraction": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 0.017230250920903203,
+    "internal_bin_len": 150.0,
+    "mean": 2.9516100561257885,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_measure_time": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 1.8406700881236426e-8,
+    "internal_bin_len": 150.0,
+    "mean": 1.3585717006802722e-5,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_sweep_time": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 7.742880526155902e-7,
+    "internal_bin_len": 150.0,
+    "mean": 0.00030140555503401363,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   }
+  },
+  "task": "results/buggate/buggate.data/task0002",
+  "version": {
+   "carlo_version": "0.3.4",
+   "mc_package": "StochasticSeriesExpansion",
+   "mc_version": "0.1.2"
+  }
+ },
+ {
+  "parameters": {
+   "J": 1.0,
+   "N": 100.0,
+   "T": 0.03571428571428571,
+   "binsize": 150.0,
+   "h": 0.5,
+   "model": "Main.LMGSSE.LMGModel",
+   "seed": 1.0,
+   "sweeps": 15000.0,
+   "thermalization": 3000.0
+  },
+  "results": {
+   "Energy": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 8.787276049877017e-5,
+    "internal_bin_len": 150.0,
+    "mean": -0.3105304664723034,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "OperatorCount": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 0.246043729396655,
+    "internal_bin_len": 150.0,
+    "mean": 1919.4853061224492,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "Sign": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.0,
+    "internal_bin_len": 150.0,
+    "mean": 1.0,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignEnergy": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 8.787276049880911e-5,
+    "internal_bin_len": 150.0,
+    "mean": -0.31053046647230315,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 0.246043729396655,
+    "internal_bin_len": 150.0,
+    "mean": 1919.4853061224492,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount2": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 938.280077570359,
+    "internal_bin_len": 150.0,
+    "mean": 3.6863262047619047e6,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SpecificHeat": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.13707020118781488,
+    "internal_bin_len": 150.0,
+    "mean": -0.17060426695647513,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "WormLengthFraction": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 0.015103178145596818,
+    "internal_bin_len": 150.0,
+    "mean": 2.9910971474715344,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_measure_time": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 1.8479951243420327e-8,
+    "internal_bin_len": 150.0,
+    "mean": 1.9178785238095238e-5,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_sweep_time": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 1.0440213352099986e-6,
+    "internal_bin_len": 150.0,
+    "mean": 0.0004399198001360543,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   }
+  },
+  "task": "results/buggate/buggate.data/task0003",
+  "version": {
+   "carlo_version": "0.3.4",
+   "mc_package": "StochasticSeriesExpansion",
+   "mc_version": "0.1.2"
+  }
+ },
+ {
+  "parameters": {
+   "J": 1.0,
+   "N": 1000.0,
+   "T": 0.08333333333333333,
+   "binsize": 150.0,
+   "h": 0.5,
+   "model": "Main.LMGSSE.LMGModel",
+   "seed": 1.0,
+   "sweeps": 15000.0,
+   "thermalization": 3000.0
+  },
+  "results": {
+   "Energy": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 8.469788534775119e-5,
+    "internal_bin_len": 150.0,
+    "mean": -0.31232895691610096,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "OperatorCount": {
+    "autocorr_time": 0.29399058704044256,
+    "covariance": null,
+    "error": 1.0163746241730522,
+    "internal_bin_len": 150.0,
+    "mean": 8247.947482993197,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "Sign": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.0,
+    "internal_bin_len": 150.0,
+    "mean": 1.0,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignEnergy": {
+    "autocorr_time": 0.2939905870260028,
+    "covariance": null,
+    "error": 8.469788534775162e-5,
+    "internal_bin_len": 150.0,
+    "mean": -0.3123289569160997,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount": {
+    "autocorr_time": 0.29399058704044256,
+    "covariance": null,
+    "error": 1.0163746241730522,
+    "internal_bin_len": 150.0,
+    "mean": 8247.947482993197,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount2": {
+    "autocorr_time": 0.2947535598341322,
+    "covariance": null,
+    "error": 16772.389054991476,
+    "internal_bin_len": 150.0,
+    "mean": 6.803698830312926e7,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SpecificHeat": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.10057958056044024,
+    "internal_bin_len": 150.0,
+    "mean": 0.10370644992414113,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "WormLengthFraction": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 0.01495787857675717,
+    "internal_bin_len": 150.0,
+    "mean": 3.012118201081744,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_measure_time": {
+    "autocorr_time": 0.04360308848193695,
+    "covariance": null,
+    "error": 2.5987767299702166e-8,
+    "internal_bin_len": 150.0,
+    "mean": 8.282065612244898e-5,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_sweep_time": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 7.919610143780955e-6,
+    "internal_bin_len": 150.0,
+    "mean": 0.003052234280748299,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   }
+  },
+  "task": "results/buggate/buggate.data/task0004",
+  "version": {
+   "carlo_version": "0.3.4",
+   "mc_package": "StochasticSeriesExpansion",
+   "mc_version": "0.1.2"
+  }
+ },
+ {
+  "parameters": {
+   "J": 1.0,
+   "N": 1000.0,
+   "T": 0.05,
+   "binsize": 150.0,
+   "h": 0.5,
+   "model": "Main.LMGSSE.LMGModel",
+   "seed": 1.0,
+   "sweeps": 15000.0,
+   "thermalization": 3000.0
+  },
+  "results": {
+   "Energy": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 5.745577445217734e-5,
+    "internal_bin_len": 150.0,
+    "mean": -0.31238062244898046,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "OperatorCount": {
+    "autocorr_time": 0.12648893039642706,
+    "covariance": null,
+    "error": 1.149115489043401,
+    "internal_bin_len": 150.0,
+    "mean": 13747.612448979591,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "Sign": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.0,
+    "internal_bin_len": 150.0,
+    "mean": 1.0,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignEnergy": {
+    "autocorr_time": 0.12648893070431488,
+    "covariance": null,
+    "error": 5.745577445216343e-5,
+    "internal_bin_len": 150.0,
+    "mean": -0.31238062244897974,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount": {
+    "autocorr_time": 0.12648893039642706,
+    "covariance": null,
+    "error": 1.149115489043401,
+    "internal_bin_len": 150.0,
+    "mean": 13747.612448979591,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount2": {
+    "autocorr_time": 0.1268487876817811,
+    "covariance": null,
+    "error": 31606.37268463751,
+    "internal_bin_len": 150.0,
+    "mean": 1.8901024520714283e8,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SpecificHeat": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.1523214091157096,
+    "internal_bin_len": 150.0,
+    "mean": -0.349132178446971,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "WormLengthFraction": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 0.011659539643012114,
+    "internal_bin_len": 150.0,
+    "mean": 2.9971981597878523,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_measure_time": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 3.90615005512944e-8,
+    "internal_bin_len": 150.0,
+    "mean": 0.00013421271598639453,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_sweep_time": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 1.1811520253544173e-5,
+    "internal_bin_len": 150.0,
+    "mean": 0.005004034363605442,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   }
+  },
+  "task": "results/buggate/buggate.data/task0005",
+  "version": {
+   "carlo_version": "0.3.4",
+   "mc_package": "StochasticSeriesExpansion",
+   "mc_version": "0.1.2"
+  }
+ },
+ {
+  "parameters": {
+   "J": 1.0,
+   "N": 1000.0,
+   "T": 0.03571428571428571,
+   "binsize": 150.0,
+   "h": 0.5,
+   "model": "Main.LMGSSE.LMGModel",
+   "seed": 1.0,
+   "sweeps": 15000.0,
+   "thermalization": 3000.0
+  },
+  "results": {
+   "Energy": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 4.8658821490064505e-5,
+    "internal_bin_len": 150.0,
+    "mean": -0.3122848979591826,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "OperatorCount": {
+    "autocorr_time": 0.25843179767845414,
+    "covariance": null,
+    "error": 1.3624470017209425,
+    "internal_bin_len": 150.0,
+    "mean": 19243.977142857144,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "Sign": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.0,
+    "internal_bin_len": 150.0,
+    "mean": 1.0,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignEnergy": {
+    "autocorr_time": 0.2584317971358261,
+    "covariance": null,
+    "error": 4.8658821490039595e-5,
+    "internal_bin_len": 150.0,
+    "mean": -0.3122848979591836,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount": {
+    "autocorr_time": 0.25843179767845414,
+    "covariance": null,
+    "error": 1.3624470017209425,
+    "internal_bin_len": 150.0,
+    "mean": 19243.977142857144,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SignOperatorCount2": {
+    "autocorr_time": 0.2598645208682343,
+    "covariance": null,
+    "error": 52458.5154440601,
+    "internal_bin_len": 150.0,
+    "mean": 3.703499264062585e8,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "SpecificHeat": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.13379920688788066,
+    "internal_bin_len": 150.0,
+    "mean": 0.028010568448971762,
+    "rebin_count": 0.0,
+    "rebin_len": 7.0
+   },
+   "WormLengthFraction": {
+    "autocorr_time": 0.013248508004801263,
+    "covariance": null,
+    "error": 0.01603977067027025,
+    "internal_bin_len": 150.0,
+    "mean": 2.987043185887059,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_measure_time": {
+    "autocorr_time": 0.17198413892885966,
+    "covariance": null,
+    "error": 1.6306660133144919e-6,
+    "internal_bin_len": 150.0,
+    "mean": 0.00028134627748299326,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   },
+   "_ll_sweep_time": {
+    "autocorr_time": 0.1095751891143728,
+    "covariance": null,
+    "error": 4.95760543019156e-5,
+    "internal_bin_len": 150.0,
+    "mean": 0.010349366250816327,
+    "rebin_count": 14.0,
+    "rebin_len": 7.0
+   }
+  },
+  "task": "results/buggate/buggate.data/task0006",
+  "version": {
+   "carlo_version": "0.3.4",
+   "mc_package": "StochasticSeriesExpansion",
+   "mc_version": "0.1.2"
+  }
+ },
+ {
+  "parameters": {
+   "J": 1.0,
+   "N": 10000.0,
+   "T": 0.08333333333333333,
+   "binsize": 150.0,
+   "h": 0.5,
+   "model": "Main.LMGSSE.LMGModel",
+   "seed": 1.0,
+   "sweeps": 15000.0,
+   "thermalization": 3000.0
+  },
+  "results": {
+   "Energy": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 5.521083154985084e-5,
+    "internal_bin_len": 150.0,
+    "mean": -0.31244347342995216,
+    "rebin_count": 0.0,
+    "rebin_len": 1.0
+   },
+   "OperatorCount": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 6.625299785987311,
+    "internal_bin_len": 150.0,
+    "mean": 82493.2168115942,
+    "rebin_count": 23.0,
+    "rebin_len": 1.0
+   },
+   "Sign": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.0,
+    "internal_bin_len": 150.0,
+    "mean": 1.0,
+    "rebin_count": 23.0,
+    "rebin_len": 1.0
+   },
+   "SignEnergy": {
+    "autocorr_time": 7.203926344345746e-11,
+    "covariance": null,
+    "error": 5.521083154988923e-5,
+    "internal_bin_len": 150.0,
+    "mean": -0.3124434734299516,
+    "rebin_count": 23.0,
+    "rebin_len": 1.0
+   },
+   "SignOperatorCount": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 6.625299785987311,
+    "internal_bin_len": 150.0,
+    "mean": 82493.2168115942,
+    "rebin_count": 23.0,
+    "rebin_len": 1.0
+   },
+   "SignOperatorCount2": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 1.0930867891324435e6,
+    "internal_bin_len": 150.0,
+    "mean": 6.805213817069564e9,
+    "rebin_count": 23.0,
+    "rebin_len": 1.0
+   },
+   "SpecificHeat": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.21074805059702853,
+    "internal_bin_len": 150.0,
+    "mean": 0.05478226817593801,
+    "rebin_count": 0.0,
+    "rebin_len": 1.0
+   },
+   "WormLengthFraction": {
+    "autocorr_time": 1.0658141036401503e-14,
+    "covariance": null,
+    "error": 0.038723538213619395,
+    "internal_bin_len": 150.0,
+    "mean": 2.982960603265263,
+    "rebin_count": 23.0,
+    "rebin_len": 1.0
+   },
+   "_ll_checkpoint_write_time": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": NaN,
+    "internal_bin_len": 1.0,
+    "mean": 0.007863762,
+    "rebin_count": 1.0,
+    "rebin_len": 1.0
+   },
+   "_ll_measure_time": {
+    "autocorr_time": 7.993605777301127e-13,
+    "covariance": null,
+    "error": 4.466458433163813e-6,
+    "internal_bin_len": 150.0,
+    "mean": 0.0012399709562318842,
+    "rebin_count": 23.0,
+    "rebin_len": 1.0
+   },
+   "_ll_sweep_time": {
+    "autocorr_time": 3.3151259515307174e-13,
+    "covariance": null,
+    "error": 0.0003662490854503064,
+    "internal_bin_len": 150.0,
+    "mean": 0.05689947580898553,
+    "rebin_count": 23.0,
+    "rebin_len": 1.0
+   }
+  },
+  "task": "results/buggate/buggate.data/task0007",
+  "version": {
+   "carlo_version": "0.3.4",
+   "mc_package": "StochasticSeriesExpansion",
+   "mc_version": "0.1.2"
+  }
+ },
+ {
+  "parameters": {
+   "J": 1.0,
+   "N": 10000.0,
+   "T": 0.05,
+   "binsize": 150.0,
+   "h": 0.5,
+   "model": "Main.LMGSSE.LMGModel",
+   "seed": 1.0,
+   "sweeps": 15000.0,
+   "thermalization": 3000.0
+  },
+  "results": {},
+  "task": "results/buggate/buggate.data/task0008",
+  "version": {
+   "carlo_version": "0.3.4",
+   "mc_package": "StochasticSeriesExpansion",
+   "mc_version": "0.1.2"
+  }
+ },
+ {
+  "parameters": {
+   "J": 1.0,
+   "N": 10000.0,
+   "T": 0.03571428571428571,
+   "binsize": 150.0,
+   "h": 0.5,
+   "model": "Main.LMGSSE.LMGModel",
+   "seed": 1.0,
+   "sweeps": 15000.0,
+   "thermalization": 3000.0
+  },
+  "results": {},
+  "task": "results/buggate/buggate.data/task0009",
+  "version": {
+   "carlo_version": "0.3.4",
+   "mc_package": "StochasticSeriesExpansion",
+   "mc_version": "0.1.2"
+  }
+ }
+]

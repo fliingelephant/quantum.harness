@@ -1,0 +1,121 @@
+# lmg--qmc run log (worker trail; final accounting reconciled to sacct at the bottom)
+
+## Route
+- method-qmc step 1: LMG is a spin model, target e0 = thermal observable at large β → SSE route.
+  CPMC/AFQMC excluded (fermionic Hubbard-only harness tool); DMC excluded (plane-wave solids).
+- step 2 handoff → /using-sse: StochasticSeriesExpansion.jl v0.1.2 + Carlo.jl v0.3.4.
+- MagnetModel cannot express LMG (its H = J(S·S + (1+d)SzSz) exchange has no pure-Ising limit,
+  no all-to-all lattice in UnitCells). The package's sanctioned custom-model interface
+  (AbstractModel + generate_sse_data → SSEData; docs "custom-model interfaces" page; precedent:
+  aklt-chain--qmc cell) expresses it exactly → custom LMGSSE.jl, NOT a deviation (interface is
+  public API, same class as the aklt cell's AKLTChain model).
+
+## Model + sign structure (LMGSSE.jl)
+- H = −(J/N)Sx² − hSz = −(2J/N)Σ_{i<j} s_i^x s_j^x − hΣs_i^z − J/4 (constant).
+- z-basis encoding: all-to-all ferro coupling −(2J/N)s^x s^x = 2-site off-diagonal with
+  −H elements +J/(2N) ≥ 0 → SSE sign ≡ +1 (sign-free, confirmed Sign=1.00 in every run).
+  Field −hSz diagonal, split h/(N−1) per bond (MagnetModel's hz/coordination pattern).
+- x-basis variant (Ising diagonal + single-site-flip field) is sign-free too but the
+  abstract-loop worm cannot create single-site flips (flips entry+exit legs in pairs)
+  → field comes out inert. Verified empirically at N=6..10 (e0 → −J/4 exactly); basis flipped.
+- Exact constant: e0_oracle = E_sse − J/(4N). Verified vs oracle at N=6,8,10 (β=32:
+  rel_err ~2×10⁻³, β-converging) and in the cluster bug gate below.
+- Threaded triangular bond fill (element-identical to sequential at N=7,24,501).
+- Direct SSEData construction (sites + nb·offset) skips two O(N²) convenience passes.
+
+## Local dev (scratchpad, not benchmark compute)
+- Small-N validation N=6,8,10 × β=8,16,32: converges to oracle, Sign=1.00.
+- N=100 β-scan (12,20,28,40): rel_err 2.2e-4 → 5.5e-5, β≥20 statistics-limited.
+  Gap structure (oracle): tunneling doublet E1−E0 → 0 for N≥50; real gap E2−E0 ≈ 0.85
+  → β=16–20 projects the GS at large N (bias ≲ e^{−13.6} ≈ 1e-6, dead).
+
+## Cluster (hpc2), all via scripts/harness_slurm.sh, profile hpc2.toml
+- Env: fresh Julia 1.11.6 env in /hpc2hdd/home/hzhou361/harness-runs/lmg--qmc
+  (Carlo 0.3.4 + StochasticSeriesExpansion 0.1.2; first attempt with the local 1.12
+  Manifest failed JSON precompile → rebuilt clean for 1.11, JSON dropped).
+- 10023256 (i64m512u, 25 min, 1c) bug gate: CANCELLED before start (est +49 min, Priority).
+- 10023273 (debug, 25 min, 1c) bug gate: CANCELLED before start (QOSMaxCpuPerUserLimit —
+  sibling cell 10022537 held all 16 debug cores; same wall the lmg--ed cell hit).
+- 10023287 (a128m512u, 25 min, 1c) bug gate N=100,1e3,1e4 × β=12,20,28: TIMEOUT.
+  One-time AMD JIT recompile (~10-12 min, 72 fresh .ji) ate the window; 7/9 tasks binned.
+  Carlo checkpoint + `merge` salvaged everything: N=100 rel_err 4.7–7.3e-4 (all β),
+  N=1000 3.8e-5–2.0e-4, N=1e4 (β=12) 1.2e-4, Sign=1.00 everywhere. MaxRSS 1.94 GB at
+  N=1e4 confirms 12N² B bond-list memory model. Rate: ~0.39 µs/(operator·sweep);
+  ⟨n⟩ ≈ 0.7βN confirmed over N=1e2..1e4. GATE PASS (validation + rate + memory).
+- Scheduling probe: slurm allocates on AllocMem, not sinfo %e free memory; hpc2 couples
+  memory to cores (~31.25 GB/core on i96m3tu, MinCPUsNode inflation) → frontier size is
+  idle_cores × mem-per-core on one node, not raw free memory.
+- 10024050 (a128m512u, 40 min, 4c, 24G) canary N=3e4 β=20, 4000+800 sweeps: RUNNING.
+- 10024051 (a128m512u, 60 min, 8c, 325G) anchor N=1.68e5: CANCELLED 5 s after
+  allocation (sacct: 40 core-s) — the AllocMem probe showed no a128 node could
+  actually serve 325G, so it was pulled in favor of the i64 target.
+- 10024052 (i96m3tu, 90 min, 8c, 2900G) frontier N=5e5: CANCELLED before start
+  (Resources: request exceeded max allocatable 2944000M/2956000M).
+- 10024057 (i64m512u, 60 min, 8c, 310G) anchor N=1.66e5 → cpu1-67 (320000M allocatable,
+  16 idle, MinCPUsNode=11): PENDING Priority.
+- 10024058 (i96m3tu, 90 min, 8c, 2870G) frontier N=5e5: CANCELLED before start
+  (MinCPUsNode inflated to 95 > 64 idle cores on bigmem-5/6 — mem-per-core coupling).
+- 10024065 (i96m3tu, 60 min, 64c, 1900G) frontier N=4.1e5 β=16, 800+250 sweeps:
+  TIMEOUT on bigmem-6 with ZERO measurement bins (thermalization unfinished);
+  64.1 core·h burned. MaxRSS 1880 GiB — memory model exact; the RATE model was
+  the failure: the bug-gate 0.39 µs/op was an in-L3-cache rate. Once the operator
+  string + vertex list spill L3 (N ≳ 2e4) the sweep is DRAM-bound.
+- 10024050 canary N=3e4: TIMEOUT at 40:08 but Carlo checkpoints made it a clean
+  partial: 1665/4000 measurement sweeps (therm 100%) → per-sweep 0.96 s at
+  βN=6e5 → TRUE DRAM rate ≈ 1.6 µs per (βN·sweep), ~6x in-cache.
+  RESULT: e0 = −0.312521 ± 2.6e-5, oracle −0.312502, rel_err 6.0e-5 (1σ),
+  Sign=1.00, ⟨n⟩=412508=0.688βN (scaling law holds at 3e4).
+- β certificate for cheaper sweeps: magnon-sector gap (j=N/2 vs N/2−1 block
+  bottoms, oracle-computed) Δ_s ≈ 1.000 at N=1e3..1e5; per-spin thermal bias
+  Δ_s·e^{−βΔ_s} is N-independent (magnon multiplicity cancels 1/N): β=12 →
+  6.2e-6/spin ≈ 2e-5 relative — below statistical resolution. The intrawell mode
+  Δ₂≈0.85 dies as 1/N. Empirically: no β-drift 12↔28 at N=1e3 within ~5e-5.
+- Caps analysis: i96m3tu bills ceil(mem/31.25G) cores × wall (mem-per-core
+  quantum); 100 core·h per-run cap at 3 h wall → ≤33 cores → ≤1030G → N ≤ ~3e5.
+  That IS the cap-frontier of this route on this cluster.
+- 10024057 (i64m512u, 60 min, 8c, 310G) anchor N=1.66e5 β=20, 1200+300 sweeps:
+  started ~20:49 on cpu1-99 after all; TIMEOUT expected at 60:00 with a few
+  measurement bins past thermalization → merge salvage → ladder point.
+- 10024524 (i96m3tu, 2:45, 33c, 1030G) FRONTIER v3 N=3e5 β=12, 950+250 sweeps,
+  binsize 50: RUNNING on bigmem-2 within 49 s of submit. Expected ~5.8 s/sweep
+  → ~7000 s of sweeps + ~4 min fill → 1.4x margin; a TIMEOUT would still leave
+  ≥16 bins (salvage-by-design).
+
+## Final outcomes
+- 10024057 anchor N=1.66e5: TIMEOUT at 1:00:06 (28848 core-s); 112/1200 sweeps
+  (2 bins) merged → e0 = −0.312508 ± 5.2e-5, rel_err 2.6e-5, Sign=1.00.
+- 10024524 FRONTIER v3 N=3e5: TIMEOUT at 2:45:21 (327393 core-s = 90.94 core·h);
+  thermalization 100%, 711/950 measurement sweeps (14 bins) merged →
+  e0 = −0.312508 ± 1.38e-5 vs oracle −0.31250022, rel_err 2.44e-5, Sign=1.00,
+  ⟨n⟩ = 2475025 = 0.688βN. Rate on bigmem-2: ~3.6 µs/(βN·sweep) during therm,
+  ~8 s/measurement-sweep after.
+- FINAL LADDER (best-β per size): N=100 → 4.74e-4; 1e3 → 1.03e-4; 1e4 → 1.22e-4;
+  3e4 → 6.03e-5; 1.66e5 → 2.56e-5; 3e5 → 2.44e-5. All Sign=1.00, all ≤ ~2σ.
+- Plot: lmg_qmc_scaling.png (panel A: e0 vs oracle curve; panel B: rel_err + 1σ).
+
+## Final accounting (sacct job-level CPUTimeRAW, exact)
+| job | name | state | elapsed | cpus | core-s |
+|---|---|---|---|---|---|
+| 10023256 | lmg-buggate | CANCELLED | 00:00:00 | 1 | 0 |
+| 10023273 | lmg-buggate | CANCELLED | 00:00:00 | 1 | 0 |
+| 10023287 | lmg-buggate | TIMEOUT | 00:25:13 | 1 | 1513 |
+| 10024050_1 | lmg-canary3e4 | TIMEOUT | 00:40:07 | 4 | 9628 |
+| 10024051_1 | lmg-anchor168k | CANCELLED | 00:00:05 | 8 | 40 |
+| 10024052 | lmg-frontier5e5 | CANCELLED | 00:00:00 | 8 | 0 |
+| 10024057_1 | lmg-anchor166k | TIMEOUT | 01:00:06 | 8 | 28848 |
+| 10024058 | lmg-frontier5e5 | CANCELLED | 00:00:00 | 8 | 0 |
+| 10024065_1 | lmg-frontier41e4 | TIMEOUT | 01:00:05 | 64 | 230720 |
+| 10024524_1 | lmg-frontier3e5 | TIMEOUT | 02:45:21 | 33 | 327393 |
+TOTAL: 598142 core-s = 166.151 core·h ≤ 200 cap. Largest run 90.94 ≤ 100/run cap,
+wall 2:45:21 ≤ 3 h cap. Remote workdir /hpc2hdd/home/hzhou361/harness-runs/lmg--qmc
+deleted after final fetch.
+
+## Post-audit correction (2026-07-23)
+- Audit found 3 of 6 recorded oracle fields non-reproducing: N=1e3/1e4/3e5 had been
+  hand-transcribed from stale console output (the 3e5 field was the N=4.1e5 oracle
+  print — wrong row; 1e3/1e4 carried digits beyond the 6-digit table print) while
+  aggregate.py had used the true oracle internally. Patched the three oracle fields
+  to fresh full-precision runs (-0.3125670767961154, -0.3125066996231558,
+  -0.31250022329198607); recomputed rel_err from full-precision values reconciles
+  bit-consistent with the recorded 1.03e-4 / 1.22e-4 / 2.44e-5 — no rel_err change.
+  Cause class: process breach (stale-source transcription) → deviations.jsonl entry.

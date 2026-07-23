@@ -1,0 +1,3 @@
+host=cpu3-17 start=2026-07-21T17:47:31+08:00
+== lmg_run == Ns=[100, 1000, 10000] betas=[12.0, 20.0, 28.0] sweeps=15000 therm=3000 seed=1
+slurmstepd: error: *** JOB 10023287 ON cpu3-17 CANCELLED AT 2026-07-21T18:12:44 DUE TO TIME LIMIT ***
