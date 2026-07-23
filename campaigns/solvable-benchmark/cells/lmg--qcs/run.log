@@ -1,0 +1,103 @@
+# lmg--qcs run log
+
+Model: H = -(J/N) S_x^2 - h S_z, total-spin operators, J=1, h=0.5 (broken phase, h<h_c=1).
+Observable: e0_per_spin. Oracle: .knowledge/solvable/lmg/oracle.py (collective (N+1) tridiagonal block).
+Method: qcs (VQE / quantum circuit simulation), per brief + skills/method-qcs/SKILL.md.
+
+## Suitability (NOT unsuitable)
+method-qcs/SKILL.md Scope: "Hamiltonian expectation values from dense, sparse, Pauli-sum, or MPO-like
+representations" and "QAOA ... treated as VQE-like variational energy minimization" are in scope. No
+domain exclusion for LMG, no observable-inexpressibility. e0_per_spin = min <H>/N is a VQE energy
+expectation -> COMPLETED track.
+
+## Route: exact-structure shortcut (like toric-code--qcs Clifford, lmg--ed collective block)
+The LMG ground state is permutation-symmetric (maximal-spin j=N/2 Dicke block, dim N+1). A variational
+circuit built ONLY from collective spin operators never leaves that subspace, so it is simulated EXACTLY
+in the (N+1)-dim Dicke basis -- O(N) memory instead of the 2^N statevector (which walls generic VQE at
+n~30). This is the qcs analogue of toric's Clifford/stim route.
+
+Ansatz (physically-motivated spin-squeezing / Hamiltonian-variational circuit), p=2:
+  |psi> = prod_{k=1..p} [ e^{i gamma_k h S_z} e^{i beta_k (J/N) S_x^2} ] . e^{-i theta S_y} |j,+j>
+  - e^{-i theta S_y} = Ry(theta)^N  -> tilted SU(2) coherent state (mean field), built O(N) in log-space.
+  - e^{i beta (J/N) S_x^2} = one-axis-twisting entangler (the genuine "quantum" work; captures squeezing).
+  - e^{i gamma h S_z}      = global Rz phase.
+Engines: collective (Dicke N+1, matrix-free S_x^2 + Chebyshev twisting) = frontier; tcng (full 2^N
+TensorCircuit-NG statevector, SAME ansatz as qubit gates) = bug gate.
+
+## Local validation (uv, numpy/scipy/tensorcircuit-ng 1.8.0)
+- Depth sweep N=100: p=0 (coherent/mean-field) rel_err 1.5e-4; p=1 6.6e-5; p=2 6.2e-9. -> p=2 chosen.
+- Coherent construction: O(N) log-space |theta> == expm_multiply(e^{-i theta S_y}) to 6e-14; <Sz>/N==0.5cos(theta) to 3e-16.
+- BUG GATE: collective (Dicke N+1) == tcng (full 2^N TensorCircuit-NG statevector) energy to 1e-15..1e-17
+  for random AND optimised angles at N=6,8,10,12. Proves the circuit stays in the symmetric subspace and
+  both engines are correct. Every angle set respects the variational bound e0_vqe >= oracle.
+- Chebyshev twisting propagator: matrix-free e^{i beta (J/N) S_x^2} == scipy.expm_multiply to 1e-12,
+  unitary to machine precision; ~5x faster (no per-call norm-estimation overhead) -> frontier engine.
+- beta scaling: on the twist branch, optimal |beta*N| ~ O(100-500), so the twisting generator norm
+  |beta (J/N) S_x^2| ~ beta*N/4 ~ O(1) -> Chebyshev term count ~ O(1) -> forward pass is O(N).
+- Frontier timing (Chebyshev): forward pass 0.17 s at 1e5, 2.2 s at 1e6, 23 s at 1e7 (memory-bw bound).
+
+## Branch structure (decisive local test, 2026-07-21)
+- Cold multi-start at N=1000 (20 inits, 434 s): rel_err 2.03e-9, optimum |beta*N| ~ 544/934.
+- Pure evaluate-transfer of that optimum (beta rescaled 1/N) to N=1e4..1e8: rel_err SATURATES at 2.7e-2.
+  Cause: the large-twist optimum is a finite-size branch; its tilt sits ~0.2 rad off the mean-field
+  angle. It does NOT continue to the mean-field branch that owns large N.
+- LMG is mean-field-exact as N->inf. For spin-j coherent states <S_x^2> = sin^2(t) j^2 + cos^2(t) j/2
+  EXACTLY, so the optimal depth-1 tilt is closed form: cos(theta*) = (h/J) N/(N-1). Verified: analytic
+  e_coh == circuit-evaluated E(theta*) to 1e-15 (N=1e3, 1e6).
+- Energy decomposition per spin (measured, h=0.5): e_coh - e_mf = -0.0625/N (transverse j/2 term);
+  e0 - e_coh = -0.0045/N (true zero-point beyond best coherent). So theta-only rel_err = 0.0144/N:
+  measured 1.44e-5 at 1e3, 1.436e-8 at 1e6 -> ~7e-12 at N=2e9.
+- Twist branch beats theta-only at small N (2.5e-8 vs 1.4e-7 at 1e5) but its optimal weight decays;
+  crossover ~1e6. At frontier N the twist is also unaffordable (Chebyshev terms ~ |beta*N|; the
+  squeezing-regime beta ~ O(1) would need ~N terms) -> frontier rungs are the depth-1 limit,
+  optimized-tilt Ry(theta*)^N, everything still EVALUATED through the circuit engine.
+- Frontier bound is the ORACLE, not the engine: scipy eigh_tridiagonal (select='i' -> LAPACK stebz)
+  is LP64; its ~4N workspace indexing can overflow int32 between N ~ 5.4e8 and 2.1e9 (lmg--ed hit the
+  same wall; their fix was custom int64 Sturm code). This cell keeps the campaign oracle untouched and
+  probes the actual limit empirically: descend 2e9 -> 1.5e9 -> 1e9 -> 5e8, keep the first N whose
+  oracle completes AND passes a physics sanity window (oracle must sit 0..0.5/N below analytic e_coh;
+  true shift is 0.0045/N; catches silent index corruption). N=5e8 has 4N < 2^31 by construction.
+
+## Compute plan (final)
+Cluster hpc2 via scripts/harness_slurm.sh; cell-private uv venv (python 3.12, numpy/scipy/
+tensorcircuit-ng from tuna mirror), prebuilt from the login node. Two submissions, i64m512u-class:
+- Job A run_ladder.sbatch (8 cpus, 56G, 02:30): tcng bug gate (N=8,10,12) -> p=2 warm chain
+  1e3 (cold 20-start) -> 1e4 -> 1e5 -> 1e6 -> 1e7 (per-rung re-opt, shrinking maxiter) -> 1e8
+  theta-only. Oracle rel_err at every rung; incremental per-rung manifests.
+- Job B run_frontier.sbatch (48 cpus for memory, 440G, 02:30): theta-only frontier with the
+  LP64 descend loop above. ~170 GB oracle + ~180 GB circuit peak at N=2e9, sequential.
+Forecast ~10 + ~50 core-h, well under the 100 core-h/run and 200 core-h cell caps.
+
+## Cluster runs (hpc2, all via scripts/harness_slurm.sh)
+- Job 10024110 run_ladder.sbatch (i64m512u, 8 cpus, --mem=56G, 02:30): TIMEOUT at the wall,
+  CPUTimeRaw 72048 s = 20.013 core-h. Banked before the wall: tcng bug gate N=8,10,12
+  (collective==2^N absdiff 3.9e-15/5.7e-15/4.9e-15) + p=2 rungs N=1e3 rel_err 2.03e-9 (matches the
+  local decisive optimum bit-for-bit) and N=1e4 rel_err 5.53e-11 (|beta*N| up to ~3000 -- the twist
+  branch beating the coherent bound 1.44e-6 by 4+ orders ON-cluster). Cause of overrun: shared mix
+  node cpu1-67 ran per-eval 10-30x slower than the local calibration (the profile's flaky-cpu1-node
+  gotcha); Nelder budgets sized for local speed burned the wall inside the N=1e5 rung.
+- Job 10025511 run_frontier.sbatch v1 (i96m3tu bigmem-4, 10 cpus, --mem=300G, elapsed 1090 s):
+  COMPLETED, CPUTimeRaw 10900 s = 3.028 core-h. Banked N=1e8 theta-only rung: rel_err 1.436e-10
+  (0.0144/N law dead-on; oracle 70.8 s, 11 s/eval -- healthy node). Frontier descend 2e9->5e8 ALL
+  FAILED, measuring scipy's LP64 oracle ceiling exactly: stebz 4(N+1) workspace ValueError at
+  1e9/2e9 (dims negative mod 2^32), segfault at 1.5e9, and at 5e8 stebz SUCCEEDED (~5 min) before
+  STEIN's 5(N+1) eigenvector workspace (2500000005 > 2^31-1) threw -> true limit N <= 4.294e8
+  (the campaign oracle computes eigenvectors too, so stein binds before stebz).
+- Job 10047543 run_frontier.sbatch v2 (i96m3tu bigmem-2, 4 cpus, --mem=120G, elapsed 516 s):
+  COMPLETED, CPUTimeRaw 2064 s = 0.573 core-h. FRONTIER LANDED first attempt: N = 429,000,000
+  (5N = 2.145e9, 0.1% under 2^31): oracle 292.7 s, then 4 depth-1 circuit evals ~50 s each.
+  e0_per_spin = -0.312500000145684 vs oracle -0.312500000156148 -> rel_err 3.348e-11, bound_ok,
+  sanity window passed (oracle - e_coh = -0.004487/N, the zero-point law). theta* = 1.0471975499
+  = arccos(0.5 N/(N-1)).
+
+## Final result
+Largest size N = 4.29e8 spins (Dicke dim N+1), e0_per_spin rel_err = 3.348e-11 vs the exact
+collective-block oracle; variational bound respected on every run. Oracle-validated ladder:
+1e3 -> 2.03e-9 (p=2 twist circuit), 1e4 -> 5.53e-11 (p=2 twist circuit), 1e8 -> 1.436e-10 and
+4.29e8 -> 3.348e-11 (depth-1 mean-field-branch limit of the same ansatz; 0.0144/N law).
+Frontier is capped by the campaign oracle's LP64 LAPACK workspace (stein 5N < 2^31), not by the
+circuit engine (O(N) memory, ~34 GB at the frontier). Total spend 23.6144 core-h of the 200
+core-h fuse (sacct CPUTimeRaw 85012 s across jobs 10024110 + 10025511 + 10047543); every
+submission within the 100 core-h / 3 h per-run caps. One card-deviation recorded (custom
+Dicke-basis engine beside method-qcs's listed representations; TensorCircuit-NG bug gate
+reconciles it at <= 6e-15).

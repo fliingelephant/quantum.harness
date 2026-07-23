@@ -1,0 +1,29 @@
+{
+  "size": 12,
+  "observable": "e0_per_spin",
+  "value": -0.3057767562869266,
+  "oracle": -0.31920409815133327,
+  "rel_err": 0.042065067278806836,
+  "bound_ok": true,
+  "engine": "tcng",
+  "mode": "tcng-statevector(2^N)==collective",
+  "p": 2,
+  "theta": 1.1608743939339896,
+  "betas": [
+    -52.15712684191634,
+    -57.292719498978
+  ],
+  "gammas": [
+    6.260524750698568,
+    6.2831855086423145
+  ],
+  "wall_s": 8.98836612701416,
+  "peak_rss_gb": 0.1050567626953125,
+  "J": 1.0,
+  "h": 0.5,
+  "bug_gate": {
+    "e_collective_dicke": -0.3057767562869315,
+    "e_tcng_statevector_2N": -0.3057767562869266,
+    "collective_vs_tcng_absdiff": 4.9404924595819466e-15
+  }
+}
