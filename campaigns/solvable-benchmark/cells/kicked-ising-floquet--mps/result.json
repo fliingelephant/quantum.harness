@@ -1,0 +1,56 @@
+{
+  "cell": "kicked-ising-floquet--mps",
+  "status": "COMPLETED",
+  "software": "custom MPO/transfer-matrix contraction (numpy 2.4.6 + scipy 1.17.1, Python 3.11, cell-private uv venv); script sff_kicked_ising.py in this dir",
+  "method_route": "method-mps 'MPO application of the Floquet circuit' (per brief). U_F is an exact bond-dimension-2 MPO. Route A: time-direction MPO-trace tr U_F^t = tr[prod_j T_j] (T_j is 2^t x 2^t), Monte-Carlo over i.i.d. longitudinal fields, finite L, O(L 2^{3t}) per realization. Route B: space-direction folded (forward x backward) transfer matrix with the disorder average done analytically (<e^{-ih(M-M')}>_h = delta_{M,M'}), K(t) = Tr[T2^L] with T2 of dim 2^{2t}; exact for every L including L=inf. Truncation: NONE anywhere (exact bond-2 MPO; no SVD, no entanglement barrier at these t).",
+  "observable": "disorder-averaged spectral form factor K(t) = <|tr U_F^t|^2>_h at the self-dual point J=b=pi/4, odd t in {1,3,5}; BKP exact thermodynamic-limit value 2t-1",
+  "suitability_note": "ATTEMPT not UNSUITABLE: method-mps SKILL.md:71 ('Full spectrum / level statistics ... MPS gives low-lying states, not the whole spectrum') sits in the 'Route elsewhere' table (SKILL.md:63) = routing advice, and its mechanism describes the eigenstate mode, not the MPO mode this cell uses; observable proven expressible (machine-precision oracle match below).",
+  "runs": [
+    {
+      "size": 8,
+      "observable": "bug gate: K(1),K(3),K(5) at L=8, nreal=2000, seed 7 -- Route-A MPO-trace vs oracle dense-ED on the same disorder stream",
+      "value": [1.0454312493, 5.3088427409, 8.0536980997],
+      "oracle": [1.0454312493, 5.3088427409, 8.0536980997],
+      "rel_err": [2.1e-16, 8.4e-16, 1.3e-15],
+      "slurm_job": 10024377,
+      "partition": "debug",
+      "state": "TIMEOUT",
+      "core_h": 4.004444,
+      "note": "L=8 gate PASSED at machine precision, then the oracle's own dense-ED L=10 block (1024-dim eigvals x 2000 realizations) outran the 30-min debug wall; TIMEOUT charged in full per sacct. Oracle-side cost, not a method failure. L=10 covered exactly by Route B below."
+    },
+    {
+      "size": 2048,
+      "observable": "K(1),K(3),K(5) at L=2048, direct Route-A MPO-trace, nreal=99840 (256 chunks x 390), seed ladder from 7",
+      "value": [1.0020799130, 5.0078704584, 8.9680828250],
+      "oracle": [0.9999999999997726, 4.999999999994998, 9.000000000026603],
+      "rel_err": [2.08e-3, 1.574e-3, 3.546e-3],
+      "stderr_band": [0.002977, 0.018529, 0.044784],
+      "slurm_job": 10024430,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "core_h": 1.377778,
+      "note": "oracle column = Route-B exact Tr[T2^L] at the same L=2048 (itself = BKP 2t-1 to ~1e-12 at this L); all three t within 1 sigma. Largest FINITE size demonstrated; cost is linear in L."
+    },
+    {
+      "size": "inf (thermodynamic limit)",
+      "observable": "K(1),K(3),K(5) exact disorder average, Route-B folded transfer matrix Tr[T2^L], L->inf via unit-modulus eigenvalue sum; ladder L=16..1e9 in the same job",
+      "value": [0.9999999999999999, 4.999999999999997, 9.000000000000012],
+      "oracle": [1, 5, 9],
+      "rel_err": [1.11e-16, 5.33e-16, 1.38e-15],
+      "slurm_job": 10024430,
+      "partition": "i64m512u",
+      "state": "COMPLETED",
+      "core_h": 0.0,
+      "note": "same submission as the L=2048 row; core_h carried there (sum over rows per job == sacct). Oracle = BKP exact 2t-1 (ORACLE.md Benchmarks, thermodynamic limit). Finite-L ladder: converged to 2t-1 by L=64 (|K5-9| ~ 6e-10), machine-flat through L=1e6."
+    }
+  ],
+  "slurm_accounting_sacct": [
+    {"job": 10024363, "name": "kif_mps_val", "partition": "i64m512u", "state": "CANCELLED by 203727 (while PENDING; moved to idle debug)", "elapsed": "00:00:00", "alloc_cpus": 8, "cputime_raw_s": 0, "core_h": 0.0},
+    {"job": 10024377, "name": "kif_mps_val", "partition": "debug", "state": "TIMEOUT", "elapsed": "00:30:02", "alloc_cpus": 8, "cputime_raw_s": 14416, "core_h": 4.004444},
+    {"job": 10024430, "name": "kif_mps_front", "partition": "i64m512u", "state": "COMPLETED", "elapsed": "00:02:35", "alloc_cpus": 32, "cputime_raw_s": 4960, "core_h": 1.377778}
+  ],
+  "core_h_total": 5.382222,
+  "stop_reason": "Largest honest size = THERMODYNAMIC LIMIT (L=inf), reached EXACTLY: the Floquet operator is an exact bond-dimension-2 MPO, so the disorder-averaged SFF is the trace of the L-th power of a small exact transfer matrix -- K(t)=Tr[T2^L] -- and L->inf follows from its unit-modulus spectrum with NO truncation and NO extrapolation, reproducing BKP 2t-1 to <=1.4e-15 (same structure as the aklt-chain--mps exact-representation frontier). The finite-L axis is unbounded at linear cost (L=2048 x 1e5 realizations demonstrated in 150 s at 32 cores; rel_err <=3.5e-3, 1-sigma consistent); no frontier remains to push, so stopped at 5.38 of 200 core-h.",
+  "artifacts": ["sff_kicked_ising.py", "validate.sbatch", "frontier.sbatch", "validate-10024377.out", "frontier-10024430.out", "frontier_out.json", "run.log"],
+  "remote_workdir": "/hpc2hdd/home/hzhou361/harness-runs/kicked-ising-floquet--mps (deleted after fetch)"
+}
