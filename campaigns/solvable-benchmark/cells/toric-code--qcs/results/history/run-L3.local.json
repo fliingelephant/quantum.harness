@@ -1,0 +1,20 @@
+{
+  "L": 3,
+  "mode": "run",
+  "n": 18,
+  "n_h": 8,
+  "n_cnot": 28,
+  "t_plan": 3.719329833984375e-05,
+  "t_apply": 5.888938903808594e-05,
+  "energy": -18.0,
+  "e0_per_qubit": -1.0,
+  "min_Av": 1.0,
+  "min_Bp": 1.0,
+  "n_terms": 18,
+  "t_meas": 5.91278076171875e-05,
+  "n_peek_checked": 0,
+  "t_total": 0.00038313865661621094,
+  "peak_rss_gb": 0.197476352,
+  "oracle_e0_per_qubit": -1.0,
+  "rel_err": 0.0
+}
