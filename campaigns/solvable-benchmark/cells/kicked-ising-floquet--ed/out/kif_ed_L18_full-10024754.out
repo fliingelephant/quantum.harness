@@ -1,0 +1,6 @@
+[sbatch] host=bigmem-4 partition=i96m3tu cpus=24 tag=kif_ed_L18_full start=2026-07-21T22:03:58+08:00
+kicked-ising-floquet ED SFF (matrix-free trace, numba=True)
+L=18 nreal=40 tmax=5 seed=7 J=0.785398 b=0.785398 nthreads=24
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** STEP 10024754.0 ON bigmem-4 CANCELLED AT 2026-07-21T22:18:09 ***
+slurmstepd: error: *** JOB 10024754 ON bigmem-4 CANCELLED AT 2026-07-21T22:18:09 ***

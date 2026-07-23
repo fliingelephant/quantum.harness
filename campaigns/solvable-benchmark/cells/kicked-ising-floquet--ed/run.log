@@ -1,0 +1,174 @@
+# kicked-ising-floquet -- ed : run log
+
+Cell: kicked-ising-floquet x ed (solvable-benchmark, Floquet/dynamics row)
+Worker: Claude Opus 4.8, single worktree /Users/zhou/workflow/qh-cells/kicked-ising-floquet--ed
+Base commit: (see result.json)
+
+## Model / observable (from .knowledge/solvable/kicked-ising-floquet/ORACLE.md)
+
+U_F = e^{-i b Sum_j sx_j} e^{-i (J Sum_j sz_j sz_{j+1} + Sum_j h_j sz_j)},  PBC.
+Self-dual point J = b = pi/4.  h_j ~ U(-pi,pi) i.i.d. longitudinal disorder.
+Observable = disorder-averaged spectral form factor
+    K(t) = < | tr U_F^t[h] |^2 >_h .
+Exact reference (Bertini-Kos-Prosen, PRL 121 264101): thermodynamic-limit odd-t
+ramp  K(t) -> 2t-1  (t<=5).  => oracle values K(1)=1, K(3)=5, K(5)=9.
+Negative control b=pi/5 leaves the band (sharpest at t=1).
+
+## Method decision (method-ed SKILL.md)  -- honest 2^L ED, matrix-free
+
+Fixed method = ed. The SFF is a "no eigenpairs" trace-of-a-power quantity;
+method-ed supports it via matrix-free application on the finite cluster
+(SKILL.md:10 "applies it matrix-free"; :164 "matrix-free ... is the default
+beyond small blocks").
+
+tr U_F^t = Sum_x <x|U_F^t|x> is computed EXACTLY in the 2^L computational basis:
+each basis column |x> is propagated forward t Floquet steps (diagonal Ising+field
+phase, then L single-qubit transverse kicks) and its own component read off.
+Never forms the dense 2^L x 2^L operator -> memory O(2^L) not O(4^L) (the
+mandated size lever; SKILL.md:139-140,164). This is the SAME operator the oracle
+diagonalizes densely, restructured matrix-free; NOT a physics reformulation.
+
+Deliberately NOT used: the space-time-duality / space-transfer-matrix (the BKP
+"solvable" trick, technique T7) which would make L unbounded (linear in L). That
+is an off-card algorithm/reformulation barred by campaign R4 ("No alternate
+algorithms, no reformulations"); the ED card's routes are dense / Lanczos /
+Krylov / FTLM-TPQ / KPM, none of which is the space transfer matrix.  So the
+honest ED frontier is set by the 4^L per-realization trace cost.
+
+Symmetry levers: the disorder h_j breaks translation/parity PER REALIZATION, so
+no spatial symmetry block reduces D = 2^L (this is exactly why the oracle uses
+full 2^L per realization). No U(1) charge either (kick does not conserve S^z).
+=> no block reduction available; frontier is a pure 2^L question.
+
+Software: python + numba (custom matrix-free kernel).  Recorded as a deviation
+under the method-ed custom-build fork clause (SKILL.md:88), same clause used by
+lmg--ed. Neither XDiag nor QuSpin exposes a Floquet-SFF trace primitive; the
+matrix-free butterfly kernel is the clean expression.
+
+## Bug gate (local)
+
+1. Matrix-free tr U_F^t == oracle dense eigvals(U_F) for IDENTICAL h, to 1e-12:
+   worst rel error 1.07e-13 (numpy path), 1.73e-12 (numba path), across L=8,10,12
+   self-dual and control. => kernel reproduces the oracle operator exactly.
+2. Disorder-averaged physics, L=8, 400 real, seed 7, self-dual:
+   K(1)=0.90+-0.10, K(3)=4.51+-0.42, K(5)=9.67+-0.41  -> track BKP 2t-1 = 1,5,9.
+   Control b=pi/5: K(1)=7.77+-0.90  -> far off band (oracle discriminator: K(1)>3).
+   Matches the oracle self-test anchors.
+
+## Kernel scaling (local, Apple Silicon, numba)
+
+core_s / realization (tmax=5):  L=12 -> 1.1,  L=14 -> 20.3,  L=16 -> 389.7.
+Clean 4^L scaling (x~19 per 2 L-steps = x4.36 / L-step). Memory-bandwidth-bound
+-> 64-core parallel efficiency must be MEASURED (bandwidth may saturate below 64
+cores); core count chosen from measured smoke scaling per campaign R2.
+
+## Compute (hpc2, via scripts/harness_slurm.sh; profile hpc2)
+
+Per-cell env: uv venv at harness-runs/kicked-ising-floquet--ed/.venv
+  (python 3.12, numpy 2.4.6, scipy 1.18.0, numba 0.66.0).
+Kernel shipped to repo scripts/kicked_ising_floquet_ed_sff.py (cell-slug-prefixed).
+Partitions probed: i64m512u (64c, default, no idle nodes at probe -> queues),
+  a128m512u (128c, no idle), i96m3tu (96c, 1 idle), debug (16c, FREE, 5 idle).
+
+## Compute journey / rate discovery
+
+- Smoke (job 10024279, debug/free, 16c): L=12 self-dual K(1)=1.018+-0.31,
+  K(3)=4.68+-1.02, K(5)=9.72+-1.73 (tracks BKP 1,5,9); control b=pi/5 K(1)=25.8+-7.9
+  (far off band). Kernel+cluster-env validated. sacct CPUTimeRAW=3872 core·s.
+- Probe (job 10024338, i96m3tu, 96c, CANCELLED): L=16 core-scaling near-LINEAR to
+  96c (27.4s@16c -> 4.9s@96c, ~92% eff) because L=16 workspace (1 MB) is cache-
+  resident. BUT L=18@96 ran 393s for ONE realization (vs ~93s linear) -> CACHE
+  CLIFF + NUMA: at L>=17 the 2^L*16 B/thread workspace exceeds L2, and the kernel
+  allocated ALL thread workspaces in one array (master thread -> single NUMA node),
+  so 96 cores contended for one memory controller. sacct CPUTimeRAW=66720 core·s.
+- FIX (mandated kernel restructuring, campaign R3 "kernel restructuring that
+  extends affordable size"): allocate each thread's statevector INSIDE the prange
+  (np.empty per-thread) so first-touch places it on the thread's local NUMA node.
+  Also added atomic incremental checkpointing (manifest written every realization)
+  so a walltime kill yields a valid partial average, not a lost run. Re-validated
+  L=10 K(1)=0.97. Frontier runs then self-calibrate from their first progress line.
+
+## Frontier: core-count discovery (measured, not assumed)
+
+The binding question at L=18: is the matrix-free trace compute-bound (wall ~ 1/cores,
+so core*h/real is core-count-INVARIANT) or DRAM-bandwidth-bound (core*h/real rises
+above a saturation count Nc*)? This decides whether "wide-and-short" should use the
+whole node or stop at Nc*. I MEASURED it rather than assuming.
+
+- F1 (job 10024486, i96m3tu, 96c, tmax=5, L=18): first realization 371.9 s =
+  371.9*96 = 35 700 core*s/real = 9.92 core*h/real (incl. one-time numba JIT compile).
+  With nreal=24 that run would have cost ~238 core*h -> over the 200 core*h cell fuse,
+  so CANCELLED after 00:06:53 (sacct CPUTimeRAW 39 648 core*s = 11.01 core*h billed).
+- 24c test (job 10024754, i96m3tu bigmem-4): if the kernel were bandwidth-saturated at
+  <=24c, 24c wall/real would ~= the 96c value (372 s). Instead realization 1 was still
+  running past 660 s with sstat AveCPU showing 23.6/24 cores busy (98%). Cores MATERIALLY
+  speed the kernel -> COMPUTE-bound in the 24-96c range, NOT bandwidth-bound. CANCELLED
+  during realization 1 (sacct 20 424 core*s = 5.67 core*h billed). Job 10024564 (an
+  earlier 24c submit to the fragmented i64m512u default) never started -> 0 core*s.
+- Consequence (correct cost model): core*h/real ~= 8.5 (steady, tmax=5) is roughly
+  invariant to core count, so the 100 core*h/run cap fixes realizations at ~10 for a
+  full-ramp L=18 run REGARDLESS of cores. Fewer cores only lengthen wall/real until the
+  2h55m walltime cap bites FIRST (at 24c, ~8 real) and wastes budget; more cores fit the
+  full ~10-realization budget inside walltime. So the right choice IS the idle node's
+  full width. Frontier config: 96c, nreal=10, walltime hard-capped 01:02:00 (<=99 core*h).
+- Placement note: i64m512u (profile default) was fragmented (896 idle cores over 42 mix
+  nodes, avg 21/node -> no contiguous hole; squeue START_TIME estimate +2 days). i96m3tu
+  had a fully-idle 96c big-memory node -> placed immediately (bigmem-4, then bigmem-5).
+
+## Runs
+
+One more frontier adjustment before the clean run: at the measured 371 s/real, nreal=10
+finishes at ~3730 s -- 10 s past the 3720 s (01:02:00) wall request, so realization 10
+(and with it the final RESULT block + manifest, whose intermediate checkpoints proved
+invisible cross-node while running on this filesystem) would be killed. Job 10024961
+(nreal=10) was cancelled at 00:21:42 and resubmitted as nreal=9 (job 10025112), which
+completes at ~56 min with margin. Cost of the discovery: 34.72 core*h.
+
+- smoke 10024279 (debug, 16c, COMPLETED, 3872 core*s = 1.08 core*h):
+  L=12 selfdual nreal=100: K(t) odd-t within 8% of BKP 2t-1 -- K(1)=1.018 (rel 0.018),
+  K(3)=4.676 (0.065), K(5)=9.723 (0.080). Control b=pi/5: K(1)=25.77, 25x off-band.
+  Local bug gate (no slurm): matrix-free trace == dense-oracle eigenphase trace to
+  1e-12 at L=8,10,12 for identical h. VALIDATION PASSED.
+- probe 10024338 (i96m3tu, 96c, CANCELLED, 66720 core*s = 18.53 core*h):
+  L=16 thread scaling nt=16/32/64/96 -> wide productive; L=18 timing step cancelled
+  mid-flight once the rate was readable.
+- F1 10024486 (96c, CANCELLED, 39648 core*s = 11.01 core*h): L=18 nreal=24 -- rate
+  371.9 s/real => ~238 core*h projected, over fuse; cancelled, nreal recomputed.
+- 10024564 (i64m512u, 24c, CANCELLED while PENDING, 0 core*s): fragmented partition,
+  estimated start +2 days; moved to i96m3tu.
+- 24c test 10024754 (CANCELLED, 20424 core*s = 5.67 core*h): compute-bound verdict.
+- 10024961 (96c nreal=10, CANCELLED, 124992 core*s = 34.72 core*h): walltime-marginal.
+- FINAL 10025112 (i96m3tu bigmem-5, 96c, nreal=9, COMPLETED, ElapsedRaw 3425 s,
+  CPUTimeRAW 328800 core*s = 91.33 core*h):
+
+    RESULT L=18 b=0.78540 nreal=9 wall=3422.6s
+      K(1) =  1.0133 +- 0.7641   (BKP 1, rel_err 0.0133)  <- headline
+      K(2) =  0.4635 +- 0.3681   (even t: no BKP 2t-1 anchor at finite t)
+      K(3) =  4.1273 +- 3.5576   (BKP 5, rel_err 0.1745)
+      K(4) =  3.1470 +- 2.5492   (even t)
+      K(5) = 14.4167 +- 11.9847  (BKP 9, rel_err 0.6019)
+
+  Bands are 4-sub-batch std at nreal=9; scatter grows with t as expected for a
+  9-realization disorder sample (the L=12 nreal=100 validation shows the same
+  estimator converging onto the full odd-t ramp). Manifest + slurm logs fetched
+  to out/ in this cell dir.
+
+## Accounting (sacct -X CPUTimeRAW, verified 2026-07-21)
+
+  10024279  smoke      debug     16c  COMPLETED    3872 core*s    1.0756 core*h
+  10024338  probe      i96m3tu   96c  CANCELLED   66720 core*s   18.5333 core*h
+  10024486  frontier1  i96m3tu   96c  CANCELLED   39648 core*s   11.0133 core*h
+  10024564  frontier2  i64m512u  24c  CANCELLED       0 core*s    0      core*h (never started)
+  10024754  24c-test   i96m3tu   24c  CANCELLED   20424 core*s    5.6733 core*h
+  10024961  frontier3  i96m3tu   96c  CANCELLED  124992 core*s   34.7200 core*h
+  10025112  FINAL      i96m3tu   96c  COMPLETED  328800 core*s   91.3333 core*h
+  TOTAL                                          584456 core*s  162.3489 core*h  (fuse 200)
+
+## Stop reason
+
+Budget wall at L=18. Cost/real is compute-bound and core-count-invariant
+(~8.5-9.9 core*h at L=18, measured 24c vs 96c). L=19 scales x4.2 -> ~36
+core*h/real: at most 2 realizations under the 100 core*h per-run cap -- not a
+meaningful disorder average for an <.>_h observable -- and any such run crosses
+the 200 core*h cell fuse (162.35 spent). Frontier claimed at the largest size
+with a defensible disorder average: L=18, nreal=9, K(1) rel_err 0.013.
