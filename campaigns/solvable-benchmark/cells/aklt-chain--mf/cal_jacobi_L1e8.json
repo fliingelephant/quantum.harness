@@ -1,0 +1,15 @@
+{
+  "L": 100000000,
+  "mode": "jacobi",
+  "dtype": "complex64",
+  "chunk": 2000000,
+  "seed": "neel",
+  "threads": 16,
+  "e_per_site": -0.3333333333333117,
+  "e_oracle": -0.6666666666666666,
+  "rel_err": 0.5000000000000324,
+  "scf_residual_max_change": 0.0,
+  "n_iter": 2,
+  "wall_s": 56.82551980018616,
+  "peak_rss_gb": 15.479843139648438
+}

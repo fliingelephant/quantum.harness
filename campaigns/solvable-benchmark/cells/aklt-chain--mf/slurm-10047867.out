@@ -1,0 +1,54 @@
+host=cpu1-75 cpus=1 start=2026-07-23T18:05:53+08:00
+=== (a) L=8 ORACLE-SCALE VALIDATION: full physics gates ===
+======================================================================
+AKLT chain x MF -- oracle operator H = sum[S.S + (1/3)(S.S)^2]
+======================================================================
+
+[gate0] H2 eigenvalues (should be -2/3 x5, -2/3? , +4/3 x5): min=-0.666667 max=1.333333
+        #(+4/3)=5 (expect 5), #(-2/3)=4 (expect 4)
+        PASS: bond operator == oracle's 2 P2 - 2/3
+
+[gate1] closed-form vs direct bond energy, max|diff| over 2000 random states = 4.44e-16
+        PASS: <H_bond> = (5/6) m_A.m_B + (1/3) Tr(Q_A Q_B)
+
+[opt] global product-state minimum (multistart, periods 1-4):
+  period p=1: best e/site = 0.666666666667
+  period p=2: best e/site = -0.333333333333
+  period p=3: best e/site = 0.013333333333
+  period p=4: best e/site = -0.333333333333
+
+  GLOBAL MF minimum e/site = -0.333333333333  (period p=2)
+    site 0: m = [+0.3941 -0.6529 -0.6469]  |m|=1.0000
+    site 1: m = [-0.3941 +0.6529 +0.6469]  |m|=1.0000
+
+[scf] real-space molecular-field SCF, L=8 PBC, seed scan:
+    seed=neel     -> e/site=-0.333333333333  (iters=2)
+    seed=nematic  -> e/site=0.888888888889  (iters=110)
+    seed=random   -> e/site=-0.333333333331  (iters=75)
+    seed=random   -> e/site=-0.333333333331  (iters=79)
+    seed=random   -> e/site=-0.333333333331  (iters=87)
+    SCF best e/site = -0.333333333333
+
+[gate2] variational upper bound vs exact -2L/3 (dense ED):
+    L=2: e_exact/site=-0.6666666667  e_MF/site=-0.3333333333  MF>=exact? True  (oracle -2/3=-0.6666666667)
+    L=4: e_exact/site=-0.6666666667  e_MF/site=-0.3333333333  MF>=exact? True  (oracle -2/3=-0.6666666667)
+    L=6: e_exact/site=-0.6666666667  e_MF/site=-0.3333333333  MF>=exact? True  (oracle -2/3=-0.6666666667)
+    L=8: e_exact/site=-0.6666666667  e_MF/site=-0.3333333333  MF>=exact? True  (oracle -2/3=-0.6666666667)
+
+======================================================================
+MF e/site   = -0.333333333333
+oracle e/site = -0.666666666667
+rel_err     = 0.5000000000  (50.0000%)
+======================================================================
+=== (b) ENGINE CROSS-VALIDATION + TIMING CALIBRATION (L=1e8, 16 threads) ===
+--- jacobi (validated original) ---
+setup L=100000000 mode=jacobi dtype=complex64 chunk=2000000 threads=16 seed=neel n_chunks=50 state_bytes/site=48 peak_after_alloc_GB=2.26
+progress iter=1 e_per_site=-0.333333333333 max_change=0.000e+00 peak_GB=13.72 t=29.2s
+progress iter=2 e_per_site=-0.333333333333 max_change=0.000e+00 peak_GB=15.48 t=56.8s
+RESULT {"L": 100000000, "mode": "jacobi", "dtype": "complex64", "chunk": 2000000, "seed": "neel", "threads": 16, "e_per_site": -0.3333333333333117, "e_oracle": -0.6666666666666666, "rel_err": 0.5000000000000324, "scf_residual_max_change": 0.0, "n_iter": 2, "wall_s": 56.82551980018616, "peak_rss_gb": 15.479843139648438}
+--- inplace (memory-lean frontier scheme) ---
+setup L=100000000 mode=inplace dtype=complex64 chunk=2000000 threads=16 seed=neel n_chunks=50 state_bytes/site=24 peak_after_alloc_GB=2.26
+progress sweep=1 max_change=0.000e+00 peak_GB=13.76 t=13.6s
+energy_pass e_per_site=-0.333333333333 peak_GB=13.76 t=28.6s
+RESULT {"L": 100000000, "mode": "inplace", "dtype": "complex64", "chunk": 2000000, "seed": "neel", "threads": 16, "e_per_site": -0.3333333333333117, "e_oracle": -0.6666666666666666, "rel_err": 0.5000000000000324, "scf_residual_max_change": 0.0, "n_iter": 1, "wall_s": 28.59465503692627, "peak_rss_gb": 13.762382507324219}
+end=2026-07-23T18:08:32+08:00

@@ -1,69 +1,61 @@
 ########################################################################
-# AKLT spin-1 chain x MF -- consolidated run log
+# AKLT spin-1 chain x MF -- consolidated run log (hpc2 re-run, 2026-07-23)
 # oracle operator: H = sum_i [ S_i.S_{i+1} + (1/3)(S_i.S_{i+1})^2 ], PBC, spin-1
-# exact oracle e0/site = -2/3 (VBS);  MF benchmark observable = ground_state_energy_per_site
-# ALL compute LOCAL (Apple M-series, macOS, 16 GB); hpc2 frozen out by shared-account fairshare (see result.json)
+# exact oracle e0/site = -2/3 (VBS); MF benchmark observable = ground_state_energy_per_site
+# Benchmark runs executed on hpc2 via scripts/harness_slurm.sh (supervisor-approved
+# re-run of the 2026-07-21 local-only record; see deviations.jsonl).
 ########################################################################
 
 ========================================================================
-(1) PHYSICS + VALIDATION GATES  [aklt_mf.py, float64]
+(1) L=8 ORACLE-SCALE VALIDATION -- hpc2 job 10047867 (debug, cpu1-75, 16 CPUs)
+    full gates: 2-site operator spectrum {-2/3 x4, +4/3 x5}; closed-form vs
+    direct bond energy 4e-16; 250-restart global min over periods 1-4 = -1/3;
+    SCF seed scan; dense-ED variational bound e_MF >= e_exact at L=2,4,6,8;
+    headline rel_err = 50.0000%.  Full transcript: slurm-10047867.out
 ========================================================================
-======================================================================
-AKLT chain x MF -- oracle operator H = sum[S.S + (1/3)(S.S)^2]
-======================================================================
 
-[gate0] H2 eigenvalues (should be -2/3 x5, -2/3? , +4/3 x5): min=-0.666667 max=1.333333
-        #(+4/3)=5 (expect 5), #(-2/3)=4 (expect 4)
-        PASS: bond operator == oracle's 2 P2 - 2/3
-
-[gate1] closed-form vs direct bond energy, max|diff| over 2000 random states = 4.44e-16
-        PASS: <H_bond> = (5/6) m_A.m_B + (1/3) Tr(Q_A Q_B)
-
-[opt] global product-state minimum (multistart, periods 1-4):
-  period p=1: best e/site = 0.666666666667
-  period p=2: best e/site = -0.333333333333
-  period p=3: best e/site = 0.013333333333
-  period p=4: best e/site = -0.333333333333
-
-  GLOBAL MF minimum e/site = -0.333333333333  (period p=2)
-    site 0: m = [-0.0504 -0.9821 +0.1814]  |m|=1.0000
-    site 1: m = [+0.0504 +0.9821 -0.1814]  |m|=1.0000
-
-[scf] real-space molecular-field SCF, L=8 PBC, seed scan:
-    seed=neel     -> e/site=-0.333333333333  (iters=2)
-    seed=nematic  -> e/site=0.888888888889  (iters=110)
-    seed=random   -> e/site=-0.333333333331  (iters=75)
-    seed=random   -> e/site=-0.333333333331  (iters=79)
-    seed=random   -> e/site=-0.333333333331  (iters=87)
-    SCF best e/site = -0.333333333333
-
-[gate2] variational upper bound vs exact -2L/3 (dense ED):
-    L=2: e_exact/site=-0.6666666667  e_MF/site=-0.3333333333  MF>=exact? True  (oracle -2/3=-0.6666666667)
-    L=4: e_exact/site=-0.6666666667  e_MF/site=-0.3333333333  MF>=exact? True  (oracle -2/3=-0.6666666667)
-    L=6: e_exact/site=-0.6666666667  e_MF/site=-0.3333333333  MF>=exact? True  (oracle -2/3=-0.6666666667)
-    L=8: e_exact/site=-0.6666666667  e_MF/site=-0.3333333333  MF>=exact? True  (oracle -2/3=-0.6666666667)
-
-======================================================================
-MF e/site   = -0.333333333333
-oracle e/site = -0.666666666667
-rel_err     = 0.5000000000  (50.0000%)
-======================================================================
+engine cross-validation + timing calibration on cpu1-75 (same job):
+  jacobi  L=1e8 16t: e0=-0.333333333333 wall=56.8s peak=15.5GB
+  inplace L=1e8 16t: e0=-0.333333333333 wall=28.6s peak=13.8GB
+  (jacobi/inplace agree to float64; inplace = 24 B/site single-buffer red-black)
 
 ========================================================================
-(2) SIZE-INDEPENDENCE / EXPLICIT-LATTICE FRONTIER LADDER  [aklt_mf_frontier.py]
-    explicit real-space Weiss SCF, complex64 states + float64 energy reduction;
-    Neel is an EXACT SCF fixed point (max_change=0 after sweep 1).
+(2) FRONTIER -- hpc2 job 10047952 (self-sized from on-node calibration)
 ========================================================================
-     L (sites)        e0_per_site        rel_err    wall_s  peak_GB  iters
-        100000  -0.33333333333334   0.5000000000       0.3     0.10      2
-       1000000  -0.33333333333334   0.5000000000       2.8     0.68      2
-      10000000  -0.33333333333334   0.5000000000       7.2     4.28      2
-     100000000  -0.33333333333334   0.5000000000      69.5     6.69      2
-     250000000  -0.33333333333334   0.5000000000     260.5     3.73      2
-     500000000  -0.33333333333334   0.5000000000     327.0     4.86      2
+  sanity rung L=1e6 inplace: e0=-0.333333333333 residual=0.0e+00
+  calibration rung L=2e+08 inplace: e0=-0.333333333333 wall=68.7s peak=11.9GB -> self-sized N from measured per-site cost
+  FRONTIER L=3.200e+09 (3200000000 sites) mode=inplace threads=16:
+    e0_per_site = -0.33333333333331
+    rel_err     = 0.50000000000003
+    SCF residual max_change = 0.000e+00 (sweeps=1)
+    wall = 737.3 s, peak RSS = 83.2 GB
 
-Every row: e0 = -1/3 to float64 precision => rel_err = 0.5 (50%) INDEPENDENT of L.
-Largest COMPLETED explicit lattice: L = 5e8 (500M sites, 327 s, peak 4.86 GB).
-L = 1e9 attempted locally -> OOM during sweep 1 on 16 GB (frontier_local_L1e9_OOM.log); it is the
-local memory boundary, not a physics limit: e0 = -1/3 is closed-form and holds at every even L.
-Exact oracle e0 = -2/3.  Intrinsic MF bias = 50% (a product state cannot hold the VBS singlet bonds).
+sacct accounting (CPUTimeRaw seconds; cancelled-while-pending rows = 0):
+10021272|aklt-mf-cal|CANCELLED by 203727|0:0|00:00:00|64|0|
+10021277|aklt-mf-cal|CANCELLED by 203727|0:0|00:00:00|16|0|
+10021291|aklt-mf|CANCELLED by 203727|0:0|00:00:00|16|0|
+10021306|aklt-mf|CANCELLED by 203727|0:0|00:00:00|16|0|
+10021376|aklt-mf|CANCELLED by 203727|0:0|00:00:00|16|0|
+10047867|aklt-mf-val|COMPLETED|0:0|00:02:39|16|2544|
+10047910|aklt-mf-front|CANCELLED by 203727|0:0|00:00:00|16|0|
+10047943|aklt-mf-front|CANCELLED by 203727|0:0|00:00:00|16|0|
+10047952|aklt-mf-frdbg|COMPLETED|0:0|00:13:32|16|12992|
+
+========================================================================
+(3) LOCAL HISTORY (2026-07-21 original record -- kept as cross-check history;
+    superseded as benchmark evidence by the cluster runs above)
+========================================================================
+     L (sites)        e0_per_site        rel_err    wall_s  peak_GB
+        100000  -0.33333333333334   0.5000000000       0.3     0.10
+       1000000  -0.33333333333334   0.5000000000       2.8     0.68
+      10000000  -0.33333333333334   0.5000000000       7.2     4.28
+     100000000  -0.33333333333334   0.5000000000      69.5     6.69
+     250000000  -0.33333333333334   0.5000000000     260.5     3.73
+     500000000  -0.33333333333334   0.5000000000     327.0     4.86
+  (local Apple M-series; L=1e9 attempt OOM'd at 16 GB -> frontier_local_L1e9_OOM.log)
+
+physics gates transcript (2026-07-21 local, reproduced on-cluster in job 10047867): run_physics.log
+
+Every benchmark row: e0 = -1/3 exactly => rel_err = 0.5 (50%) INDEPENDENT of L.
+Exact oracle e0 = -2/3. Intrinsic MF bias = 50% (a product state cannot hold
+the VBS singlet bonds).

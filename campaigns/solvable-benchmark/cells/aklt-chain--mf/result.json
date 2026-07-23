@@ -1,12 +1,12 @@
 {
   "status": "COMPLETED",
-  "software": "pure-numpy variational product-state / Weiss self-consistent-field mean field; cell-private uv venv (numpy 2.5.1, Python 3.12), run locally (Apple M-series, macOS). Two engines: aklt_mf.py (exact 2-site oracle operator, 250-restart global minimiser over unit-cell periods 1-4, real-space molecular-field SCF, dense-ED variational-bound gate) and aklt_mf_frontier.py (vectorised chunked explicit real-space Weiss SCF, ThreadPool over chunks, complex64 states with float64 energy reduction, memory-lean 48 B/site).",
+  "software": "pure-numpy variational product-state / Weiss self-consistent-field mean field, executed on hpc2 (HKUST-GZ Phase II) via scripts/harness_slurm.sh; cell-private uv venv on the cluster (Python 3.12, numpy 2.5.1, scipy 1.18.0). Two engines: aklt_mf.py (exact 2-site oracle operator, 250-restart global minimiser over unit-cell periods 1-4, molecular-field SCF, dense-ED variational-bound gate) and aklt_mf_frontier.py (explicit real-space chunked Weiss SCF; validated double-buffer 'jacobi' mode plus memory-lean 24 B/site single-buffer 'inplace' mode = red-black Gauss-Seidel coordinate descent over chunks, race-free ThreadPool parallelism, complex64 states with float64 energy reduction).",
   "method": "mf",
   "model": "aklt-chain",
-  "method_route": "Weiss / variational product-state mean field for the AKLT spin-1 chain. Ansatz |psi> = prod_i |phi_i>, each site a spin-1 state; molecular-field SCF h_i = <phi_{i-1}|H2|.> + <phi_{i+1}|H2|.>, phi_i <- ground state of the 3x3 h_i. Global product-state minimum = fully-polarised classical Neel (period-2, |m|=1 antiparallel).",
+  "method_route": "Weiss / variational product-state mean field for the AKLT spin-1 chain. Ansatz |psi> = prod_i |phi_i>; molecular-field SCF h_i = <phi_{i-1}|H2|.> + <phi_{i+1}|H2|.>, phi_i <- ground state of the 3x3 h_i. Global product-state minimum = fully-polarised classical Neel (period-2, |m|=1 antiparallel), an EXACT SCF fixed point (max_change = 0 after one sweep).",
   "oracle_operator": "H = sum_i [ S_i.S_{i+1} + (1/3)(S_i.S_{i+1})^2 ], spin-1, PBC, J=1 (ORACLE.md; each bond term = 2 P2 - 2/3). NOTE the brief's projector form sum P2 = (1/2)S.S + (1/6)(S.S)^2 + 1/3 is exactly (1/2)*oracle + const and would read e0=0; benchmarked against the oracle's e0 = -2/3.",
   "observable_primary": "ground_state_energy_per_site_e0",
-  "observable_note": "Mean field expresses the ground-state ENERGY. The oracle's other anchors -- string order O^z = -4/9 and the correlators <S^z_i S^z_{i+r}> = (4/3)(-1/3)^r -- diagnose the AKLT valence-bond-solid's HIDDEN topological (string) order, which a symmetry-broken product state cannot represent: the MF ground state has conventional Neel long-range order (<S^z>=+-1, a definite ordering axis) and zero hidden string order, whereas the exact VBS has zero local moment and only string order. So, exactly as toric-code--mf benchmarked energy (gsd/gap being product-state-inexpressible), the benchmarked observable here is the energy per site.",
+  "observable_note": "Mean field expresses the ground-state ENERGY. The oracle's other anchors -- string order O^z = -4/9 and correlators (4/3)(-1/3)^r -- diagnose the valence-bond-solid's HIDDEN topological order, which a symmetry-broken product state cannot represent (MF has conventional Neel order and zero string order; the exact VBS has zero local moment). As in toric-code--mf, the benchmarked observable is the energy per site.",
   "convention": "e0 = E / L (per site = per bond, PBC); exact oracle e0 = -2/3.",
   "runs": [
     {
@@ -15,38 +15,63 @@
       "value": -0.3333333333333333,
       "oracle": -0.6666666666666666,
       "rel_err": 0.5,
-      "slurm_job": null,
-      "core_h": 0.0,
-      "role": "oracle-scale bug gate (L=8 matches the oracle PBC instance). Global product-state minimum from 250-restart multistart == -1/3; dense-ED variational-bound gate e_MF >= e_exact holds at L=2,4,6,8; 2-site operator reproduces oracle channel spectrum {-2/3 x4, +4/3 x5}; closed-form bond energy == direct operator to 4e-16."
+      "slurm_job": 10047867,
+      "partition": "debug",
+      "node": "cpu1-75",
+      "core_h": 0.7067,
+      "core_h_note": "sacct CPUTimeRaw 2544 s (16 CPUs x 2:39); job = full L=8-scale gate suite PLUS the L=1e8 jacobi/inplace engine cross-validation + timing calibration rungs",
+      "role": "oracle-scale bug gate on hpc2 (L=8 matches the oracle PBC instance): 2-site operator spectrum {-2/3 x4, +4/3 x5}; closed-form bond energy == direct operator to 4e-16; 250-restart multistart global product-state minimum over unit-cell periods 1-4 == -1/3; SCF seed scan (neel/nematic/3x random); dense-ED variational bound e_MF >= e_exact at L=2,4,6,8; headline rel_err = 50.0000%. Transcript: slurm-10047867.out"
     },
     {
-      "size": 500000000,
+      "size": 3200000000,
       "observable": "ground_state_energy_per_site_e0",
-      "value": -0.3333333333333441,
+      "value": -0.33333333333331167,
       "oracle": -0.6666666666666666,
-      "rel_err": 0.49999999999998385,
-      "slurm_job": null,
-      "core_h": 0.73,
-      "role": "largest COMPLETED explicit real-space lattice (5e8 sites all stored + relaxed by the vectorised chunked Weiss SCF); Neel is an exact SCF fixed point (max_change=0 after sweep 1), 2 sweeps total, wall 327.0 s, 8 threads, peak RSS 4.86 GB (algorithmic footprint 48 B/site => 24 GB nominal, held resident at 4.86 GB by macOS compression of the uniform converged state). Size-independence ladder L=1e5,1e6,1e7,1e8,2.5e8,5e8 all == -1/3 to float64 (see run.log).",
-      "wall_s": 327.0,
-      "peak_rss_gb": 4.86,
-      "n_iter": 2
+      "rel_err": 0.5000000000000325,
+      "slurm_job": 10047952,
+      "partition": "debug",
+      "node": "cpu1-75",
+      "core_h": 3.6089,
+      "core_h_note": "sacct CPUTimeRaw 12992 s (16 CPUs x 13:32)",
+      "scf_residual_max_change": 0.0,
+      "n_sweeps": 1,
+      "wall_s": 737.3,
+      "peak_rss_gb": 83.16,
+      "role": "largest size on hpc2: explicit real-space lattice, 3.2e9 spin-1 sites all stored (24 B/site inplace engine, 76.8 GB state) and relaxed by the red-black Weiss SCF; Neel = exact fixed point (max_change 0 after sweep 1), one float64-accurate energy pass. Self-sized inside the job from a measured on-node calibration rung (L=2e8, 68.7 s) to fill 72% of the remaining 29-min debug wall. In-job sanity rung L=1e6 asserted e0 = -1/3 before the big allocation."
     }
   ],
-  "largest_size": 500000000,
-  "local_size_boundary": "L=1e9 attempted locally -> OOM during sweep 1 on the 16 GB laptop (both nominal-24 GB state buffers + per-thread workspace live simultaneously exceed what compression absorbs; frontier_local_L1e9_OOM.log). This is a LOCAL memory boundary, not a physics limit: e0=-1/3 is closed-form and exact at every even L. On the cluster (frozen out, below) the memory-lean 48 B/site engine would reach far larger L, as toric-code--mf did (1.5e10).",
+  "largest_size": 3200000000,
   "intrinsic_bias_pct": 50.0,
-  "size_independence": "e0 = -1/3 EXACTLY at every even L (converged state is the period-2 Neel product state, zero finite-size correction) -- a closed-form constant, so the physics result holds for arbitrary L; the frontier size measures implementation reach, not a physics limit (as in toric-code--mf).",
-  "cluster": "hpc2 (HKUST-GZ Phase II). Attempted i64m512u/i64m512r/debug; all runs FROZEN OUT by shared-account (hzhou361) fairshare -- a low-priority account running many concurrent campaign cells, so the 864 idle CPUs were reserved for higher-priority users and estimated start was 11-21 h out even for a 10-min backfill job (debug additionally capped at QOSMaxCpuPerUser=16, already used by sibling cells). Jobs 10021272 (i64m512r 64c), 10021277/10021196 (debug, QOSMaxCpuPerUserLimit), 10021291 (i64m512u 16c, est. start +2 days), 10021306 (backfill cal), 10021376 (L=1e9 frontier, est. start +11 h) all cancelled while PENDING -- none consumed wall time.",
-  "core_hours_total_cluster": 0.0,
-  "core_hours_total_local": 2.0,
+  "size_independence": "e0 = -1/3 EXACTLY at every even L (the converged state is the period-2 Neel product state; zero finite-size correction) -- a closed-form constant, so the physics result holds for arbitrary L. The frontier size measures genuinely-instantiated implementation reach, not a physics limit. Cross-check history (2026-07-21 local runs, superseded as benchmark evidence): L = 1e5...5e8 all -1/3, see run.log section 3.",
+  "cluster": "hpc2 (HKUST-GZ Phase II), submissions only via scripts/harness_slurm.sh. Both benchmark jobs ran on the debug partition (idle nodes, instant start, 30-min wall, QOS 16 CPUs/user), node cpu1-75, --exclude=gpu3-9 (shared node precedent from toric-code--mf).",
+  "failed_attempts": [
+    {
+      "slurm_job": 10047910, "partition": "i96m3tu", "cpus": 16, "mem": "800G",
+      "core_h": 0.0, "stage": "3TB-node frontier attempt (target N ~ 2.6e10, wall-capped)",
+      "evidence": "PENDING (Priority) with estimated start 2026-07-24T11:40 (~17 h out); cancelled while pending, sacct CPUTimeRaw 0",
+      "diagnosis": "bigmem-4 had 16 idle CPUs + 2.9 TB free, but four pending 96-CPU whole-node jobs + one 128-CPU job held priority over the partition; a 3-h 16-CPU job could not backfill."
+    },
+    {
+      "slurm_job": 10047943, "partition": "i64m512u", "cpus": 16, "mem": "370G",
+      "core_h": 0.0, "stage": "500G-node frontier attempt (target N ~ 1.37e10, memory-capped)",
+      "evidence": "PENDING (Priority) ~40 min with start estimate N/A despite six mix nodes showing >=377 GB free + >=16 idle CPUs; cancelled while pending, sacct CPUTimeRaw 0",
+      "diagnosis": "shared-account fairshare too weak for a 3-h allocation on the contested default partition; only debug's instant-start window was actually schedulable this session (same failure mode as the 2026-07-21 attempts, jobs 10021272-10021376, all 0 core-h)."
+    }
+  ],
+  "core_hours": {
+    "cluster_this_rerun": 4.3156,
+    "cluster_breakdown": "validation+calibration 10047867 = 0.7067 (sacct 2544 s); frontier 10047952 = 3.6089 (sacct 12992 s); cancelled-while-pending 10047910/10047943 and all five 2026-07-21 jobs = 0 exactly (sacct CPUTimeRaw 0)",
+    "local_2026_07_21_disclosed": 2.0,
+    "cell_total": 6.32,
+    "cap_check": "largest single run 3.61 core-h << 100; cell total 6.32 << 200"
+  },
   "deviations": [
     {
       "rule": "local-vs-remote",
-      "what": "genuinely-run frontier is local (L=5e8), not on the cluster",
-      "why": "The cluster was inaccessible within the session: shared-account fairshare congestion put every submitted job 11-21 h out (documented above; all cancelled while PENDING, 0 core-h spent). The MF energy is closed-form size-independent (-1/3 at all L, proven by global-min multistart + analytic monotonicity + ED variational-bound), so per the brief's sanctioned 'closed-form size-independence' frontier lever the number holds at arbitrary L; the largest genuinely-instantiated explicit lattice (memory-lean chunked real-space SCF) is L=5e8 locally in ~9 min, well under all compute caps. This is the honest frontier, not a downgrade of the result."
+      "what": "2026-07-21 original record ran both benchmark rows locally (superseded)",
+      "why": "see deviations.jsonl id 1; remediated by this supervisor-approved hpc2 re-run (deviations.jsonl id 2). Local engineering QA smokes of the modified engine (seconds at L<=1e7) preceded cluster submission and are disclosed there; all benchmark evidence now comes from hpc2 jobs 10047867 and 10047952."
     }
   ],
-  "artifacts": ["aklt_mf.py", "aklt_mf_frontier.py", "plot_aklt_mf.py", "aklt_mf.png", "aklt_mf.pdf", "result.json", "worker-report.md", "run.log", "run_physics.log", "entry.sh"],
-  "stop_reason": "COMPLETED. Mean field benchmarks the ground-state energy per site: e0_MF = -1/3 EXACTLY (the global product-state minimum = fully-polarised classical Neel, proven by 250-restart multistart over unit-cell periods 1-4, by analytic monotonicity of the coherent-state bond energy (cos^2 th + 10 cos th + 5)/12 whose minimum is theta=180 deg, and by the dense-ED variational upper-bound gate e_MF >= e_exact at L=2,4,6,8). Against the exact VBS e0 = -2/3 this is rel_err = 50.0000% = the intrinsic mean-field bias: a product state cannot represent the AKLT valence-bond-solid's entangled singlet bonds (which give zero local moment and only hidden string order), so MF settles for the classical Neel order favoured by the +S.S term and captures exactly half the bond energy. Size-independent (closed-form constant, no finite-size tail) -- directly mirrors toric-code--mf (also 50%, also a product state missing long-range structure). Largest genuinely-instantiated explicit lattice L=5e8 (local, memory-lean chunked Weiss SCF); cluster frozen out by account fairshare (0 cluster core-h). NOT UNSUITABLE -- method-mf card scope explicitly covers 'Weiss mean-field decoupling of spin models' (skills/method-mf/SKILL.md) and the benchmark energy is expressible with an analytic oracle."
+  "artifacts": ["aklt_mf.py", "aklt_mf_frontier.py", "entry_validate.sh", "entry_frontier.sh", "entry_frontier_debug.sh", "assemble_records.py", "plot_aklt_mf.py", "aklt_mf.png", "aklt_mf.pdf", "result.json", "worker-report.md", "run.log", "run_physics.log", "deviations.jsonl", "sacct_final.txt", "slurm-10047867.out", "slurm-10047952.out", "result_frontier.json", "rung_cal.json", "sanity_L1e6.json", "cal_jacobi_L1e8.json", "cal_inplace_L1e8.json", "mon.sh"],
+  "stop_reason": "COMPLETED (hpc2 re-run). Mean field benchmarks the ground-state energy per site: e0_MF = -1/3 EXACTLY -- the global product-state minimum (fully-polarised classical Neel), proven on-cluster by the 250-restart multistart over unit-cell periods 1-4, the analytic monotonicity of the coherent-state bond energy (cos^2 th + 10 cos th + 5)/12 (minimum at theta = 180 deg), and the dense-ED variational upper-bound gate at L=2,4,6,8 (job 10047867). Against the exact VBS e0 = -2/3 this is rel_err = 50.0000% = the intrinsic mean-field bias: a product state cannot represent the AKLT valence-bond-solid's entangled singlet bonds, so MF settles for classical Neel order and captures exactly half the bond energy; size-independent (closed-form, zero finite-size tail), mirroring toric-code--mf's 50%. Largest size genuinely instantiated and solved on hpc2: N = 3.2e9 sites (job 10047952, debug/cpu1-75, 83.2 GB peak, 737 s, 3.61 core-h), self-sized in-job from a measured calibration rung to fill the debug wall window. The frontier is now capped by SCHEDULER ACCESS, not memory, wall, or physics: the shared account's fairshare could not obtain any 3-h allocation on i64m512u (N ~ 1.37e10 fit six nodes' free memory; job 10047943 start N/A) or i96m3tu (N ~ 2.6e10; job 10047910 est. start +17 h) this session -- only debug's instant-start 30-min/16-CPU window was schedulable, and N = 3.2e9 fills it (72% wall utilisation by design). The 24 B/site inplace engine would reach ~1.4e10 on one 370G allocation and ~2.6e10 within a 3-h wall the moment such an allocation is grantable. NOT UNSUITABLE -- method-mf card scope covers 'Weiss mean-field decoupling of spin models' and the energy is expressible with an analytic oracle."
 }
