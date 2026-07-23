@@ -1,0 +1,4 @@
+L=8 t=1: RouteA-MC=1.0454312493  oracle-ED=1.0454312493  |diff|=2.22e-16   RouteB-exact Tr[T2^L]=1.000000
+L=8 t=3: RouteA-MC=5.3088427409  oracle-ED=5.3088427409  |diff|=4.44e-15   RouteB-exact Tr[T2^L]=5.019531
+L=8 t=5: RouteA-MC=8.0536980997  oracle-ED=8.0536980997  |diff|=1.07e-14   RouteB-exact Tr[T2^L]=8.280881
+slurmstepd: error: *** JOB 10024377 ON cpu1-75 CANCELLED AT 2026-07-21T22:02:44 DUE TO TIME LIMIT ***
