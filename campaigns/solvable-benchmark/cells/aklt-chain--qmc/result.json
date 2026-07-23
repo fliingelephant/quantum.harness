@@ -1,7 +1,7 @@
 {
   "status": "COMPLETED",
-  "software": "StochasticSeriesExpansion.jl 0.1.2 / Carlo.jl 0.3.4 (abstract-loop SSE); custom AKLTChain <: AbstractModel supplying the spin-1 bilinear-biquadratic bond h = S.S + (1/3)(S.S)^2 in a sublattice-gauged Sz basis. Local 10-rank MPI; hpc2 cluster pipeline validated + cross-checked (jobs 10020697, 10020849).",
-  "method_route": "method-qmc -> SSE (using-sse). AKLT energy e0/site is a thermal observable (beta->large ground-state projection), so it IS expressible by SSE. The bilinear part is sign-free after a sublattice z-rotation, but the biquadratic double-spin-flip <+1,-1|h|-1,+1>=+1/3 is an IRREDUCIBLE positive off-diagonal (no single-site basis removes it), giving an exponential sign problem <sign> ~ exp(-0.08*beta*L).",
+  "software": "StochasticSeriesExpansion.jl 0.1.2 / Carlo.jl 0.3.4 (abstract-loop SSE); custom AKLTChain <: AbstractModel supplying the spin-1 bilinear-biquadratic bond h = S.S + (1/3)(S.S)^2 in a sublattice-gauged Sz basis. L=8-12 ladder local 10-rank MPI cross-checked on hpc2 (jobs 10020697, 10020849); L=14/16 frontier cluster-primary on hpc2 (R11 remediation jobs 10048006, 10048007).",
+  "method_route": "method-qmc -> SSE (using-sse). AKLT energy e0/site is a thermal observable (beta->large ground-state projection), so it IS expressible by SSE. The bilinear part is sign-free after a sublattice z-rotation, but the biquadratic double-spin-flip <+1,-1|h|-1,+1>=+1/3 is an IRREDUCIBLE positive off-diagonal (no single-site basis removes it), giving an exponential sign problem <sign> ~ exp(-a*beta*L), within-size slope a = 0.071-0.077 (cluster refit; global mixed-L weighted fit 0.057 due to a weak L-dependent prefactor).",
   "runs": [
     {
       "size": 8,
@@ -90,10 +90,10 @@
     {
       "size": 14,
       "observable": "e0_per_site",
-      "value": -0.65928,
-      "value_err": 0.00467,
+      "value": -0.65578,
+      "value_err": 0.00469,
       "oracle": -0.666667,
-      "rel_err": 0.01107,
+      "rel_err": 0.01632,
       "beta_extrap": "raw-max-usable-beta (scan broke: cannot extrapolate)",
       "betas": [
         4.0,
@@ -102,24 +102,24 @@
       ],
       "usable_beta_points": 2,
       "monotonic": true,
-      "min_sign": 0.0022,
+      "min_sign": 0.0026,
       "signs": {
         "4.0": 0.0189,
         "5.0": 0.007,
-        "6.0": 0.0022
+        "6.0": 0.0026
       },
       "controlled": false,
-      "slurm_job": null,
-      "compute": "local 10-rank MPI",
-      "core_h": 2.1917
+      "slurm_job": 10048006,
+      "compute": "hpc2 i64m512u 8 cores \u2014 R11 remediation re-run; original local values in run.log history",
+      "core_h": 2.0622
     },
     {
       "size": 16,
       "observable": "e0_per_site",
-      "value": -0.63685,
-      "value_err": 0.00262,
+      "value": -0.63585,
+      "value_err": 0.00332,
       "oracle": -0.666667,
-      "rel_err": 0.04472,
+      "rel_err": 0.04622,
       "beta_extrap": "raw-max-usable-beta (scan broke: cannot extrapolate)",
       "betas": [
         4.0,
@@ -127,15 +127,15 @@
       ],
       "usable_beta_points": 1,
       "monotonic": true,
-      "min_sign": 0.0036,
+      "min_sign": 0.0035,
       "signs": {
-        "4.0": 0.0115,
-        "5.0": 0.0036
+        "4.0": 0.0114,
+        "5.0": 0.0035
       },
       "controlled": false,
-      "slurm_job": null,
-      "compute": "local 10-rank MPI",
-      "core_h": 2.0972
+      "slurm_job": 10048007,
+      "compute": "hpc2 i64m512u 8 cores \u2014 R11 remediation re-run; original local values in run.log history",
+      "core_h": 1.4467
     }
   ],
   "cluster_cross_check": {
@@ -179,9 +179,27 @@
     ],
     "total_core_h": 0.135
   },
+  "r11_remediation": {
+    "what": "L=14/16 frontier probes re-run on hpc2 with identical physics parameters (beta ladders 4,5,6 / 4,5; 30M sweeps; 2M therm; binsize 5000; gauge on; Carlo default per-run seeding); rows above are cluster-primary; local originals in run.log history",
+    "jobs": {
+      "14": {
+        "job": 10048006,
+        "cputime_raw_s": 7424,
+        "partition": "i64m512u",
+        "cpus": 8
+      },
+      "16": {
+        "job": 10048007,
+        "cputime_raw_s": 5208,
+        "partition": "i64m512u",
+        "cpus": 8
+      }
+    },
+    "validation": "rerun_validation.json"
+  },
   "largest_controlled_size": 12,
   "local_core_h": 6.753,
-  "cluster_core_h": 0.135,
-  "total_core_h": 6.888,
-  "stop_reason": "Exponential sign problem from the biquadratic term caps the reachable size. <sign> ~ exp(-0.08*beta*L) collapses to O(1e-3) by L~12-14 at the beta~6-7 needed for ground-state projection, so the beta-extrapolated e0/site stays consistent with the exact -2/3 (rel_err <~1%) only up to L=12; beyond that the sign variance makes the estimate uncontrolled. This is a sign-problem limit, NOT observable-inexpressibility (energy is a thermal expectation value) and NOT a domain exclusion (method-qmc SSE covers sign-free spin models; the model card asserts QMC-applicable). QMC is far outmatched here by the aklt-chain--mps cell (exact chi=2 MPS, rel_err 5e-16 at L=inf)."
+  "cluster_core_h": 3.644,
+  "total_core_h": 10.397,
+  "stop_reason": "Exponential sign problem from the biquadratic term caps the reachable size. <sign> ~ exp(-a*beta*L) (within-size a = 0.071-0.077, re-confirmed on hpc2 by R11 remediation jobs 10048006/10048007: all L=14/16 energies and signs within 1.6 sigma of the local originals, usability-floor crossings at (L=14, beta=6) and (L=16, beta=5) reproduced) collapses to O(1e-3) by L~12-14 at the beta~6-7 needed for ground-state projection, so the beta-extrapolated e0/site stays consistent with the exact -2/3 (rel_err <~1%) only up to L=12; beyond that the sign variance makes the estimate uncontrolled. This is a sign-problem limit, NOT observable-inexpressibility (energy is a thermal expectation value) and NOT a domain exclusion (method-qmc SSE covers sign-free spin models; the model card asserts QMC-applicable). QMC is far outmatched here by the aklt-chain--mps cell (exact chi=2 MPS, rel_err 5e-16 at L=inf)."
 }
