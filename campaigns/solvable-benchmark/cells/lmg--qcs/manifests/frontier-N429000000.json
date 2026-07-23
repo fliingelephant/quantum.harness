@@ -1,0 +1,24 @@
+{
+  "size": 429000000,
+  "observable": "e0_per_spin",
+  "value": -0.31250000014568385,
+  "oracle": -0.31250000015614754,
+  "rel_err": 3.3483793498911986e-11,
+  "bound_ok": true,
+  "engine": "collective",
+  "mode": "collective-theta-only(depth-1)",
+  "p": 2,
+  "theta": 1.0471975498507928,
+  "betas": [
+    0.0,
+    0.0
+  ],
+  "gammas": [
+    0.0,
+    0.0
+  ],
+  "wall_s": 507.83314418792725,
+  "peak_rss_gb": 33.61930847167969,
+  "J": 1.0,
+  "h": 0.5
+}

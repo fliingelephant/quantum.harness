@@ -1,0 +1,11 @@
+== node bigmem-2 start 2026-07-23T17:00:09+08:00
+== frontier attempt N=429000000 2026-07-23T17:00:10+08:00
+# engine=collective p=2 J=1.0 h=0.5 ladder=[429000000] opt_max=200000
+    [theta-only N=429000000] oracle=-0.312500000156148 e_coh(analytic)=-0.312500000145688 (292.7s)
+    [theta-only N=429000000] E(1.044197550)/N = -0.312498315572318 (49.8s)
+    [theta-only N=429000000] E(1.047197550)/N = -0.312500000145684 (49.7s)
+    [theta-only N=429000000] E(1.050197550)/N = -0.312498309726659 (49.7s)
+    [theta-only N=429000000] E(1.047194952)/N = -0.312500000144421 (parabolic refine)
+N= 429000000 mode=collective-theta-only(depth-1)   e0=-0.312500000146 oracle=-0.312500000156 rel_err=3.348e-11 bound_ok=True (507.8s, peak=33.61930847167969)
+== frontier SUCCESS at N=429000000 (rc=0) 2026-07-23T17:08:45+08:00
+== done 2026-07-23T17:08:45+08:00

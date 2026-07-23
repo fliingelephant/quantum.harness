@@ -1,0 +1,89 @@
+== node bigmem-4 start 2026-07-21T23:57:55+08:00
+== ladder rung 1e8 (theta-only) 2026-07-21T23:57:55+08:00
+# engine=collective p=2 J=1.0 h=0.5 ladder=[100000000] opt_max=200000
+    [theta-only N=100000000] oracle=-0.312500000669873 e_coh(analytic)=-0.312500000625000 (70.8s)
+    [theta-only N=100000000] E(1.044197545)/N = -0.312498316051655 (11.0s)
+    [theta-only N=100000000] E(1.047197545)/N = -0.312500000625000 (11.1s)
+    [theta-only N=100000000] E(1.050197545)/N = -0.312498310205996 (11.0s)
+    [theta-only N=100000000] E(1.047194947)/N = -0.312500000623735 (parabolic refine)
+N= 100000000 mode=collective-theta-only(depth-1)   e0=-0.312500000625 oracle=-0.312500000670 rel_err=1.436e-10 bound_ok=True (118.7s, peak=7.8813323974609375)
+== frontier attempt N=2000000000 2026-07-22T00:00:00+08:00
+# engine=collective p=2 J=1.0 h=0.5 ladder=[2000000000] opt_max=200000
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/lmg_qcs.py", line 377, in <module>
+    main()
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/lmg_qcs.py", line 326, in main
+    tbest, Etot, oracle = theta_only_rung(N, args.J, args.h, args.p, args.theta_evals)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/lmg_qcs.py", line 202, in theta_only_rung
+    oracle = e0_collective(N, J, h)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/oracle/lmg/oracle.py", line 60, in e0_collective
+    return block_lowest(N, J, h, k=1)[0] / N
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/oracle/lmg/oracle.py", line 55, in block_lowest
+    return eigh_tridiagonal(d, e, select="i", select_range=(0, k - 1))[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 1136, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/.venv/lib/python3.12/site-packages/scipy/linalg/_decomp.py", line 1421, in eigh_tridiagonal
+    m, w, iblock, isplit, info = stebz(d, e, select, vl, vu, il, iu, tol,
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: failed to create intent(cache|hide)|optional array-- must have defined dimensions but got (-589934588,)
+== attempt N=2000000000 failed (rc=1); descending 2026-07-22T00:00:46+08:00
+== frontier attempt N=1500000000 2026-07-22T00:00:46+08:00
+# engine=collective p=2 J=1.0 h=0.5 ladder=[1500000000] opt_max=200000
+/var/spool/slurmd/job10025511/slurm_script: line 42: 475726 Segmentation fault      (core dumped) $PY -u lmg_qcs.py --p 2 --ladder $N --theta-only --theta-evals 1 --outdir $R --tag frontier
+== attempt N=1500000000 failed (rc=139); descending 2026-07-22T00:10:39+08:00
+== frontier attempt N=1000000000 2026-07-22T00:10:39+08:00
+# engine=collective p=2 J=1.0 h=0.5 ladder=[1000000000] opt_max=200000
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/lmg_qcs.py", line 377, in <module>
+    main()
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/lmg_qcs.py", line 326, in main
+    tbest, Etot, oracle = theta_only_rung(N, args.J, args.h, args.p, args.theta_evals)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/lmg_qcs.py", line 202, in theta_only_rung
+    oracle = e0_collective(N, J, h)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/oracle/lmg/oracle.py", line 60, in e0_collective
+    return block_lowest(N, J, h, k=1)[0] / N
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/oracle/lmg/oracle.py", line 55, in block_lowest
+    return eigh_tridiagonal(d, e, select="i", select_range=(0, k - 1))[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 1136, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/.venv/lib/python3.12/site-packages/scipy/linalg/_decomp.py", line 1421, in eigh_tridiagonal
+    m, w, iblock, isplit, info = stebz(d, e, select, vl, vu, il, iu, tol,
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: failed to create intent(cache|hide)|optional array-- must have defined dimensions but got (-294967292,)
+== attempt N=1000000000 failed (rc=1); descending 2026-07-22T00:11:02+08:00
+== frontier attempt N=500000000 2026-07-22T00:11:02+08:00
+# engine=collective p=2 J=1.0 h=0.5 ladder=[500000000] opt_max=200000
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/lmg_qcs.py", line 377, in <module>
+    main()
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/lmg_qcs.py", line 326, in main
+    tbest, Etot, oracle = theta_only_rung(N, args.J, args.h, args.p, args.theta_evals)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/lmg_qcs.py", line 202, in theta_only_rung
+    oracle = e0_collective(N, J, h)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/oracle/lmg/oracle.py", line 60, in e0_collective
+    return block_lowest(N, J, h, k=1)[0] / N
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/oracle/lmg/oracle.py", line 55, in block_lowest
+    return eigh_tridiagonal(d, e, select="i", select_range=(0, k - 1))[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 1136, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/harness-runs/lmg--qcs/.venv/lib/python3.12/site-packages/scipy/linalg/_decomp.py", line 1441, in eigh_tridiagonal
+    v, info = func(d, e, w, iblock, isplit)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: failed to create intent(cache|hide)|optional array-- must have defined dimensions but got (-1794967291,)
+== attempt N=500000000 failed (rc=1); descending 2026-07-22T00:16:05+08:00
+== done 2026-07-22T00:16:05+08:00

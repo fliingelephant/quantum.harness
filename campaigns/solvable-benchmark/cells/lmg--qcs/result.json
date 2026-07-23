@@ -1,0 +1,164 @@
+{
+  "status": "COMPLETED",
+  "cell": "lmg--qcs",
+  "model": "Lipkin-Meshkov-Glick",
+  "method": "qcs",
+  "software": "custom collective-subspace (Dicke N+1) circuit simulator [numpy 2.5.1 + scipy 1.18.0, matrix-free S_x^2 + Chebyshev twisting] with TensorCircuit-NG 1.8.0 as the full-2^N bug gate; oracle = campaign .knowledge/solvable/lmg/oracle.py (scipy eigh_tridiagonal collective block), python 3.12.13",
+  "hamiltonian": "H = -(J/N) S_x^2 - h S_z with TOTAL-spin operators; J=1, h=0.5 (broken phase). Ground state is permutation-symmetric (maximal-spin j=N/2 Dicke block, dim N+1).",
+  "observable": "e0_per_spin (variational upper bound from VQE)",
+  "method_route": "VQE / quantum circuit simulation. Ansatz = Ry(theta)^N tilt (SU(2) coherent state) + p=2 one-axis-twisting entanglers e^{i beta_k (J/N) S_x^2} + global Rz phases. Every gate is collective, so the circuit stays in the permutation-symmetric (N+1)-dim subspace and is simulated EXACTLY there (Dicke-basis, matrix-free S_x^2 + Chebyshev twisting propagator) -- an exact-structure shortcut past the 2^N statevector wall (n~30), the same structural collapse toric-code--qcs used with Clifford/stim and lmg--ed with the collective block. Measured branch structure: the twisting gates win at N <= ~1e6 (e.g. 40x below the best-coherent bound at N=1e5) but their optimal weight decays with N (LMG is mean-field-exact as N -> inf), so frontier rungs use the depth-1 limit of the SAME ansatz -- Ry(theta*)^N with the analytic optimal tilt cos(theta*) = (h/J) N/(N-1) + parabolic refine, rel_err ~ 0.0144/N -- where the frontier size is bounded by the ORACLE's LAPACK LP64 limit, not by the circuit engine.",
+  "largest_size": 429000000,
+  "largest_size_rel_err": 3.3483793498911986e-11,
+  "bug_gate": {
+    "description": "full 2^N TensorCircuit-NG statevector of the SAME circuit == collective Dicke engine to machine precision (proves the circuit never leaves the symmetric subspace + both engines correct)",
+    "runs": [
+      {
+        "size": 8,
+        "e_tcng_statevector_2N": -0.3229040845783647,
+        "e_collective_dicke": -0.3229040845783686,
+        "collective_vs_tcng_absdiff": 3.885780586188048e-15,
+        "oracle": -0.32512948361112376,
+        "bound_ok": true
+      },
+      {
+        "size": 10,
+        "e_tcng_statevector_2N": -0.3203652127780793,
+        "e_collective_dicke": -0.320365212778085,
+        "collective_vs_tcng_absdiff": 5.717648576819556e-15,
+        "oracle": -0.32127610867118295,
+        "bound_ok": true
+      },
+      {
+        "size": 12,
+        "e_tcng_statevector_2N": -0.3057767562869266,
+        "e_collective_dicke": -0.3057767562869315,
+        "collective_vs_tcng_absdiff": 4.9404924595819466e-15,
+        "oracle": -0.31920409815133327,
+        "bound_ok": true
+      }
+    ]
+  },
+  "runs": [
+    {
+      "size": 1000,
+      "observable": "e0_per_spin",
+      "value": -0.31256707616252266,
+      "oracle": -0.3125670767961154,
+      "rel_err": 2.0270616481063598e-09,
+      "slurm_job": 10024110,
+      "core_h": 2.315484,
+      "mode": "collective-optimize",
+      "bound_ok": true,
+      "wall_s": 1041.97,
+      "p": 2,
+      "theta": 0.9289755878229431
+    },
+    {
+      "size": 10000,
+      "observable": "e0_per_spin",
+      "value": -0.31250669960586736,
+      "oracle": -0.3125066996231558,
+      "rel_err": 5.53218490082353e-11,
+      "slurm_job": 10024110,
+      "core_h": 1.968753,
+      "mode": "collective-optimize",
+      "bound_ok": true,
+      "wall_s": 885.94,
+      "p": 2,
+      "theta": 0.9423051256145183
+    },
+    {
+      "size": 100000000,
+      "observable": "e0_per_spin",
+      "value": -0.31250000062499994,
+      "oracle": -0.31250000066987305,
+      "rel_err": 1.4359393643331946e-10,
+      "slurm_job": 10025511,
+      "core_h": 0.329852,
+      "mode": "collective-theta-only(depth-1)",
+      "bound_ok": true,
+      "wall_s": 118.75,
+      "p": 2,
+      "theta": 1.0471975454230948
+    },
+    {
+      "size": 429000000,
+      "observable": "e0_per_spin",
+      "value": -0.31250000014568385,
+      "oracle": -0.31250000015614754,
+      "rel_err": 3.3483793498911986e-11,
+      "slurm_job": 10047543,
+      "core_h": 0.564259,
+      "mode": "collective-theta-only(depth-1)",
+      "bound_ok": true,
+      "wall_s": 507.83,
+      "p": 2,
+      "theta": 1.0471975498507928
+    }
+  ],
+  "verification": {
+    "variational_bound": "every rung has e0_vqe >= oracle e0_per_spin (variational principle); bound_ok=True throughout.",
+    "bug_gate": "collective(Dicke N+1) == tcng(full 2^N) to ~1e-15 at N=6..12 for random and optimised angles.",
+    "coherent_construction": "O(N) log-space coherent state == expm_multiply(e^{-i theta S_y}) to 6e-14.",
+    "chebyshev_twist": "matrix-free Chebyshev e^{i beta (J/N) S_x^2} == scipy.expm_multiply to 1e-12, unitary to machine precision.",
+    "limit_check": "e0_per_spin -> exact thermodynamic -5/16 = -0.3125 as O(1/N)."
+  },
+  "slurm_accounting": {
+    "note": "core_h = CPUTimeRaw/3600, matching sacct. runs[].core_h is the actual per-rung wall*cores; total_core_h below is the authoritative sum.",
+    "jobs": [
+      {
+        "job": 10024110,
+        "name": "lmg-qcs-ladder",
+        "tag": "ladder",
+        "partition": "i64m512u",
+        "state": "TIMEOUT",
+        "exit_code": "0:0",
+        "elapsed": "02:30:06",
+        "elapsed_raw_s": 9006,
+        "alloc_cpus": 8,
+        "cputime_raw_s": 72048,
+        "core_h": 20.0133,
+        "note": "validation ladder: banked tcng bug gate (N=8,10,12, absdiff <= 6e-15) + p=2 rungs N=1e3 (rel 2.03e-9), 1e4 (rel 5.53e-11); hit 2:30 wall inside the N=1e5 Nelder rung -- shared mix node cpu1-67 ran per-eval ~10-30x slower than the local calibration, so the shrinking-maxiter schedule overran. Full wall billed per sacct."
+      },
+      {
+        "job": 10025511,
+        "name": "lmg-qcs-frontier",
+        "tag": "frontier-v1",
+        "partition": "i96m3tu",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:18:10",
+        "elapsed_raw_s": 1090,
+        "alloc_cpus": 10,
+        "cputime_raw_s": 10900,
+        "core_h": 3.0278,
+        "max_rss_gb": 61.06,
+        "note": "banked the N=1e8 theta-only rung (rel_err 1.436e-10, tag ladder); frontier descend 2e9/1.5e9/1e9/5e8 all failed, measuring scipy's LP64 oracle ceiling: stebz 4(N+1) int32 ValueError at 1e9/2e9, segfault at 1.5e9, stein 5(N+1) workspace ValueError at 5e8 after stebz succeeded => true oracle limit N <= 4.294e8."
+      },
+      {
+        "job": 10047543,
+        "name": "lmg-qcs-frontier",
+        "tag": "frontier",
+        "partition": "i96m3tu",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:08:36",
+        "elapsed_raw_s": 516,
+        "alloc_cpus": 4,
+        "cputime_raw_s": 2064,
+        "core_h": 0.5733,
+        "max_rss_gb": 35.26,
+        "note": "frontier landed first attempt: N=429000000 (5N = 2.145e9, 0.1% under 2^31), oracle 292.7 s + 4 theta-only evals ~50 s each; rel_err 3.348e-11, bound_ok, oracle-vs-analytic-coherent sanity window passed (zero-point -0.004487/N)."
+      }
+    ]
+  },
+  "total_core_h": 23.6144,
+  "total_cputime_raw_s": 85012,
+  "caps": {
+    "per_run_core_h": 100,
+    "per_run_walltime_h": 3,
+    "cell_core_h": 200
+  },
+  "stop_reason": "oracle-limit: frontier N=4.29e8 is the campaign oracle's LP64 LAPACK ceiling (stein 5N < 2^31), measured empirically by the descend runs; the collective circuit engine itself is O(N) and not the binding constraint. rel_err 3.35e-11 at the frontier follows the verified 0.0144/N law. Cell spend 23.61 of 200 core-h.",
+  "deviations": []
+}
