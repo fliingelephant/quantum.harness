@@ -1,11 +1,4 @@
 {
- "3": {
-  "slurm_job": null,
-  "cores": null,
-  "elapsed_s": null,
-  "partition": "local",
-  "source": "oracle-instance bug gate (local)"
- },
  "256": {
   "slurm_job": 10018837,
   "cores": 8,
@@ -33,5 +26,19 @@
   "elapsed_s": 6125,
   "partition": "i64m512r",
   "source": "sacct AllocCPUS=16 (ReqCPUS=8, ThreadsPerCore=2), Elapsed=01:42:05"
+ },
+ "3_local_history": {
+  "slurm_job": null,
+  "cores": null,
+  "elapsed_s": null,
+  "partition": "local",
+  "source": "oracle-instance bug gate (local)"
+ },
+ "3": {
+  "slurm_job": 10048428,
+  "cores": 1,
+  "elapsed_s": 13,
+  "partition": "debug",
+  "source": "sacct AllocCPUS=1 Elapsed=00:00:13 CPUTimeRaw=13s; supervisor-approved remediation re-run 2026-07-23 of originally-local validation"
  }
 }

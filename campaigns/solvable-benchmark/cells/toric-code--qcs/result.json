@@ -14,15 +14,15 @@
       "oracle": -1.0,
       "rel_err": 0.0,
       "min_stabilizer_expectation": 1.0,
-      "slurm_job": null,
-      "partition": "local",
-      "cores": null,
-      "wall_s": null,
-      "core_h": null,
+      "slurm_job": 10048428,
+      "partition": "debug",
+      "cores": 1,
+      "wall_s": 13,
+      "core_h": 0.004,
       "t_apply_s": 0.0,
       "t_meas_s": 0.0,
       "peak_rss_gb": 0.2,
-      "source": "oracle-instance bug gate (local)"
+      "source": "sacct AllocCPUS=1 Elapsed=00:00:13 CPUTimeRaw=13s; supervisor-approved remediation re-run 2026-07-23 of originally-local validation"
     },
     {
       "size": 256,
