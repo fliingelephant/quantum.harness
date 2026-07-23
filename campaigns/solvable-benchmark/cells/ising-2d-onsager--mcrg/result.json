@@ -1,0 +1,281 @@
+{
+  "cell": "ising-2d-onsager--mcrg",
+  "status": "COMPLETED",
+  "software": "from-scratch Python 3.11 + JAX 0.4.38 (jit 3-color heat-bath sweep + blocked-operator measurement) with numpy Wolff cluster kicks; walkers as processes",
+  "method_route": "Swendsen MCRG at exact Kc (zero-bias limit of the card's variational formulation): b=3 majority blocking, 13 even + 5 odd operators, RG Jacobian from fine-coarse/coarse-coarse covariances, y = ln lambda / ln 3",
+  "runs": [
+    {
+      "size": 18,
+      "observable": null,
+      "value": null,
+      "oracle": null,
+      "rel_err": null,
+      "slurm_job": 10007333,
+      "state": "COMPLETED",
+      "role": "attempt1 smoke",
+      "core_h": 2.013333333333333
+    },
+    {
+      "size": 45,
+      "observable": null,
+      "value": null,
+      "oracle": null,
+      "rel_err": null,
+      "slurm_job": 10007454,
+      "state": "COMPLETED",
+      "role": "attempt1 selftest",
+      "core_h": 0.1288888888888889
+    },
+    {
+      "size": 45,
+      "observable": null,
+      "value": null,
+      "oracle": null,
+      "rel_err": null,
+      "slurm_job": 10007461,
+      "state": "COMPLETED",
+      "role": "attempt1 gpu-alloc smoke",
+      "core_h": 1.1933333333333334
+    },
+    {
+      "size": 45,
+      "observable": null,
+      "value": null,
+      "oracle": null,
+      "rel_err": null,
+      "slurm_job": 10007487,
+      "state": "CANCELLED-before-start",
+      "role": "attempt1 gpu rung, cancelled in queue",
+      "core_h": 0.0
+    },
+    {
+      "size": 45,
+      "observable": null,
+      "value": null,
+      "oracle": null,
+      "rel_err": null,
+      "slurm_job": 10007837,
+      "state": "FAILED",
+      "role": "attempt1 env probe, FAILED at launch",
+      "core_h": 0.0022222222222222222
+    },
+    {
+      "size": 45,
+      "observable": null,
+      "value": null,
+      "oracle": null,
+      "rel_err": null,
+      "slurm_job": 10007839,
+      "state": "COMPLETED",
+      "role": "attempt1 2-core throughput probe",
+      "core_h": 0.0077777777777777776
+    },
+    {
+      "size": 45,
+      "observable": null,
+      "value": null,
+      "oracle": null,
+      "rel_err": null,
+      "slurm_job": 10007843,
+      "state": "CANCELLED-after-running",
+      "role": "attempt1 narrow-long production, killed by reset",
+      "core_h": 21.92888888888889
+    },
+    {
+      "size": 300,
+      "observable": null,
+      "value": null,
+      "oracle": null,
+      "rel_err": null,
+      "slurm_job": 10015566,
+      "state": "CANCELLED-before-start",
+      "role": "attempt1 wide probe, cancelled in queue",
+      "core_h": 0.0
+    },
+    {
+      "size": 81,
+      "observable": null,
+      "value": null,
+      "oracle": null,
+      "rel_err": null,
+      "slurm_job": 10024185,
+      "state": "CANCELLED-before-start",
+      "role": "queue-abandoned duplicate of 10024253",
+      "core_h": 0.0
+    },
+    {
+      "size": 81,
+      "observable": "internal_energy_per_site",
+      "value": -1.4220905464106082,
+      "oracle": -1.4218976109,
+      "rel_err": 0.00013568875081373905,
+      "slurm_job": 10024253,
+      "state": "COMPLETED",
+      "role": "oracle validation (L=81 at Kc and T=2) + rate smokes (L=2187, L=6561)",
+      "core_h": 1.2755555555555556,
+      "obs": [
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.4220905464106082,
+          "oracle": -1.4218976109,
+          "rel_err": 0.00013568875081373905,
+          "sigma": 0.00015924932908871858
+        },
+        {
+          "name": "y_h",
+          "value": 1.8585250989125273,
+          "oracle": 1.875,
+          "rel_err": 0.008786613913318793,
+          "sigma": 4.1186527509096654e-05
+        },
+        {
+          "name": "y_t",
+          "value": 0.9544830779751555,
+          "oracle": 1.0,
+          "rel_err": 0.045516922024844475,
+          "sigma": 0.0015512960610074094
+        },
+        {
+          "name": "beta_exponent",
+          "value": 0.14822148695144832,
+          "oracle": 0.125,
+          "rel_err": 0.18577189561158658,
+          "sigma": 0.0002447345601965002
+        },
+        {
+          "name": "internal_energy_per_site_T2",
+          "value": -1.7455915866483767,
+          "oracle": -1.7455645753488485,
+          "rel_err": 1.5474248222987156e-05,
+          "sigma": 5.124973056072232e-05
+        },
+        {
+          "name": "abs_magnetization_T2",
+          "value": 0.9113029797286999,
+          "oracle": 0.911319377877496,
+          "rel_err": 1.7993855056886466e-05,
+          "sigma": 2.6558985014824296e-05
+        }
+      ]
+    },
+    {
+      "size": 6561,
+      "observable": null,
+      "value": null,
+      "oracle": null,
+      "rel_err": null,
+      "slurm_job": 10024373,
+      "state": "CANCELLED-before-start",
+      "role": "queue-abandoned duplicate of 10024374",
+      "core_h": 0.0
+    },
+    {
+      "size": 6561,
+      "observable": "y_h",
+      "value": 1.8749012162833165,
+      "oracle": 1.875,
+      "rel_err": 5.2684648897856806e-05,
+      "slurm_job": 10024374,
+      "state": "COMPLETED",
+      "role": "accepted largest-size rung (Swendsen MCRG, headline pair [4, 5])",
+      "core_h": 91.23555555555555,
+      "obs": [
+        {
+          "name": "y_h",
+          "value": 1.8749012162833165,
+          "oracle": 1.875,
+          "rel_err": 5.2684648897856806e-05,
+          "sigma": 0.00023033069218088677
+        },
+        {
+          "name": "y_t",
+          "value": 0.9998121329656257,
+          "oracle": 1.0,
+          "rel_err": 0.00018786703437434493,
+          "sigma": 0.012091829749263292
+        },
+        {
+          "name": "beta_exponent",
+          "value": 0.1251222900702531,
+          "oracle": 0.125,
+          "rel_err": 0.000978320562024848,
+          "sigma": 0.001530677190918216
+        },
+        {
+          "name": "internal_energy_per_site",
+          "value": -1.4142899150224901,
+          "oracle": -1.4143084277,
+          "rel_err": 1.3089561758433466e-05,
+          "sigma": 2.6530606749643843e-05
+        }
+      ],
+      "samples_total": 12672,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "y_t": 0.959887784107202,
+          "y_t_se": 0.005227806693106606,
+          "y_h": 1.8583595116105767,
+          "y_h_se": 0.0001321739946897359
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "y_t": 0.9818202880695988,
+          "y_t_se": 0.0074085737268002865,
+          "y_h": 1.8733131386615294,
+          "y_h_se": 1.8414884174924496e-05
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "y_t": 0.9769941051046908,
+          "y_t_se": 0.010245873497733331,
+          "y_h": 1.8748245317446781,
+          "y_h_se": 2.6096219614590333e-05
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "y_t": 0.998308095505437,
+          "y_t_se": 0.009388868058145537,
+          "y_h": 1.8749645821298568,
+          "y_h_se": 8.979448251606644e-05
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "y_t": 0.9998121329656257,
+          "y_t_se": 0.012091829749263292,
+          "y_h": 1.8749012162833165,
+          "y_h_se": 0.00023033069218088677
+        },
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "y_t": 0.9745214947932779,
+          "y_t_se": 0.012459692493032918,
+          "y_h": 1.8750199350364336,
+          "y_h_se": 0.0006760090079847345
+        }
+      ]
+    }
+  ],
+  "core_h_total_sacct": 117.78555555555556,
+  "core_h_attempt1": 25.274444444444445,
+  "core_h_attempt2": 92.5111111111111,
+  "stop_reason": "Largest-size goal met at L=6561=3^8 (43.0M spins), 27x the closed QMC sibling's L=256. Next b=3 rung L=19683: measured 18.8 s/cycle scales ~9x (L^2) to ~170 s/cycle, so 150 thermalization cycles alone need ~7 h > the 3 h walltime cap - structurally infeasible under the per-run caps. Headline y_h rel_err 5.3e-5 is already truncation+statistics converged (pairs (2,3)-(5,6) plateau), so refinement spend was declined; ~82.2 core.h of the 200 fuse left unspent."
+}

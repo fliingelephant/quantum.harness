@@ -1,0 +1,148 @@
+{
+  "config": {
+    "size": 2187,
+    "walkers": 8,
+    "kappa": 0.44068679350977147,
+    "therm_cycles": 3,
+    "meas_cycles": 10,
+    "wolff_per_cycle": 3,
+    "max_wall_s": 540.0,
+    "seed": 101,
+    "u_exact": NaN,
+    "output": "/hpc2hdd/home/hzhou361/quantum.harness/results/val-L81/smoke2187.manifest.json",
+    "run_dir": "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/val-L81/smoke2187"
+  },
+  "kc_exact": 0.44068679350977147,
+  "walkers_reporting": 8,
+  "samples_per_walker": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "samples_total": 80,
+  "pairs": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "fine_L": 2187,
+      "coarse_L": 729,
+      "lambda_even": 2.715117072356982,
+      "lambda_even_se": 1.2530487318369736,
+      "y_t": 0.9091788644023215,
+      "y_t_se": 0.4200828465944927,
+      "lambda_odd": 6.700970008306239,
+      "lambda_odd_se": 0.4663646465545833,
+      "y_h": 1.7315046562814296,
+      "y_h_se": 0.06334954412267862
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "fine_L": 729,
+      "coarse_L": 243,
+      "lambda_even": 5.916425980020859,
+      "lambda_even_se": 1.8010399446848762,
+      "y_t": 1.6181618987240751,
+      "y_t_se": 0.27708910952490673,
+      "lambda_odd": 2.48677329532235,
+      "lambda_odd_se": 0.7254852658062749,
+      "y_h": 0.8292151964630732,
+      "y_h_se": 0.2655510047975921
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "fine_L": 243,
+      "coarse_L": 81,
+      "lambda_even": 11.949026171551356,
+      "lambda_even_se": 2.708482593823834,
+      "y_t": 2.257984740134185,
+      "y_t_se": 0.20632368413453528,
+      "lambda_odd": 1.731950279270035,
+      "lambda_odd_se": 0.21417655050957918,
+      "y_h": 0.49994716814531853,
+      "y_h_se": 0.11256206372137281
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "fine_L": 81,
+      "coarse_L": 27,
+      "lambda_even": 0.9462653269647188,
+      "lambda_even_se": 0.5577981620046039,
+      "y_t": -0.05027458489810874,
+      "y_t_se": 0.5365617371034377,
+      "lambda_odd": 1.95660719885214,
+      "lambda_odd_se": 0.18229639641573678,
+      "y_h": 0.6109634483647589,
+      "y_h_se": 0.08480666481635445
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "fine_L": 27,
+      "coarse_L": 9,
+      "lambda_even": 1.0783088521393933,
+      "lambda_even_se": 0.40119196317945166,
+      "y_t": 0.0686265181969531,
+      "y_t_se": 0.3386605438403279,
+      "lambda_odd": 2.248650086064652,
+      "lambda_odd_se": 0.32784897212140474,
+      "y_h": 0.7375942202509048,
+      "y_h_se": 0.13271117488824402
+    }
+  ],
+  "headline_pair": [
+    3,
+    4
+  ],
+  "observables": {
+    "y_t": {
+      "value": -0.05027458489810874,
+      "sigma": 0.5365617371034377,
+      "exact": 1.0
+    },
+    "y_h": {
+      "value": 0.6109634483647589,
+      "sigma": 0.08480666481635445,
+      "exact": 1.875
+    },
+    "beta_exponent": {
+      "value": -27.62900090473934,
+      "sigma": 294.8787607577694,
+      "exact": 0.125
+    },
+    "internal_energy_per_site": {
+      "value": -1.1816850684167093,
+      "sigma": 0.00024110216383303737,
+      "exact": NaN
+    },
+    "abs_magnetization": {
+      "value": 0.0018059807621583998,
+      "sigma": 0.0005085795234487533
+    }
+  },
+  "cluster_mean_fraction": 1.7616592410407715e-05,
+  "runtime": {
+    "wall_s": 30.04393118713051,
+    "compile_s_median": 10.661256284685805,
+    "cycle_s_median": 0.9520259346463718,
+    "rss_max_kb": 554468,
+    "walker_elapsed_s_max": 22.690398789942265
+  }
+}

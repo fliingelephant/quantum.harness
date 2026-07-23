@@ -1,0 +1,51 @@
+=== LEG smoke2187 start 2026-07-21T13:17:41Z ===
+SELF_TEST ok orbits=13/5 coloring=independent block=majority
+RUNTIME {"python": "3.11.15", "platform": "Linux-5.4.0-155-generic-x86_64-with-glibc2.31", "levels": 5}
+CONFIG {"kappa": "0.44068679350977147", "max_wall_s": "540.0", "meas_cycles": "10", "output": "/hpc2hdd/home/hzhou361/quantum.harness/results/val-L81/smoke2187.manifest.json", "run_dir": "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/val-L81/smoke2187", "seed": "101", "size": "2187", "therm_cycles": "3", "u_exact": "nan", "walkers": "8", "wolff_per_cycle": "3"}
+PROGRESS {"elapsed_s": 30.0, "walkers_reporting": 8, "cycles_min": 13, "cycles_median": 13, "cycles_max": 13, "phase": "measure"}
+RESULT {"abs_magnetization": {"sigma": 0.0005085795234487533, "value": 0.0018059807621583998}, "beta_exponent": {"exact": 0.125, "sigma": 294.8787607577694, "value": -27.62900090473934}, "internal_energy_per_site": {"exact": NaN, "sigma": 0.00024110216383303737, "value": -1.1816850684167093}, "y_h": {"exact": 1.875, "sigma": 0.08480666481635445, "value": 0.6109634483647589}, "y_t": {"exact": 1.0, "sigma": 0.5365617371034377, "value": -0.05027458489810874}}
+=== LEG smoke2187 end 2026-07-21T13:18:13Z ===
+=== LEG smoke6561 start 2026-07-21T13:18:13Z ===
+SELF_TEST ok orbits=13/5 coloring=independent block=majority
+RUNTIME {"python": "3.11.15", "platform": "Linux-5.4.0-155-generic-x86_64-with-glibc2.31", "levels": 6}
+CONFIG {"kappa": "0.44068679350977147", "max_wall_s": "900.0", "meas_cycles": "8", "output": "/hpc2hdd/home/hzhou361/quantum.harness/results/val-L81/smoke6561.manifest.json", "run_dir": "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/val-L81/smoke6561", "seed": "102", "size": "6561", "therm_cycles": "2", "u_exact": "nan", "walkers": "8", "wolff_per_cycle": "3"}
+PROGRESS {"elapsed_s": 90.0, "walkers_reporting": 2, "cycles_min": 7, "cycles_median": 7, "cycles_max": 7, "phase": "measure"}
+PROGRESS {"elapsed_s": 120.1, "walkers_reporting": 8, "cycles_min": 7, "cycles_median": 7, "cycles_max": 10, "phase": "measure"}
+PROGRESS {"elapsed_s": 150.1, "walkers_reporting": 8, "cycles_min": 10, "cycles_median": 10, "cycles_max": 10, "phase": "measure"}
+Traceback (most recent call last):
+  File "/hpc2hdd/home/hzhou361/quantum.harness/scripts/ising-2d-onsager--mcrg_swendsen.py", line 433, in <module>
+    main()
+  File "/hpc2hdd/home/hzhou361/quantum.harness/scripts/ising-2d-onsager--mcrg_swendsen.py", line 423, in main
+    result = reduce_run(args, args.run_dir, time.monotonic() - t0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/quantum.harness/scripts/ising-2d-onsager--mcrg_swendsen.py", line 287, in reduce_run
+    le, le_se = jackknife_sector(A_e, B_e)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc2hdd/home/hzhou361/quantum.harness/scripts/ising-2d-onsager--mcrg_swendsen.py", line 251, in jackknife_sector
+    full = lam(sum(A_list) / n, sum(B_list) / n)
+               ~~~~~~~~~~~~^~~
+ZeroDivisionError: division by zero
+LEG-FAILED smoke6561
+=== LEG smoke6561 end 2026-07-21T13:20:43Z ===
+=== LEG L81-kc start 2026-07-21T13:20:43Z ===
+SELF_TEST ok orbits=13/5 coloring=independent block=majority
+RUNTIME {"python": "3.11.15", "platform": "Linux-5.4.0-155-generic-x86_64-with-glibc2.31", "levels": 2}
+CONFIG {"kappa": "0.44068679350977147", "max_wall_s": "700.0", "meas_cycles": "20000", "output": "/hpc2hdd/home/hzhou361/quantum.harness/results/val-L81/L81-kc.manifest.json", "run_dir": "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/val-L81/L81-kc", "seed": "103", "size": "81", "therm_cycles": "500", "u_exact": "-1.4218976109", "walkers": "8", "wolff_per_cycle": "3"}
+PROGRESS {"elapsed_s": 90.0, "walkers_reporting": 8, "cycles_min": 5545, "cycles_median": 5616, "cycles_max": 5776, "phase": "measure"}
+PROGRESS {"elapsed_s": 120.1, "walkers_reporting": 8, "cycles_min": 5545, "cycles_median": 5616, "cycles_max": 5776, "phase": "measure"}
+PROGRESS {"elapsed_s": 150.2, "walkers_reporting": 8, "cycles_min": 10945, "cycles_median": 11026, "cycles_max": 11222, "phase": "measure"}
+PROGRESS {"elapsed_s": 180.2, "walkers_reporting": 8, "cycles_min": 10945, "cycles_median": 11026, "cycles_max": 11222, "phase": "measure"}
+PROGRESS {"elapsed_s": 210.2, "walkers_reporting": 8, "cycles_min": 16280, "cycles_median": 16344, "cycles_max": 16579, "phase": "measure"}
+PROGRESS {"elapsed_s": 240.3, "walkers_reporting": 8, "cycles_min": 20500, "cycles_median": 20500, "cycles_max": 20500, "phase": "measure"}
+RESULT {"abs_magnetization": {"sigma": 0.0005390458923212664, "value": 0.5830272862368542}, "beta_exponent": {"exact": 0.125, "sigma": 0.0002447345601965002, "value": 0.14822148695144832}, "internal_energy_per_site": {"exact": -1.4218976109, "sigma": 0.00015924932908871858, "value": -1.4220905464106082}, "y_h": {"exact": 1.875, "sigma": 4.1186527509096654e-05, "value": 1.8585250989125273}, "y_t": {"exact": 1.0, "sigma": 0.0015512960610074094, "value": 0.9544830779751555}}
+=== LEG L81-kc end 2026-07-21T13:24:44Z ===
+=== LEG L81-T2 start 2026-07-21T13:24:44Z ===
+SELF_TEST ok orbits=13/5 coloring=independent block=majority
+RUNTIME {"python": "3.11.15", "platform": "Linux-5.4.0-155-generic-x86_64-with-glibc2.31", "levels": 2}
+CONFIG {"kappa": "0.5", "max_wall_s": "500.0", "meas_cycles": "10000", "output": "/hpc2hdd/home/hzhou361/quantum.harness/results/val-L81/L81-T2.manifest.json", "run_dir": "/hpc2hdd/home/hzhou361/harness-runs/ising-2d-onsager--mcrg/val-L81/L81-T2", "seed": "104", "size": "81", "therm_cycles": "300", "u_exact": "-1.7455645753488485", "walkers": "8", "wolff_per_cycle": "3"}
+PROGRESS {"elapsed_s": 90.0, "walkers_reporting": 8, "cycles_min": 5125, "cycles_median": 5194, "cycles_max": 5317, "phase": "measure"}
+PROGRESS {"elapsed_s": 120.0, "walkers_reporting": 8, "cycles_min": 5125, "cycles_median": 5194, "cycles_max": 5317, "phase": "measure"}
+PROGRESS {"elapsed_s": 150.0, "walkers_reporting": 8, "cycles_min": 10300, "cycles_median": 10300, "cycles_max": 10300, "phase": "measure"}
+RESULT {"abs_magnetization": {"sigma": 2.6558985014824296e-05, "value": 0.9113029797286999}, "beta_exponent": {"exact": 0.125, "sigma": 0.001290999940976028, "value": 0.05927191874223793}, "internal_energy_per_site": {"exact": -1.7455645753488485, "sigma": 5.124973056072232e-05, "value": -1.7455915866483767}, "y_h": {"exact": 1.875, "sigma": 0.00022581891656046487, "value": 1.9325975215928084}, "y_t": {"exact": 1.0, "sigma": 0.024473983364838407, "value": 1.1371738900559623}}
+=== LEG L81-T2 end 2026-07-21T13:27:15Z ===
+ALL-LEGS-DONE
