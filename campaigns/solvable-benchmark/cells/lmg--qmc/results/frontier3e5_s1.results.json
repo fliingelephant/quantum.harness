@@ -1,0 +1,123 @@
+[
+ {
+  "parameters": {
+   "J": 1.0,
+   "N": 300000.0,
+   "T": 0.08333333333333333,
+   "binsize": 50.0,
+   "h": 0.5,
+   "init_opstring_cutoff": 3.528e6,
+   "model": "Main.LMGSSE.LMGModel",
+   "seed": 1.0,
+   "sweeps": 950.0,
+   "thermalization": 250.0
+  },
+  "results": {
+   "Energy": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 1.3811451881894286e-5,
+    "internal_bin_len": 50.0,
+    "mean": -0.3125070123015874,
+    "rebin_count": 0.0,
+    "rebin_len": 1.0
+   },
+   "OperatorCount": {
+    "autocorr_time": 9.392621791448619e-9,
+    "covariance": null,
+    "error": 49.721226774826974,
+    "internal_bin_len": 50.0,
+    "mean": 2.4750252442857143e6,
+    "rebin_count": 14.0,
+    "rebin_len": 1.0
+   },
+   "Sign": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.0,
+    "internal_bin_len": 50.0,
+    "mean": 1.0,
+    "rebin_count": 14.0,
+    "rebin_len": 1.0
+   },
+   "SignEnergy": {
+    "autocorr_time": 4.332084024838423e-9,
+    "covariance": null,
+    "error": 1.3811451881889614e-5,
+    "internal_bin_len": 50.0,
+    "mean": -0.3125070123015873,
+    "rebin_count": 14.0,
+    "rebin_len": 1.0
+   },
+   "SignOperatorCount": {
+    "autocorr_time": 9.392621791448619e-9,
+    "covariance": null,
+    "error": 49.721226774826974,
+    "internal_bin_len": 50.0,
+    "mean": 2.4750252442857143e6,
+    "rebin_count": 14.0,
+    "rebin_len": 1.0
+   },
+   "SignOperatorCount2": {
+    "autocorr_time": 4.290541699702999e-9,
+    "covariance": null,
+    "error": 2.4612209797121543e8,
+    "internal_bin_len": 50.0,
+    "mean": 6.125752318090533e12,
+    "rebin_count": 14.0,
+    "rebin_len": 1.0
+   },
+   "SpecificHeat": {
+    "autocorr_time": NaN,
+    "covariance": null,
+    "error": 0.46882920105250536,
+    "internal_bin_len": 50.0,
+    "mean": -0.3810468903645816,
+    "rebin_count": 0.0,
+    "rebin_len": 1.0
+   },
+   "WormLengthFraction": {
+    "autocorr_time": 0.0,
+    "covariance": null,
+    "error": 0.08038623765139812,
+    "internal_bin_len": 50.0,
+    "mean": 2.912176467043736,
+    "rebin_count": 14.0,
+    "rebin_len": 1.0
+   },
+   "_ll_checkpoint_write_time": {
+    "autocorr_time": 0.3973721885073379,
+    "covariance": null,
+    "error": 0.10093200202821839,
+    "internal_bin_len": 1.0,
+    "mean": 0.16731848446666667,
+    "rebin_count": 15.0,
+    "rebin_len": 2.0
+   },
+   "_ll_measure_time": {
+    "autocorr_time": 2.375877272697835e-13,
+    "covariance": null,
+    "error": 0.002094894698540221,
+    "internal_bin_len": 50.0,
+    "mean": 0.19560934757142862,
+    "rebin_count": 14.0,
+    "rebin_len": 1.0
+   },
+   "_ll_sweep_time": {
+    "autocorr_time": 5.995204332975845e-15,
+    "covariance": null,
+    "error": 0.39191869925685235,
+    "internal_bin_len": 50.0,
+    "mean": 9.083188086287144,
+    "rebin_count": 14.0,
+    "rebin_len": 1.0
+   }
+  },
+  "task": "results/frontier3e5/frontier3e5_s1.data/task0001",
+  "version": {
+   "carlo_version": "0.3.4",
+   "mc_package": "StochasticSeriesExpansion",
+   "mc_version": "0.1.2"
+  }
+ }
+]
