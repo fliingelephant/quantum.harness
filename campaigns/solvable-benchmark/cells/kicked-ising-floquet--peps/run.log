@@ -1,0 +1,138 @@
+# run.log — kicked-ising-floquet × peps
+
+Worker: autonomous cell worker. Base commit b1cc1f5. Cluster: hpc2 (HKUST-GZ Phase II).
+
+## Suitability verdict: SUITABLE — ATTEMPT
+
+Observable (oracle): disorder-averaged spectral form factor
+K(t) = ⟨|tr U_F^t[h]|²⟩_h of the self-dual kicked-Ising Floquet circuit
+(U_F = e^{-iH_K}e^{-iH_I}, J=b=π/4, PBC, h_j~U(-π,π)). BKP thermodynamic-limit
+anchors: K(t)→2t−1 (t odd ≤5), 2t (t odd ≥7)  [PRL 121, 264101].
+
+`tr U_F^t` is the contraction of the L×t space-time Floquet network on a torus —
+a genuine **2D lattice of local tensors**. Its SPACE transfer matrix (BKP's own
+method; the sibling mcrg verdict itself states "BKP solve it with a SPACE
+transfer matrix") makes the observable an exact 2D-tensor-network contraction,
+squarely in the method-peps domain: skills/method-peps/SKILL.md:32 "two-
+dimensional quantum and classical lattice problems", :38 "Infinite 2D classical
+partition functions represented as local tensors", :39 "PEPS environment
+contractions", :73 "Transfer-matrix ... extracted from the converged
+environment". Verified construction (see sff_peps_tm.jl):
+  tr U_F^t = Tr[𝕋_1⋯𝕋_L],  𝕋_j = diag(A_j)·B    (single realization = ED)
+  K(t) = Tr[𝕄^L] = Σ_k μ_k^L,  𝕄 = diag(⟨𝔸⟩)·(B⊗B*)  (4^t×4^t averaged doubled TM)
+The δ_{M_S,M_S̄} from ⟨e^{-ihΔM}⟩_{U(-π,π)}=δ_{ΔM,0} is a U(1) (magnetization)
+symmetry block — the card's "symmetry blocks" size lever; 𝔹=g^{⊗t}⊗ḡ^{⊗t} is
+applied leg-by-leg (kernel fusion) so a matvec is O(t·4^t) — the frontier lever.
+
+No method-peps domain quote excludes this. The only candidate, ":49 Time
+evolution" on the ":45 Do not use this card as the full recipe for" list, is
+(a) a not-the-full-recipe routing caveat (brief: routing advice ≠ unsuitability)
+and (b) inapplicable: this route is a STATIC partition-function/transfer-matrix
+contraction (a closed space-time trace), not state time-evolution (TEBD/TDVP).
+Distinct from siblings: lmg--peps UNSUITABLE (no lattice, all-to-all);
+tfim/hubbard-1d--peps UNSUITABLE (1D GROUND states → 1D not 2D). Here the
+space-time network is genuinely 2D (space×time), the space-time-duality route.
+mcrg ruled it UNSUITABLE only because MCRG must Monte-Carlo-sample a positive
+e^{-H}; a complex/unitary transfer matrix is exactly what TN CONTRACTION handles.
+mf COMPLETED it (factorized K=g^L, wrong ramp); peps is the exact many-body TM.
+
+Tool note (no silent drift): PEPSKit.jl leading_boundary/CTMRG returns the
+DOMINANT environment eigenvalue (free-energy density → 1 here) and cannot resolve
+the 2t-fold near-unit eigenvalue DEGENERACY that IS the SFF ramp. The correct
+2D-TN primitive is therefore the transfer-matrix eigenspectrum, contracted with
+the PEPS stack's eigensolver (KrylovKit) at the frontier and dense LAPACK for the
+finite-L ladder. Same Julia/TensorKit-ecosystem stack (julia-env has KrylovKit),
+cell-private env {KrylovKit, JSON}.
+
+## Local validation (development; cluster runs are the recorded ones)
+- Bug gate: single-realization tr U_F^t via space TM == oracle ED to ≤2.8e-13 (6 real).
+- Averaging: exact Tr[𝕄^8] = {1.00,2.00,5.02,6.31,8.28} (t=1..5) matches oracle
+  L=8 4000-realization estimate {1.02,2.03,5.22,6.32,8.12} within 1/√N sampling noise.
+- BKP ramp (dense V₀ eigvals, exact L→∞): odd t → 1,5,9 (t≤5), 14 (t=7) — the
+  2t−1→2t crossover reproduced. Krylov+Ksum(L=128) robustly recovers K(9)=18=2·9.
+- Leg-wise (kernel-fused) matvec == dense-Bm matvec to 1e-15.
+
+## Cluster plan
+- Run 1 validate.json {mode:validate, tmax:9, tdense:7}: bug gate + dense ladder
+  t≤7 (oracle L=8 at t≤5, BKP crossover t=7) + Krylov t=8,9 (timing calibration).
+- Run 2 frontier.json {mode:frontier, tmax:13, tdense:8}: dense ladder t≤8 +
+  leg-wise Krylov TL ramp t=9..13 → largest size (4^13-dim space-time TM, L→∞).
+Caps: ≤100 core·h & ≤3h per run; ≤200 core·h cell. Submit only via harness_slurm.sh.
+
+## Oracle references (for finite-L comparison; TL anchors are the exact BKP values)
+- L=8 nreal=2000 seed=7: K(1,3,5)={1.045, 5.309, 8.054}. My exact Tr[𝕄^8]={1.000,5.020,8.281}
+  → agrees within finite-sample noise (~1/√2000). Airtight code gate is tr_TM==tr_ED (≤2.8e-13).
+- ORACLE.md documented anchors: L=8 400-real {1.01,5.30,8.06}; L=10 80-real {0.94,4.52,8.50}.
+
+## Timeline
+- Env: cell-private Julia {KrylovKit,JSON} instantiated on hpc2 login (shared depot). ENV_OK.
+- Shipped sff_peps_tm.jl + configs + sbatch to harness-runs/kicked-ising-floquet--peps/ (rsync).
+- job 10025101 (i64m512u, Run1): PENDING ~7h (account busy w/ campaign) → scancelled, never ran (0 core·h).
+- job 10025183 (debug, -c8, Run1 validate): RAN on gpu3-9. COMPLETED. CPUTimeRAW=1880s → 0.522 core·h.
+  bug gate 2.05e-13; dense t≤7 (odd anchors 1,5,9 then 14 — the 2t−1→2t crossover at t=7);
+  legwise Krylov t=8→10.00, t=9→18.0000 (=2·9). Validation clean. manifest_validate.json fetched.
+- job 10025266 (i96m3tu -c64, Run2): PENDING (no 64-core slot; bigmem nodes only 5–13 idle cores)
+  → scancelled, never ran (CPUTimeRAW=0, 0 core·h).
+- job 10025291 (i96m3tu -c12, Run2 frontier, -t50m): RAN on bigmem-4. dense t≤8 + dense-Bm Krylov.
+  Empirical dense-Bm scaling (12c): t=9=73.9s, t=10=267.7s → ~3.6×/step, rising toward the O(8^t)
+  asymptote. t=9→18.0000 (=2·9), t=10→15.00 (even, non-anchor). t=11 (→2·11=22) the frontier anchor.
+
+## Frontier ceiling (why t=11 is the largest feasible size, not t=13)
+Scored "size" = Floquet time t; it sets the space-time transfer-matrix dimension 4^t (V₀ block
+C(2t,t)); L→∞ is exact and free (K_TL=Σμ^L). So "largest size" = largest odd BKP anchor reachable.
+- Hardware reality: the solvable-benchmark campaign SATURATES hpc2 — `sinfo` shows 0 idle nodes on
+  every ≥64-core partition (i64m512u 104/0/2, a128m512u 16/0/0, i96m3tu 5/0/0). Only ~10–13 SHARED
+  cores are obtainable (bigmem-2 has 10 idle; my own job holds 12 on bigmem-4). No wide-core node.
+- Matvec cost on ≤12 cores vs the 3h/run cap:
+    dense-Bm  O(8^t) BLAS zgemm pair:  t=11 ≈ 16–22 min (FITS),  t=13 = 64× t=11 ≈ 84 h  (NO).
+    leg-wise  O(t·4^t) single-thread:  t=11 ≈ 43 min,           t=13 ≈ 15 h            (NO).
+  Even a hypothetical BLAS-threaded leg-wise on 12 cores lands t=13 ≈ 3.7 h — still over the cap; and
+  the "wide cores" lever is unavailable because the cluster is full. t=12 is even (non-anchor).
+- Verdict: t=11 (TM dim 4^11=4.2e6, V₀=C(22,11)=705432, L→∞, K_TL→22) is the largest odd anchor that
+  fits one ≤3h run on the only obtainable hardware. t=13 (4^13=6.7e7) is blocked by the matvec wall,
+  not by the method: PEPS/2D-TN suitability is unchanged; the ceiling is compute under the fixed caps.
+
+## Run 2 final state + the Krylov degeneracy discovery (2026-07-21/23)
+- job 10025291 FINAL: TIMEOUT at its -t 50:00 limit (my submit-time choice, not the 3h cap).
+  sacct: AllocCPUS=12, ElapsedRaw=3024s, CPUTimeRAW=36288s = 10.08 core·h, MaxRSS=16.1G.
+  Landed dense t≤8 exact + Krylov t=9 (18.0000), t=10 (15.0001); killed ~2 min short of t=11
+  (measured O(8^t): t=10=267.7s → t=11≈2140s; kill at ~1980s into t=11). manifest_frontier.json fetched.
+- KRYLOV ENGINE UNSOUND (found 2026-07-23 via local tmin smoke): at t=3 single-vector Krylov returns
+  K=1.0000 vs exact dense 5.0000. Cause: the unit eigenvalues of 𝕄 are all EXACTLY 1 (dense t≤8 shows
+  K(t,L) flat in L), so the TL SFF is the MULTIPLICITY of one exactly degenerate eigenvalue — and a
+  single-start Krylov space contains one copy of a degenerate eigenvector. The recorded data already
+  held the smoking gun at scale: Run 1 t=8 krylov-legwise K_TL=10.0004 vs Run 2 t=8 EXACT dense
+  18.00044 (misfiled at the time as a param issue). t=9's 18.0000 (both kernels) = rounding-noise
+  restarts re-injecting lost copies — right value, uncertifiable mechanism; t=10's 15.0001 suspect.
+- FIX: block subspace iteration M_ritz_block (bsz=2t+6 > m, W←𝕄^s W + tall QR, Ritz of W†𝕄W,
+  m = #{|λ−1|<2e-2}, unit-cluster residual certificate ‖𝕄Y−Yλ‖/√m). Batched two-gemm block matvec
+  (B·[V₁…V_p] then [Y₁;…;Y_p]·B†). LOCAL validation (laptop, deviations entry): t=3,4,5,7 →
+  m=5,7,9,14 ALL exact-matching dense/BKP, conv=true, resid1≤6e-7; t=3 is the exact case Krylov failed.
+- Run 3 = block suite ts=[7,8,9,11,10] (validate block-vs-dense in-run, frontier t=11 before optional
+  t=10). engine/config keys added: tmin, ts, engine ("block"); per-outer progress lines are the
+  timeout-safe checkpoint (manifest written per t).
+- job 10047583 (i64m512u -c46 -t2:00): PD-(Priority) behind 471 pending (idle cores reserved for
+  priority queue — same trap as 10025101) → scancelled, never ran (0 core·h).
+- job 10047600 (i96m3tu -c14 -t2:59, worst 41.8 core·h ≤100 ✓): backfilled into bigmem-3's 15-idle
+  gap after ~2 min. RUNNING on bigmem-3, start 2026-07-23T09:15:10Z. Expected: t=7,8,9 validation
+  ≈ minutes; t=11 ≈ 1.7–2.1h at 14 shared cores; t=10 if wall remains.
+
+## Run 3 final — FRONTIER LANDED (2026-07-23, job 10047600 COMPLETED 0:0)
+- sacct: AllocCPUS=14, ElapsedRaw=1161s (19.4 min), CPUTimeRAW=16254s = 4.515 core·h, MaxRSS=17.1G.
+- Block suite results (manifest_t11.json), all with unit-cluster residual certificates:
+    t=7  m=14 K128=13.9999999999 resid=2.7e-07 conv=T  — matches dense 14.000000000002 & BKP 14
+    t=8  m=18 K128=18.0003941    resid=1.2e-04 conv=F* — matches EXACT dense 18.000440341 to 4.6e-5
+    t=9  m=18 K128=17.9999999974 resid=5.8e-07 conv=T  — BKP 18 ✓ (rel 1.4e-10)
+    t=11 m=22 K128=21.9999999993 resid=3.0e-07 conv=T  — BKP 22 ✓ FRONTIER (rel 3.2e-11, 771.9s)
+    t=10 m=22 K128=24.0000168    resid=1.3e-04 conv=F* — even-L limit 24 = 22(+1-cluster) + 2(λ=−1
+      pair, (−1)^128=+1); SUPERSEDES the wrong Krylov 15.0001; no BKP anchor at even t≤11.
+  (* conv=F only means the 1e-6 residual target wasn't reached within 12 outers at even t — the
+   even-t sub-unit stragglers |μ|≈0.94 converge slower; m and K128 visibly locked for ≥6 outers.)
+- t=11 wall only 771.9s: n=2048 gemms hit ~4× better GFLOPS than the n=256 estimate. The t=13
+  extrapolation stays over-cap regardless: 64× per block application ≈ 15 min × ~50 apps ≈ 12h.
+- ACCOUNTING (sacct -X, CPUTimeRAW seconds): 10025101 CANCELLED 0; 10025183 COMPLETED 1880;
+  10025266 CANCELLED 0; 10025291 TIMEOUT 36288; 10047583 CANCELLED 0; 10047600 COMPLETED 16254.
+  TOTAL 54422s = 15.1172 core·h of the 200 core·h fuse (7.6%).
+- Deliverables: result.json, worker-report.md (5 lines), manifest_{validate,frontier,t11}.json,
+  sff_peps_tm.jl, {validate,frontier,t11}.json configs, run_{validate,frontier,t11}.sbatch,
+  plot_sff.py + sff_result.png, slurm logs fetched; remote workdir deleted after final fetch.

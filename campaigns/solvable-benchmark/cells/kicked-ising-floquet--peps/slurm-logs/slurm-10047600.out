@@ -1,0 +1,55 @@
+host=bigmem-3 cpus=14 start=2026-07-23T09:15:10Z
+    [block] t=7 it=1 m=0 K128=0.0000 resid1=0.0e+00
+    [block] t=7 it=2 m=11 K128=5.8489 resid1=9.1e-02
+    [block] t=7 it=3 m=14 K128=13.7733 resid1=1.3e-02
+    [block] t=7 it=4 m=14 K128=13.9977 resid1=1.3e-03
+    [block] t=7 it=5 m=14 K128=14.0000 resid1=1.5e-04
+    [block] t=7 it=6 m=14 K128=14.0000 resid1=1.8e-05
+    [block] t=7 it=7 m=14 K128=14.0000 resid1=2.2e-06
+    [block] t=7 it=8 m=14 K128=14.0000 resid1=2.7e-07
+  [block]  t=7 m=14 K128=14.0000 resid=2.7e-07 conv=true BKP=14  (5.2s)
+    [block] t=8 it=1 m=0 K128=0.0000 resid1=0.0e+00
+    [block] t=8 it=2 m=4 K128=0.9396 resid1=1.2e-01
+    [block] t=8 it=3 m=13 K128=8.7849 resid1=6.6e-02
+    [block] t=8 it=4 m=16 K128=13.8664 resid1=3.7e-02
+    [block] t=8 it=5 m=18 K128=16.1845 resid1=3.6e-02
+    [block] t=8 it=6 m=18 K128=17.4719 resid1=1.6e-02
+    [block] t=8 it=7 m=18 K128=17.8844 resid1=7.2e-03
+    [block] t=8 it=8 m=18 K128=17.9769 resid1=3.2e-03
+    [block] t=8 it=9 m=18 K128=17.9958 resid1=1.4e-03
+    [block] t=8 it=10 m=18 K128=17.9995 resid1=6.3e-04
+    [block] t=8 it=11 m=18 K128=18.0002 resid1=2.8e-04
+    [block] t=8 it=12 m=18 K128=18.0004 resid1=1.2e-04
+  [block]  t=8 m=18 K128=18.0004 resid=1.2e-04 conv=false BKP=-1  (12.7s)
+    [block] t=9 it=1 m=0 K128=0.0000 resid1=0.0e+00
+    [block] t=9 it=2 m=7 K128=2.0147 resid1=1.2e-01
+    [block] t=9 it=3 m=18 K128=17.2337 resid1=2.0e-02
+    [block] t=9 it=4 m=18 K128=17.9916 resid1=1.7e-03
+    [block] t=9 it=5 m=18 K128=17.9999 resid1=1.9e-04
+    [block] t=9 it=6 m=18 K128=18.0000 resid1=2.4e-05
+    [block] t=9 it=7 m=18 K128=18.0000 resid1=3.6e-06
+    [block] t=9 it=8 m=18 K128=18.0000 resid1=5.8e-07
+  [block]  t=9 m=18 K128=18.0000 resid=5.8e-07 conv=true BKP=18  (44.7s)
+    [block] t=11 it=1 m=0 K128=0.0000 resid1=0.0e+00
+    [block] t=11 it=2 m=0 K128=0.1293 resid1=0.0e+00
+    [block] t=11 it=3 m=22 K128=20.7709 resid1=2.5e-02
+    [block] t=11 it=4 m=22 K128=21.9970 resid1=1.1e-03
+    [block] t=11 it=5 m=22 K128=22.0000 resid1=5.7e-05
+    [block] t=11 it=6 m=22 K128=22.0000 resid1=3.7e-06
+    [block] t=11 it=7 m=22 K128=22.0000 resid1=3.0e-07
+  [block]  t=11 m=22 K128=22.0000 resid=3.0e-07 conv=true BKP=22  (771.9s)
+    [block] t=10 it=1 m=0 K128=0.0000 resid1=0.0e+00
+    [block] t=10 it=2 m=0 K128=0.0242 resid1=0.0e+00
+    [block] t=10 it=3 m=16 K128=8.7015 resid1=9.7e-02
+    [block] t=10 it=4 m=21 K128=17.4190 resid1=6.1e-02
+    [block] t=10 it=5 m=21 K128=21.4845 resid1=2.2e-02
+    [block] t=10 it=6 m=22 K128=23.0325 resid1=1.8e-02
+    [block] t=10 it=7 m=22 K128=23.7200 resid1=1.0e-02
+    [block] t=10 it=8 m=22 K128=23.9434 resid1=4.8e-03
+    [block] t=10 it=9 m=22 K128=23.9904 resid1=2.0e-03
+    [block] t=10 it=10 m=22 K128=23.9985 resid1=8.2e-04
+    [block] t=10 it=11 m=22 K128=23.9998 resid1=3.3e-04
+    [block] t=10 it=12 m=22 K128=24.0000 resid1=1.3e-04
+  [block]  t=10 m=22 K128=24.0000 resid=1.3e-04 conv=false BKP=-1  (301.3s)
+WROTE manifest_t11.json
+end=2026-07-23T09:34:31Z exit=0
