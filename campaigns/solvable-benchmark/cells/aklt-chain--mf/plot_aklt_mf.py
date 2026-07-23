@@ -11,8 +11,10 @@ E_MF = -1.0 / 3.0
 E_EXACT = -2.0 / 3.0
 
 # size-independence ladder: exact-value points (ED-gated + explicit real-space SCF)
-ladder = [(8, "ED gate"), (10**5, "SCF"), (10**6, "SCF"), (10**7, "SCF"),
-          (10**8, "SCF"), (2.5e8, "SCF")]
+ladder = [(8, "hpc2 ED gate"), (10**6, "hpc2 sanity"), (10**8, "hpc2 cal"),
+          (2e8, "hpc2 rung"), (3.2e9, "hpc2 FRONTIER"),
+          (10**5, "local hist"), (10**7, "local hist"), (2.5e8, "local hist"),
+          (5e8, "local hist")]
 # fold in any completed frontier run JSONs (local or fetched cluster)
 for f in sorted(glob.glob("result_*L*.json")):
     try:
@@ -36,9 +38,9 @@ a.text(950, (E_MF + E_EXACT) / 2, "intrinsic MF bias\n$|\\Delta e|/|e_0| = 50\\%
 a.set_xscale("log")
 a.set_xlabel("chain length $L$ (sites)")
 a.set_ylabel("ground-state energy per site  $e_0$")
-a.set_title("(A) MF is size-independent: $e_0=-1/3$ at every $L$")
+a.set_title("(A) Size-independent: $e_0=-1/3$; hpc2 frontier $N=3.2{\\times}10^9$")
 a.set_ylim(-0.72, -0.28)
-a.legend(loc="center", bbox_to_anchor=(0.62, 0.42), framealpha=0.95, fontsize=9)
+a.legend(loc="lower left", framealpha=0.95, fontsize=9)
 a.grid(alpha=0.25, which="both")
 
 # ---- panel B: product-state bond-energy landscape (why Neel) ----

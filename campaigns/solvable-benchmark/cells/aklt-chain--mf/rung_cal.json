@@ -1,0 +1,15 @@
+{
+  "L": 200000000,
+  "mode": "inplace",
+  "dtype": "complex64",
+  "chunk": 2000000,
+  "seed": "neel",
+  "threads": 16,
+  "e_per_site": -0.33333333333331167,
+  "e_oracle": -0.6666666666666666,
+  "rel_err": 0.5000000000000325,
+  "scf_residual_max_change": 0.0,
+  "n_iter": 1,
+  "wall_s": 68.70252323150635,
+  "peak_rss_gb": 11.913768768310547
+}

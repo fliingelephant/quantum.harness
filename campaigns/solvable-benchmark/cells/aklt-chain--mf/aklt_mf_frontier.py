@@ -47,7 +47,8 @@ def batched_ground(h):
     return v[:, :, 0]                 # column 0 = lowest
 
 
-def run(L, dtype, chunk, seed, maxit, tol, mix, progress_every, threads):
+def run(L, dtype, chunk, seed, maxit, tol, mix, progress_every, threads,
+        mode="jacobi"):
     t0 = time.time()
     ci = np.dtype(dtype)
     H2c = H2.astype(ci)
@@ -60,26 +61,45 @@ def run(L, dtype, chunk, seed, maxit, tol, mix, progress_every, threads):
         rng = np.random.default_rng(1)
         v = (rng.standard_normal((L, 3)) + 1j * rng.standard_normal((L, 3))).astype(ci)
         psi = v / np.linalg.norm(v, axis=1, keepdims=True)
-    psi_new = np.empty_like(psi)
-    bounds = list(range(0, L, chunk))
+    # chunk edges: 'inplace' needs an EVEN chunk count so the red-black colouring
+    # stays consistent across the PBC seam (chunk 0 and chunk nb-1 are adjacent).
+    nb = max(2, int(np.ceil(L / chunk)))
+    if mode == "inplace" and nb % 2:
+        nb += 1
+    edges = np.linspace(0, L, nb + 1).astype(np.int64)
+    psi_new = np.empty_like(psi) if mode == "jacobi" else None
+    nbuf = 2 if mode == "jacobi" else 1
     pool = ThreadPoolExecutor(max_workers=threads) if threads > 1 else None
-    print(f"setup L={L} dtype={dtype} chunk={chunk} threads={threads} seed={seed} "
-          f"n_chunks={len(bounds)} state_bytes/site={2*3*ci.itemsize} "
+    print(f"setup L={L} mode={mode} dtype={dtype} chunk={chunk} threads={threads} "
+          f"seed={seed} n_chunks={nb} state_bytes/site={nbuf*3*ci.itemsize} "
           f"peak_after_alloc_GB={peak_rss_gb():.2f}", flush=True)
 
-    def sweep_chunk(lo):
-        hi = min(lo + chunk, L)
+    def new_states(lo, hi):
+        """Phase-aligned, mixed, normalised replacement states for [lo,hi)."""
         idx = np.arange(lo, hi)
         h = field_kernel(psi[(idx - 1) % L], H2c) + field_kernel(psi[(idx + 1) % L], H2c)
         g = batched_ground(h).astype(ci)
         old = psi[lo:hi]
         ph = np.exp(-1j * np.angle(np.sum(old.conj() * g, axis=1) + 1e-30))
         g = g * ph[:, None]
-        mixed = (1 - mix) * old + mix * g
-        psi_new[lo:hi] = mixed / np.linalg.norm(mixed, axis=1, keepdims=True)
+        if mix != 1.0:
+            g = (1 - mix) * old + mix * g
+            g = g / np.linalg.norm(g, axis=1, keepdims=True)
+        return g
 
-    def energy_chunk(lo):
-        hi = min(lo + chunk, L)
+    def sweep_chunk_jacobi(k):
+        lo, hi = int(edges[k]), int(edges[k + 1])
+        psi_new[lo:hi] = new_states(lo, hi)
+
+    def sweep_chunk_inplace(k):
+        lo, hi = int(edges[k]), int(edges[k + 1])
+        g = new_states(lo, hi)
+        d = float(np.max(np.abs(g - psi[lo:hi])))
+        psi[lo:hi] = g
+        return d
+
+    def energy_chunk(k):
+        lo, hi = int(edges[k]), int(edges[k + 1])
         # states stay complex64 in memory; upcast the per-chunk reduction to
         # complex128 so the summed bond energy is float64-accurate (float32
         # accumulation over ~1e6 terms would otherwise add ~1e-5 noise).
@@ -88,33 +108,78 @@ def run(L, dtype, chunk, seed, maxit, tol, mix, progress_every, threads):
         return float(np.real(np.einsum('lb,ld,abcd,la,lc->', b.conj(), b, H2d,
                                        a.conj(), a, optimize=True)))
 
-    def dispatch(fn):
+    def dispatch(fn, ks):
         if pool is None:
-            return [fn(lo) for lo in bounds]
-        return list(pool.map(fn, bounds))
+            return [fn(k) for k in ks]
+        return list(pool.map(fn, ks))
 
     e_old = np.inf
     e = np.nan
-    for it in range(1, maxit + 1):
-        dispatch(sweep_chunk)                       # SCF sweep (chunks -> threads)
-        dmax = float(np.max(np.abs(psi_new - psi)))
-        psi, psi_new = psi_new, psi
-        e = sum(dispatch(energy_chunk)) / L         # energy per site
-        if it % progress_every == 0 or it == 1:
-            print(f"progress iter={it} e_per_site={e:.12f} max_change={dmax:.3e} "
-                  f"peak_GB={peak_rss_gb():.2f} t={time.time()-t0:.1f}s", flush=True)
-        if abs(e - e_old) < tol and dmax < 1e-9:
-            break
-        e_old = e
+    dmax = np.inf
+    if mode == "jacobi":
+        # validated original scheme: simultaneous (double-buffer) update with an
+        # energy evaluation every sweep.
+        for it in range(1, maxit + 1):
+            dispatch(sweep_chunk_jacobi, range(nb))
+            dmax = float(np.max(np.abs(psi_new - psi)))
+            psi, psi_new = psi_new, psi
+            e = sum(dispatch(energy_chunk, range(nb))) / L
+            if it % progress_every == 0 or it == 1:
+                print(f"progress iter={it} e_per_site={e:.12f} max_change={dmax:.3e} "
+                      f"peak_GB={peak_rss_gb():.2f} t={time.time()-t0:.1f}s", flush=True)
+            if abs(e - e_old) < tol and dmax < 1e-9:
+                break
+            e_old = e
+    else:
+        # memory-lean scheme (single buffer, 24 B/site): red-black Gauss-Seidel
+        # coordinate descent over chunks — even chunks updated in parallel, then
+        # odd chunks (race-free: same-colour chunks are never adjacent, incl.
+        # the PBC seam because nb is even). Each single-site replacement is the
+        # exact minimiser of its molecular field, so the sweep is monotone
+        # coordinate descent. Converge on max_change, then ONE energy pass.
+        evens, odds = list(range(0, nb, 2)), list(range(1, nb, 2))
+        ngroup = 5 if nb >= 40 else 1   # progress granularity for long phases
+
+        def dispatch_groups(fn, ks, label):
+            out = []
+            for gi, g in enumerate(np.array_split(np.array(ks), ngroup)):
+                out += dispatch(fn, [int(k) for k in g])
+                if ngroup > 1:
+                    print(f"{label} group={gi+1}/{ngroup} "
+                          f"t={time.time()-t0:.1f}s", flush=True)
+            return out
+
+        for it in range(1, maxit + 1):
+            d_even = dispatch_groups(sweep_chunk_inplace, evens, f"sweep{it}_even")
+            d_odd = dispatch_groups(sweep_chunk_inplace, odds, f"sweep{it}_odd")
+            dmax = max(max(d_even), max(d_odd))
+            if it % progress_every == 0 or it == 1:
+                print(f"progress sweep={it} max_change={dmax:.3e} "
+                      f"peak_GB={peak_rss_gb():.2f} t={time.time()-t0:.1f}s", flush=True)
+            if dmax < 1e-9:
+                break
+        # energy pass with running partial estimate (progress norm: ~10 updates)
+        e_tot, n_done = 0.0, 0
+        for gi, g in enumerate(np.array_split(np.arange(nb), ngroup)):
+            ks = [int(k) for k in g]
+            e_tot += sum(dispatch(energy_chunk, ks))
+            n_done += int(sum(edges[k + 1] - edges[k] for k in ks))
+            if ngroup > 1:
+                print(f"energy_progress group={gi+1}/{ngroup} "
+                      f"partial_e_per_site={e_tot/n_done:.12f} "
+                      f"t={time.time()-t0:.1f}s", flush=True)
+        e = e_tot / L
+        print(f"energy_pass e_per_site={e:.12f} peak_GB={peak_rss_gb():.2f} "
+              f"t={time.time()-t0:.1f}s", flush=True)
     if pool is not None:
         pool.shutdown()
 
     wall = time.time() - t0
     e_oracle = -2.0 / 3.0
     out = {
-        "L": L, "dtype": dtype, "chunk": chunk, "seed": seed,
-        "e_per_site": e, "e_oracle": e_oracle,
-        "rel_err": abs(e - e_oracle) / abs(e_oracle),
+        "L": L, "mode": mode, "dtype": dtype, "chunk": chunk, "seed": seed,
+        "threads": threads, "e_per_site": e, "e_oracle": e_oracle,
+        "rel_err": abs(e - e_oracle) / abs(e_oracle), "scf_residual_max_change": dmax,
         "n_iter": it, "wall_s": wall, "peak_rss_gb": peak_rss_gb(),
     }
     print("RESULT " + json.dumps(out), flush=True)
@@ -132,10 +197,11 @@ if __name__ == "__main__":
     ap.add_argument("--mix", type=float, default=1.0)
     ap.add_argument("--progress-every", type=int, default=1)
     ap.add_argument("--threads", type=int, default=1)
+    ap.add_argument("--mode", default="jacobi", choices=["jacobi", "inplace"])
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     res = run(a.L, a.dtype, a.chunk, a.seed, a.maxit, a.tol, a.mix, a.progress_every,
-              a.threads)
+              a.threads, a.mode)
     if a.out:
         with open(a.out, "w") as f:
             json.dump(res, f, indent=2)

@@ -1,0 +1,16 @@
+ check=1 state=RUNNING|cpu1-75 | host=cpu1-75 cpus=1 start=2026-07-23T18:05:53+08:00
+ check=2 state=RUNNING|cpu1-75 | host=cpu1-75 cpus=1 start=2026-07-23T18:05:53+08:00
+ check=3 state=RUNNING|cpu1-75 | host=cpu1-75 cpus=1 start=2026-07-23T18:05:53+08:00
+ check=4 state=RUNNING|cpu1-75 | host=cpu1-75 cpus=1 start=2026-07-23T18:05:53+08:00
+ check=5 state=RUNNING|cpu1-75 | host=cpu1-75 cpus=1 start=2026-07-23T18:05:53+08:00
+ check=6 state=RUNNING|cpu1-75 | progress iter=1 e_per_site=-0.333333333333 max_change=0.000e+00 peak_GB=13.72 t=29.2s
+ check=7 state=RUNNING|cpu1-75 | RESULT {"L": 100000000, "mode": "jacobi", "dtype": "complex64", "chunk": 2000000, "seed": "neel", "threads": 16, "e_per_site": -0.3333333333333117, "e_oracle": -0.6666666666666666, "rel_err": 0.5000000000000324, "scf_residual_max_change": 0.0, "n_iter": 2, "wall_s": 56.82551980018616, "peak_rss_gb": 15.479843139648438}
+ check=8 state=RUNNING|cpu1-75 | progress sweep=1 max_change=0.000e+00 peak_GB=13.76 t=13.6s
+ check=9 LEFT_QUEUE
+--- inplace (memory-lean frontier scheme) ---
+setup L=100000000 mode=inplace dtype=complex64 chunk=2000000 threads=16 seed=neel n_chunks=50 state_bytes/site=24 peak_after_alloc_GB=2.26
+progress sweep=1 max_change=0.000e+00 peak_GB=13.76 t=13.6s
+energy_pass e_per_site=-0.333333333333 peak_GB=13.76 t=28.6s
+RESULT {"L": 100000000, "mode": "inplace", "dtype": "complex64", "chunk": 2000000, "seed": "neel", "threads": 16, "e_per_site": -0.3333333333333117, "e_oracle": -0.6666666666666666, "rel_err": 0.5000000000000324, "scf_residual_max_change": 0.0, "n_iter": 1, "wall_s": 28.59465503692627, "peak_rss_gb": 13.762382507324219}
+end=2026-07-23T18:08:32+08:00
+ DONE job 10047867
