@@ -21,20 +21,24 @@ ERR_OVERRIDE = {"toric-code--vmc": 3.53e-2, "lmg--polyopt": 1.3714e-11,
                 # displayed frontier is the exact L=inf row, not the finite-L cross-check the numeric max picks
                 "kicked-ising-floquet--mps": 1.38e-15}
 
-def row_rel(r):
-    """Max rel_err found anywhere in a run row (legacy rows nest it under obs dicts; lists per-observable)."""
+def row_rel_named(r):
+    """(max rel_err, observable name) in a run row — worst observable; legacy rows nest under obs dicts."""
     vals = []
-    def rec(o):
+    def rec(o, name):
         if isinstance(o, dict):
+            nm = o.get("name") or o.get("observable") or name
             for k, v in o.items():
                 if str(k) == "rel_err":
                     for x in (v if isinstance(v, list) else [v]):
-                        if isinstance(x, (int, float)): vals.append(abs(x))
-                else: rec(v)
+                        if isinstance(x, (int, float)): vals.append((abs(x), str(nm) if nm else None))
+                else: rec(v, nm)
         elif isinstance(o, list):
-            for v in o: rec(v)
-    rec(r)
-    return max(vals) if vals else None
+            for v in o: rec(v, name)
+    rec(r, None)
+    return max(vals) if vals else (None, None)
+
+def row_rel(r):
+    return row_rel_named(r)[0]
 
 def fnum(x):
     try: return float(x)
@@ -89,8 +93,14 @@ for p in sorted(glob.glob(os.path.join(HERE, "cells/*/result.json"))):
             for v in o: walk(v)
     walk(d)
     for t in toks: campaign_jobs.setdefault(t, set()).add(cell)
+    frel, fobs = row_rel_named(f_row) if f_row else (None, None)
+    pts = sorted({(t[0], row_rel(t[2])) for t in sizes if t[0] > 0 and row_rel(t[2]) is not None})
+    uns = d.get("unsuitable") if isinstance(d.get("unsuitable"), dict) else {}
     cells[cell] = {"status": status, "frontier": frontier,
-                   "frontier_rel_err": ERR_OVERRIDE.get(cell, row_rel(f_row) if f_row else None),
+                   "frontier_rel_err": ERR_OVERRIDE.get(cell, frel),
+                   "frontier_observable": fobs,
+                   "points": [[s, e] for s, e in pts],
+                   "why": (uns.get("quote") or "")[:200], "card_ref": uns.get("card_ref"),
                    "best_rel_err": min(rel) if rel else None,
                    "n_runs": len(runs), "jobs": sorted(toks),
                    "stop": (d.get("stop_reason") or "").strip()}
@@ -166,4 +176,27 @@ json.dump({"cells": cells, "spend_core_h": round(total_core_h, 2),
            "spend_by_partition": {p: round(s/3600, 2) for p, s in part_cpu.items()},
            "cny_low_tier": round(cny, 2), "statuses": dict(st)},
           open(os.path.join(HERE, "verdict.json"), "w"), indent=1)
+
+# --- site data file (single source of truth for the website benchmark views)
+site_entries = []
+for name in sorted(cells):
+    model, method = name.rsplit("--", 1)
+    c = cells[name]
+    e = {"campaign": "solvable-frontier", "model": model, "method": method, "status": c["status"]}
+    if c["status"] in ("COMPLETED", "FAILED"):
+        e.update({"size": SIZE_OVERRIDE.get(name, c["frontier"]), "size_unit": UNIT[model],
+                  "rel_err": c["frontier_rel_err"], "observable": c["frontier_observable"],
+                  "points": c["points"]})
+    if c["status"] == "UNSUITABLE":
+        e.update({"why": c["why"], "card_ref": c["card_ref"]})
+    site_entries.append(e)
+json.dump({"campaigns": {"solvable-frontier": {
+              "date": "2026-07",
+              "definition": ("largest size each method reached within 100 CPU core-hours per run; "
+                            "relative error vs the exact solution at that size"),
+              "bars": {"deterministic": 1e-8, "variational": 1e-3, "stochastic": "2sigma"},
+              "provenance": "fliingelephant/quantum.harness campaign/solvable-benchmark"}},
+           "entries": site_entries},
+          open(os.path.join(HERE, "site_benchmarks.json"), "w"), indent=1)
+print(f"site_benchmarks.json: {len(site_entries)} entries")
 print(f"cells={len(cells)} statuses={dict(st)} total={total_core_h:.1f} core_h ≈ {cny:.2f} CNY; unmatched={len(unmatched)}")
